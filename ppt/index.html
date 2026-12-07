@@ -86,7 +86,7 @@
       radial-gradient(70% 100% at 100% 10%, #F6F3FF 0%, rgba(246,243,255,0) 60%),
       var(--bg);
   }
-  .hero-in { padding: 74px 0 64px; display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: 44px; align-items: center; }
+  .hero-in { padding-top: 74px; padding-bottom: 64px; display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: 44px; align-items: center; }
   .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
   .hero h1 { margin-top: 16px; font-size: clamp(29px, 4vw, 43px); font-weight: 820; line-height: 1.28; letter-spacing: -0.04em; }
   .hero h1 em { font-style: normal; color: var(--accent); }
@@ -213,7 +213,7 @@
   .ft-in .sp { flex: 1; }
 
   @media (max-width: 900px) {
-    .hero-in { grid-template-columns: 1fr; gap: 28px; padding: 52px 0 48px; }
+    .hero-in { grid-template-columns: 1fr; gap: 28px; padding-top: 52px; padding-bottom: 48px; }
     .hero-deck { max-width: 460px; }
     .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .decks { grid-template-columns: 1fr; }
