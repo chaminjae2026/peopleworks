@@ -6,16 +6,16 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#FFFFFF" />
 <script>try{if(localStorage.getItem('pw.theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
-<title>주식회사 피플담 | PeopleDam — 콘텐츠 · 웹 · 교육 · 커머스</title>
-<meta name="description" content="(주)피플담은 출판과 IT·웹 솔루션, 교육, 큐레이션 커머스, 홍보·마케팅을 한 팀이 맡는 종합 콘텐츠·테크 기업입니다. 정찰제 홈페이지 제작 34만 원부터, 월 관리비 0원." />
-<meta property="og:title" content="주식회사 피플담 | PeopleDam" />
-<meta property="og:description" content="사람의 가치를 담는 콘텐츠, 내일을 여는 기술. 출판 · IT · 교육 · 커머스 · 홍보를 한 팀이 맡습니다." />
+<title>주식회사 피플원 | PeopleOne — 콘텐츠 · 웹 · 교육 · 커머스</title>
+<meta name="description" content="출판 콘텐츠부터 맞춤형 웹 솔루션, 미래 인재 교육과 라이프스타일 커머스까지 — (주)피플원은 사람을 중심에 둔 가장 단단한 비즈니스를 설계합니다." />
+<meta property="og:title" content="주식회사 피플원 | PeopleOne" />
+<meta property="og:description" content="사람이 으뜸(元)이고, 모든 가치가 하나로(One) 연결됩니다. (주)피플원 공식 홈페이지." />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
   /* ============================================================
-     피플담 · PeopleDam — agency redesign
+     주식회사 피플원 · PeopleOne — agency redesign
      ============================================================ */
   :root {
     --bg: #FFFFFF;
@@ -190,7 +190,9 @@
   .brand { display: inline-flex; align-items: center; gap: 11px; }
   .brand-mark { width: 34px; height: 34px; color: var(--ink); }
   .brand b { display: block; font-size: 17.5px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
-  .brand em { display: block; font-style: normal; font-size: 9.5px; font-weight: 600; letter-spacing: 0.26em; color: var(--muted); text-transform: uppercase; margin-top: 3px; }
+  .brand em { display: block; font-style: normal; font-size: 9.5px; font-weight: 700; letter-spacing: 0.22em; color: var(--muted); text-transform: uppercase; margin-top: 3px; }
+  .one-accent { font-style: normal; color: #D97706; font-weight: 800; }
+  html[data-theme="dark"] .one-accent { color: #F59E0B; }
   .nav { display: flex; align-items: center; gap: 4px; }
   .nav a {
     padding: 9px 14px; border-radius: var(--pill);
@@ -361,26 +363,22 @@
      BUSINESS
      ============================================================ */
   .business { background: var(--bg-soft); }
-  .biz-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; }
+  .biz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
   .biz {
-    grid-column: span 2;
     background: var(--card); border: 1px solid var(--line);
     border-radius: var(--r-l); overflow: hidden;
     display: flex; flex-direction: column;
     box-shadow: var(--shadow-s);
     transition: transform .4s cubic-bezier(.2,.7,.3,1), box-shadow .4s, border-color .4s;
   }
-  .biz:nth-child(1), .biz:nth-child(2) { grid-column: span 3; }
   .biz:hover { transform: translateY(-6px); box-shadow: var(--shadow-m); border-color: var(--line-strong); }
-  .biz-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-soft-2); }
-  .biz:nth-child(1) .biz-media, .biz:nth-child(2) .biz-media { aspect-ratio: 16 / 9.4; }
+  .biz-media { position: relative; aspect-ratio: 16 / 9.4; overflow: hidden; background: var(--bg-soft-2); }
   .biz-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.3,1); }
   .biz:hover .biz-media img { transform: scale(1.035); }
   .biz-body { padding: 26px 26px 28px; display: flex; flex-direction: column; flex: 1; }
   .biz-meta { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
   .biz-meta i { font-style: normal; color: var(--accent); letter-spacing: 0.04em; }
-  .biz h3 { margin-top: 12px; font-size: 23px; font-weight: 780; letter-spacing: -0.035em; line-height: 1.3; }
-  .biz:nth-child(1) h3, .biz:nth-child(2) h3 { font-size: 27px; }
+  .biz h3 { margin-top: 12px; font-size: 25px; font-weight: 780; letter-spacing: -0.035em; line-height: 1.3; }
   .biz h3 small { display: block; margin-top: 6px; font-size: 12.5px; font-weight: 500; color: var(--muted); letter-spacing: -0.005em; }
   .biz-desc { margin-top: 14px; font-size: 14px; line-height: 1.8; color: var(--ink-2); }
   .biz-list { margin-top: 18px; display: grid; gap: 9px; }
@@ -652,8 +650,6 @@
     .mobile-nav a { display: block; padding: 13px 4px; font-size: 15px; font-weight: 600; border-bottom: 1px solid var(--line); }
     .mobile-nav a:last-child { border-bottom: 0; }
     .biz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .biz:nth-child(n) { grid-column: span 1; }
-    .biz:nth-child(1) { grid-column: span 2; }
     .about-grid { grid-template-columns: 1fr; gap: 48px; }
     .message-in { grid-template-columns: 320px minmax(0,1fr); gap: 40px; }
     .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -761,16 +757,16 @@
 <!-- ============ HEADER ============ -->
 <header class="hdr" id="hdr">
   <div class="container hdr-in">
-    <a class="brand" href="#top" aria-label="피플담 홈으로">
+    <a class="brand" href="#top" aria-label="피플원 홈으로">
       <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <circle cx="17" cy="19" r="11" stroke="currentColor" stroke-width="2.2"/>
         <circle cx="31" cy="19" r="11" stroke="currentColor" stroke-width="2.2" opacity="0.55"/>
         <circle cx="24" cy="30" r="11" stroke="currentColor" stroke-width="2.2" opacity="0.3"/>
-        <circle cx="24" cy="22.5" r="2.6" fill="currentColor"/>
+        <circle cx="24" cy="22.5" r="2.6" fill="#D97706"/>
       </svg>
       <span>
-        <b>피플담</b>
-        <em>PeopleDam</em>
+        <b>피플원</b>
+        <em>People<i class="one-accent">One</i></em>
       </span>
     </a>
 
@@ -820,32 +816,30 @@
   <div class="hero-scrim" aria-hidden="true"></div>
 
   <div class="container hero-inner">
-    <span class="hero-badge"><i></i>출판 · IT · 교육 · 커머스 · 홍보 — 다섯 사업을 한 팀이</span>
+    <span class="hero-badge"><i></i>PEOPLE FIRST, ALL IN ONE — PEOPLEONE CO., LTD.</span>
 
-    <h1>사람의 가치를 담는 <span class="hl">콘텐츠</span>,<br />내일을 여는 <span class="hl-2">기술</span></h1>
+    <h1>사람의 가치를 담고,<br />내일의 길을 여는 <span class="hl">하나</span><br /><span class="hl-2">주식회사 피플원</span></h1>
 
     <p class="hero-lead">
-      피플담은 출판과 디지털 솔루션, 교육과 홍보 · 마케팅, 큐레이션 커머스를 통해
-      사람과 세상을 따뜻하게 연결하는 <b>종합 콘텐츠 · 테크 기업</b>입니다.
+      출판 콘텐츠부터 맞춤형 웹 솔루션, 미래 인재 교육과 라이프스타일 커머스까지 —
+      <b>(주)피플원</b>은 사람을 중심에 둔 가장 단단한 비즈니스를 설계합니다.
     </p>
 
     <div class="hero-actions">
-      <a class="btn btn-primary" href="./order/">
-        셀프 견적 · 신청서
+      <a class="btn btn-primary" href="#business">
+        사업영역 살펴보기
         <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      <a class="btn btn-glass" href="#business">사업영역 둘러보기</a>
       <a class="btn btn-glass" href="#contact">프로젝트 · 제휴 문의</a>
+      <a class="btn btn-glass" href="./order/">셀프 견적 · 신청서</a>
     </div>
 
     <ul class="hero-keys" aria-label="주요 사업 키워드">
-      <li>출판 · 14종</li>
-      <li>홈페이지 제작</li>
-      <li>맞춤 웹앱</li>
-      <li>AI 솔루션</li>
-      <li>교육 · 평생동행</li>
-      <li>큐레이션 커머스</li>
-      <li>홍보 · 마케팅</li>
+      <li>출판 · 도서출판 피플</li>
+      <li>웹 · 피플원 랩</li>
+      <li>교육 · 피플원 아카데미</li>
+      <li>커머스 · 피플원 스토어</li>
+      <li>홈페이지 정찰제</li>
       <li>월 관리비 0원</li>
     </ul>
   </div>
@@ -871,29 +865,29 @@
       <span>월 관리비<br />어느 등급이든 도메인 1년 포함</span>
     </div>
     <div class="stat">
-      <b>5<em>개 사업</em></b>
-      <span>출판 · IT · 교육 · 커머스<br />홍보 · 마케팅까지</span>
+      <b>4<em>대 사업</em></b>
+      <span>출판·콘텐츠 · 웹·솔루션<br />교육·연수 · 커머스·유통</span>
     </div>
   </div>
 </div>
 
 <!-- ============ KEYWORDS ============ -->
-<section class="kwords" aria-label="피플담의 세 가지 키워드">
+<section class="kwords" aria-label="피플원의 세 가지 의미">
   <div class="container kwords-in">
     <div class="kw">
       <span class="knum">01</span>
-      <b>PEOPLE</b>
-      <span>사람을 먼저 생각하는 기획 — 고객의 하루를 기준으로 설계합니다.</span>
+      <b>으뜸 원 (元) · People First</b>
+      <span>기술이 고도화되고 AI가 일상이 되는 시대일수록, 모든 기획과 비즈니스의 출발점이자 최종 목적은 ‘사람’이라는 변치 않는 기준을 지킵니다.</span>
     </div>
     <div class="kw">
       <span class="knum">02</span>
-      <b>VALUE</b>
-      <span>끝까지 남는 콘텐츠의 가치 — 쓰임이 증명되는 결과물을 만듭니다.</span>
+      <b>근원 원 (源) · Origin of Value</b>
+      <span>현장의 생생한 경험과 깊이 있는 연구에서 비롯된 ‘진짜 콘텐츠’가 모든 교육과 비즈니스 성장의 원천이 됩니다.</span>
     </div>
     <div class="kw">
       <span class="knum">03</span>
-      <b>FUTURE</b>
-      <span>내일을 여는 기술 — 웹과 AI로 다음 단계를 준비합니다.</span>
+      <b>하나 원 (One) · All-in-One</b>
+      <span>출판(지식), 웹·IT(기술), 교육(성장), 커머스(일상)를 따로 떼어놓지 않고, 한 사람의 성장을 돕는 하나의 생태계로 연결합니다.</span>
     </div>
   </div>
 </section>
@@ -903,39 +897,39 @@
   <div class="container">
     <div class="sec-head reveal">
       <div>
-        <p class="eyebrow">Our Philosophy</p>
-        <h2>기술이 빨라질수록,<br />기준은 ‘사람’이어야 합니다</h2>
+        <p class="eyebrow">Why PeopleOne?</p>
+        <h2>사람이 으뜸(元)이고,<br />모든 가치가 하나로(One) 연결됩니다</h2>
       </div>
       <p class="lead">
         좋은 책 한 권이 한 사람의 생각을 바꾸고, 잘 설계된 웹사이트와 교육 시스템이
-        새로운 기회를 만든다고 믿습니다. <b>다섯 사업은 한 팀이 끝까지 맡을 때 가장 좋은 결과가 나옵니다.</b>
+        새로운 기회를 만든다고 믿습니다. <b>출판·웹·교육·커머스가 한 사람의 성장을 돕는 하나의 생태계로 연결됩니다.</b>
       </p>
     </div>
 
     <div class="about-grid">
       <div class="about-copy reveal">
         <p>
-          <strong>주식회사 피플담</strong>은 깊이 있는 기획력과 실행력을 바탕으로
-          출판 · IT 개발 · 교육 · 라이프스타일 커머스 · 홍보의 경계를 넘나들며
+          <strong>주식회사 피플원(PeopleOne Co., Ltd.)</strong>은 깊이 있는 기획력과 실행력을 바탕으로
+          출판·콘텐츠, 웹·IT 솔루션, 교육·연수, 커머스·유통을 하나의 생태계로 연결해
           일상에 실질적인 가치를 더합니다.
         </p>
         <p>
-          출판 브랜드 <strong>도서출판 피플</strong>은 학습 교재와 인문 · 동화 · 에세이 14종을 펴냈고,
+          출판·콘텐츠 사업부 <strong>도서출판 피플</strong>은 학습 교재와 인문 · 동화 · 에세이 14종을 펴냈고,
           <strong>「작가의 꿈」</strong> 프로그램으로 처음 책을 내는 분들의 원고를 책으로 만들어 드립니다.
-          개발 사업부는 학원과 소상공인의 홈페이지를 정찰제로 만들고, 교육 사업부는
-          CLS에듀케이션과 참인재미래교육협회의 배움을 잇습니다.
+          웹·솔루션 사업부 <strong>피플원 랩</strong>은 기업·협회·학원 맞춤형 홈페이지를 정찰제로 만들고,
+          교육·연수 사업부 <strong>피플원 아카데미</strong>는 CLS에듀케이션과 참인재미래교육협회의 배움을 잇습니다.
         </p>
         <p>
           책을 내고, 홈페이지를 열고, 그 배움을 일상의 물건으로 건네는 일을
-          한 팀이 끝까지 맡는 것 — 그것이 피플담이 일하는 방식입니다.
+          한 팀이 끝까지 맡는 것 — 그것이 피플원이 일하는 방식입니다.
         </p>
-        <p class="pull">“좋은 콘텐츠가 사람에게 닿는 순간까지,<br />피플담이 함께 걷겠습니다.”</p>
+        <p class="pull">“사람이 으뜸(元)이고,<br />모든 가치가 하나로(One) 연결됩니다.”</p>
       </div>
 
       <dl class="profile reveal">
         <div class="prow">
           <dt>법인명</dt>
-          <dd>주식회사 피플담<small>PeopleDam Co., Ltd.</small></dd>
+          <dd>주식회사 피플원<small>PeopleOne Co., Ltd.</small></dd>
         </div>
         <div class="prow">
           <dt>설립</dt>
@@ -947,11 +941,11 @@
         </div>
         <div class="prow">
           <dt>사업</dt>
-          <dd>도서 출판 · IT 개발 · 교육 · 라이프스타일 커머스 · 홍보</dd>
+          <dd>출판·콘텐츠 · 웹·IT 솔루션 · 교육·연수 · 커머스·유통</dd>
         </div>
         <div class="prow">
-          <dt>출판 브랜드</dt>
-          <dd>도서출판 피플<small>학습 교재 · 인문 · 동화 · 에세이</small></dd>
+          <dt>브랜드</dt>
+          <dd>도서출판 피플 · 피플원 랩 · 피플원 아카데미 · 피플원 스토어</dd>
         </div>
         <div class="prow">
           <dt>문의</dt>
@@ -984,22 +978,21 @@
 <section class="message">
   <div class="message-in">
     <div class="message-photo">
-      <img src="assets/img/ceo-choi.jpg" alt="주식회사 피플담 대표 최금란" loading="lazy" />
+      <img src="assets/img/ceo-choi.jpg" alt="주식회사 피플원 대표 최금란" loading="lazy" />
     </div>
     <div class="message-body">
-      <p class="eyebrow">Message</p>
+      <p class="eyebrow">CEO Message</p>
       <blockquote>
-        “도구보다 사람이 먼저입니다.<br />
-        홈페이지 하나를 만들 때도 그 가게를 찾아오는 사람의 마음을,
-        책 한 권을 만들 때도 그 책을 읽을 아이의 얼굴을 생각합니다.”
+        “가장 좋은 기술도, 가장 훌륭한 책도<br />
+        결국 사람을 향할 때 비로소 빛이 납니다.”
       </blockquote>
       <p class="msg-sub">
-        작은 가게의 첫 홈페이지부터 협회와 기관의 시스템, 한 사람의 첫 책까지.
-        규모는 달라도 기준은 같습니다. 만들고 끝내지 않고, 그 콘텐츠가 누군가에게
-        닿을 때까지 함께 걷는 일.
+        (주)피플원은 화려한 수식어보다 단단한 본질에 집중합니다.
+        당신의 생각과 비즈니스가 세상에 가장 가치 있는 모습으로 닿을 수 있도록,
+        피플원이 가장 든든한 첫 번째(One) 파트너가 되겠습니다.
       </p>
       <div class="sign">
-        <div class="who"><b>최금란</b>주식회사 피플담 대표 · 도서출판 피플</div>
+        <div class="who"><b>최금란</b>주식회사 피플원 대표 · 도서출판 피플</div>
       </div>
     </div>
   </div>
@@ -1010,12 +1003,12 @@
   <div class="container">
     <div class="sec-head reveal">
       <div>
-        <p class="eyebrow">Our Business</p>
-        <h2>5대 핵심 사업 영역</h2>
+        <p class="eyebrow">OUR BUSINESS</p>
+        <h2>사람과 세상을 연결하는<br />피플원의 4가지 핵심 역량</h2>
       </div>
       <p class="lead">
-        출판에서 시작한 힘이 웹과 교육, 라이프스타일 커머스와 홍보로 이어집니다.
-        필요한 하나만 맡기셔도, <b>다섯을 한 번에 맡기셔도 좋습니다.</b>
+        출판에서 시작한 힘이 웹과 교육, 라이프스타일 커머스로 이어집니다.
+        필요한 하나만 맡기셔도, <b>네 가지를 한 번에 맡기셔도 좋습니다.</b>
       </p>
     </div>
 
@@ -1025,11 +1018,11 @@
           <img src="assets/img/biz-publishing.jpg" alt="도서출판 피플이 펴낸 단행본과 교재 표지" loading="lazy" />
         </div>
         <div class="biz-body">
-          <p class="biz-meta"><i>01</i>Publishing</p>
-          <h3>출판 <small>도서출판 피플 · 단행본 / 교재</small></h3>
+          <p class="biz-meta"><i>01</i>Publishing &amp; Contents</p>
+          <h3>출판·콘텐츠 사업부 <small>도서출판 피플 · 생각을 깨우는 책, 성장을 이끄는 콘텐츠</small></h3>
           <p class="biz-desc">
-            기획부터 편집 · 조판 · 표지 · 인쇄 · 유통까지.
-            한 사람의 원고가 서점에 놓이는 책이 되도록 끝까지 만듭니다.
+            현장 중심의 학습 워크북, 인문·자기계발 단행본, 필사 시리즈까지
+            종이책과 전자책을 아우르는 깊이 있는 출판물을 기획·출간합니다.
           </p>
           <ul class="biz-list">
             <li>학습 교재 · 인문 · 동화 · 에세이 <b>14종</b> 출간</li>
@@ -1045,14 +1038,14 @@
 
       <article class="biz reveal">
         <div class="biz-media">
-          <img src="assets/img/biz-web.jpg" alt="피플담이 제작한 학원 홈페이지 화면" loading="lazy" />
+          <img src="assets/img/biz-web.jpg" alt="피플원 랩이 제작한 학원 홈페이지 화면" loading="lazy" />
         </div>
         <div class="biz-body">
-          <p class="biz-meta"><i>02</i>Web &amp; Software</p>
-          <h3>IT · 웹 솔루션 <small>홈페이지 · 맞춤 웹앱 · AI</small></h3>
+          <p class="biz-meta"><i>02</i>IT &amp; Web Solution</p>
+          <h3>웹·솔루션 사업부 <small>피플원 랩 · 비즈니스의 신뢰를 높이는 디지털 얼굴</small></h3>
           <p class="biz-desc">
-            꼭 필요한 기능만 토핑처럼 얹는 정찰제 홈페이지.
-            맞춤 웹앱과 AI 솔루션까지 같은 팀이 만듭니다.
+            기업·협회·교육기관 맞춤형 반응형 홈페이지 구축부터 실무 특화 웹 애플리케이션까지,
+            목적에 꼭 맞는 IT 솔루션을 개발합니다.
           </p>
           <ul class="biz-list">
             <li>반응형 홈페이지 3등급 <b>34 · 80 · 150만 원</b> <span class="vat">부가세 별도</span></li>
@@ -1068,18 +1061,18 @@
 
       <article class="biz reveal">
         <div class="biz-media">
-          <img src="assets/img/biz-edu.jpg" alt="AI수학동화 학습지와 오늘편지 앱" loading="lazy" />
+          <img src="assets/img/biz-edu.jpg" alt="피플원 아카데미 AI수학동화 학습지와 오늘편지 앱" loading="lazy" />
         </div>
         <div class="biz-body">
-          <p class="biz-meta"><i>03</i>Education</p>
-          <h3>교육 <small>CLS에듀케이션 · 참인재미래교육협회</small></h3>
+          <p class="biz-meta"><i>03</i>Education &amp; Academy</p>
+          <h3>교육·연수 사업부 <small>피플원 아카데미 · 스스로 배우고 함께 성장하는 사람 중심 교육</small></h3>
           <p class="biz-desc">
-            학원 교육과 평생동행 교육, 지도자 양성과 학습 콘텐츠를
-            한 흐름으로 이어 배움의 도구를 만듭니다.
+            미래 인재를 위한 학습 코칭, 학부모·지도자 연수 및 민간자격 교육 과정을 통해
+            건강한 배움의 문화를 확산합니다.
           </p>
           <ul class="biz-list">
-            <li>CLS에듀케이션 학원 교육 · 진학 상담</li>
-            <li>참인재 평생동행 교육 · 지도자 양성 과정</li>
+            <li>CLS에듀케이션 학습 코칭 · 진학 상담</li>
+            <li>참인재 평생동행 교육 · 지도자 연수 및 민간자격 과정</li>
             <li>학습 콘텐츠 · 학부모 편지 앱 · AI 수학 학습지</li>
           </ul>
           <a class="biz-link" href="https://chaminjae.or.kr/">
@@ -1091,45 +1084,22 @@
 
       <article class="biz reveal">
         <div class="biz-media">
-          <img src="assets/img/biz-commerce.jpg" alt="도서출판 피플 네이버 스마트스토어 화면" loading="lazy" />
+          <img src="assets/img/biz-commerce.jpg" alt="피플원 스토어 네이버 스마트스토어 화면" loading="lazy" />
         </div>
         <div class="biz-body">
-          <p class="biz-meta"><i>04</i>Curated Commerce</p>
-          <h3>큐레이션 커머스 <small>교구 · 도서 · 굿즈</small></h3>
+          <p class="biz-meta"><i>04</i>Curation Commerce</p>
+          <h3>커머스·유통 사업부 <small>피플원 스토어 · 일상의 품격을 높이는 스마트한 큐레이션</small></h3>
           <p class="biz-desc">
-            교육과 라이프스타일에 맞는 교구 · 도서 · 굿즈를 골라
-            스마트스토어로 유통합니다.
+            자체 제작 교육 교구·도서부터 엄선된 리빙·생활가전 상품까지,
+            신뢰할 수 있는 온·오프라인 유통 채널을 운영합니다.
           </p>
           <ul class="biz-list">
-            <li>교육 · 라이프스타일 교구 큐레이션</li>
-            <li>도서 · 굿즈 기획과 유통</li>
-            <li>네이버 스마트스토어 운영</li>
+            <li>자체 제작 교육 교구 · 도서 큐레이션</li>
+            <li>엄선된 리빙 · 생활가전 상품 유통</li>
+            <li>네이버 스마트스토어 온·오프라인 채널 운영</li>
           </ul>
           <a class="biz-link" href="https://smartstore.naver.com/peoplebooks">
-            스마트스토어 보기
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </article>
-
-      <article class="biz reveal">
-        <div class="biz-media">
-          <img src="assets/img/biz-marketing.jpg" alt="블로그와 숏츠 영상 운영 화면" loading="lazy" />
-        </div>
-        <div class="biz-body">
-          <p class="biz-meta"><i>05</i>Marketing &amp; PR</p>
-          <h3>홍보 · 마케팅 <small>블로그 · 브랜드 스토리 · 숏츠</small></h3>
-          <p class="biz-desc">
-            네이버 블로그와 브랜드 스토리, 숏츠 영상으로 알리고
-            검색 · 플레이스까지 이어 붙입니다.
-          </p>
-          <ul class="biz-list">
-            <li>네이버 블로그 · 브랜드 스토리 운영</li>
-            <li>숏츠 · 홍보 영상 기획과 제작</li>
-            <li>검색 최적화(SEO / AEO) · 플레이스 연동</li>
-          </ul>
-          <a class="biz-link" href="#contact">
-            홍보 · 콘텐츠 상담하기
+            피플원 스토어 보기
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
@@ -1143,7 +1113,7 @@
   <div class="container">
     <div class="sec-head reveal">
       <div>
-        <p class="eyebrow">Built by PeopleDam</p>
+        <p class="eyebrow">Built by PeopleOne</p>
         <h2>직접 만든 화면으로 말합니다</h2>
       </div>
       <p class="lead">
@@ -1310,7 +1280,7 @@
               <th scope="col">항목</th>
               <th scope="col">일반 외주 제작사</th>
               <th scope="col">월정액 구독형</th>
-              <th scope="col" class="us">피플담</th>
+              <th scope="col" class="us">피플원</th>
             </tr>
           </thead>
           <tbody>
@@ -1367,7 +1337,7 @@
         <h2>주요 성과 및<br />프로젝트 아카이브</h2>
       </div>
       <p class="lead">
-        피플담이 기획하고 완성한 기록들. 출판 · 웹 · 교육 · 홍보 분야의 실제 프로젝트를
+        피플원이 기획하고 완성한 기록들. 출판 · 웹 · 교육 · 홍보 분야의 실제 프로젝트를
         탭으로 나누어 보실 수 있습니다.
       </p>
     </div>
@@ -1505,8 +1475,8 @@
     <p class="works-empty" id="worksEmpty" hidden>해당 분야의 프로젝트가 아직 없습니다.</p>
 
     <div class="brandmark" aria-hidden="true">
-      <span class="bm-cap">PEOPLE · VALUE · FUTURE</span>
-      <b>PEOPLEDAM</b>
+      <span class="bm-cap">PEOPLE FIRST · ALL IN ONE</span>
+      <b>PEOPLE<span class="one-accent">ONE</span></b>
     </div>
   </div>
 </section>
@@ -1521,7 +1491,7 @@
       </div>
       <p>
         홈페이지 구축부터 도서 출간, 교육 프로그램 기획 및 유통 제휴까지 —
-        피플담의 전문 팀이 가장 합리적인 해답을 제안해 드립니다.
+        피플원의 전문 팀이 가장 합리적인 해답을 제안해 드립니다.
       </p>
     </div>
 
@@ -1560,9 +1530,9 @@
             <circle cx="17" cy="19" r="11" stroke="currentColor" stroke-width="2.2"/>
             <circle cx="31" cy="19" r="11" stroke="currentColor" stroke-width="2.2" opacity="0.55"/>
             <circle cx="24" cy="30" r="11" stroke="currentColor" stroke-width="2.2" opacity="0.3"/>
-            <circle cx="24" cy="22.5" r="2.6" fill="currentColor"/>
+            <circle cx="24" cy="22.5" r="2.6" fill="#F59E0B"/>
           </svg>
-          <b>주식회사 피플담</b>
+          <b>주식회사 피플원</b>
         </div>
         <nav class="f-links" aria-label="바닥글 메뉴">
           <a href="#about">회사 소개</a>
@@ -1575,10 +1545,10 @@
       </div>
 
       <div class="f-legal">
-        <p class="corp">주식회사 피플담 (PeopleDam) · 2026년 1월 법인 설립 예정 · 대표 최금란</p>
+        <p class="corp">주식회사 피플원 (PeopleOne Co., Ltd.) · 2026년 1월 법인 설립 예정 · 대표 최금란</p>
         <p>사업자등록번호 : 설립 후 기입 &nbsp;|&nbsp; 주소 : 설립 후 기입 &nbsp;|&nbsp; 통신판매업 신고 : 설립 후 기입</p>
         <p>대표 문의 : 010-2255-5841 · kimchitouch@gmail.com</p>
-        <p class="note">본 페이지는 주식회사 피플담 공식 홈페이지 시안입니다. 법인 설립과 함께 사업자 정보 · 주소 · 대표 연락처가 확정되면 그대로 반영됩니다. © 2026 PeopleDam. All rights reserved.</p>
+        <p class="note">본 페이지는 주식회사 피플원(PeopleOne Co., Ltd.) 공식 홈페이지입니다. 법인 설립과 함께 사업자 정보 · 주소 · 대표 연락처가 확정되면 그대로 반영됩니다. © 2026 PeopleOne Co., Ltd. All rights reserved.</p>
       </div>
     </div>
   </footer>
