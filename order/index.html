@@ -558,7 +558,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
   }
-  @media (min-width: 560px) { .tones { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (min-width: 560px) { .tones { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } }
 
   .tone {
     display: flex;
@@ -2666,7 +2666,8 @@
     { id: 'cream', name: '따뜻한 크림·우드', a: '#B8632C', b: '#F6EBD8' },
     { id: 'green', name: '차분한 그린', a: '#3F6B54', b: '#DEE9DC' },
     { id: 'mono',  name: '모던 블랙·화이트', a: '#1B1B1B', b: '#ECECEC' },
-    { id: 'coral', name: '산뜻한 코랄', a: '#E0795C', b: '#FBE4DB' }
+    { id: 'coral', name: '산뜻한 코랄', a: '#E0795C', b: '#FBE4DB' },
+    { id: 'lavender', name: '은은한 라벤더', a: '#6A4FA3', b: '#F3EFFA' }
   ];
   /* 대문사진 36종 — 베이직 28종 · 스탠다드 전용 4종 · 프리미엄 전용 4종 (스탠다드 32종 · 프리미엄 36종)
      cat: people(사람) · kids(어린이) · nature(바다·산·자연) · global(해외·도시) · space(공간·스튜디오) */
@@ -3660,7 +3661,8 @@
     cream: { bg: '#FFFFFF', ink: '#101B2E', soft: '#F7EEDF', accent: '#4E78FF', accentInk: '#2A1D10', hero: '#4E78FF', heroInk: '#FFF9F0', heroBtn: '#101B2E', heroBtnInk: '#F7F9FC', line: '#EADFCC' },
     green: { bg: '#FBFDFA', ink: '#0E1B2A', soft: '#E7F0E6', accent: '#3F6B54', accentInk: '#FFFFFF', hero: '#3F6B54', heroInk: '#EFF7EE', heroBtn: '#F1E6CB', heroBtnInk: '#0E1B2A', line: '#DCE6DA' },
     mono:  { bg: '#FFFFFF', ink: '#0B1528', soft: '#F1F1F1', accent: '#0B1528', accentInk: '#FFFFFF', hero: '#0B1528', heroInk: '#FFFFFF', heroBtn: '#FFFFFF', heroBtnInk: '#0B1528', line: '#E2E2E2' },
-    coral: { bg: '#FFFFFF', ink: '#0F1A2C', soft: '#FBE7DE', accent: '#4E78FF', accentInk: '#FFFFFF', hero: '#FFE9E0', heroInk: '#0F1A2C', heroBtn: '#4E78FF', heroBtnInk: '#FFFFFF', line: '#F2DDD3' }
+    coral: { bg: '#FFFFFF', ink: '#0F1A2C', soft: '#FBE7DE', accent: '#4E78FF', accentInk: '#FFFFFF', hero: '#FFE9E0', heroInk: '#0F1A2C', heroBtn: '#4E78FF', heroBtnInk: '#FFFFFF', line: '#F2DDD3' },
+    lavender: { bg: '#FEFDFF', ink: '#221A3A', soft: '#F3EFFA', accent: '#6A4FA3', accentInk: '#FFFFFF', hero: '#6A4FA3', heroInk: '#F7F3FE', heroBtn: '#EFE8FA', heroBtnInk: '#33235A', line: '#E7DFF3' }
   };
   var PV_MOOD = {
     trust:   { r: '8px',  sp: '26px', disp: "'Pretendard', sans-serif", cen: false },
@@ -3975,7 +3977,7 @@
     return h.join('');
   }
 
-  var TONE_SHORT = { navy: '네이비', cream: '크림·우드', green: '그린', mono: '블랙·화이트', coral: '코랄' };
+  var TONE_SHORT = { navy: '네이비', cream: '크림·우드', green: '그린', mono: '블랙·화이트', coral: '코랄', lavender: '라벤더' };
 
   function renderPvTones() {
     $('pvTones').innerHTML = '<span class="lab">색상 톤</span>' + TONES.map(function (t) {
