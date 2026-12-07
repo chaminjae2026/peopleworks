@@ -2659,6 +2659,8 @@
   ];
   var TIER_RANK = { basic: 0, standard: 1, premium: 2 };
   var TIER_LABEL = { basic: '베이직', standard: '스탠다드', premium: '프리미엄' };
+  /* 받침에 맞춰 조사 — '스탠다드로' / '프리미엄으로' */
+  function tierWith(tier) { return TIER_LABEL[tier] + (tier === 'standard' ? '로' : '으로'); }
   function heroObj(id) {
     for (var i = 0; i < HEROES.length; i++) if (HEROES[i].id === id) return HEROES[i];
     return HEROES[0];
@@ -3108,10 +3110,11 @@
     pendingHero = id;
     $('heroUpMsg').innerHTML = '<b>' + esc(h.name) + '</b> 사진은 <b>' + TIER_LABEL[tier] + ' 전용</b>입니다. ' +
       esc(target.short) + '(' + fmt(target.price) + '원) 사양으로 올리면 바로 고를 수 있어요. ' +
-      (diff > 0 ? '지금 사양보다 <b>' + fmt(diff) + '원</b>이 더해집니다. ' : '') +
+      (diff > 0 ? '지금 ' + esc(curPlan().short) + ' 사양보다 <b>' + fmt(diff) + '원</b>이 더해집니다. ' : '') +
       '사양을 올릴까요?';
-    $('heroUpGo').textContent = TIER_LABEL[tier] + '로 올리고 이 사진 고르기';
+    $('heroUpGo').textContent = tierWith(tier) + ' 올리고 이 사진 고르기';
     $('heroUp').hidden = false;
+    try { $('heroUp').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
   }
 
   $('heroUpGo').addEventListener('click', function () {
