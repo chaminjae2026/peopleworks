@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>홈페이지 셀프 견적 · 신청서</title>
+<style>
+  :root {
+    --paper: #FAF4E9;
+    --paper-2: #F3EADB;
+    --surface: #FFFDF7;
+    --ink: #1C2436;
+    --ink-soft: #46506B;
+    --ink-mute: #8B8C99;
+    --line: #E7DCC8;
+    --line-soft: #EFE6D4;
+    --navy: #1C2436;
+    --navy-deep: #131A28;
+    --on-navy: #F7F0E1;
+    --on-navy-soft: rgba(247, 240, 225, 0.66);
+    --accent: #C2553B;
+    --accent-deep: #A6432B;
+    --accent-soft: #F8E5DC;
+    --on-accent: #FFFFFF;
+    --gold: #C19243;
+    --tint: rgba(28, 36, 54, 0.055);
+    --tint-accent: rgba(194, 85, 59, 0.09);
+    --shadow: 0 10px 26px rgba(58, 44, 26, 0.07);
+    --r: 18px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #13151B;
+      --paper-2: #1A1D25;
+      --surface: #1D2129;
+      --ink: #EFEAE0;
+      --ink-soft: #BFC3CE;
+      --ink-mute: #8D93A1;
+      --line: #2C313C;
+      --line-soft: #242932;
+      --navy: #232936;
+      --navy-deep: #191E29;
+      --on-navy: #F2EDDE;
+      --on-navy-soft: rgba(242, 237, 222, 0.62);
+      --accent: #E28A6C;
+      --accent-deep: #EFA083;
+      --accent-soft: #3A2A25;
+      --on-accent: #1B1310;
+      --gold: #DDB06A;
+      --tint: rgba(240, 235, 224, 0.06);
+      --tint-accent: rgba(226, 138, 108, 0.12);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 16px;
+  }
+
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.66;
+    font-size: 15.5px;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(112px + env(safe-area-inset-bottom));
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  input, textarea { font: inherit; color: inherit; }
+  svg { display: block; }
+
+  .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+
+  /* ================= header ================= */
+  .mast {
+    position: relative;
+    border-top: 4px solid var(--navy);
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--paper);
+    overflow: hidden;
+  }
+  .mast::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--line) 0.75px, transparent 0.85px);
+    background-size: 16px 16px;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .mast-in { position: relative; padding: 26px 0 24px; }
+
+  .mast-top {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+  }
+  .mast-mark { width: 26px; height: 26px; flex: 0 0 26px; color: var(--accent); }
+  .mast-brand { font-weight: 600; }
+  .mast-home {
+    margin-left: 4px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .mast-home:hover { border-color: var(--accent); color: var(--accent-deep); }
+  .mast-no {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    color: var(--ink-mute);
+    white-space: nowrap;
+  }
+
+  h1 {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-weight: 700;
+    font-size: clamp(25px, 6.4vw, 38px);
+    line-height: 1.28;
+    letter-spacing: -0.028em;
+    margin-top: 14px;
+    color: var(--ink);
+  }
+  .mast-sub {
+    margin-top: 9px;
+    max-width: 36em;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  .mast-sub b { color: var(--accent-deep); font-weight: 700; }
+
+  .steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 18px;
+    list-style: none;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px 5px 5px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .step .num {
+    width: 21px; height: 21px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--on-navy);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+  .step .cnt {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10.5px;
+    color: var(--accent-deep);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 1px 7px;
+    margin-left: -2px;
+  }
+  .step .cnt:empty { display: none; }
+
+  /* ================= layout ================= */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-top: 18px;
+  }
+  .col-main { display: grid; gap: 16px; min-width: 0; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 22px 18px 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .s-head { margin-bottom: 16px; }
+  .s-tag {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    color: var(--accent-deep);
+    text-transform: uppercase;
+  }
+  .s-head h2 {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 20px;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    margin-top: 5px;
+  }
+  .s-head p { font-size: 13px; color: var(--ink-mute); margin-top: 4px; }
+
+  /* ================= step 1 ================= */
+  /* --- 업종 선택 --- */
+  .ind-block {
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .ind-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .ind-head h3 { font-size: 14.5px; font-weight: 700; }
+  .ind-head .req {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--accent-deep);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 2px 8px;
+  }
+  .ind-head p { font-size: 11.5px; color: var(--ink-mute); margin-left: auto; }
+
+  .indy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 560px) { .indy { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .indy { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+  .ind {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 13px 7px 11px;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    text-align: center;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+  }
+  .ind:active { transform: scale(0.98); }
+  .ind .em { font-size: 21px; line-height: 1; }
+  .ind .nm { font-size: 11.5px; line-height: 1.4; color: var(--ink-soft); letter-spacing: -0.015em; }
+  .ind[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--tint-accent);
+  }
+  .ind[aria-pressed="true"] .nm { color: var(--ink); font-weight: 700; }
+  .ind .pin {
+    position: absolute;
+    top: 7px; right: 7px;
+    width: 15px; height: 15px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    display: none;
+    place-items: center;
+  }
+  .ind .pin svg { width: 9px; height: 9px; }
+  .ind[aria-pressed="true"] .pin { display: grid; }
+
+  /* 폰 두 칸짜리 배치에서는 마지막 칸을 한 줄 전체로 */
+  @media (max-width: 559px) {
+    .indy .ind:last-child {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 44px 13px 16px;
+    }
+    .indy .ind:last-child .pin { top: 50%; right: 13px; transform: translateY(-50%); }
+  }
+
+  .ind-custom { margin-top: 13px; }
+  .ind-custom[hidden] { display: none; }
+  .ind-custom .flab {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .ind-custom input {
+    width: 100%;
+    padding: 11px 13px;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 11px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .ind-custom input:focus { border-color: var(--accent); background: var(--surface); }
+
+  .base {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 16px;
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+    background: var(--paper);
+  }
+  .base-badge {
+    flex: 0 0 auto;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--on-navy);
+    background: var(--navy);
+    border-radius: 7px;
+    padding: 3px 8px;
+  }
+  .base-name { font-weight: 700; font-size: 15px; }
+  .base-name span { display: block; font-weight: 400; font-size: 12px; color: var(--ink-mute); margin-top: 1px; }
+  .base-price {
+    margin-left: auto;
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .base-price small { font-family: 'Pretendard', sans-serif; font-size: 11px; font-weight: 500; color: var(--ink-mute); letter-spacing: 0; }
+
+  .inc { list-style: none; display: grid; gap: 7px; margin-top: 14px; }
+  .inc li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+  .inc svg {
+    flex: 0 0 15px;
+    width: 15px; height: 15px;
+    margin-top: 3.5px;
+    color: var(--accent);
+  }
+  .inc b { color: var(--ink); font-weight: 600; }
+
+  .subhead {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 22px 0 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .subhead h3 { font-size: 14.5px; font-weight: 700; }
+  .subhead .free {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--accent-deep);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 2px 8px;
+  }
+  .subhead p { font-size: 12px; color: var(--ink-mute); margin-left: auto; }
+
+  .field-group { margin-top: 14px; }
+  .field-group:first-of-type { margin-top: 0; }
+  .flab-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .flab-row em { font-style: normal; font-size: 11.5px; font-weight: 400; color: var(--ink-mute); }
+
+  .tones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (min-width: 560px) { .tones { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+  .tone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 4px 9px;
+    border: 1.5px solid var(--line);
+    border-radius: 13px;
+    background: var(--surface);
+    font-size: 11.5px;
+    line-height: 1.3;
+    color: var(--ink-soft);
+    transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+  }
+  .tone:active { transform: scale(0.97); }
+  .tone .sw {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--surface);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .tone[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--tint-accent);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .tone[aria-pressed="true"] .sw { box-shadow: 0 0 0 1.5px var(--accent); }
+
+  .seg {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--paper-2);
+    border-radius: 13px;
+  }
+  .seg button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 9px 8px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.3;
+    transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .seg button small { display: block; font-size: 10.5px; color: var(--ink-mute); font-weight: 400; margin-top: 1px; }
+  .seg button[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(30, 36, 54, 0.13);
+  }
+  .seg button[aria-pressed="true"] small { color: var(--accent-deep); }
+
+  /* ================= step 2 ================= */
+  .top-group { margin-top: 20px; }
+  .top-group:first-of-type { margin-top: 0; }
+  .tg-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .tg-head h3 { font-size: 13.5px; font-weight: 700; }
+  .tg-head .price-chip {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-deep);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 2px 8px;
+  }
+  .tg-head p { font-size: 11.5px; color: var(--ink-mute); margin-left: auto; }
+
+  .top-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  @media (min-width: 620px) { .top-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .rec-note {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    padding: 11px 13px;
+    background: var(--paper);
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+  .rec-note[hidden] { display: none; }
+  .rec-note .em { font-size: 15px; line-height: 1.4; flex: 0 0 auto; }
+  .rec-note b { color: var(--accent-deep); font-weight: 700; }
+
+  .topping {
+    position: relative;
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 11px;
+    align-items: start;
+    width: 100%;
+    padding: 13px 14px 13px 13px;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    text-align: left;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+  }
+  .topping:active { transform: scale(0.985); }
+  .topping .ic {
+    width: 38px; height: 38px;
+    display: grid; place-items: center;
+    border-radius: 11px;
+    background: var(--tint);
+    color: var(--ink-soft);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .topping .ic svg { width: 20px; height: 20px; }
+  .topping .tname {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    padding-right: 44px;
+  }
+  .topping .tdesc {
+    display: block;
+    padding-right: 32px;
+    font-size: 12px;
+    color: var(--ink-mute);
+    line-height: 1.55;
+    margin-top: 2px;
+  }
+  .topping .rec {
+    display: none;
+    flex: 0 0 auto;
+    align-self: center;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--accent-deep);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 1px 6px;
+    white-space: nowrap;
+  }
+  .topping.rec-on .rec { display: inline-block; }
+  .topping.rec-on { border-color: rgba(194, 85, 59, 0.32); }
+  .topping.rec-on[aria-pressed="true"] { border-color: var(--accent); }
+  .topping .tprice {
+    position: absolute;
+    top: 13px; right: 13px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .topping .tick {
+    position: absolute;
+    bottom: 12px; right: 13px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    display: grid; place-items: center;
+    color: transparent;
+    transition: all 0.15s ease;
+  }
+  .topping .tick svg { width: 11px; height: 11px; }
+  .topping[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--tint-accent);
+  }
+  .topping[aria-pressed="true"] .ic { background: var(--navy); color: var(--on-navy); }
+  .topping[aria-pressed="true"] .tprice { color: var(--accent-deep); }
+  .topping[aria-pressed="true"] .tick {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .plate {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 10px 13px;
+    background: var(--paper);
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .plate svg { width: 16px; height: 16px; flex: 0 0 16px; color: var(--accent); }
+  .plate b { color: var(--ink); }
+  .plate .plate-rev { margin-left: auto; color: var(--ink-mute); font-size: 11.5px; white-space: nowrap; }
+
+  .notice {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    margin-top: 16px;
+    padding: 14px 15px;
+    border-radius: 14px;
+    background: var(--navy);
+    color: var(--on-navy);
+  }
+  .notice svg { width: 18px; height: 18px; flex: 0 0 18px; margin-top: 2px; color: #E9C089; }
+  .notice .nt-title { font-size: 12.5px; font-weight: 700; letter-spacing: 0.01em; }
+  .notice .nt-body { font-size: 12.5px; color: var(--on-navy-soft); line-height: 1.6; margin-top: 2px; }
+  .notice b { color: var(--on-navy); }
+
+  /* ================= step 3 ================= */
+  .form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  @media (min-width: 620px) { .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .form-grid .span2 { grid-column: 1 / -1; }
+
+  .field { display: block; }
+  .field .flab {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .field .flab em {
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--accent-deep);
+  }
+  .field .flab .opt { font-weight: 400; color: var(--ink-mute); }
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 11px 13px;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 11px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .field textarea { min-height: 88px; resize: vertical; }
+  .field input::placeholder,
+  .field textarea::placeholder { color: var(--ink-mute); opacity: 0.75; }
+  .field input:focus,
+  .field textarea:focus { border-color: var(--accent); background: var(--surface); }
+  .field.missing input,
+  .field.missing textarea { border-color: var(--accent); background: var(--tint-accent); }
+  .field .hint { display: none; font-size: 11.5px; color: var(--accent-deep); margin-top: 4px; }
+  .field.missing .hint { display: block; }
+
+  .privacy {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--ink-mute);
+  }
+  .privacy svg { width: 13px; height: 13px; flex: 0 0 13px; }
+
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px 18px;
+    border-radius: 14px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    box-shadow: 0 8px 20px rgba(194, 85, 59, 0.24);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .cta:active { transform: scale(0.99); box-shadow: 0 4px 12px rgba(194, 85, 59, 0.2); }
+  .cta svg { width: 17px; height: 17px; color: var(--on-accent); }
+  .cta-note { text-align: center; font-size: 11.5px; color: var(--ink-mute); margin-top: 8px; line-height: 1.7; }
+
+  .cta.send {
+    margin-top: 10px;
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 0 8px 20px rgba(28, 36, 54, 0.18);
+  }
+  .cta.send svg { color: var(--paper); }
+  .cta.send:disabled { opacity: 0.6; }
+
+  .send-status {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+  .send-status.ok { border-color: #8FB28C; background: rgba(120, 165, 118, 0.14); color: var(--ink); }
+  .send-status.err { border-color: var(--accent); background: var(--tint-accent); color: var(--accent-deep); }
+  .send-status .ss-title { display: block; font-weight: 700; margin-bottom: 3px; }
+  .send-status a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+  .back-home {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .reset {
+    display: block;
+    margin: 16px auto 0;
+    padding: 4px 6px;
+    font-size: 11.5px;
+    color: var(--ink-mute);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .reset.armed { color: var(--accent-deep); font-weight: 700; text-decoration: none; }
+
+  .foot-note {
+    font-size: 11.5px;
+    color: var(--ink-mute);
+    line-height: 1.7;
+    padding: 2px 6px 4px;
+  }
+
+  /* ================= rail (wide) ================= */
+  .rail { display: none; }
+
+  .receipt {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 18px 8px;
+    box-shadow: var(--shadow);
+  }
+  .receipt-head {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    color: var(--ink-mute);
+    text-align: center;
+  }
+  .receipt-title {
+    font-family: 'Hahmlet', serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 4px;
+  }
+  .receipt-total {
+    text-align: center;
+    padding: 14px 0 12px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .receipt-total .lab { font-size: 11.5px; color: var(--ink-mute); }
+  .receipt-total .fig {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+    margin-top: 2px;
+  }
+  .receipt-total .fig small { font-size: 13px; font-weight: 500; margin-left: 2px; color: var(--ink-soft); }
+  .receipt-total .approx { font-size: 11px; color: var(--ink-mute); margin-top: 3px; }
+
+  .rline {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .rline .v { margin-left: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: var(--ink); white-space: nowrap; }
+  .rline.style { display: block; line-height: 1.6; }
+  .rline.style .v { display: block; margin-left: 0; font-family: inherit; font-size: 12px; color: var(--ink-soft); }
+  #railIndRow { display: none; }
+  #railIndRow.on { display: block; }
+
+  .rtops { padding: 10px 0 4px; }
+  .rtops .rt-lab { font-size: 11.5px; color: var(--ink-mute); margin-bottom: 6px; }
+  .rtops .rt-item {
+    display: flex;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    padding: 2px 0;
+  }
+  .rtops .rt-item::before { content: '+'; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+  .rtops .rt-none { font-size: 12px; color: var(--ink-mute); }
+
+  .tear {
+    height: 12px;
+    margin: 6px -18px 0;
+    background-image: radial-gradient(circle at 6px 6px, var(--paper) 3.4px, transparent 3.6px);
+    background-size: 12px 12px;
+  }
+  .rail-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    margin-top: 14px;
+    padding: 13px 14px;
+    border-radius: 13px;
+    background: var(--navy);
+    color: var(--on-navy);
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .rail-btn svg { width: 15px; height: 15px; }
+  .rail-note { text-align: center; font-size: 11px; color: var(--ink-mute); margin-top: 8px; }
+
+  @media (min-width: 960px) {
+    body { padding-bottom: 40px; }
+    .layout {
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 20px;
+      align-items: start;
+      padding-top: 22px;
+    }
+    .card { padding: 26px 26px 28px; }
+    .rail { display: block; position: sticky; top: 22px; }
+  }
+
+  /* ================= bottom bar (phone) ================= */
+  .bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: var(--navy);
+    color: var(--on-navy);
+    box-shadow: 0 -8px 26px rgba(15, 20, 32, 0.22);
+  }
+  .bar-lab {
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: var(--on-navy-soft);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .bar-lab .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .bar-fig {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+    display: flex;
+    align-items: baseline;
+  }
+  .bar-fig small { font-size: 12px; font-weight: 500; margin-left: 3px; color: var(--on-navy-soft); letter-spacing: 0; }
+  .bar-meta { font-size: 10.5px; color: var(--on-navy-soft); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-btn {
+    padding: 12px 15px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 13.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  @media (min-width: 960px) { .bar { display: none; } }
+
+  /* total pulse */
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.045); }
+    100% { transform: scale(1); }
+  }
+  .pulse { animation: pulse 0.34s ease-out; }
+  @media (prefers-reduced-motion: reduce) {
+    .pulse { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ================= modal / document ================= */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: none;
+    background: rgba(16, 19, 27, 0.55);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .modal.open { display: block; }
+  .modal-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin: 0 auto;
+    max-width: 900px;
+    background: var(--paper);
+  }
+  @media (min-width: 760px) {
+    .modal { padding: 22px; }
+    .modal-inner { height: 100%; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); }
+  }
+
+  .doc-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .tbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .tbtn svg { width: 14px; height: 14px; }
+  .tbtn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+  @media (max-width: 560px) { .tools-label { display: none; } }
+  .tbtn.close { border-color: transparent; background: transparent; color: var(--ink-mute); padding: 8px 9px; }
+  .tools-gap { flex: 1 1 auto; }
+
+  .doc-scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 16px 12px calc(30px + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 760px) { .doc-scroll { padding: 24px 26px 30px; } }
+
+  .text-sheet {
+    max-width: 720px;
+    margin: 0 auto 14px;
+    padding: 12px 13px 13px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .text-sheet[hidden] { display: none; }
+  .ts-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  .ts-head button {
+    margin-left: auto;
+    flex: 0 0 auto;
+    padding: 4px 9px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 11px;
+    color: var(--ink-mute);
+  }
+  .ts-body {
+    margin: 0;
+    max-height: 44vh;
+    overflow: auto;
+    padding: 10px 12px;
+    background: var(--paper);
+    border-radius: 8px;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  /* the paper itself — stays light in dark mode, like a printed sheet */
+  .doc {
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+    background: #FFFDF6;
+    color: #1C2436;
+    border: 1px solid #E4D8C2;
+    border-radius: 4px;
+    padding: 26px 20px 30px;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.1);
+    font-family: 'Pretendard', sans-serif;
+    line-height: 1.68;
+    word-break: keep-all;
+  }
+  @media (min-width: 560px) { .doc { padding: 38px 36px 42px; } }
+
+  .doc-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.2em;
+    color: #9C8F76;
+    text-align: center;
+  }
+  @media (max-width: 380px) {
+    .doc-kicker { font-size: 7.5px; letter-spacing: 0.1em; }
+  }
+  .doc h1 {
+    font-family: 'Hahmlet', serif;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-align: center;
+    margin: 8px 0 6px;
+    color: #1C2436;
+  }
+  .doc-meta {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    font-size: 10.5px;
+    color: #8A7E68;
+    font-family: 'JetBrains Mono', monospace;
+    flex-wrap: wrap;
+  }
+  .doc-rule {
+    height: 2px;
+    background: #1C2436;
+    margin: 14px 0 4px;
+    opacity: 0.85;
+  }
+  .doc-rule.thin { height: 1px; background: #DCCFB8; opacity: 1; margin: 0 0 16px; }
+
+  .doc-note {
+    margin: 14px 0 0;
+    padding: 9px 12px;
+    border: 1px dashed #D8A48F;
+    background: #FBF0EA;
+    color: #A6432B;
+    font-size: 11.5px;
+    border-radius: 6px;
+  }
+
+  .parties { display: grid; gap: 10px; margin-top: 16px; }
+  @media (min-width: 560px) { .parties { grid-template-columns: 1fr 1fr; } }
+  .party { border: 1px solid #E4D8C2; border-radius: 6px; padding: 11px 13px; background: #FEFAEF; }
+  .party-role {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #8A7E68;
+    margin-bottom: 6px;
+  }
+  .party dl { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 3px 8px; font-size: 12px; }
+  .party dt { color: #8A7E68; font-size: 11px; }
+  .party dd { color: #1C2436; word-break: break-all; line-height: 1.5; }
+  .blank { color: #A89B84; font-style: italic; }
+  .blank-line { display: inline-block; min-width: 92px; border-bottom: 1px dotted #B8AA90; height: 12px; vertical-align: bottom; }
+
+  .doc h3 {
+    font-family: 'Hahmlet', serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    margin: 22px 0 8px;
+    color: #1C2436;
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+  }
+  .doc h3 .no {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #B0724F;
+    letter-spacing: 0.06em;
+  }
+
+  .doc table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .doc th, .doc td { text-align: left; padding: 7px 6px; border-bottom: 1px solid #EADFCB; vertical-align: top; }
+  .doc th {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #8A7E68;
+    border-bottom: 1px solid #DCCFB8;
+  }
+  .doc td.num, .doc th.num { text-align: right; font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
+  .doc td.first { white-space: nowrap; width: 58px; color: #5C5445; }
+  .doc td.mid { text-align: center; font-family: 'JetBrains Mono', monospace; color: #8A7E68; width: 26px; }
+  .doc tr.total-row td { border-top: 1.5px solid #1C2436; border-bottom: none; font-weight: 700; font-size: 13px; padding-top: 9px; }
+  .doc tr.sum-row td { border-bottom: none; color: #5C5445; padding-top: 4px; padding-bottom: 2px; }
+  .doc .sub { font-size: 11px; color: #8A7E68; }
+
+  .doc ul.plain { list-style: none; display: grid; gap: 5px; font-size: 12px; }
+  .doc ul.plain li { position: relative; display: block; padding-left: 11px; line-height: 1.65; }
+  .doc ul.plain li::before { content: '·'; position: absolute; left: 0; top: 0; color: #B0724F; font-weight: 700; }
+  .doc p.small { font-size: 11.5px; color: #5C5445; margin-top: 6px; }
+
+  .amount-box {
+    margin-top: 4px;
+    border: 1px solid #DCCFB8;
+    border-radius: 6px;
+    padding: 12px 14px;
+    background: #FBF6EA;
+  }
+  .amount-box .row { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; padding: 3px 0; color: #5C5445; }
+  .amount-box .row .num { font-family: 'JetBrains Mono', monospace; color: #1C2436; }
+  .amount-box .row.grand {
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px solid #DCCFB8;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1C2436;
+  }
+  .amount-box .row.grand .num { font-size: 15px; }
+  .amount-box .inwords { font-size: 11.5px; color: #8A7E68; margin-top: 5px; text-align: right; }
+
+  .sign {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid #DCCFB8;
+  }
+  .sign-col { font-size: 11.5px; color: #5C5445; text-align: center; }
+  .sign-col .lab { font-size: 10px; letter-spacing: 0.1em; color: #8A7E68; margin-bottom: 4px; }
+  .sign-col .nm { font-size: 12.5px; color: #1C2436; min-height: 18px; }
+  .sign-col .ln { border-bottom: 1px solid #8A7E68; height: 22px; margin: 2px 8px 3px; }
+  .sign-col .st { font-size: 10px; color: #A89B84; }
+
+  .seal {
+    width: 64px; height: 64px;
+    margin: 16px 4px 0 auto;
+    border-radius: 50%;
+    border: 2px solid rgba(178, 60, 45, 0.5);
+    box-shadow: inset 0 0 0 3px rgba(178, 60, 45, 0.12);
+    color: rgba(178, 60, 45, 0.72);
+    display: grid;
+    place-items: center;
+    font-family: 'Hahmlet', serif;
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    transform: rotate(-9deg);
+    pointer-events: none;
+  }
+
+  .doc-foot {
+    margin-top: 22px;
+    padding-top: 10px;
+    border-top: 1px solid #EADFCB;
+    font-size: 9.5px;
+    color: #A89B84;
+    text-align: center;
+    letter-spacing: 0.02em;
+  }
+
+  /* ================= toast ================= */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(96px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px);
+    z-index: 120;
+    max-width: calc(100vw - 40px);
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--navy-deep);
+    color: var(--on-navy);
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (min-width: 960px) { .toast { bottom: 32px; } }
+
+  /* ================= print ================= */
+  @media print {
+    @page { size: A4; margin: 14mm 15mm; }
+    html, body { background: #fff !important; }
+    body > *:not(.modal) { display: none !important; }
+    .modal {
+      position: static !important;
+      display: block !important;
+      background: #fff !important;
+      padding: 0 !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+    .modal-inner {
+      display: block !important;
+      height: auto !important;
+      max-width: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      background: #fff !important;
+      overflow: visible !important;
+    }
+    .doc-tools { display: none !important; }
+    .doc-scroll { overflow: visible !important; padding: 0 !important; }
+    .doc {
+      max-width: none !important;
+      width: 100% !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      background: #fff !important;
+      color: #000 !important;
+    }
+    .doc h3 { page-break-after: avoid; }
+    .doc table, .amount-box, .sign { page-break-inside: avoid; }
+    .toast { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ icon sprite ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ic-pizza" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8.7"/>
+    <circle cx="9.3" cy="9.6" r="1.15" fill="currentColor" stroke="none"/>
+    <circle cx="14.7" cy="9.6" r="1.15" fill="currentColor" stroke="none"/>
+    <circle cx="12" cy="14.6" r="1.15" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.5 12.5l5 5L19.5 7"/>
+  </symbol>
+  <symbol id="ic-gallery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="4.5" width="18" height="15" rx="2.5"/>
+    <circle cx="8.6" cy="9.8" r="1.5"/>
+    <path d="M3.4 17.2l5.2-5 3.9 3.8 2.9-2.7 5.2 5"/>
+  </symbol>
+  <symbol id="ic-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.5 11.6c0 3.6-3.8 6.5-8.5 6.5-1 0-2-.1-2.9-.4L4 19.6l1.3-3.4C4.1 15 3.5 13.4 3.5 11.6c0-3.6 3.8-6.5 8.5-6.5s8.5 2.9 8.5 6.5z"/>
+    <path d="M8.6 11.4h.01M12 11.4h.01M15.4 11.4h.01"/>
+  </symbol>
+  <symbol id="ic-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 21.2s6.8-6.1 6.8-11A6.8 6.8 0 0 0 5.2 10.2c0 4.9 6.8 11 6.8 11z"/>
+    <circle cx="12" cy="10" r="2.4"/>
+  </symbol>
+  <symbol id="ic-faq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 5.5h16M4 11h10M4 16.5h7"/>
+    <path d="M15.5 14.2l2.6 2.6 2.6-2.6" transform="translate(0,1)"/>
+  </symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1.1 5.8-5.3-2.9-5.3 2.9 1.1-5.8L3.5 9.7l5.9-.8z"/>
+  </symbol>
+  <symbol id="ic-banner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5.5 3.5v17"/>
+    <path d="M5.5 4.5h11.8l-2.2 4 2.2 4H5.5"/>
+  </symbol>
+  <symbol id="ic-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.5" y="4.5" width="17" height="15" rx="2"/>
+    <path d="M3.5 9.4h17M9.4 9.4v10.1M15.2 9.4v10.1"/>
+  </symbol>
+  <symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.2 14.6A8.4 8.4 0 1 1 9.4 3.8a6.8 6.8 0 0 0 10.8 10.8z"/>
+  </symbol>
+  <symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+    <path d="M3.6 6.8L12 13l8.4-6.2"/>
+  </symbol>
+  <symbol id="ic-tabs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="5" width="18" height="14" rx="2.2"/>
+    <path d="M3 9.2h18"/>
+    <rect x="12.4" y="11.6" width="6" height="4.4" rx="1"/>
+    <path d="M6 11.8h3.6"/>
+  </symbol>
+  <symbol id="ic-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="8.4" r="3.2"/>
+    <path d="M5 20c.5-3.4 3.5-5.9 7-5.9s6.5 2.5 7 5.9"/>
+  </symbol>
+  <symbol id="ic-pages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.5" y="7.5" width="12" height="13" rx="2"/>
+    <path d="M7.5 7.5V5.6a2 2 0 0 1 2-2h7.4a2 2 0 0 1 2 2v9.4a2 2 0 0 1-2 2h-1.4"/>
+  </symbol>
+  <symbol id="ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8.6"/>
+    <path d="M3.4 12h17.2"/>
+    <path d="M12 3.4c2.6 3.2 2.6 14 0 17.2M12 3.4c-2.6 3.2-2.6 14 0 17.2"/>
+  </symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="10.6" cy="10.6" r="6.4"/>
+    <path d="M15.4 15.4L20.6 20.6"/>
+  </symbol>
+  <symbol id="ic-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.5 9.5V3.5h11v6"/>
+    <rect x="3.5" y="9.5" width="17" height="8" rx="2"/>
+    <path d="M7 14.5h10v6H7z"/>
+  </symbol>
+  <symbol id="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="8.6" y="8.6" width="11.4" height="11.4" rx="2"/>
+    <path d="M15.4 8.6V6.2a2 2 0 0 0-2-2H6.2a2 2 0 0 0-2 2v7.2a2 2 0 0 0 2 2h2.4"/>
+  </symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <path d="M6 6l12 12M18 6L6 18"/>
+  </symbol>
+  <symbol id="ic-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5"/>
+  </symbol>
+  <symbol id="ic-plate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8.8"/>
+    <circle cx="12" cy="12" r="4.6"/>
+  </symbol>
+  <symbol id="ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4.5" y="10" width="15" height="10" rx="2.4"/>
+    <path d="M8 10V7.6a4 4 0 0 1 8 0V10"/>
+  </symbol>
+</svg>
+
+<!-- ============ header ============ -->
+<header class="mast">
+  <div class="wrap mast-in">
+    <div class="mast-top">
+      <svg class="mast-mark" aria-hidden="true"><use href="#ic-pizza"/></svg>
+      <span class="mast-brand">홈페이지 제작실</span>
+      <a class="mast-home" href="../">← 피플웍스 홈</a>
+      <span class="mast-no">ESTIMATE · ORDER SHEET</span>
+    </div>
+    <h1>홈페이지 셀프 견적 · 신청서</h1>
+    <p class="mast-sub">기본 <b>34만 원</b>에 우리 가게에 필요한 토핑만 골라 담으세요. 도메인 1년 등록 포함, <b>월 서버·관리비 0원</b>입니다.</p>
+    <ol class="steps">
+      <li class="step"><span class="num">1</span>기본판 + 스타일</li>
+      <li class="step"><span class="num">2</span>토핑 고르기 <span class="cnt" id="stepTopCnt"></span></li>
+      <li class="step"><span class="num">3</span>정보 · 견적서</li>
+    </ol>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <div class="col-main">
+
+    <!-- ============ step 1 ============ -->
+    <section class="card" id="step1">
+      <div class="s-head">
+        <div class="s-tag">Step 01 · 기본판</div>
+        <h2>기본판 하나로 홈페이지가 완성됩니다</h2>
+        <p>업종을 먼저 고르시면 꼭 맞는 토핑을 추천해 드립니다.</p>
+      </div>
+
+      <div class="ind-block">
+        <div class="ind-head">
+          <h3>사업 종류(업종) 선택</h3>
+          <span class="req">하나 선택</span>
+          <p>추천 토핑이 표시됩니다</p>
+        </div>
+        <div class="indy" id="industries"></div>
+        <div class="ind-custom" id="indCustomWrap" hidden>
+          <label class="flab" for="indCustom">업종 직접 입력</label>
+          <input id="indCustom" type="text" placeholder="예) 세무사 사무소, 꽃집, 독서실" />
+        </div>
+      </div>
+
+      <div class="base">
+        <span class="base-badge">필수 포함</span>
+        <div class="base-name">기본판 <span>반응형 원페이지 홈페이지</span></div>
+        <div class="base-price">340,000<small>원</small></div>
+      </div>
+
+      <ul class="inc">
+        <li><svg aria-hidden="true"><use href="#ic-check"/></svg><span>휴대폰·PC 어디서나 잘 보이는 <b>반응형 원페이지</b> 홈페이지</span></li>
+        <li><svg aria-hidden="true"><use href="#ic-check"/></svg><span><b>도메인 1년 등록</b> 포함 (원하는 주소로 세팅)</span></li>
+        <li><svg aria-hidden="true"><use href="#ic-check"/></svg><span>네이버·구글 <b>검색 기본 등록</b></span></li>
+        <li><svg aria-hidden="true"><use href="#ic-check"/></svg><span><b>기본 수정 2회</b> (문구·사진·연락처 변경)</span></li>
+        <li><svg aria-hidden="true"><svg><use href="#ic-check"/></svg></svg><span><b>월 서버·관리비 0원</b> — 매달 나가는 유지비가 없습니다</span></li>
+      </ul>
+
+      <div class="subhead">
+        <h3>무료 기본 스타일</h3>
+        <span class="free">0원</span>
+        <p>마음에 드는 분위기를 골라 주세요</p>
+      </div>
+
+      <div class="field-group">
+        <div class="flab-row">색상 톤 <em>하나 선택</em></div>
+        <div class="tones" id="tones"></div>
+      </div>
+
+      <div class="field-group">
+        <div class="flab-row">글자 크기 <em>모바일에서 특히 중요합니다</em></div>
+        <div class="seg" id="sizes"></div>
+      </div>
+
+      <div class="field-group">
+        <div class="flab-row">전체 분위기 <em>하나 선택</em></div>
+        <div class="seg" id="moods"></div>
+      </div>
+    </section>
+
+    <!-- ============ step 2 ============ -->
+    <section class="card" id="step2">
+      <div class="s-head">
+        <div class="s-tag">Step 02 · 토핑</div>
+        <h2>필요한 토핑만 골라 담으세요</h2>
+        <p>원하는 것만 선택하면 됩니다. 토핑 하나마다 <b>수정 2회</b>가 함께 담깁니다.</p>
+      </div>
+
+      <div class="rec-note" id="recNote" hidden></div>
+
+      <div class="top-group">
+        <div class="tg-head">
+          <h3>한 가지 더</h3>
+          <span class="price-chip">+10,000원</span>
+          <p>가볍게 더하는 기본 토핑</p>
+        </div>
+        <div class="top-grid" id="grid10"></div>
+      </div>
+
+      <div class="top-group">
+        <div class="tg-head">
+          <h3>품이 더 드는 토핑</h3>
+          <span class="price-chip">+20,000원</span>
+          <p>제작 손이 더 가는 기능</p>
+        </div>
+        <div class="top-grid" id="grid20"></div>
+      </div>
+
+      <div class="plate">
+        <svg aria-hidden="true"><use href="#ic-plate"/></svg>
+        <span>지금 담긴 토핑 <b id="plateCnt">0가지</b></span>
+        <span class="plate-rev" id="plateRev">수정 총 2회</span>
+      </div>
+
+      <div class="notice">
+        <svg aria-hidden="true"><use href="#ic-faq"/></svg>
+        <div>
+          <div class="nt-title">납품 후 사후 관리 안내</div>
+          <div class="nt-body">납품이 끝난 뒤 기간이 지나 문구·사진·기능 업그레이드를 요청하시면 <b>건당 20,000원</b>입니다. 기본 수정 2회와 토핑별 2회는 제작 기간 안에서 드립니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ step 3 ============ -->
+    <section class="card" id="step3">
+      <div class="s-head">
+        <div class="s-tag">Step 03 · 의뢰인 정보</div>
+        <h2>어디로 연락드리면 될까요</h2>
+        <p>적어 주신 내용이 그대로 견적·계약서에 들어갑니다.</p>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span class="flab">업체명(상호) <em>필수</em></span>
+          <input type="text" data-field="business" placeholder="예) ○○학원" autocomplete="organization" />
+          <span class="hint">업체명을 적어 주세요</span>
+        </label>
+        <label class="field">
+          <span class="flab">업종 <em>필수</em></span>
+          <input type="text" data-field="category" placeholder="예) 학원, 카페, 공방, 병원" />
+          <span class="hint">업종을 적어 주세요</span>
+        </label>
+        <label class="field">
+          <span class="flab">대표자 · 담당자명 <em>필수</em></span>
+          <input type="text" data-field="owner" placeholder="예) 홍길동" autocomplete="name" />
+          <span class="hint">성함을 적어 주세요</span>
+        </label>
+        <label class="field">
+          <span class="flab">연락처 <em>필수</em></span>
+          <input type="tel" inputmode="tel" data-field="phone" placeholder="010-0000-0000" autocomplete="tel" />
+          <span class="hint">연락처를 적어 주세요</span>
+        </label>
+        <label class="field">
+          <span class="flab">이메일 <em>필수</em></span>
+          <input type="email" inputmode="email" data-field="email" placeholder="example@email.com" autocomplete="email" />
+          <span class="hint">이메일을 적어 주세요</span>
+        </label>
+        <label class="field">
+          <span class="flab">기존 블로그 · 인스타 주소 <span class="opt">선택</span></span>
+          <input type="text" data-field="blog" placeholder="blog.naver.com/..." />
+        </label>
+        <label class="field span2">
+          <span class="flab">요청 메모 <span class="opt">선택</span></span>
+          <textarea data-field="memo" placeholder="원하는 분위기, 꼭 넣고 싶은 내용, 참고 사이트 주소 등을 자유롭게 적어 주세요."></textarea>
+        </label>
+      </div>
+
+      <div class="privacy">
+        <svg aria-hidden="true"><use href="#ic-lock"/></svg>
+        <span>적어 주신 정보는 이 견적서를 만드는 데에만 쓰입니다.</span>
+      </div>
+
+      <button class="cta" id="ctaOpen" type="button">
+        견적·계약서 미리보기 <svg aria-hidden="true"><use href="#ic-arrow"/></svg>
+      </button>
+      <button class="cta send" id="ctaSend" type="button">
+        <svg aria-hidden="true"><use href="#ic-mail"/></svg> 신청서 메일로 보내기
+      </button>
+      <div class="send-status" id="sendStatus" hidden></div>
+      <div class="cta-note">고른 내용은 자동으로 저장되어, 창을 닫아도 그대로 남습니다.<br />보내 주신 신청서는 피플웍스(<b>kimchitouch@gmail.com</b>)로 바로 접수됩니다.</div>
+      <button class="reset" id="resetBtn" type="button">입력한 내용 지우고 새 견적 시작</button>
+    </section>
+
+    <p class="foot-note">
+      기본판 340,000원 · 토핑 10,000원 / 20,000원 · 납품 후 업그레이드 요청 건당 20,000원<br />
+      도메인 1년 등록 포함, 월 서버·관리비 0원.
+    </p>
+    <a class="back-home" href="../">← 주식회사 피플웍스 홈페이지로</a>
+  </div>
+
+  <!-- ============ wide rail ============ -->
+  <aside class="rail">
+    <div class="receipt">
+      <div class="receipt-head">ORDER SHEET</div>
+      <div class="receipt-title">예상 견적</div>
+      <div class="receipt-total">
+        <div class="lab">총 예상 금액</div>
+        <div class="fig"><span id="railTotal">340,000</span><small>원</small></div>
+        <div class="approx" id="railApprox">일금 삼십사만 원정</div>
+      </div>
+      <div class="rline style" id="railIndRow"><span>업종</span><span class="v" id="railInd"></span></div>
+      <div class="rline"><span>기본판</span><span class="v">340,000원</span></div>
+      <div class="rline"><span>토핑 <span id="railTopCnt">0</span>가지</span><span class="v" id="railTopSum">0원</span></div>
+      <div class="rline"><span>총 수정 횟수</span><span class="v" id="railRev">2회</span></div>
+      <div class="rline style"><span>기본 스타일</span><span class="v" id="railStyle">깔끔 네이비 · 기본 크기 · 신뢰감·차분한</span></div>
+      <div class="rtops">
+        <div class="rt-lab">담은 토핑</div>
+        <div id="railTops"><span class="rt-none">아직 담은 토핑이 없습니다</span></div>
+      </div>
+      <div class="tear"></div>
+    </div>
+    <button class="rail-btn" id="railOpen" type="button">
+      <svg aria-hidden="true"><use href="#ic-pages"/></svg> 견적 · 계약서 미리보기
+    </button>
+    <div class="rail-note">납품 후 업그레이드 요청은 건당 20,000원</div>
+  </aside>
+</main>
+
+<!-- ============ bottom bar ============ -->
+<div class="bar" id="bar">
+  <div>
+    <div class="bar-lab"><span class="dot"></span>총 예상 금액</div>
+    <div class="bar-fig"><span id="barTotal">340,000</span><small>원</small></div>
+    <div class="bar-meta" id="barMeta">토핑 0가지 · 수정 총 2회</div>
+  </div>
+  <button class="bar-btn" id="barOpen" type="button">견적·계약서 보기</button>
+</div>
+
+<!-- ============ modal ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="견적·계약서 미리보기">
+  <div class="modal-inner">
+    <div class="doc-tools">
+      <button class="tbtn close" id="mClose" type="button" aria-label="닫기">
+        <svg aria-hidden="true"><use href="#ic-close"/></svg>
+      </button>
+      <span class="tbtn tools-label" style="border:0;background:transparent;padding-left:0;font-size:12px;color:var(--ink-mute);font-weight:500">견적·계약서</span>
+      <span class="tools-gap"></span>
+      <button class="tbtn" id="mCopy" type="button"><svg aria-hidden="true"><use href="#ic-copy"/></svg>복사</button>
+      <button class="tbtn" id="mPrint" type="button"><svg aria-hidden="true"><use href="#ic-print"/></svg>인쇄</button>
+      <button class="tbtn primary" id="mSend" type="button"><svg aria-hidden="true"><use href="#ic-mail"/></svg>신청서 메일로 보내기</button>
+    </div>
+    <div class="doc-scroll">
+      <div class="text-sheet" id="textSheet" hidden>
+        <div class="ts-head">계약서 내용 · 길게 눌러 '전체 선택' 후 복사하세요<button type="button" id="tsClose">닫기</button></div>
+        <pre class="ts-body" id="tsBody"></pre>
+      </div>
+      <div class="doc" id="doc"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- data ---------- */
+  var BASE = 340000;
+
+  var TOPS = [
+    { id: 'gallery',  grp: 1, price: 10000, name: '매장·대표 사진 갤러리', desc: '매장 풍경, 대표님, 작업물 사진을 정돈된 갤러리로 보여 줍니다.', ic: 'gallery' },
+    { id: 'sns',      grp: 1, price: 10000, name: '카카오톡·네이버 톡톡·SNS 버튼', desc: '카카오톡·톡톡·인스타 버튼을 달아 문의가 바로 이어집니다.', ic: 'chat' },
+    { id: 'map',      grp: 1, price: 10000, name: '지도·오시는 길·약도', desc: '주소, 교통, 주차 안내와 지도를 한눈에 보여 줍니다.', ic: 'map' },
+    { id: 'faq',      grp: 1, price: 10000, name: '자주 묻는 질문(FAQ)', desc: '눌러서 펼치는 질문·답변으로 반복 문의를 줄입니다.', ic: 'faq' },
+    { id: 'review',   grp: 1, price: 10000, name: '고객 후기·리뷰 카드', desc: '실제 후기를 카드로 보여 주어 신뢰를 더합니다.', ic: 'star' },
+    { id: 'notice',   grp: 1, price: 10000, name: '공지·이벤트 배너', desc: '새 소식과 이벤트를 첫 화면 배너로 알립니다.', ic: 'banner' },
+    { id: 'menu',     grp: 1, price: 10000, name: '메뉴·가격표 / 커리큘럼 표', desc: '메뉴판이나 수업 과정을 보기 좋은 표로 정리합니다.', ic: 'table' },
+    { id: 'dark',     grp: 1, price: 10000, name: '다크모드 자동 지원', desc: '보는 사람의 기기 설정에 맞춰 어두운 화면으로 바뀝니다.', ic: 'moon' },
+
+    { id: 'form',     grp: 2, price: 20000, name: '온라인 상담·문의 신청 폼', desc: '이름·연락처를 남기면 정해 둔 메일로 알림이 오게 연결합니다.', ic: 'mail' },
+    { id: 'tabs',     grp: 2, price: 20000, name: '탭 전환 · 상세 팝업창', desc: '메뉴·서비스를 탭으로 나누고, 누르면 자세히 펼쳐 보여 줍니다.', ic: 'tabs' },
+    { id: 'profile',  grp: 2, price: 20000, name: '대표·강사·팀원 프로필 카드', desc: '인물 사진의 배경 톤을 통일해 정돈된 인상으로 맞춥니다.', ic: 'person' },
+    { id: 'subpage',  grp: 2, price: 20000, name: '서브 페이지(섹션) 분리 확장', desc: '원페이지에서 한 단계 넓힌 별도 페이지를 구성합니다.', ic: 'pages' },
+    { id: 'multi',    grp: 2, price: 20000, name: '영문 · 다국어 병기 안내', desc: '외국인 고객을 위해 영문(또는 다른 언어)을 함께 표기합니다.', ic: 'globe' },
+    { id: 'seo',      grp: 2, price: 20000, name: '네이버·구글 검색 최적화(SEO)', desc: '검색 제목·설명·주소 구조까지 직접 세팅합니다.', ic: 'search' }
+  ];
+
+  var TONES = [
+    { id: 'navy',  name: '깔끔 네이비', a: '#1C2436', b: '#EFE6D5' },
+    { id: 'cream', name: '따뜻한 크림·우드', a: '#C89B6A', b: '#F6EBD8' },
+    { id: 'green', name: '차분한 그린', a: '#3F6B54', b: '#DEE9DC' },
+    { id: 'mono',  name: '모던 블랙·화이트', a: '#1B1B1B', b: '#ECECEC' },
+    { id: 'coral', name: '산뜻한 코랄', a: '#E0795C', b: '#FBE4DB' }
+  ];
+  var SIZES = [
+    { id: 'base', name: '기본', desc: '표준 크기' },
+    { id: 'big',  name: '크게', desc: '모바일 가독성 강화' }
+  ];
+  var MOODS = [
+    { id: 'trust',   name: '신뢰감 · 차분한', desc: '단정하고 믿음직하게' },
+    { id: 'bright',  name: '밝고 친근한', desc: '부담 없이 다가가게' },
+    { id: 'classic', name: '감성 · 세련된', desc: '여백 있고 고급스럽게' }
+  ];
+
+  /* 업종 선택 — rec: 그 업종에 특히 잘 어울리는 토핑 */
+  var INDUSTRIES = [
+    { id: 'academy', em: '🎓', name: '학원 · 교습소 · 공부방', rec: ['menu', 'form', 'profile'] },
+    { id: 'cafe',    em: '☕', name: '카페 · 식당 · 디저트', rec: ['menu', 'gallery', 'map'] },
+    { id: 'clinic',  em: '🏥', name: '병원 · 의원 · 클리닉', rec: ['form', 'map', 'faq'] },
+    { id: 'studio',  em: '🎨', name: '공방 · 뷰티 · 스튜디오', rec: ['gallery', 'review', 'form'] },
+    { id: 'etc',     em: '🏢', name: '일반 기업 · 1인 사업 · 기타', rec: ['gallery', 'form', 'seo'], custom: true }
+  ];
+
+  var REQUIRED = [
+    ['business', '업체명'],
+    ['category', '업종'],
+    ['owner', '대표자·담당자명'],
+    ['phone', '연락처'],
+    ['email', '이메일']
+  ];
+
+  /* ---------- storage ---------- */
+  var LS = {
+    get: function (k, d) {
+      try { var v = localStorage.getItem('hpq.' + k); return v === null ? d : v; } catch (e) { return d; }
+    },
+    set: function (k, v) {
+      try { localStorage.setItem('hpq.' + k, v); } catch (e) {}
+    }
+  };
+
+  var state = {
+    industry: LS.get('industry', ''),
+    industryCustom: LS.get('industryCustom', ''),
+    tone: LS.get('tone', 'navy'),
+    size: LS.get('size', 'base'),
+    mood: LS.get('mood', 'trust'),
+    tops: {},
+    form: {}
+  };
+
+  TOPS.forEach(function (t) {
+    if (LS.get('t.' + t.id, '') === '1') state.tops[t.id] = true;
+  });
+  ['business', 'category', 'owner', 'phone', 'email', 'blog', 'memo'].forEach(function (f) {
+    state.form[f] = LS.get('f.' + f, '');
+  });
+
+  /* ---------- helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function fmt(n) { return Number(n).toLocaleString('ko-KR'); }
+
+  var NUM = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+  function u4(n) {
+    var units = ['천', '백', '십', ''];
+    var d = [Math.floor(n / 1000) % 10, Math.floor(n / 100) % 10, Math.floor(n / 10) % 10, n % 10];
+    var s = '';
+    for (var i = 0; i < 4; i++) { if (d[i]) s += NUM[d[i]] + units[i]; }
+    return s;
+  }
+  function koWon(n) {
+    if (!n) return '영';
+    var man = Math.floor(n / 10000), rest = n % 10000, s = '';
+    if (man) s += (man === 1 ? '' : u4(man)) + '만';
+    if (rest) s += (s ? ' ' : '') + u4(rest);
+    return s + ' 원';
+  }
+
+  function toneObj(id) { for (var i = 0; i < TONES.length; i++) if (TONES[i].id === id) return TONES[i]; return TONES[0]; }
+  function sizeObj(id) { for (var i = 0; i < SIZES.length; i++) if (SIZES[i].id === id) return SIZES[i]; return SIZES[0]; }
+  function moodObj(id) { for (var i = 0; i < MOODS.length; i++) if (MOODS[i].id === id) return MOODS[i]; return MOODS[0]; }
+  function indObj(id) { for (var i = 0; i < INDUSTRIES.length; i++) if (INDUSTRIES[i].id === id) return INDUSTRIES[i]; return null; }
+
+  /* 선택한 업종의 표기 (기타를 골라 직접 입력한 내용은 뒤에 붙임) */
+  function indFull() {
+    var d = indObj(state.industry);
+    if (!d) return '';
+    var cus = String(state.industryCustom || '').trim();
+    return d.em + ' ' + d.name + (d.custom && cus ? ' — ' + cus : '');
+  }
+
+  function selectedTops() { return TOPS.filter(function (t) { return !!state.tops[t.id]; }); }
+  function topsSum() { return selectedTops().reduce(function (a, t) { return a + t.price; }, 0); }
+  function total() { return BASE + topsSum(); }
+  function revCount() { return 2 + selectedTops().length * 2; }
+
+  function showToast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { el.classList.remove('show'); }, 2100);
+  }
+
+  /* ---------- render: style choices ---------- */
+  function renderTones() {
+    $('tones').innerHTML = TONES.map(function (t) {
+      return '<button type="button" class="tone" data-tone="' + t.id + '" aria-pressed="' + (state.tone === t.id) + '">' +
+        '<span class="sw" style="background:linear-gradient(135deg,' + t.a + ' 0 52%,' + t.b + ' 52% 100%)"></span>' +
+        '<span>' + esc(t.name) + '</span></button>';
+    }).join('');
+  }
+
+  function renderSegs() {
+    $('sizes').innerHTML = SIZES.map(function (s) {
+      return '<button type="button" data-size="' + s.id + '" aria-pressed="' + (state.size === s.id) + '">' +
+        esc(s.name) + '<small>' + esc(s.desc) + '</small></button>';
+    }).join('');
+    $('moods').innerHTML = MOODS.map(function (m) {
+      return '<button type="button" data-mood="' + m.id + '" aria-pressed="' + (state.mood === m.id) + '">' +
+        esc(m.name) + '<small>' + esc(m.desc) + '</small></button>';
+    }).join('');
+  }
+
+  function renderIndustries() {
+    $('industries').innerHTML = INDUSTRIES.map(function (d) {
+      return '<button type="button" class="ind" data-ind="' + d.id + '" aria-pressed="' + (state.industry === d.id) + '">' +
+        '<span class="pin" aria-hidden="true"><svg aria-hidden="true"><use href="#ic-check"/></svg></span>' +
+        '<span class="em" aria-hidden="true">' + d.em + '</span>' +
+        '<span class="nm">' + esc(d.name) + '</span></button>';
+    }).join('');
+    $('indCustomWrap').hidden = !(state.industry === 'etc');
+
+    var ri = $('railIndRow');
+    if (ri) {
+      var full = indFull();
+      ri.classList.toggle('on', !!full);
+      $('railInd').textContent = full;
+    }
+    paintRecNote();
+  }
+
+  function paintRecNote() {
+    var d = indObj(state.industry);
+    var el = $('recNote');
+    if (!d) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = '<span class="em" aria-hidden="true">' + d.em + '</span>' +
+      '<span><b>' + esc(d.name) + '</b> 업종에는 <b>추천</b> 표시가 붙은 토핑이 특히 잘 어울려요. 담을 토핑은 직접 골라 주시면 됩니다.</span>';
+  }
+
+  function toppingHTML(t) {
+    var d = indObj(state.industry);
+    var rec = !!(d && d.rec.indexOf(t.id) !== -1);
+    return '<button type="button" class="topping' + (rec ? ' rec-on' : '') + '" data-top="' + t.id + '" aria-pressed="' + (!!state.tops[t.id]) + '">' +
+      '<span class="ic"><svg aria-hidden="true"><use href="#ic-' + t.ic + '"/></svg></span>' +
+      '<span><span class="tname">' + esc(t.name) + '<span class="rec">추천</span></span>' +
+      '<span class="tdesc">' + esc(t.desc) + '</span></span>' +
+      '<span class="tprice">+' + fmt(t.price) + '</span>' +
+      '<span class="tick"><svg aria-hidden="true"><use href="#ic-check"/></svg></span>' +
+      '</button>';
+  }
+
+  function renderToppings() {
+    $('grid10').innerHTML = TOPS.filter(function (t) { return t.grp === 1; }).map(toppingHTML).join('');
+    $('grid20').innerHTML = TOPS.filter(function (t) { return t.grp === 2; }).map(toppingHTML).join('');
+  }
+
+  /* ---------- totals ---------- */
+  var shown = BASE;
+
+  function paintTotals(animate) {
+    var t = total();
+    var cnt = selectedTops().length;
+    var rev = revCount();
+
+    if (animate && t !== shown) {
+      var from = shown, to = t, start = null;
+      var step = function (ts) {
+        if (start === null) start = ts;
+        var p = Math.min(1, (ts - start) / 320);
+        var e = 1 - Math.pow(1 - p, 3);
+        var v = Math.round(from + (to - from) * e);
+        $('barTotal').textContent = fmt(v);
+        $('railTotal').textContent = fmt(v);
+        if (p < 1) requestAnimationFrame(step);
+        else { $('barTotal').textContent = fmt(to); $('railTotal').textContent = fmt(to); }
+      };
+      requestAnimationFrame(step);
+      var fig = document.querySelector('.bar-fig');
+      if (fig && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        fig.classList.remove('pulse');
+        void fig.offsetWidth;
+        fig.classList.add('pulse');
+      }
+    } else {
+      $('barTotal').textContent = fmt(t);
+      $('railTotal').textContent = fmt(t);
+    }
+    shown = t;
+
+    $('railApprox').textContent = '일금 ' + koWon(t) + '정';
+    $('railTopCnt').textContent = cnt;
+    $('railTopSum').textContent = topsSum() ? '+' + fmt(topsSum()) + '원' : '0원';
+    $('railRev').textContent = rev + '회';
+    $('stepTopCnt').textContent = cnt ? cnt + '개' : '';
+    $('plateCnt').textContent = cnt + '가지';
+    $('plateRev').textContent = '수정 총 ' + rev + '회';
+    $('barMeta').textContent = '토핑 ' + cnt + '가지 · 수정 총 ' + rev + '회';
+
+    var styleLine = toneObj(state.tone).name + ' · ' + sizeObj(state.size).name + ' 크기 · ' + moodObj(state.mood).name;
+    $('railStyle').textContent = styleLine;
+
+    var sel = selectedTops();
+    $('railTops').innerHTML = sel.length
+      ? sel.map(function (t) { return '<div class="rt-item"><span>' + esc(t.name) + '</span></div>'; }).join('')
+      : '<span class="rt-none">아직 담은 토핑이 없습니다</span>';
+  }
+
+  /* ---------- interactions ---------- */
+  function setIndustry(id) {
+    var prev = indObj(state.industry);
+    var next = indObj(id);
+    if (!next) return;
+
+    var catInp = document.querySelector('[data-field="category"]');
+    var cur = catInp ? String(catInp.value || '').trim() : '';
+
+    state.industry = id;
+    LS.set('industry', id);
+
+    /* 업종 칸을 썼던 적이 없거나, 바로 전 업종 이름이 그대로 들어 있을 때만 따라 채운다 */
+    if (catInp && (!cur || (prev && cur === prev.name) || cur === next.name)) {
+      catInp.value = next.name;
+      state.form.category = next.name;
+      LS.set('f.category', next.name);
+      var f = catInp.closest('.field');
+      if (f) f.classList.remove('missing');
+    }
+
+    renderIndustries();
+    renderToppings();
+    paintTotals(false);
+  }
+
+  $('industries').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ind]');
+    if (!b) return;
+    setIndustry(b.getAttribute('data-ind'));
+  });
+
+  var indCustomInput = $('indCustom');
+  indCustomInput.value = state.industryCustom || '';
+  indCustomInput.addEventListener('input', function () {
+    state.industryCustom = indCustomInput.value;
+    LS.set('industryCustom', indCustomInput.value);
+    var ri = $('railIndRow');
+    if (ri) {
+      var full = indFull();
+      ri.classList.toggle('on', !!full);
+      $('railInd').textContent = full;
+    }
+  });
+
+  $('tones').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tone]');
+    if (!b) return;
+    state.tone = b.getAttribute('data-tone');
+    LS.set('tone', state.tone);
+    renderTones();
+    paintTotals(false);
+  });
+
+  $('sizes').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-size]');
+    if (!b) return;
+    state.size = b.getAttribute('data-size');
+    LS.set('size', state.size);
+    renderSegs();
+    paintTotals(false);
+  });
+
+  $('moods').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mood]');
+    if (!b) return;
+    state.mood = b.getAttribute('data-mood');
+    LS.set('mood', state.mood);
+    renderSegs();
+    paintTotals(false);
+  });
+
+  function onTopClick(e) {
+    var b = e.target.closest('[data-top]');
+    if (!b) return;
+    var id = b.getAttribute('data-top');
+    if (state.tops[id]) { delete state.tops[id]; LS.set('t.' + id, '0'); }
+    else { state.tops[id] = true; LS.set('t.' + id, '1'); }
+    b.setAttribute('aria-pressed', state.tops[id] ? 'true' : 'false');
+    paintTotals(true);
+  }
+  $('grid10').addEventListener('click', onTopClick);
+  $('grid20').addEventListener('click', onTopClick);
+
+  /* form fields */
+  var saveTimers = {};
+  document.querySelectorAll('[data-field]').forEach(function (input) {
+    var key = input.getAttribute('data-field');
+    if (state.form[key]) input.value = state.form[key];
+    input.addEventListener('input', function () {
+      state.form[key] = input.value;
+      clearTimeout(saveTimers[key]);
+      saveTimers[key] = setTimeout(function () { LS.set('f.' + key, input.value); }, 260);
+      if (input.value.trim()) {
+        var f = input.closest('.field');
+        if (f) f.classList.remove('missing');
+      }
+    });
+  });
+
+  /* ---------- document ---------- */
+  var docNo = (function () {
+    var d = new Date(), p = function (x) { return ('0' + x).slice(-2); };
+    return 'HP-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + (Math.floor(Math.random() * 900) + 100);
+  })();
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }
+
+  function missingList() {
+    return REQUIRED.filter(function (r) { return !String(state.form[r[0]] || '').trim(); });
+  }
+
+  function markedFields() {
+    document.querySelectorAll('.field').forEach(function (f) {
+      var inp = f.querySelector('[data-field]');
+      if (!inp) return;
+      var key = inp.getAttribute('data-field');
+      var req = REQUIRED.some(function (r) { return r[0] === key; });
+      if (req && !String(inp.value || '').trim()) f.classList.add('missing');
+      else f.classList.remove('missing');
+    });
+  }
+
+  function v(key, fallback) {
+    var val = String(state.form[key] || '').trim();
+    return val ? esc(val) : '<span class="blank">' + fallback + '</span>';
+  }
+
+  function buildDocHTML() {
+    var sel = selectedTops();
+    var sum = topsSum();
+    var tot = total();
+    var rev = revCount();
+    var miss = missingList();
+    var tone = toneObj(state.tone), size = sizeObj(state.size), mood = moodObj(state.mood);
+    var memo = String(state.form.memo || '').trim();
+    var indLine = indFull();
+    var catVal = String(state.form.category || '').trim();
+    var indD = indObj(state.industry);
+    var catDetail = (indD && catVal && catVal !== indD.name) ? catVal : '';
+
+    var rows = sel.map(function (t, i) {
+      return '<tr><td class="mid">' + (i + 1) + '</td><td>' + esc(t.name) + '</td><td class="num">' + fmt(t.price) + '원</td></tr>';
+    }).join('');
+
+    var topsTable = sel.length
+      ? '<table><thead><tr><th style="width:26px">#</th><th>선택한 토핑</th><th class="num" style="width:90px">단가</th></tr></thead><tbody>' +
+        rows +
+        '<tr class="sum-row"><td></td><td>토핑 소계 (' + sel.length + '가지)</td><td class="num">' + fmt(sum) + '원</td></tr></tbody></table>'
+      : '<p class="small">선택한 토핑이 없습니다. 기본판으로 진행합니다.</p>';
+
+    return '' +
+    '<div class="doc-kicker">HOMEPAGE PRODUCTION · ESTIMATE &amp; AGREEMENT</div>' +
+    '<h1>홈페이지 제작 견적 · 계약서</h1>' +
+    '<div class="doc-meta"><span>문서번호 ' + docNo + '</span><span>작성일 ' + today() + '</span></div>' +
+    '<div class="doc-rule"></div><div class="doc-rule thin"></div>' +
+    (miss.length ? '<div class="doc-note">아직 비어 있는 항목이 있습니다: ' + miss.map(function (m) { return m[1]; }).join(', ') + ' — 적어 주시면 그대로 기재됩니다.</div>' : '') +
+
+    '<div class="parties">' +
+      '<div class="party"><div class="party-role">의뢰인 (갑)</div><dl>' +
+        '<dt>업체명</dt><dd>' + v('business', '미기재') + '</dd>' +
+        '<dt>업종</dt><dd>' + (indLine ? esc(indLine) : v('category', '미기재')) + '</dd>' +
+        (catDetail ? '<dt>업종 상세</dt><dd>' + esc(catDetail) + '</dd>' : '') +
+        '<dt>대표자</dt><dd>' + v('owner', '미기재') + '</dd>' +
+        '<dt>연락처</dt><dd>' + v('phone', '미기재') + '</dd>' +
+        '<dt>이메일</dt><dd>' + v('email', '미기재') + '</dd>' +
+        (state.form.blog ? '<dt>블로그</dt><dd>' + v('blog', '') + '</dd>' : '') +
+      '</dl></div>' +
+      '<div class="party"><div class="party-role">제작자 (을)</div><dl>' +
+        '<dt>상호</dt><dd><span class="blank-line"></span></dd>' +
+        '<dt>담당</dt><dd><span class="blank-line"></span></dd>' +
+        '<dt>연락처</dt><dd><span class="blank-line"></span></dd>' +
+      '</dl></div>' +
+    '</div>' +
+
+    '<h3><span class="no">01</span>제작 내용</h3>' +
+    '<table><thead><tr><th>항목</th><th>포함 내용</th><th class="num" style="width:84px">금액</th></tr></thead><tbody>' +
+      '<tr><td class="first">기본판</td><td>반응형 원페이지 홈페이지 · 도메인 1년 등록 · 검색 기본 등록 · 기본 수정 2회 · 월 서버·관리비 0원</td><td class="num">' + fmt(BASE) + '원</td></tr>' +
+    '</tbody></table>' +
+
+    '<h3><span class="no">02</span>기본 스타일 (무료)</h3>' +
+    '<table><tbody>' +
+      '<tr><td style="width:96px;color:#8A7E68;font-size:11px">색상 톤</td><td>' + esc(tone.name) + '</td><td class="num" style="width:56px">0원</td></tr>' +
+      '<tr><td style="color:#8A7E68;font-size:11px">글자 크기</td><td>' + esc(size.name) + ' — ' + esc(size.desc) + '</td><td class="num">0원</td></tr>' +
+      '<tr><td style="color:#8A7E68;font-size:11px">전체 분위기</td><td>' + esc(mood.name) + '</td><td class="num">0원</td></tr>' +
+    '</tbody></table>' +
+
+    '<h3><span class="no">03</span>추가 토핑</h3>' + topsTable +
+
+    '<h3><span class="no">04</span>계약 금액</h3>' +
+    '<div class="amount-box">' +
+      '<div class="row"><span>기본판</span><span class="num">' + fmt(BASE) + '원</span></div>' +
+      '<div class="row"><span>추가 토핑 ' + sel.length + '가지</span><span class="num">' + fmt(sum) + '원</span></div>' +
+      '<div class="row grand"><span>총 계약 금액</span><span class="num">' + fmt(tot) + '원</span></div>' +
+      '<div class="inwords">일금 ' + koWon(tot) + '정</div>' +
+    '</div>' +
+
+    '<h3><span class="no">05</span>수정 · 사후 관리</h3>' +
+    '<ul class="plain">' +
+      '<li>기본 수정 2회 + 선택 토핑 ' + sel.length + '종 × 2회 = <b>총 ' + rev + '회</b> (제작 기간 내, 문구·사진·연락처·색상 등)</li>' +
+      '<li>납품 완료 후 기간이 지난 뒤의 문구·사진·기능 업그레이드 요청은 <b>건당 20,000원</b></li>' +
+      '<li><b>월 서버·관리비 0원</b> — 도메인 1년 등록 포함, 매달 나가는 유지비 없음</li>' +
+      '<li>선택한 토핑마다 상세 내용 확인 후 제작에 들어갑니다.</li>' +
+    '</ul>' +
+
+    (memo ? '<h3><span class="no">06</span>요청 사항</h3><p class="small" style="white-space:pre-wrap">' + esc(memo) + '</p>' : '') +
+
+    '<h3><span class="no">' + (memo ? '07' : '06') + '</span>기타</h3>' +
+    '<p class="small">본 견적서는 위 내용으로 상호 확인한 사항이며, 세부 일정과 준비 자료는 제작 착수 시 협의합니다. 견적 내용과 다르게 추가되는 작업은 별도로 안내드립니다.</p>' +
+
+    '<div class="sign">' +
+      '<div class="sign-col"><div class="lab">의뢰인 (갑)</div><div class="nm">' + (state.form.owner ? esc(state.form.owner) : '') + '</div><div class="ln"></div><div class="st">(인)</div></div>' +
+      '<div class="sign-col"><div class="lab">제작자 (을)</div><div class="nm">&nbsp;</div><div class="ln"></div><div class="st">(인)</div></div>' +
+    '</div>' +
+    '<div class="seal">계약</div>' +
+    '<div class="doc-foot">' + today() + ' · 문서번호 ' + docNo + ' · 홈페이지 셀프 견적 · 신청서로 작성</div>';
+  }
+
+  function buildDocText() {
+    var sel = selectedTops();
+    var sum = topsSum(), tot = total(), rev = revCount();
+    var tone = toneObj(state.tone), size = sizeObj(state.size), mood = moodObj(state.mood);
+    var memo = String(state.form.memo || '').trim();
+    var indLine = indFull();
+    var catVal = String(state.form.category || '').trim();
+    var indD = indObj(state.industry);
+    var catDetail = (indD && catVal && catVal !== indD.name) ? catVal : '';
+    var L = [];
+    L.push('[홈페이지 제작 견적 · 계약서]');
+    L.push('문서번호 ' + docNo + ' · 작성일 ' + today());
+    L.push('');
+    L.push('■ 의뢰인 (갑)');
+    L.push('- 업체명: ' + (state.form.business || '미기재'));
+    L.push('- 업종: ' + (indLine || catVal || '미기재'));
+    if (catDetail) L.push('- 업종 상세: ' + catDetail);
+    L.push('- 대표자·담당자: ' + (state.form.owner || '미기재'));
+    L.push('- 연락처: ' + (state.form.phone || '미기재'));
+    L.push('- 이메일: ' + (state.form.email || '미기재'));
+    if (state.form.blog) L.push('- 블로그·인스타: ' + state.form.blog);
+    L.push('');
+    L.push('■ 제작 내용');
+    L.push('- 기본판 ' + fmt(BASE) + '원: 반응형 원페이지 홈페이지, 도메인 1년 등록, 검색 기본 등록, 기본 수정 2회, 월 서버·관리비 0원');
+    L.push('');
+    L.push('■ 기본 스타일 (무료)');
+    L.push('- 색상 톤: ' + tone.name);
+    L.push('- 글자 크기: ' + size.name + ' (' + size.desc + ')');
+    L.push('- 전체 분위기: ' + mood.name);
+    L.push('');
+    L.push('■ 추가 토핑 (' + sel.length + '가지)');
+    if (sel.length) {
+      sel.forEach(function (t, i) { L.push((i + 1) + '. ' + t.name + ' — ' + fmt(t.price) + '원'); });
+      L.push('- 토핑 소계: ' + fmt(sum) + '원');
+    } else {
+      L.push('- 선택한 토핑 없음 (기본판으로 진행)');
+    }
+    L.push('');
+    L.push('■ 계약 금액');
+    L.push('- 기본판: ' + fmt(BASE) + '원');
+    L.push('- 추가 토핑: ' + fmt(sum) + '원');
+    L.push('- 총 계약 금액: ' + fmt(tot) + '원 (일금 ' + koWon(tot) + '정)');
+    L.push('');
+    L.push('■ 수정 · 사후 관리');
+    L.push('- 기본 수정 2회 + 선택 토핑 ' + sel.length + '종 × 2회 = 총 ' + rev + '회 (제작 기간 내)');
+    L.push('- 납품 완료 후 기간이 지난 뒤의 문구·사진·기능 업그레이드 요청은 건당 20,000원');
+    L.push('- 월 서버·관리비 0원 (도메인 1년 등록 포함)');
+    if (memo) { L.push(''); L.push('■ 요청 사항'); L.push(memo); }
+    L.push('');
+    L.push('※ 본 견적서는 위 내용으로 상호 확인한 사항이며, 세부 일정과 준비 자료는 제작 착수 시 협의합니다.');
+    return L.join('\n');
+  }
+
+  /* ---------- 신청서 메일로 보내기 (FormSubmit) ---------- */
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/kimchitouch@gmail.com';
+  var ORDER_URL = 'https://chaminjae2026.github.io/peopleworks/order/';
+  var sending = false;
+
+  function setSendStatus(kind, title, message) {
+    var el = $('sendStatus');
+    if (!el) return;
+    if (!kind) {
+      el.hidden = true;
+      el.className = 'send-status';
+      el.innerHTML = '';
+      return;
+    }
+    el.hidden = false;
+    el.className = 'send-status ' + kind;
+    el.innerHTML = '<span class="ss-title">' + esc(title) + '</span>' + (message || '');
+  }
+
+  function setBusy(b) {
+    sending = b;
+    ['mSend', 'ctaSend'].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.disabled = b;
+      el.innerHTML = b
+        ? '보내는 중…'
+        : '<svg aria-hidden="true"><use href="#ic-mail"/></svg>' + (id === 'ctaSend' ? ' ' : '') + '신청서 메일로 보내기';
+    });
+  }
+
+  function buildPayload() {
+    var sel = selectedTops();
+    var sum = topsSum(), tot = total(), rev = revCount();
+    var tone = toneObj(state.tone), size = sizeObj(state.size), mood = moodObj(state.mood);
+    var memo = String(state.form.memo || '').trim();
+
+    return {
+      '_subject': '[홈페이지 제작 신청] ' + (String(state.form.business || '').trim() || '업체명 미기재') + ' · ' + fmt(tot) + '원',
+      '_template': 'table',
+      '_captcha': 'false',
+      '_honey': '',
+      '문서번호': docNo,
+      '신청일': today(),
+      '업체명': String(state.form.business || '').trim(),
+      '업종': indFull() || String(state.form.category || '').trim(),
+      '대표자·담당자': String(state.form.owner || '').trim(),
+      '연락처': String(state.form.phone || '').trim(),
+      'email': String(state.form.email || '').trim(),
+      '블로그·인스타': String(state.form.blog || '').trim() || '없음',
+      '기본판': '340,000원 (반응형 원페이지 · 도메인 1년 · 검색 기본 등록 · 기본 수정 2회 · 월 관리비 0원)',
+      '색상 톤': tone.name,
+      '글자 크기': size.name + ' (' + size.desc + ')',
+      '전체 분위기': mood.name,
+      '선택 토핑': sel.length
+        ? sel.map(function (t) { return t.name + ' ' + fmt(t.price) + '원'; }).join(' / ')
+        : '없음 (기본판으로 진행)',
+      '토핑 합계': fmt(sum) + '원',
+      '총 견적 금액': fmt(tot) + '원',
+      '금액(한글)': '일금 ' + koWon(tot) + '정',
+      '수정 횟수': rev + '회',
+      '요청 메모': memo || '없음',
+      '접수 경로': '피플웍스 홈페이지 · 셀프 견적 · 신청서 (' + ORDER_URL + ')',
+      '신청서 전문': buildDocText()
+    };
+  }
+
+  function sendOrder() {
+    if (sending) return;
+    markedFields();
+    var miss = missingList();
+
+    if (miss.length) {
+      setSendStatus('err', '아직 적지 않은 칸이 있습니다',
+        '필수 항목을 채운 뒤 다시 보내 주세요: <b>' + esc(miss.map(function (m) { return m[1]; }).join(', ')) + '</b>');
+      showToast('필수 항목을 먼저 적어 주세요');
+      if (modal.classList.contains('open')) closeDoc();
+      var first = document.querySelector('.field.missing');
+      if (first) {
+        first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        var inp = first.querySelector('[data-field]');
+        if (inp) setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e) {} }, 320);
+      }
+      return;
+    }
+
+    var payload = buildPayload();
+    setSendStatus('', '', '');
+    setBusy(true);
+
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.text().then(function (txt) {
+        var j = null;
+        try { j = JSON.parse(txt); } catch (e) {}
+        return { ok: res.ok, status: res.status, json: j };
+      });
+    }).then(function (r) {
+      setBusy(false);
+      if (modal.classList.contains('open')) closeDoc();
+      var success = r.ok && r.json && (r.json.success === true || String(r.json.success).toLowerCase() === 'true');
+
+      if (success) {
+        setSendStatus('ok', '신청서를 보냈습니다',
+          '문서번호 <b>' + esc(docNo) + '</b> · 총 <b>' + esc(fmt(total())) + '원</b><br />' +
+          '내용을 확인하고 1~2일 안에 연락드리겠습니다. 급하시면 <a href="tel:+821022555841">010-2255-5841</a>로 전화 주세요.');
+        showToast('신청서를 보냈습니다');
+        return;
+      }
+
+      var msg = (r.json && (r.json.message || r.json.error)) || ('HTTP ' + r.status);
+      setSendStatus('err', '전송이 끝나지 않았습니다',
+        esc(String(msg)) + '<br />잠시 뒤 다시 보내 보시고, 계속 되지 않으면 <a href="mailto:kimchitouch@gmail.com">kimchitouch@gmail.com</a>으로 알려 주세요. (' +
+        '견적·계약서 미리보기 → 복사로 내용을 그대로 보내실 수 있습니다.)');
+      showToast('전송에 실패했습니다. 다시 시도해 주세요');
+    }).catch(function () {
+      setBusy(false);
+      if (modal.classList.contains('open')) closeDoc();
+      setSendStatus('err', '보내지 못했습니다',
+        '인터넷 연결을 확인한 뒤 다시 시도해 주세요. 계속 되지 않으면 <a href="mailto:kimchitouch@gmail.com">kimchitouch@gmail.com</a>으로 알려 주세요.');
+      showToast('인터넷 연결을 확인해 주세요');
+    });
+  }
+
+  /* ---------- modal ---------- */
+  var modal = $('modal');
+  var lastFocus = null;
+
+  function openDoc() {
+    markedFields();
+    $('doc').innerHTML = buildDocHTML();
+    lastFocus = document.activeElement;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    var sc = modal.querySelector('.doc-scroll');
+    if (sc) sc.scrollTop = 0;
+    $('mClose').focus();
+  }
+
+  function closeDoc() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  $('ctaOpen').addEventListener('click', openDoc);
+  $('barOpen').addEventListener('click', openDoc);
+  $('railOpen').addEventListener('click', openDoc);
+  $('mClose').addEventListener('click', closeDoc);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeDoc(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeDoc(); });
+
+  $('mPrint').addEventListener('click', function () {
+    window.print();
+  });
+
+  $('mSend').addEventListener('click', sendOrder);
+  $('ctaSend').addEventListener('click', sendOrder);
+
+  function showTextSheet() {
+    $('tsBody').textContent = buildDocText();
+    $('textSheet').hidden = false;
+    var sc = modal.querySelector('.doc-scroll');
+    if (sc) sc.scrollTop = 0;
+  }
+
+  $('tsClose').addEventListener('click', function () {
+    $('textSheet').hidden = true;
+  });
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e2) {}
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  $('mCopy').addEventListener('click', function () {
+    var ok = false;
+    try { ok = legacyCopy(buildDocText()); } catch (e) { ok = false; }
+    showTextSheet();
+    showToast(ok ? '복사했어요. 아래에서도 확인할 수 있어요' : '아래 내용을 길게 눌러 복사해 주세요');
+  });
+
+  /* ---------- reset ---------- */
+  var resetArmed = false, resetTimer = null;
+
+  function resetAll() {
+    try {
+      Object.keys(localStorage).filter(function (k) { return k.indexOf('hpq.') === 0; })
+        .forEach(function (k) { localStorage.removeItem(k); });
+    } catch (e) {}
+    state.industry = '';
+    state.industryCustom = '';
+    indCustomInput.value = '';
+    state.tone = 'navy';
+    state.size = 'base';
+    state.mood = 'trust';
+    state.tops = {};
+    ['business', 'category', 'owner', 'phone', 'email', 'blog', 'memo'].forEach(function (f) { state.form[f] = ''; });
+    document.querySelectorAll('[data-field]').forEach(function (i) {
+      i.value = '';
+      var f = i.closest('.field');
+      if (f) f.classList.remove('missing');
+    });
+    renderTones();
+    renderSegs();
+    renderIndustries();
+    renderToppings();
+    shown = BASE;
+    paintTotals(false);
+    if (modal.classList.contains('open')) closeDoc();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  $('resetBtn').addEventListener('click', function () {
+    var btn = $('resetBtn');
+    if (!resetArmed) {
+      resetArmed = true;
+      btn.classList.add('armed');
+      btn.textContent = '정말 지울까요? 한 번 더 누르면 지워집니다';
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () {
+        resetArmed = false;
+        btn.classList.remove('armed');
+        btn.textContent = '입력한 내용 지우고 새 견적 시작';
+      }, 4000);
+      return;
+    }
+    clearTimeout(resetTimer);
+    resetArmed = false;
+    btn.classList.remove('armed');
+    btn.textContent = '입력한 내용 지우고 새 견적 시작';
+    resetAll();
+    showToast('새 견적을 시작합니다');
+  });
+
+  /* ---------- init ---------- */
+  renderTones();
+  renderSegs();
+  renderIndustries();
+  renderToppings();
+  paintTotals(false);
+
+  // when the page comes back from the background, keep numbers true
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) paintTotals(false);
+  });})();
+</script>
+</body>
+</html>
