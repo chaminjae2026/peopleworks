@@ -536,6 +536,55 @@
   }
   .tone[aria-pressed="true"] .sw { box-shadow: 0 0 0 1.5px var(--accent); }
 
+  .hero-hint {
+    margin: -2px 0 9px;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--ink-mute);
+  }
+  .heroes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (min-width: 560px) { .heroes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .hero-pick {
+    display: block;
+    padding: 0;
+    border: 1.5px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface);
+    overflow: hidden;
+    text-align: left;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .hero-pick img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--paper-2);
+  }
+  .hero-pick .hp-lab {
+    display: block;
+    padding: 7px 9px 8px;
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+  .hero-pick .hp-lab b {
+    display: block;
+    margin-top: 1px;
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink-mute);
+  }
+  .hero-pick[aria-pressed="true"] {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1.5px var(--accent);
+  }
+  .hero-pick[aria-pressed="true"] .hp-lab { color: var(--ink); font-weight: 700; }
+
   .seg {
     display: flex;
     gap: 4px;
@@ -1474,6 +1523,37 @@
     background: #11161F;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
   }
+  .pv-heroes {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .pv-heroes::-webkit-scrollbar { display: none; }
+  .pv-heroes .lab {
+    flex: 0 0 auto;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.5);
+    margin-right: 2px;
+  }
+  .pv-hero-t {
+    flex: 0 0 auto;
+    width: 46px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 5px;
+    overflow: hidden;
+    line-height: 0;
+  }
+  .pv-hero-t img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .pv-hero-t[aria-pressed="true"] { border-color: #F3EFE7; box-shadow: 0 0 0 1px #F3EFE7; }
+
   .pv-tones {
     display: flex;
     align-items: center;
@@ -1628,6 +1708,15 @@
     border: 12px solid currentColor;
     opacity: 0.1;
   }
+  .pv-hero.has-img {
+    background-image: linear-gradient(180deg, rgba(18, 24, 38, 0.34) 0%, rgba(18, 24, 38, 0.64) 100%), var(--pv-hero-img);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #FFF8EC;
+  }
+  .pv-hero.has-img::after { display: none; }
+  .pv-hero.has-img .kick { opacity: 0.88; }
   .pv-hero .kick { position: relative; font-size: 0.56em; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.72; }
   .pv-hero h1 {
     position: relative;
@@ -2028,6 +2117,12 @@
       </div>
 
       <div class="field-group">
+        <div class="flab-row">기본 대문사진 선택 <em>무료 · 8종</em></div>
+        <p class="hero-hint">첫 화면 배경으로 쓸 사진입니다. 고른 사진은 미리보기 첫 화면에 그대로 적용됩니다.</p>
+        <div class="heroes" id="heroes"></div>
+      </div>
+
+      <div class="field-group">
         <div class="flab-row">글자 크기 <em>모바일에서 특히 중요합니다</em></div>
         <div class="seg" id="sizes"></div>
       </div>
@@ -2203,6 +2298,7 @@
     <div class="pv-frame"><div class="pv-page" id="pvPage"></div></div>
   </div>
   <div class="pv-bar">
+    <div class="pv-heroes" id="pvHeroes"></div>
     <div class="pv-tones" id="pvTones"></div>
     <div class="pv-acts">
       <button type="button" id="pvBack">✏️ 스타일·토핑 다시 고르기</button>
@@ -2366,6 +2462,23 @@
     { id: 'mono',  name: '모던 블랙·화이트', a: '#1B1B1B', b: '#ECECEC' },
     { id: 'coral', name: '산뜻한 코랄', a: '#E0795C', b: '#FBE4DB' }
   ];
+  /* 기본 대문사진 8종 — 주소는 이 페이지 기준 상대 경로 (미니앱도 assets 폴더를 함께 가져간다) */
+  var HEROES = [
+    { id: 'hero-1', name: '미니멀 스튜디오', desc: '밝은 화이트 · 베이지' },
+    { id: 'hero-2', name: '모던 오피스 · 데스크', desc: '노트북과 책상' },
+    { id: 'hero-3', name: '따뜻한 우드 · 카페', desc: '햇살 드는 공간' },
+    { id: 'hero-4', name: '밝은 스터디 · 교실', desc: '정돈된 학습 공간' },
+    { id: 'hero-5', name: '서재 · 북라운지', desc: '책과 조명' },
+    { id: 'hero-6', name: '푸른 하늘 · 자연', desc: '트인 야외 전경' },
+    { id: 'hero-7', name: '세련된 건축 · 로비', desc: '모던한 건물' },
+    { id: 'hero-8', name: '차분한 다크 스튜디오', desc: '묵직한 프리미엄 톤' }
+  ];
+  function heroObj(id) {
+    for (var i = 0; i < HEROES.length; i++) if (HEROES[i].id === id) return HEROES[i];
+    return HEROES[0];
+  }
+  function heroSrc(id) { return 'assets/' + heroObj(id).id + '.jpg'; }
+
   var SIZES = [
     { id: 'base', name: '기본', desc: '표준 크기' },
     { id: 'big',  name: '크게', desc: '모바일 가독성 강화' }
@@ -2432,6 +2545,7 @@
     industry: LS.get('industry', ''),
     industryCustom: LS.get('industryCustom', ''),
     tone: LS.get('tone', 'navy'),
+    hero: heroObj(LS.get('hero', 'hero-1')).id,
     size: LS.get('size', 'base'),
     mood: LS.get('mood', 'trust'),
     tops: {},
@@ -2507,6 +2621,14 @@
       return '<button type="button" class="tone" data-tone="' + t.id + '" aria-pressed="' + (state.tone === t.id) + '">' +
         '<span class="sw" style="background:linear-gradient(135deg,' + t.a + ' 0 52%,' + t.b + ' 52% 100%)"></span>' +
         '<span>' + esc(t.name) + '</span></button>';
+    }).join('');
+  }
+
+  function renderHeroes() {
+    $('heroes').innerHTML = HEROES.map(function (h, i) {
+      return '<button type="button" class="hero-pick" data-hero="' + h.id + '" aria-pressed="' + (state.hero === h.id) + '">' +
+        '<img src="' + heroSrc(h.id) + '" alt="" width="900" height="506" loading="lazy" />' +
+        '<span class="hp-lab">' + esc(h.name) + '<b>' + (i + 1) + ' / 8 · ' + esc(h.desc) + '</b></span></button>';
     }).join('');
   }
 
@@ -2663,7 +2785,7 @@
     $('plateRev').textContent = '수정 총 ' + rev + '회';
     $('barMeta').textContent = curPlan().short + ' · 토핑 ' + cnt + '가지';
 
-    var styleLine = toneObj(state.tone).name + ' · ' + sizeObj(state.size).name + ' 크기 · ' + moodObj(state.mood).name;
+    var styleLine = toneObj(state.tone).name + ' · ' + sizeObj(state.size).name + ' 크기 · ' + moodObj(state.mood).name + ' · 대문사진 ' + heroObj(state.hero).name;
     $('railStyle').textContent = styleLine;
 
     var sel = selectedTops();
@@ -2724,6 +2846,16 @@
     LS.set('tone', state.tone);
     renderTones();
     paintTotals(false);
+  });
+
+  $('heroes').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-hero]');
+    if (!b) return;
+    state.hero = b.getAttribute('data-hero');
+    LS.set('hero', state.hero);
+    renderHeroes();
+    paintTotals(false);
+    showToast('기본 대문사진: ' + heroObj(state.hero).name);
   });
 
   $('sizes').addEventListener('click', function (e) {
@@ -2887,6 +3019,7 @@
     '<h3><span class="no">02</span>기본 스타일 (무료)</h3>' +
     '<table><tbody>' +
       '<tr><td style="width:96px;color:#8A7E68;font-size:11px">색상 톤</td><td>' + esc(tone.name) + '</td><td class="num" style="width:56px">0원</td></tr>' +
+      '<tr><td style="color:#8A7E68;font-size:11px">기본 대문사진</td><td>' + esc(heroObj(state.hero).name) + ' <span style="color:#8A7E68;font-size:11px">— 기본 사진 8종 중 선택</span></td><td class="num">0원</td></tr>' +
       '<tr><td style="color:#8A7E68;font-size:11px">글자 크기</td><td>' + esc(size.name) + ' — ' + esc(size.desc) + '</td><td class="num">0원</td></tr>' +
       '<tr><td style="color:#8A7E68;font-size:11px">전체 분위기</td><td>' + esc(mood.name) + '</td><td class="num">0원</td></tr>' +
     '</tbody></table>' +
@@ -2957,6 +3090,7 @@
     L.push('');
     L.push('■ 기본 스타일 (무료)');
     L.push('- 색상 톤: ' + tone.name);
+    L.push('- 기본 대문사진: ' + heroObj(state.hero).name);
     L.push('- 글자 크기: ' + size.name + ' (' + size.desc + ')');
     L.push('- 전체 분위기: ' + mood.name);
     L.push('');
@@ -3020,7 +3154,7 @@
     if (state.form.blog) L.push('블로그·인스타: ' + state.form.blog);
     L.push('');
     L.push('■ ' + plan.name + ' ' + fmt(plan.price) + '원 — ' + plan.doc);
-    L.push('■ 기본 스타일: ' + tone.name + ' / ' + size.name + ' / ' + mood.name);
+    L.push('■ 기본 스타일: ' + tone.name + ' / ' + size.name + ' / ' + mood.name + ' / 대문사진 ' + heroObj(state.hero).name);
     L.push('■ 추가 토핑 (' + sel.length + '가지): ' + (sel.length ? sel.map(function (t) { return t.name + ' ' + fmt(t.price) + '원'; }).join(', ') : '없음'));
     L.push('■ 총 견적 금액: ' + fmt(tot) + '원 (일금 ' + koWon(tot) + '정)');
     L.push('■ 수정 횟수: 총 ' + rev + '회');
@@ -3200,7 +3334,7 @@
     }
 
     /* 첫 화면 */
-    h.push('<section class="pv-hero">' +
+    h.push('<section class="pv-hero' + (state.hero ? ' has-img' : '') + '">' +
       '<div class="kick">' + esc(kick) + '</div>' +
       '<h1>' + esc(name) + '<br />' + esc(ind.tag) + '</h1>' +
       '<p>' + esc(ind.sub) + '</p>' +
@@ -3365,6 +3499,13 @@
     }).join('');
   }
 
+  function renderPvHeroes() {
+    $('pvHeroes').innerHTML = '<span class="lab">대문사진</span>' + HEROES.map(function (h) {
+      return '<button type="button" class="pv-hero-t" data-pvhero="' + h.id + '" aria-pressed="' + (state.hero === h.id) + '" aria-label="' + esc(h.name) + '">' +
+        '<img src="' + heroSrc(h.id) + '" alt="" width="900" height="506" loading="lazy" /></button>';
+    }).join('');
+  }
+
   function paintPv(resetScroll) {
     var t = PV_TONE[state.tone] || PV_TONE.navy;
     var mood = PV_MOOD[state.mood] || PV_MOOD.trust;
@@ -3377,10 +3518,11 @@
       ';--pv-accent-ink:' + t.accentInk + ';--pv-hero:' + t.hero + ';--pv-hero-ink:' + t.heroInk +
       ';--pv-hero-btn:' + t.heroBtn + ';--pv-hero-btn-ink:' + t.heroBtnInk + ';--pv-line:' + t.line +
       ';--pv-fs:' + (state.size === 'big' ? '17px' : '15px') + ';--pv-r:' + mood.r + ';--pv-sp:' + mood.sp +
-      ';--pv-display:' + mood.disp);
+      ';--pv-display:' + mood.disp + ';--pv-hero-img:url(\'' + heroSrc(state.hero) + '\')');
     el.innerHTML = pvHTML();
     $('pvName').innerHTML = '👀 내 홈페이지 미리보기 <span>' + esc(curPlan().name) + ' · ' + esc(toneObj(state.tone).name) + '</span>';
     renderPvTones();
+    renderPvHeroes();
     if (stage) stage.scrollTop = resetScroll ? 0 : y;
   }
 
@@ -3402,6 +3544,17 @@
   $('pvClose').addEventListener('click', closePv);
 
   $('pv').addEventListener('click', function (e) {
+    var heroBtn = e.target.closest('[data-pvhero]');
+    if (heroBtn) {
+      var hid = heroBtn.getAttribute('data-pvhero');
+      if (hid !== state.hero) {
+        state.hero = hid;
+        LS.set('hero', hid);
+        renderHeroes();
+        paintPv(false);
+      }
+      return;
+    }
     var toneBtn = e.target.closest('[data-pvtone]');
     if (toneBtn) {
       var tid = toneBtn.getAttribute('data-pvtone');
@@ -3537,6 +3690,8 @@
     state.industryCustom = '';
     indCustomInput.value = '';
     state.tone = 'navy';
+    state.hero = 'hero-1';
+    LS.set('hero', 'hero-1');
     state.size = 'base';
     state.mood = 'trust';
     state.tops = {};
@@ -3547,6 +3702,7 @@
       if (f) f.classList.remove('missing');
     });
     renderTones();
+    renderHeroes();
     renderSegs();
     renderIndustries();
     renderPlans();
@@ -3589,6 +3745,7 @@
   });
 
   renderTones();
+  renderHeroes();
   renderSegs();
   renderIndustries();
   renderPlans();
