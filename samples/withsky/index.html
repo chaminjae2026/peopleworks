@@ -254,8 +254,18 @@
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
+    .hero .stat-card:nth-child(odd) {
+      animation: wsWaveFloat 5.4s ease-in-out 1.4s infinite;
+    }
+    .hero .stat-card:nth-child(even) {
+      animation: wsWaveFloat 5.4s ease-in-out 2.6s infinite;
+    }
     .hero .stat-num { color: #7DD3FC; }
     .hero .stat-label { color: rgba(255, 255, 255, 0.9); }
+
+    section:not(.hero) h2.ws-reveal.is-in {
+      animation: wsWaveFloat 6.2s ease-in-out 0.9s infinite;
+    }
 
     .btn-primary {
       display: inline-flex;
@@ -792,6 +802,7 @@
         <div class="hero-actions">
           <a class="btn-primary" href="#contact">무료 레벨테스트 · 상담 문의</a>
           <a class="btn-secondary" href="#curriculum">과목별 커리큘럼 보기</a>
+          <a class="btn-secondary" href="https://blog.naver.com/hangoog221" target="_blank" rel="noopener noreferrer">네이버 블로그 ↗</a>
         </div>
 
         <div class="stats-grid">
@@ -944,7 +955,12 @@
               <span>인스타그램</span>
               <strong>@withsky_jayang</strong>
             </div>
+            <div class="contact-row">
+              <span>네이버 블로그</span>
+              <strong><a href="https://blog.naver.com/hangoog221" target="_blank" rel="noopener noreferrer" style="color:var(--sky);text-decoration:underline;text-underline-offset:3px;">blog.naver.com/hangoog221 ↗</a></strong>
+            </div>
             <a class="contact-btn" href="tel:02-455-7493">📞 전화 상담 연결하기</a>
+            <a class="contact-btn" href="https://blog.naver.com/hangoog221" target="_blank" rel="noopener noreferrer" style="margin-top:8px;background:var(--surface-alt);color:var(--ink);border:1px solid var(--border);">📝 위드스카이 네이버 블로그 바로가기 ↗</a>
           </div>
         </div>
 
@@ -1060,7 +1076,7 @@
 <audio id="site-bgm" src="bgm.mp3" loop preload="auto"></audio>
 <script>
   (function () {
-    var targets = document.querySelectorAll('section:not(.hero) .card, section:not(.hero) .subject-card, section:not(.hero) .moment-card, section:not(.hero) .review-card');
+    var targets = document.querySelectorAll('section:not(.hero) h2, section:not(.hero) .section-eyebrow, section:not(.hero) .section-sub, section:not(.hero) .card, section:not(.hero) .subject-card, section:not(.hero) .moment-card, section:not(.hero) .review-card, section:not(.hero) .tuition-bar, section:not(.hero) .contact-box, section:not(.hero) .school-chip');
     Array.prototype.forEach.call(targets, function (el, idx) {
       el.classList.add('ws-reveal');
       el.classList.add(idx % 2 === 0 ? 'ws-left' : 'ws-right');
