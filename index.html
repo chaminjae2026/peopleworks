@@ -869,21 +869,23 @@
   }
 
   @media (min-width: 1024px) {
-    .biz-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .biz { padding: 30px 20px 22px; }
-    .biz::before { left: 20px; width: 34px; }
+    .biz-grid { grid-template-columns: repeat(6, 1fr); gap: 16px; }
+    .biz { grid-column: span 2; padding: 32px 24px 24px; }
+    /* 5개 카드 — 첫 줄 3개, 둘째 줄 2개가 한 줄을 꽉 채운다 */
+    .biz:nth-child(4), .biz:nth-child(5) { grid-column: span 3; }
+    .biz::before { left: 24px; width: 38px; }
     .biz-top { margin-bottom: 16px; }
-    .biz-num { font-size: 21px; }
-    .biz-tag { font-size: 8px; letter-spacing: 0.14em; }
-    .biz h3 { font-size: 1rem; line-height: 1.42; }
-    .biz h3 small { margin-top: 6px; font-size: 10.5px; line-height: 1.5; }
-    .biz-desc { margin-top: 12px; font-size: 12.2px; line-height: 1.72; }
-    .biz-list { margin: 16px 0 18px; gap: 8px; }
-    .biz-list li { padding-left: 13px; font-size: 11.6px; line-height: 1.62; }
+    .biz-num { font-size: 22px; }
+    .biz-tag { font-size: 8.5px; letter-spacing: 0.15em; }
+    .biz h3 { font-size: 1.06rem; line-height: 1.42; }
+    .biz h3 small { margin-top: 6px; font-size: 11px; line-height: 1.5; }
+    .biz-desc { margin-top: 13px; font-size: 12.8px; line-height: 1.75; }
+    .biz-list { margin: 17px 0 18px; gap: 8px; }
+    .biz-list li { padding-left: 13px; font-size: 12.1px; line-height: 1.62; }
     .biz-list li::before { top: 8px; width: 4px; height: 4px; }
-    .chips { gap: 4px; margin-bottom: 18px; }
-    .chips span { padding: 3px 7px; font-size: 9.5px; }
-    .biz-link { padding-top: 13px; font-size: 11px; gap: 6px; }
+    .chips { gap: 5px; margin-bottom: 18px; }
+    .chips span { padding: 3px 8px; font-size: 10px; }
+    .biz-link { padding-top: 13px; font-size: 11.5px; gap: 6px; }
     .biz-link svg { width: 12px; height: 12px; }
   }
 
@@ -1271,6 +1273,10 @@
     .work-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
   }
 
+  @media (min-width: 1080px) {
+    .work-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  }
+
   /* ================= contact ================= */
   .contact { background: var(--ivory); }
   .contact .eyebrow { color: var(--gold-deep); }
@@ -1520,6 +1526,7 @@
         <li>AI 솔루션</li>
         <li>교육 · 평생동행</li>
         <li>큐레이션 커머스</li>
+        <li>홍보 · 마케팅</li>
         <li>월 관리비 0원</li>
       </ul>
     </div>
@@ -1535,8 +1542,8 @@
           <span>홈페이지 제작<br />월 관리비 0원</span>
         </div>
         <div class="fact">
-          <b>4개 사업영역</b>
-          <span>출판 · IT · 교육 · 커머스<br />한곳에서</span>
+          <b>5개 사업영역</b>
+          <span>출판 · IT · 교육 · 커머스<br />홍보 · 마케팅까지</span>
         </div>
       </div>
     </div>
@@ -1635,12 +1642,12 @@
       <div class="sec-head">
         <div>
           <p class="eyebrow">OUR BUSINESS</p>
-          <h2>4대 핵심<br />사업 영역</h2>
+          <h2>5대 핵심<br />사업 영역</h2>
         </div>
         <p>
-          전문성을 기반으로 확장되는 피플웍스의 4대 핵심 비즈니스.
-          출판에서 시작한 힘이 웹과 교육, 라이프스타일 커머스로 이어집니다.
-          필요한 하나만 맡기셔도, 넷을 한 번에 맡기셔도 좋습니다.
+          전문성을 기반으로 확장되는 피플웍스의 5대 핵심 비즈니스.
+          출판에서 시작한 힘이 웹과 교육, 라이프스타일 커머스와 홍보로 이어집니다.
+          필요한 하나만 맡기셔도, 다섯을 한 번에 맡기셔도 좋습니다.
         </p>
       </div>
 
@@ -1764,6 +1771,37 @@
           </div>
           <a class="biz-link" href="https://smartstore.naver.com/peoplebooks">
             스마트스토어 보기
+            <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </article>
+
+        <article class="biz b5">
+          <div class="biz-top">
+            <span class="biz-num">05</span>
+            <span class="biz-tag">Marketing &amp; PR</span>
+          </div>
+          <h3>
+            홍보 · 마케팅
+            <small>블로그 · 브랜드 스토리 · 숏츠</small>
+          </h3>
+          <p class="biz-desc">
+            네이버 블로그와 브랜드 스토리, 숏츠 영상으로 알리고
+            검색 · 플레이스 채널까지 이어 붙여, 찾는 사람이 먼저 닿게 합니다.
+          </p>
+          <ul class="biz-list">
+            <li>네이버 블로그 · 브랜드 스토리 운영</li>
+            <li>숏츠 · 홍보 영상 기획과 제작</li>
+            <li>검색 최적화(SEO / AEO) · 플레이스 연동</li>
+          </ul>
+          <div class="chips" aria-label="홍보 채널">
+            <span>블로그</span>
+            <span>숏츠 영상</span>
+            <span>SEO · AEO</span>
+          </div>
+          <a class="biz-link" href="#contact">
+            홍보 · 콘텐츠 상담하기
             <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -1975,20 +2013,21 @@
           <h2>주요 성과 및<br />프로젝트 아카이브</h2>
         </div>
         <p>
-          피플웍스가 기획하고 완성한 기록들. 출판 · 웹 · 교육 분야의 실제 프로젝트를
+          피플웍스가 기획하고 완성한 기록들. 출판 · 웹 · 교육 · 홍보 분야의 실제 프로젝트를
           탭으로 나누어 보실 수 있습니다. 원하시는 분야를 눌러 보세요.
         </p>
       </div>
 
       <div class="works-tabs" role="tablist" aria-label="아카이브 분류">
-        <button class="tab" type="button" role="tab" data-filter="all" aria-selected="true">전체 <span class="cnt">8</span></button>
+        <button class="tab" type="button" role="tab" data-filter="all" aria-selected="true">전체 <span class="cnt">9</span></button>
         <button class="tab" type="button" role="tab" data-filter="publishing" aria-selected="false">출판 도서 <span class="cnt">2</span></button>
         <button class="tab" type="button" role="tab" data-filter="web" aria-selected="false">웹사이트 · 솔루션 <span class="cnt">4</span></button>
         <button class="tab" type="button" role="tab" data-filter="education" aria-selected="false">교육 · 행사 <span class="cnt">4</span></button>
+        <button class="tab" type="button" role="tab" data-filter="marketing" aria-selected="false">홍보 · 마케팅 <span class="cnt">2</span></button>
       </div>
 
       <div class="work-grid" id="worksGrid">
-        <article class="work" data-category="publishing">
+        <article class="work" data-category="publishing marketing">
           <span class="wtag">Publishing</span>
           <h3>도서출판 피플 · 14종</h3>
           <p>
@@ -2106,6 +2145,22 @@
             <span>1080p</span>
           </div>
           <span class="go">자체 제작 · 교육 · 행사</span>
+        </article>
+
+        <article class="work" data-category="marketing">
+          <span class="wtag">Marketing</span>
+          <h3>브랜드 채널 운영 · 블로그 · 숏츠</h3>
+          <p>
+            도서출판 피플과 CLS에듀케이션의 네이버 블로그 · 숏츠 · 스마트스토어를
+            한 세트로 운영합니다. 신간과 소식을 채널마다 결을 달리해 올리고,
+            검색과 플레이스에서 먼저 보이도록 다듬습니다.
+          </p>
+          <div class="wres">
+            <span>네이버 블로그</span>
+            <span>숏츠 영상</span>
+            <span>스마트스토어 · 플레이스</span>
+          </div>
+          <span class="go">진행 중 · 홍보 · 마케팅</span>
         </article>
       </div>
 

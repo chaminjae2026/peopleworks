@@ -251,7 +251,13 @@
 
   .indy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   @media (min-width: 560px) { .indy { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (min-width: 900px) { .indy { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (min-width: 900px) {
+    .indy { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .ind { flex-direction: row; justify-content: flex-start; text-align: left; gap: 10px; padding: 14px 15px; }
+    .ind .em { font-size: 22px; }
+    .ind .nm { font-size: 12.5px; }
+    .ind .pin { top: 50%; right: 12px; transform: translateY(-50%); }
+  }
 
   .ind {
     position: relative;
@@ -322,6 +328,31 @@
     appearance: none;
   }
   .ind-custom input:focus { border-color: var(--accent); background: var(--surface); }
+
+  /* --- 주요 대상 연령대 --- */
+  .age-block {
+    margin-bottom: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .ages { display: flex; flex-wrap: wrap; gap: 6px; }
+  .age {
+    padding: 8px 13px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 12.5px;
+    line-height: 1.3;
+    color: var(--ink-soft);
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .age:active { transform: scale(0.98); }
+  .age[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--tint-accent);
+    color: var(--ink);
+    font-weight: 700;
+  }
 
   /* --- 제작 등급(사양) 선택 --- */
   .plan-block {
@@ -578,6 +609,7 @@
   }
   @media (min-width: 560px) { .heroes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .hero-pick {
+    position: relative;
     display: block;
     padding: 0;
     border: 1.5px solid var(--line);
@@ -613,6 +645,45 @@
     box-shadow: 0 0 0 1.5px var(--accent);
   }
   .hero-pick[aria-pressed="true"] .hp-lab { color: var(--ink); font-weight: 700; }
+
+  /* 상위 등급 전용 사진 — 은은한 잠금 표시 */
+  .hero-pick.is-locked img { filter: grayscale(0.5) brightness(1.04); opacity: 0.78; }
+  .hero-pick.is-locked .hp-lab { color: var(--ink-mute); }
+  .hero-pick.is-locked[aria-pressed="true"] { border-color: var(--ink-mute); box-shadow: none; }
+  .hp-lock {
+    position: absolute;
+    top: 6px; right: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 7px 2px 5px;
+    border-radius: 999px;
+    background: rgba(22, 28, 44, 0.74);
+    color: #FFF;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .hp-lock svg { width: 9px; height: 9px; }
+
+  .hero-up {
+    margin-top: 9px;
+    padding: 11px 13px;
+    border: 1.5px solid var(--accent);
+    border-radius: 12px;
+    background: var(--tint-accent);
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  .hero-up[hidden] { display: none; }
+  .hero-up b { color: var(--ink); font-weight: 700; }
+  .hero-up-act { display: flex; gap: 6px; margin-top: 9px; }
+  .hero-up-act button { padding: 8px 13px; border-radius: 9px; font-size: 12px; font-weight: 700; }
+  .hu-go { background: var(--accent); color: var(--on-accent); }
+  .hu-no { background: var(--surface); color: var(--ink-soft); border: 1.5px solid var(--line); }
 
   .seg {
     display: flex;
@@ -1780,6 +1851,22 @@
   .pv-hero.has-img::after { display: none; }
   .pv-hero.has-img .kick { opacity: 0.88; }
   .pv-hero .kick { position: relative; font-size: 0.56em; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.72; }
+  .pv-hero .pv-age {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-top: 10px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: 0.6em;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.5;
+    opacity: 1;
+  }
+  .pv-hero:not(.has-img) .pv-age { background: rgba(255, 255, 255, 0.55); border-color: rgba(0, 0, 0, 0.07); }
   .pv-hero h1 {
     position: relative;
     margin: 9px 0 9px;
@@ -2139,7 +2226,7 @@
       <div class="s-head">
         <div class="s-tag">Step 01 · 업종과 사양</div>
         <h2>업종과 제작 사양을 골라 주세요</h2>
-        <p>사양을 고르면 그 등급에 맞는 토핑만 보여 드립니다.</p>
+        <p>업종과 주요 대상을 고르면 추천 토핑과 미리보기가 그에 맞춰 바뀝니다.</p>
       </div>
 
       <div class="ind-block">
@@ -2153,6 +2240,15 @@
           <label class="flab" for="indCustom">업종 직접 입력</label>
           <input id="indCustom" type="text" placeholder="예) 세무사 사무소, 꽃집, 독서실" />
         </div>
+      </div>
+
+      <div class="age-block">
+        <div class="ind-head">
+          <h3>주요 대상 연령대</h3>
+          <span class="req">선택</span>
+          <p>미리보기 문구가 연령대에 맞춰 바뀝니다</p>
+        </div>
+        <div class="ages" id="ages" role="group" aria-label="주요 대상 연령대"></div>
       </div>
 
       <div class="plan-block">
@@ -2184,9 +2280,16 @@
       </div>
 
       <div class="field-group">
-        <div class="flab-row">기본 대문사진 선택 <em>무료 · 8종</em></div>
-        <p class="hero-hint">첫 화면 배경으로 쓸 사진입니다. 고른 사진은 미리보기 첫 화면에 그대로 적용됩니다.</p>
+        <div class="flab-row">기본 대문사진 선택 <em id="heroCount">무료 · 8종</em></div>
+        <p class="hero-hint">첫 화면 배경으로 쓸 사진입니다. 고른 사진은 미리보기 첫 화면에 그대로 적용됩니다. <b>스탠다드</b>는 12종, <b>프리미엄</b>은 16종까지 고를 수 있습니다.</p>
         <div class="heroes" id="heroes"></div>
+        <div class="hero-up" id="heroUp" hidden>
+          <p id="heroUpMsg"></p>
+          <div class="hero-up-act">
+            <button type="button" class="hu-go" id="heroUpGo">사양 올리기</button>
+            <button type="button" class="hu-no" id="heroUpNo">다음에</button>
+          </div>
+        </div>
       </div>
 
       <div class="field-group">
@@ -2534,22 +2637,40 @@
     { id: 'mono',  name: '모던 블랙·화이트', a: '#1B1B1B', b: '#ECECEC' },
     { id: 'coral', name: '산뜻한 코랄', a: '#E0795C', b: '#FBE4DB' }
   ];
-  /* 기본 대문사진 8종 — 주소는 이 페이지 기준 상대 경로 (미니앱도 assets 폴더를 함께 가져간다) */
+  /* 대문사진 16종 — 베이직 8종 · 스탠다드 전용 4종 · 프리미엄 전용 4종 */
   var HEROES = [
-    { id: 'hero-1', name: '미니멀 스튜디오', desc: '밝은 화이트 · 베이지' },
-    { id: 'hero-2', name: '모던 오피스 · 데스크', desc: '노트북과 책상' },
-    { id: 'hero-3', name: '따뜻한 우드 · 카페', desc: '햇살 드는 공간' },
-    { id: 'hero-4', name: '밝은 스터디 · 교실', desc: '정돈된 학습 공간' },
-    { id: 'hero-5', name: '서재 · 북라운지', desc: '책과 조명' },
-    { id: 'hero-6', name: '푸른 하늘 · 자연', desc: '트인 야외 전경' },
-    { id: 'hero-7', name: '세련된 건축 · 로비', desc: '모던한 건물' },
-    { id: 'hero-8', name: '차분한 다크 스튜디오', desc: '묵직한 프리미엄 톤' }
+    { id: 'hero-1', name: '미니멀 스튜디오', desc: '밝은 화이트 · 베이지', tier: 'basic' },
+    { id: 'hero-2', name: '모던 오피스 · 데스크', desc: '노트북과 책상', tier: 'basic' },
+    { id: 'hero-3', name: '따뜻한 우드 · 카페', desc: '햇살 드는 공간', tier: 'basic' },
+    { id: 'hero-4', name: '밝은 스터디 · 교실', desc: '정돈된 학습 공간', tier: 'basic' },
+    { id: 'hero-5', name: '서재 · 북라운지', desc: '책과 조명', tier: 'basic' },
+    { id: 'hero-6', name: '푸른 하늘 · 자연', desc: '트인 야외 전경', tier: 'basic' },
+    { id: 'hero-7', name: '세련된 건축 · 로비', desc: '모던한 건물', tier: 'basic' },
+    { id: 'hero-8', name: '차분한 다크 스튜디오', desc: '묵직한 프리미엄 톤', tier: 'basic' },
+    { id: 'hero-9', name: '아트 갤러리 · 전시 공간', desc: '미니멀 화이트 · 간접 조명', tier: 'standard' },
+    { id: 'hero-10', name: '하이엔드 라운지 · 브라운 가죽', desc: '호텔 라운지 무드', tier: 'standard' },
+    { id: 'hero-11', name: '모던 컨퍼런스 · 글래스 오피스', desc: '통유리 채광', tier: 'standard' },
+    { id: 'hero-12', name: '골든 아워 테라스 · 선셋', desc: '따뜻한 노을빛', tier: 'standard' },
+    { id: 'hero-13', name: '시그니처 대리석 아트리움', desc: '웅장한 천장 · 대리석', tier: 'premium' },
+    { id: 'hero-14', name: '에디토리얼 복층 서재', desc: '원목 책장 · 스탠드 조명', tier: 'premium' },
+    { id: 'hero-15', name: '파노라마 스카이 뷰 라운지', desc: '도심 최상층 전경', tier: 'premium' },
+    { id: 'hero-16', name: '럭셔리 부티크 리셉션', desc: '샴페인 골드 · 다크 스톤', tier: 'premium' }
   ];
+  var TIER_RANK = { basic: 0, standard: 1, premium: 2 };
+  var TIER_LABEL = { basic: '베이직', standard: '스탠다드', premium: '프리미엄' };
   function heroObj(id) {
     for (var i = 0; i < HEROES.length; i++) if (HEROES[i].id === id) return HEROES[i];
     return HEROES[0];
   }
   function heroSrc(id) { return 'assets/' + heroObj(id).id + '.jpg'; }
+  /* 지금 고른 등급에서 쓸 수 있는 사진인가 */
+  function heroAllowed(id, planId) {
+    var h = heroObj(id);
+    return TIER_RANK[h.tier || 'basic'] <= TIER_RANK[planId || state.plan];
+  }
+  function heroAllowedList(planId) {
+    return HEROES.filter(function (h) { return heroAllowed(h.id, planId); });
+  }
 
   var SIZES = [
     { id: 'base', name: '기본', desc: '표준 크기' },
@@ -2564,10 +2685,20 @@
   /* 업종 선택 — rec: 그 업종에 특히 잘 어울리는 토핑 */
   var INDUSTRIES = [
     { id: 'academy', em: '🎓', name: '학원 · 교습소 · 공부방', rec: ['menu', 'form', 'profile'] },
+    { id: 'kindy',   em: '🧸', name: '유치원 · 키즈 · 놀이시설', rec: ['gallery', 'map', 'notice', 'form'] },
     { id: 'cafe',    em: '☕', name: '카페 · 식당 · 디저트', rec: ['menu', 'gallery', 'map'] },
     { id: 'clinic',  em: '🏥', name: '병원 · 의원 · 클리닉', rec: ['form', 'map', 'faq'] },
     { id: 'studio',  em: '🎨', name: '공방 · 뷰티 · 스튜디오', rec: ['gallery', 'review', 'form'] },
     { id: 'etc',     em: '🏢', name: '일반 기업 · 1인 사업 · 기타', rec: ['gallery', 'form', 'seo'], custom: true }
+  ];
+
+  /* 주요 대상 연령대 — 미리보기 배지 문구가 함께 바뀜다 */
+  var AGES = [
+    { id: 'all',     name: '전체 · 가족',          short: '전체 · 가족',   badge: '온 가족이 함께 찾는 곳',            sub: '아이부터 어른까지 편안하게' },
+    { id: 'kids',    name: '영유아 · 유치원',      short: '영유아 · 유치원', badge: '아이들의 안전과 성장을 최우선으로', sub: '안전한 공간과 따뜻한 돌봄' },
+    { id: 'student', name: '초 · 중 · 고 학생',     short: '초 · 중 · 고',   badge: '한 명 한 명의 가능성을 키우는 배움', sub: '학년에 맞춘 수업과 세심한 안내' },
+    { id: 'adult',   name: '성인 · 일반',          short: '성인 · 일반',   badge: '전문성과 신뢰를 담은 맞춤 공간',     sub: '필요한 것을 정확하게 안내합니다' },
+    { id: 'senior',  name: '시니어',               short: '시니어',        badge: '천천히, 오래 곁에 있는 편안함',      sub: '크게 보고 쉽게 찾는 안내' }
   ];
 
   /* 업종별 추천은 베이직 기준으로 적혀 있어, 상위 등급에서는 같은 쓰임의 토핑에 추천을 붙인다 */
@@ -2616,6 +2747,7 @@
     plan: urlPlanOk ? urlPlan : savedPlan,
     industry: LS.get('industry', ''),
     industryCustom: LS.get('industryCustom', ''),
+    age: LS.get('age', 'all'),
     tone: LS.get('tone', 'navy'),
     hero: heroObj(LS.get('hero', 'hero-1')).id,
     size: LS.get('size', 'base'),
@@ -2623,6 +2755,8 @@
     tops: {},
     form: {}
   };
+  if (!AGES.some(function (a) { return a.id === state.age; })) state.age = 'all';
+  if (!heroAllowed(state.hero, state.plan)) state.hero = 'hero-1';
 
   TOPS.forEach(function (t) {
     if (LS.get('t.' + t.id, '') === '1') state.tops[t.id] = true;
@@ -2664,6 +2798,7 @@
   function sizeObj(id) { for (var i = 0; i < SIZES.length; i++) if (SIZES[i].id === id) return SIZES[i]; return SIZES[0]; }
   function moodObj(id) { for (var i = 0; i < MOODS.length; i++) if (MOODS[i].id === id) return MOODS[i]; return MOODS[0]; }
   function indObj(id) { for (var i = 0; i < INDUSTRIES.length; i++) if (INDUSTRIES[i].id === id) return INDUSTRIES[i]; return null; }
+  function ageObj(id) { for (var i = 0; i < AGES.length; i++) if (AGES[i].id === id) return AGES[i]; return AGES[0]; }
 
   /* 선택한 업종의 표기 (기타를 골라 직접 입력한 내용은 뒤에 붙임) */
   function indFull() {
@@ -2697,10 +2832,22 @@
   }
 
   function renderHeroes() {
+    var plan = state.plan;
     $('heroes').innerHTML = HEROES.map(function (h, i) {
-      return '<button type="button" class="hero-pick" data-hero="' + h.id + '" aria-pressed="' + (state.hero === h.id) + '">' +
+      var ok = heroAllowed(h.id, plan);
+      var tlab = TIER_LABEL[h.tier || 'basic'];
+      return '<button type="button" class="hero-pick' + (ok ? '' : ' is-locked') + '" data-hero="' + h.id + '" data-locked="' + (ok ? '0' : '1') + '" aria-pressed="' + (state.hero === h.id) + '">' +
         '<img src="' + heroSrc(h.id) + '" alt="" width="900" height="506" loading="lazy" />' +
-        '<span class="hp-lab">' + esc(h.name) + '<b>' + (i + 1) + ' / 8 · ' + esc(h.desc) + '</b></span></button>';
+        (ok ? '' : '<span class="hp-lock"><svg aria-hidden="true"><use href="#ic-lock"/></svg>' + tlab + ' 전용</span>') +
+        '<span class="hp-lab">' + esc(h.name) + '<b>' + (i + 1) + ' / ' + HEROES.length + ' · ' + esc(h.desc) + '</b></span></button>';
+    }).join('');
+    var cnt = $('heroCount');
+    if (cnt) cnt.textContent = '무료 · ' + heroAllowedList(plan).length + '종';
+  }
+
+  function renderAges() {
+    $('ages').innerHTML = AGES.map(function (a) {
+      return '<button type="button" class="age" data-age="' + a.id + '" aria-pressed="' + (state.age === a.id) + '">' + esc(a.name) + '</button>';
     }).join('');
   }
 
@@ -2920,14 +3067,64 @@
     paintTotals(false);
   });
 
+  $('ages').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-age]');
+    if (!b) return;
+    state.age = b.getAttribute('data-age');
+    LS.set('age', state.age);
+    renderAges();
+    paintTotals(false);
+    if ($('pv').classList.contains('open')) paintPv(false);
+    showToast('주요 대상: ' + ageObj(state.age).name);
+  });
+
   $('heroes').addEventListener('click', function (e) {
     var b = e.target.closest('[data-hero]');
     if (!b) return;
-    state.hero = b.getAttribute('data-hero');
-    LS.set('hero', state.hero);
+    var id = b.getAttribute('data-hero');
+    if (!heroAllowed(id)) { askHeroUpgrade(id); return; }
+    applyHero(id);
+  });
+
+  var pendingHero = '';
+
+  function applyHero(id) {
+    state.hero = id;
+    LS.set('hero', id);
+    pendingHero = '';
+    $('heroUp').hidden = true;
     renderHeroes();
     paintTotals(false);
-    showToast('기본 대문사진: ' + heroObj(state.hero).name);
+    showToast('대문사진: ' + heroObj(id).name);
+  }
+
+  /* 상위 등급 전용 사진을 눌렀을 때 — 사양을 올릴지 물어본다 */
+  function askHeroUpgrade(id) {
+    var h = heroObj(id);
+    var tier = h.tier || 'basic';
+    var target = planObj(tier);
+    var diff = target.price - curPlan().price;
+    pendingHero = id;
+    $('heroUpMsg').innerHTML = '<b>' + esc(h.name) + '</b> 사진은 <b>' + TIER_LABEL[tier] + ' 전용</b>입니다. ' +
+      esc(target.short) + '(' + fmt(target.price) + '원) 사양으로 올리면 바로 고를 수 있어요. ' +
+      (diff > 0 ? '지금 사양보다 <b>' + fmt(diff) + '원</b>이 더해집니다. ' : '') +
+      '사양을 올릴까요?';
+    $('heroUpGo').textContent = TIER_LABEL[tier] + '로 올리고 이 사진 고르기';
+    $('heroUp').hidden = false;
+  }
+
+  $('heroUpGo').addEventListener('click', function () {
+    if (!pendingHero) return;
+    var id = pendingHero;
+    var tier = heroObj(id).tier || 'basic';
+    setPlan(tier);
+    applyHero(id);
+    showToast(TIER_LABEL[tier] + ' 사양으로 올렸습니다 · 대문사진을 적용했어요');
+  });
+
+  $('heroUpNo').addEventListener('click', function () {
+    pendingHero = '';
+    $('heroUp').hidden = true;
   });
 
   $('sizes').addEventListener('click', function (e) {
@@ -2965,10 +3162,22 @@
     if (!p || state.plan === id) return;
     state.plan = id;
     LS.set('plan', id);
+    /* 상위 등급 전용 사진을 고른 상태로 등급을 내리면 기본 사진으로 안전하게 되돌린다 */
+    var fellBack = false;
+    if (!heroAllowed(state.hero, id)) {
+      state.hero = 'hero-1';
+      LS.set('hero', 'hero-1');
+      fellBack = true;
+    }
+    if ($('heroUp')) $('heroUp').hidden = true;
+    pendingHero = '';
     renderPlans();
+    renderHeroes();
     renderBase();
     renderToppings();
     paintTotals(true);
+    if ($('pv').classList.contains('open')) paintPv(false);
+    if (fellBack) showToast('상위 등급 전용 사진은 그 등급에서만 쓸 수 있어 기본 사진으로 바꿨어요');
   }
 
   $('plans').addEventListener('click', function (e) {
@@ -3070,6 +3279,7 @@
         '<dt>업체명</dt><dd>' + v('business', '미기재') + '</dd>' +
         '<dt>업종</dt><dd>' + (indLine ? esc(indLine) : v('category', '미기재')) + '</dd>' +
         (catDetail ? '<dt>업종 상세</dt><dd>' + esc(catDetail) + '</dd>' : '') +
+        '<dt>주요 대상</dt><dd>' + esc(ageObj(state.age).name) + '</dd>' +
         '<dt>대표자</dt><dd>' + v('owner', '미기재') + '</dd>' +
         '<dt>연락처</dt><dd>' + v('phone', '미기재') + '</dd>' +
         '<dt>이메일</dt><dd>' + v('email', '미기재') + '</dd>' +
@@ -3092,7 +3302,7 @@
     '<h3><span class="no">02</span>기본 스타일 (무료)</h3>' +
     '<table><tbody>' +
       '<tr><td style="width:96px;color:#8A7E68;font-size:11px">색상 톤</td><td>' + esc(tone.name) + '</td><td class="num" style="width:56px">0원</td></tr>' +
-      '<tr><td style="color:#8A7E68;font-size:11px">기본 대문사진</td><td>' + esc(heroObj(state.hero).name) + ' <span style="color:#8A7E68;font-size:11px">— 기본 사진 8종 중 선택</span></td><td class="num">0원</td></tr>' +
+      '<tr><td style="color:#8A7E68;font-size:11px">기본 대문사진</td><td>' + esc(heroObj(state.hero).name) + ' <span style="color:#8A7E68;font-size:11px">— 사진 ' + HEROES.length + '종 중 선택 (' + TIER_LABEL[heroObj(state.hero).tier || 'basic'] + ')</span></td><td class="num">0원</td></tr>' +
       '<tr><td style="color:#8A7E68;font-size:11px">글자 크기</td><td>' + esc(size.name) + ' — ' + esc(size.desc) + '</td><td class="num">0원</td></tr>' +
       '<tr><td style="color:#8A7E68;font-size:11px">전체 분위기</td><td>' + esc(mood.name) + '</td><td class="num">0원</td></tr>' +
     '</tbody></table>' +
@@ -3153,6 +3363,7 @@
     L.push('- 업체명: ' + (state.form.business || '미기재'));
     L.push('- 업종: ' + (indLine || catVal || '미기재'));
     if (catDetail) L.push('- 업종 상세: ' + catDetail);
+    L.push('- 주요 대상: ' + ageObj(state.age).name);
     L.push('- 대표자·담당자: ' + (state.form.owner || '미기재'));
     L.push('- 연락처: ' + (state.form.phone || '미기재'));
     L.push('- 이메일: ' + (state.form.email || '미기재'));
@@ -3170,7 +3381,7 @@
     L.push('');
     L.push('■ 기본 스타일 (무료)');
     L.push('- 색상 톤: ' + tone.name);
-    L.push('- 기본 대문사진: ' + heroObj(state.hero).name);
+    L.push('- 기본 대문사진: ' + heroObj(state.hero).name + ' (' + TIER_LABEL[heroObj(state.hero).tier || 'basic'] + ' 전용 사진)');
     L.push('- 글자 크기: ' + size.name + ' (' + size.desc + ')');
     L.push('- 전체 분위기: ' + mood.name);
     L.push('');
@@ -3235,6 +3446,7 @@
     L.push('문서번호: ' + docNo + ' / 신청일: ' + today());
     L.push('업체명: ' + (state.form.business || ''));
     L.push('업종: ' + (indFull() || state.form.category || ''));
+    L.push('주요 대상: ' + ageObj(state.age).name);
     L.push('대표자·담당자: ' + (state.form.owner || ''));
     L.push('연락처: ' + (state.form.phone || ''));
     L.push('이메일: ' + (state.form.email || ''));
@@ -3339,6 +3551,12 @@
       notice: '겨울학기 신규 등록 안내',
       rows: [['정규 수업 · 학년별 반', '주 3회'], ['심화 · 특강', '주 1회'], ['1:1 클리닉', '예약제']]
     },
+    kindy: {
+      tag: '아이들의 안전과 성장을 최우선으로', sub: '안전한 놀이 공간과 따뜻한 선생님',
+      cards: [['안전 관리', 'CCTV · 안전 점검'], ['연령별 반', '영유아 · 유치원'], ['체험 · 입학 상담', '언제든 환영']],
+      notice: '신학기 입학 설명회 · 체험의 날 안내',
+      rows: [['영유아 · 유치원 반', '연령별 운영'], ['놀이 · 체험 프로그램', '매일'], ['입학 상담 · 시설 답사', '예약제']]
+    },
     cafe: {
       tag: '매일의 쉼이 되는 한 잔', sub: '직접 내리는 커피와 매일 구운 디저트',
       cards: [['시그니처 메뉴', '오늘의 원두'], ['디저트', '매일 아침 굽습니다'], ['단체석', '예약 가능']],
@@ -3431,6 +3649,7 @@
       '<div class="kick">' + esc(kick) + '</div>' +
       '<h1>' + esc(name) + '<br />' + esc(ind.tag) + '</h1>' +
       '<p>' + esc(ind.sub) + '</p>' +
+      '<div class="pv-age">' + esc(ageObj(state.age).badge) + '</div>' +
       '<div class="pv-btns">' +
         '<span class="pv-btn">' + (pvHas('booking') ? '예약하기' : '상담 신청') + '</span>' +
         '<span class="pv-btn ghost">' + esc(phone) + '</span>' +
@@ -3449,7 +3668,10 @@
 
     /* 메뉴 · 과정 */
     if (pvHas('menu')) {
-      h.push(pvSec(kick.indexOf('학원') !== -1 ? '수업 안내' : '메뉴 · 이용 안내',
+      var menuTitle = state.industry === 'kindy'
+        ? '하루 일과 · 프로그램'
+        : (kick.indexOf('학원') !== -1 ? '수업 안내' : '메뉴 · 이용 안내');
+      h.push(pvSec(menuTitle,
         '실제 홈페이지에는 실제 메뉴와 가격이 들어갑니다.',
         ind.rows.map(function (r) {
           return '<div class="pv-row"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>';
@@ -3593,7 +3815,8 @@
   }
 
   function renderPvHeroes() {
-    $('pvHeroes').innerHTML = '<span class="lab">대문사진</span>' + HEROES.map(function (h) {
+    var list = heroAllowedList();
+    $('pvHeroes').innerHTML = '<span class="lab">대문사진 ' + list.length + '종</span>' + list.map(function (h) {
       return '<button type="button" class="pv-hero-t" data-pvhero="' + h.id + '" aria-pressed="' + (state.hero === h.id) + '" aria-label="' + esc(h.name) + '">' +
         '<img src="' + heroSrc(h.id) + '" alt="" width="900" height="506" loading="lazy" /></button>';
     }).join('');
@@ -3613,7 +3836,7 @@
       ';--pv-fs:' + (state.size === 'big' ? '17px' : '15px') + ';--pv-r:' + mood.r + ';--pv-sp:' + mood.sp +
       ';--pv-display:' + mood.disp + ';--pv-hero-img:url(\'' + heroSrc(state.hero) + '\')');
     el.innerHTML = pvHTML();
-    $('pvName').innerHTML = '👀 내 홈페이지 미리보기 <span>' + esc(curPlan().name) + ' · ' + esc(toneObj(state.tone).name) + '</span>';
+    $('pvName').innerHTML = '👀 내 홈페이지 미리보기 <span>' + esc(curPlan().name) + ' · ' + esc(toneObj(state.tone).name) + ' · ' + esc(ageObj(state.age).short) + '</span>';
     renderPvTones();
     renderPvHeroes();
     if (stage) stage.scrollTop = resetScroll ? 0 : y;
@@ -3640,7 +3863,7 @@
     var heroBtn = e.target.closest('[data-pvhero]');
     if (heroBtn) {
       var hid = heroBtn.getAttribute('data-pvhero');
-      if (hid !== state.hero) {
+      if (hid !== state.hero && heroAllowed(hid)) {
         state.hero = hid;
         LS.set('hero', hid);
         renderHeroes();
@@ -3785,6 +4008,8 @@
     state.tone = 'navy';
     state.hero = 'hero-1';
     LS.set('hero', 'hero-1');
+    state.age = 'all';
+    LS.set('age', 'all');
     state.size = 'base';
     state.mood = 'trust';
     state.tops = {};
@@ -3796,6 +4021,7 @@
     });
     renderTones();
     renderHeroes();
+    renderAges();
     renderSegs();
     renderIndustries();
     renderPlans();
@@ -3839,6 +4065,7 @@
 
   renderTones();
   renderHeroes();
+  renderAges();
   renderSegs();
   renderIndustries();
   renderPlans();
