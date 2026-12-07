@@ -595,6 +595,46 @@
     line-height: 1.55;
     color: var(--ink-mute);
   }
+  /* 대문사진 컨셉 필터 */
+  .hero-cats {
+    display: flex;
+    gap: 6px;
+    margin: 0 0 10px;
+    padding-bottom: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .hero-cats::-webkit-scrollbar { display: none; }
+  .hero-cat {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    padding: 7px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 12px;
+    line-height: 1.3;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .hero-cat:active { transform: scale(0.98); }
+  .hero-cat b {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink-mute);
+  }
+  .hero-cat[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--tint-accent);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .hero-cat[aria-pressed="true"] b { color: var(--accent); }
   .heroes {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2274,8 +2314,9 @@
       </div>
 
       <div class="field-group">
-        <div class="flab-row">기본 대문사진 선택 <em id="heroCount">무료 · 16종</em></div>
-        <p class="hero-hint">첫 화면 배경으로 쓸 사진입니다. 고른 사진은 미리보기 첫 화면에 그대로 적용됩니다. 어린이 대상이면 <b>따뜻한 햇살 키즈 클래스</b>·<b>어린이 그림책 배움터</b>·<b>햇살 가득 키즈 공방</b>이 잘 어울립니다. 자연 사진을 좋아하시면 <b>싱그러운 초록 숲길</b>·<b>맑은 에메랄드 바다</b>도 좋습니다. <b>스탠다드</b>는 20종, <b>프리미엄</b>은 24종까지 고를 수 있습니다.</p>
+        <div class="flab-row">기본 대문사진 선택 <em id="heroCount">무료 · 28종</em></div>
+        <p class="hero-hint">첫 화면 배경으로 쓸 사진입니다. 고른 사진은 미리보기 첫 화면에 그대로 적용됩니다. 아래 <b>컨셉 버튼</b>으로 원하는 분위기만 골라 볼 수 있습니다 — 사람이 나오는 사진은 <b>사람</b>, 어린이 대상이면 <b>어린이</b>, 자연은 <b>바다 · 산 · 자연</b>, 해외 감성은 <b>해외 · 도시</b>를 눌러 주세요. <b>기본(무료)</b>은 28종, <b>스탠다드</b>는 32종, <b>프리미엄</b>은 36종까지 고를 수 있습니다.</p>
+        <div class="hero-cats" id="heroCats" role="group" aria-label="대문사진 컨셉"></div>
         <div class="heroes" id="heroes"></div>
         <div class="hero-up" id="heroUp" hidden>
           <p id="heroUpMsg"></p>
@@ -2631,35 +2672,59 @@
     { id: 'mono',  name: '모던 블랙·화이트', a: '#1B1B1B', b: '#ECECEC' },
     { id: 'coral', name: '산뜻한 코랄', a: '#E0795C', b: '#FBE4DB' }
   ];
-  /* 대문사진 24종 — 베이직 16종 · 스탠다드 전용 4종 · 프리미엄 전용 4종 (스탠다드 20종 · 프리미엄 24종) */
+  /* 대문사진 36종 — 베이직 28종 · 스탠다드 전용 4종 · 프리미엄 전용 4종 (스탠다드 32종 · 프리미엄 36종)
+     cat: people(사람) · kids(어린이) · nature(바다·산·자연) · global(해외·도시) · space(공간·스튜디오) */
   var HEROES = [
-    { id: 'hero-1', name: '미니멀 스튜디오', desc: '밝은 화이트 · 베이지', tier: 'basic' },
-    { id: 'hero-2', name: '모던 오피스 · 데스크', desc: '노트북과 책상', tier: 'basic' },
-    { id: 'hero-3', name: '따뜻한 우드 · 카페', desc: '햇살 드는 공간', tier: 'basic' },
-    { id: 'hero-4', name: '밝은 스터디 · 교실', desc: '정돈된 학습 공간', tier: 'basic' },
-    { id: 'hero-5', name: '서재 · 북라운지', desc: '책과 조명', tier: 'basic' },
-    { id: 'hero-6', name: '푸른 하늘 · 자연', desc: '트인 야외 전경', tier: 'basic' },
-    { id: 'hero-7', name: '세련된 건축 · 로비', desc: '모던한 건물', tier: 'basic' },
-    { id: 'hero-8', name: '차분한 다크 스튜디오', desc: '묵직한 프리미엄 톤', tier: 'basic' },
-    { id: 'hero-17', name: '따뜻한 햇살 키즈 클래스', desc: '원목 교구 · 밝은 교실', tier: 'basic' },
-    { id: 'hero-18', name: '어린이 그림책 · 배움터', desc: '햇살 드는 독서 공간', tier: 'basic' },
-    { id: 'hero-19', name: '햇살 가득 키즈 공방', desc: '밝은 원목 테이블 · 창의 공간', tier: 'basic' },
-    { id: 'hero-20', name: '초록 잔디 키즈 놀이터', desc: '야외 놀이 · 안전한 마당', tier: 'basic' },
-    { id: 'hero-21', name: '아기자기 초등 배움방', desc: '창가 책상 · 작은 교실', tier: 'basic' },
-    { id: 'hero-22', name: '싱그러운 초록 숲길', desc: '푸른 하늘 · 맑은 햇살', tier: 'basic' },
-    { id: 'hero-23', name: '맑은 에메랄드 바다', desc: '잔잔한 파도 · 수평선', tier: 'basic' },
-    { id: 'hero-24', name: '햇살 야외 정원 테라스', desc: '꽃과 잔디 · 편안한 쉼', tier: 'basic' },
-    { id: 'hero-9', name: '아트 갤러리 · 전시 공간', desc: '미니멀 화이트 · 간접 조명', tier: 'standard' },
-    { id: 'hero-10', name: '하이엔드 라운지 · 브라운 가죽', desc: '호텔 라운지 무드', tier: 'standard' },
-    { id: 'hero-11', name: '모던 컨퍼런스 · 글래스 오피스', desc: '통유리 채광', tier: 'standard' },
-    { id: 'hero-12', name: '골든 아워 테라스 · 선셋', desc: '따뜻한 노을빛', tier: 'standard' },
-    { id: 'hero-13', name: '시그니처 대리석 아트리움', desc: '웅장한 천장 · 대리석', tier: 'premium' },
-    { id: 'hero-14', name: '에디토리얼 복층 서재', desc: '원목 책장 · 스탠드 조명', tier: 'premium' },
-    { id: 'hero-15', name: '파노라마 스카이 뷰 라운지', desc: '도심 최상층 전경', tier: 'premium' },
-    { id: 'hero-16', name: '럭셔리 부티크 리셉션', desc: '샴페인 골드 · 다크 스톤', tier: 'premium' }
+    { id: 'hero-25', name: '함께 웃는 팀 오피스', desc: '밝은 사무실 · 동료들', tier: 'basic', cat: 'people' },
+    { id: 'hero-26', name: '다정한 수업 · 선생님과 아이', desc: '교실 · 1:1 지도', tier: 'basic', cat: 'people' },
+    { id: 'hero-27', name: '편안한 상담 · 마주 앉은 대화', desc: '따뜻한 공간 · 이야기', tier: 'basic', cat: 'people' },
+    { id: 'hero-28', name: '정성을 담는 바리스타', desc: '햇살 드는 카페 · 손길', tier: 'basic', cat: 'people' },
+    { id: 'hero-29', name: '손 모으는 우리 동네', desc: '함께하는 사람들 · 공동체', tier: 'basic', cat: 'people' },
+    { id: 'hero-30', name: '밝게 웃는 대표 · 강사', desc: '햇살 스튜디오 · 인물', tier: 'basic', cat: 'people' },
+    { id: 'hero-1', name: '미니멀 스튜디오', desc: '밝은 화이트 · 베이지', tier: 'basic', cat: 'space' },
+    { id: 'hero-2', name: '모던 오피스 · 데스크', desc: '노트북과 책상', tier: 'basic', cat: 'space' },
+    { id: 'hero-3', name: '따뜻한 우드 · 카페', desc: '햇살 드는 공간', tier: 'basic', cat: 'space' },
+    { id: 'hero-4', name: '밝은 스터디 · 교실', desc: '정돈된 학습 공간', tier: 'basic', cat: 'space' },
+    { id: 'hero-5', name: '서재 · 북라운지', desc: '책과 조명', tier: 'basic', cat: 'space' },
+    { id: 'hero-7', name: '세련된 건축 · 로비', desc: '모던한 건물', tier: 'basic', cat: 'space' },
+    { id: 'hero-8', name: '차분한 다크 스튜디오', desc: '묵직한 프리미엄 톤', tier: 'basic', cat: 'space' },
+    { id: 'hero-17', name: '따뜻한 햇살 키즈 클래스', desc: '원목 교구 · 밝은 교실', tier: 'basic', cat: 'kids' },
+    { id: 'hero-18', name: '어린이 그림책 · 배움터', desc: '햇살 드는 독서 공간', tier: 'basic', cat: 'kids' },
+    { id: 'hero-19', name: '햇살 가득 키즈 공방', desc: '밝은 원목 테이블 · 창의 공간', tier: 'basic', cat: 'kids' },
+    { id: 'hero-20', name: '초록 잔디 키즈 놀이터', desc: '야외 놀이 · 안전한 마당', tier: 'basic', cat: 'kids' },
+    { id: 'hero-21', name: '아기자기 초등 배움방', desc: '창가 책상 · 작은 교실', tier: 'basic', cat: 'kids' },
+    { id: 'hero-6', name: '푸른 하늘 · 자연', desc: '트인 야외 전경', tier: 'basic', cat: 'nature' },
+    { id: 'hero-22', name: '싱그러운 초록 숲길', desc: '푸른 하늘 · 맑은 햇살', tier: 'basic', cat: 'nature' },
+    { id: 'hero-23', name: '맑은 에메랄드 바다', desc: '잔잔한 파도 · 수평선', tier: 'basic', cat: 'nature' },
+    { id: 'hero-24', name: '햇살 야외 정원 테라스', desc: '꽃과 잔디 · 편안한 쉼', tier: 'basic', cat: 'nature' },
+    { id: 'hero-31', name: '푸른 산 능선과 맑은 하늘', desc: '상쾌한 산 풍경 · 구름', tier: 'basic', cat: 'nature' },
+    { id: 'hero-32', name: '황금빛 노을 바다', desc: '잔잔한 수평선 · 노을', tier: 'basic', cat: 'nature' },
+    { id: 'hero-33', name: '호수에 비친 숲과 봉우리', desc: '맑은 호수 · 대자연', tier: 'basic', cat: 'nature' },
+    { id: 'hero-34', name: '햇살 가득 유럽 골목 카페', desc: '해외 거리 · 노천 카페', tier: 'basic', cat: 'global' },
+    { id: 'hero-35', name: '탁 트인 세계 도시 스카이라인', desc: '글로벌 도시 · 푸른 하늘', tier: 'basic', cat: 'global' },
+    { id: 'hero-36', name: '지중해 해안 마을', desc: '하얀 건축 · 푸른 바다', tier: 'basic', cat: 'global' },
+    { id: 'hero-9', name: '아트 갤러리 · 전시 공간', desc: '미니멀 화이트 · 간접 조명', tier: 'standard', cat: 'space' },
+    { id: 'hero-10', name: '하이엔드 라운지 · 브라운 가죽', desc: '호텔 라운지 무드', tier: 'standard', cat: 'space' },
+    { id: 'hero-11', name: '모던 컨퍼런스 · 글래스 오피스', desc: '통유리 채광', tier: 'standard', cat: 'space' },
+    { id: 'hero-12', name: '골든 아워 테라스 · 선셋', desc: '따뜻한 노을빛', tier: 'standard', cat: 'space' },
+    { id: 'hero-13', name: '시그니처 대리석 아트리움', desc: '웅장한 천장 · 대리석', tier: 'premium', cat: 'space' },
+    { id: 'hero-14', name: '에디토리얼 복층 서재', desc: '원목 책장 · 스탠드 조명', tier: 'premium', cat: 'space' },
+    { id: 'hero-15', name: '파노라마 스카이 뷰 라운지', desc: '도심 최상층 전경', tier: 'premium', cat: 'space' },
+    { id: 'hero-16', name: '럭셔리 부티크 리셉션', desc: '샴페인 골드 · 다크 스톤', tier: 'premium', cat: 'space' }
+  ];
+  /* 대문사진 컨셉 필터 — 위에서부터 순서대로 보여 준다 */
+  var HERO_CATS = [
+    { id: 'all', name: '전체' },
+    { id: 'people', name: '사람' },
+    { id: 'kids', name: '어린이' },
+    { id: 'nature', name: '바다 · 산 · 자연' },
+    { id: 'global', name: '해외 · 도시' },
+    { id: 'space', name: '공간 · 스튜디오' }
   ];
   var TIER_RANK = { basic: 0, standard: 1, premium: 2 };
   var TIER_LABEL = { basic: '베이직', standard: '스탠다드', premium: '프리미엄' };
+  /* 지금 보고 있는 컨셉 (all = 전체) */
+  var heroCat = 'all';
   /* 받침에 맞춰 조사 — '스탠다드로' / '프리미엄으로' */
   function tierWith(tier) { return TIER_LABEL[tier] + (tier === 'standard' ? '로' : '으로'); }
   function heroObj(id) {
@@ -2667,6 +2732,12 @@
     return HEROES[0];
   }
   function heroSrc(id) { return 'assets/' + heroObj(id).id + '.jpg'; }
+  /* 사진의 컨셉 이름 ('사람' · '바다 · 산 · 자연' …) */
+  function heroCatName(id) {
+    var c = heroObj(id).cat;
+    for (var i = 0; i < HERO_CATS.length; i++) if (HERO_CATS[i].id === c) return HERO_CATS[i].name;
+    return '';
+  }
   /* 지금 고른 등급에서 쓸 수 있는 사진인가 */
   function heroAllowed(id, planId) {
     var h = heroObj(id);
@@ -2851,16 +2922,32 @@
     }).join('');
   }
 
+  function renderHeroCats() {
+    var plan = state.plan;
+    $('heroCats').innerHTML = HERO_CATS.map(function (c) {
+      var n = 0;
+      for (var i = 0; i < HEROES.length; i++) {
+        if (c.id === 'all' || HEROES[i].cat === c.id) n++;
+      }
+      return '<button type="button" class="hero-cat" data-cat="' + c.id + '" aria-pressed="' + (heroCat === c.id) + '">' +
+        esc(c.name) + '<b>' + n + '</b></button>';
+    }).join('');
+  }
+
   function renderHeroes() {
     var plan = state.plan;
-    $('heroes').innerHTML = HEROES.map(function (h, i) {
+    renderHeroCats();
+    var html = '';
+    HEROES.forEach(function (h, i) {
+      if (heroCat !== 'all' && h.cat !== heroCat) return;
       var ok = heroAllowed(h.id, plan);
       var tlab = TIER_LABEL[h.tier || 'basic'];
-      return '<button type="button" class="hero-pick' + (ok ? '' : ' is-locked') + '" data-hero="' + h.id + '" data-locked="' + (ok ? '0' : '1') + '" aria-pressed="' + (state.hero === h.id) + '">' +
+      html += '<button type="button" class="hero-pick' + (ok ? '' : ' is-locked') + '" data-hero="' + h.id + '" data-locked="' + (ok ? '0' : '1') + '" aria-pressed="' + (state.hero === h.id) + '">' +
         '<img src="' + heroSrc(h.id) + '" alt="" width="900" height="506" loading="lazy" />' +
         (ok ? '' : '<span class="hp-lock"><svg aria-hidden="true"><use href="#ic-lock"/></svg>' + tlab + ' 전용</span>') +
         '<span class="hp-lab">' + esc(h.name) + '<b>' + (i + 1) + ' / ' + HEROES.length + ' · ' + esc(h.desc) + '</b></span></button>';
-    }).join('');
+    });
+    $('heroes').innerHTML = html;
     var cnt = $('heroCount');
     if (cnt) cnt.textContent = '무료 · ' + heroAllowedList(plan).length + '종';
   }
@@ -3114,6 +3201,16 @@
     applyHero(id);
   });
 
+  /* 컨셉 필터 — 누른 컨셉의 사진만 추려 보여 준다 */
+  $('heroCats').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cat]');
+    if (!b) return;
+    var c = b.getAttribute('data-cat');
+    if (c === heroCat) return;
+    heroCat = c;
+    renderHeroes();
+  });
+
   var pendingHero = '';
 
   function applyHero(id) {
@@ -3332,7 +3429,7 @@
     '<h3><span class="no">02</span>기본 스타일 (무료)</h3>' +
     '<table><tbody>' +
       '<tr><td style="width:96px;color:#68748C;font-size:11px">색상 톤</td><td>' + esc(tone.name) + '</td><td class="num" style="width:56px">0원</td></tr>' +
-      '<tr><td style="color:#68748C;font-size:11px">기본 대문사진</td><td>' + esc(heroObj(state.hero).name) + ' <span style="color:#68748C;font-size:11px">— 사진 ' + HEROES.length + '종 중 선택 (' + TIER_LABEL[heroObj(state.hero).tier || 'basic'] + ')</span></td><td class="num">0원</td></tr>' +
+      '<tr><td style="color:#68748C;font-size:11px">기본 대문사진</td><td>' + esc(heroObj(state.hero).name) + ' <span style="color:#68748C;font-size:11px">— 사진 ' + heroAllowedList(state.plan).length + '종 중 선택 (' + esc(heroCatName(state.hero) || TIER_LABEL[heroObj(state.hero).tier || 'basic']) + ' · ' + TIER_LABEL[heroObj(state.hero).tier || 'basic'] + ')</span></td><td class="num">0원</td></tr>' +
       '<tr><td style="color:#68748C;font-size:11px">글자 크기</td><td>' + esc(size.name) + ' — ' + esc(size.desc) + '</td><td class="num">0원</td></tr>' +
       '<tr><td style="color:#68748C;font-size:11px">전체 분위기</td><td>' + esc(mood.name) + '</td><td class="num">0원</td></tr>' +
     '</tbody></table>' +
