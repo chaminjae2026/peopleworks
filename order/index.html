@@ -2679,7 +2679,12 @@
   /* 연령대 '영유아 · 유치원'에 어울리는 추천 사진 */
   var KIDS_HERO = 'hero-17';
   /* 사진을 직접 고른 적이 있는가 — 없으면 연령대에 맞춰 추천 사진을 먼저 골라 둔다 */
-  function heroPicked() { return LS.get('heroPicked', '0') === '1'; }
+  function heroPicked() {
+    if (LS.get('heroPicked', '0') === '1') return true;
+    /* 예전에 저장된 사진이 기본값(hero-1)이 아니면 이미 직접 고른 것으로 본다 */
+    var saved = LS.get('hero', '');
+    return saved !== '' && saved !== 'hero-1';
+  }
 
   var SIZES = [
     { id: 'base', name: '기본', desc: '표준 크기' },
