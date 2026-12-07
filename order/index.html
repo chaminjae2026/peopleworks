@@ -451,6 +451,7 @@
     white-space: nowrap;
   }
   .base-price small { font-family: 'Pretendard', sans-serif; font-size: 11px; font-weight: 500; color: var(--ink-mute); letter-spacing: 0; }
+  .base-price .vat { margin-left: 6px; font-family: 'Pretendard', sans-serif; font-size: 10.5px; font-weight: 500; letter-spacing: 0; color: var(--ink-mute); }
 
   .inc { list-style: none; display: grid; gap: 7px; margin-top: 14px; }
   .inc li {
@@ -486,6 +487,34 @@
     padding: 2px 8px;
   }
   .subhead p { font-size: 12px; color: var(--ink-mute); margin-left: auto; }
+
+  .launch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-top: 14px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: linear-gradient(100deg, var(--accent-soft), var(--surface) 70%);
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .launch .ln-tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--accent-deep);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+  .launch b { color: var(--ink); font-weight: 700; }
+  .launch s { color: var(--ink-mute); }
+  .vat { font-size: 10.5px; font-weight: 500; color: var(--ink-mute); white-space: nowrap; }
 
   .field-group { margin-top: 14px; }
   .field-group:first-of-type { margin-top: 0; }
@@ -632,6 +661,13 @@
     margin-bottom: 9px;
   }
   .tg-head h3 { font-size: 13.5px; font-weight: 700; }
+  .tg-head .price-chip s,
+  .topping .tprice s {
+    font-weight: 500;
+    color: var(--ink-mute);
+    margin-right: 4px;
+  }
+  .tg-head .price-chip b { font-weight: 700; color: var(--accent-deep); }
   .tg-head .price-chip {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 11px;
@@ -720,6 +756,7 @@
   .topping.rec-on .rec { display: inline-block; }
   .topping.rec-on { border-color: rgba(194, 85, 59, 0.32); }
   .topping.rec-on[aria-pressed="true"] { border-color: var(--accent); }
+  .topping .tprice b { font-weight: 700; color: var(--accent-deep); }
   .topping .tprice {
     position: absolute;
     top: 13px; right: 13px;
@@ -1343,6 +1380,20 @@
   }
   .amount-box .row.grand .num { font-size: 15px; }
   .amount-box .inwords { font-size: 11.5px; color: #8A7E68; margin-top: 5px; text-align: right; }
+
+  .doc-pay {
+    margin-top: 6px;
+    padding: 11px 13px;
+    border: 1px solid #E3DAC6;
+    border-radius: 6px;
+    background: #FCF9F1;
+    font-size: 11px;
+    line-height: 1.8;
+    color: #4A4335;
+  }
+  .doc-pay p + p { margin-top: 3px; }
+  .doc-pay b { color: #1C2436; }
+  .doc-pay .acc { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; letter-spacing: 0.01em; }
 
   .sign {
     display: grid;
@@ -2056,6 +2107,11 @@
     </div>
     <h1>홈페이지 셀프 견적 · 신청서</h1>
     <p class="mast-sub">제작 사양 <b>3등급</b> 중 하나를 고르고, 그 등급에 맞는 토핑만 골라 담으세요. 도메인 1년 등록 포함, <b>월 서버·관리비 0원</b>입니다.</p>
+    <div class="launch">
+      <span class="ln-tag">런칭 기념</span>
+      <span>선착순 <b>10개 업체</b> 한정 · 베이직 토핑 <s>10,000 / 20,000원</s> <b>7,000원</b> 균일가로 계산됩니다</span>
+      <span class="vat">모든 금액 부가세 별도</span>
+    </div>
     <ol class="steps">
       <li class="step"><span class="num">1</span>업종 · 사양</li>
       <li class="step"><span class="num">2</span>맞춤 토핑 <span class="cnt" id="stepTopCnt"></span></li>
@@ -2100,7 +2156,7 @@
       <div class="base">
         <span class="base-badge" id="baseBadge">베이직</span>
         <div class="base-name"><b id="baseName">베이직 · 소개형</b><span id="baseSub">반응형 원페이지 홈페이지</span></div>
-        <div class="base-price"><span id="basePrice">340,000</span><small>원</small></div>
+        <div class="base-price"><span id="basePrice">340,000</span><small>원</small><em class="vat">부가세 별도</em></div>
       </div>
 
       <ul class="inc" id="baseInc"></ul>
@@ -2235,7 +2291,7 @@
 
     <p class="foot-note">
       베이직 340,000원 · 스탠다드 800,000원 · 프리미엄 1,500,000원 · 토핑 10,000원 ~ 300,000원<br />
-      도메인 1년 등록 포함, 월 서버·관리비 0원 · 납품 후 업그레이드 요청 건당 20,000원.
+      도메인 1년 등록 포함, 월 서버·관리비 0원 · 납품 후 업그레이드 요청 건당 20,000원 · <b>모든 금액 부가세 별도</b>.
     </p>
     <a class="back-home" href="../">← 주식회사 피플웍스 홈페이지로</a>
   </div>
@@ -2246,7 +2302,7 @@
       <div class="receipt-head">ORDER SHEET</div>
       <div class="receipt-title">예상 견적</div>
       <div class="receipt-total">
-        <div class="lab">총 예상 금액</div>
+        <div class="lab">총 예상 금액 <span class="vat">부가세 별도</span></div>
         <div class="fig"><span id="railTotal">340,000</span><small>원</small></div>
         <div class="approx" id="railApprox">일금 삼십사만 원정</div>
       </div>
@@ -2272,7 +2328,7 @@
 <!-- ============ bottom bar ============ -->
 <div class="bar" id="bar">
   <div>
-    <div class="bar-lab"><span class="dot"></span>총 예상 금액</div>
+    <div class="bar-lab"><span class="dot"></span>총 예상 금액 <span class="vat">VAT 별도</span></div>
     <div class="bar-fig"><span id="barTotal">340,000</span><small>원</small></div>
     <div class="bar-meta" id="barMeta">토핑 0가지 · 수정 총 2회</div>
   </div>
@@ -2338,6 +2394,11 @@
   'use strict';
 
   /* ---------- data ---------- */
+  /* 런칭 기념: 선착순 10개 업체 한정, 베이직 토핑 7,000원 균일가 (정가 10,000 / 20,000원) */
+  var LAUNCH = { seats: 10, basicTopPrice: 7000, on: true };
+  function isLaunchTop(t) { return LAUNCH.on && t.plan === 'basic'; }
+  function topPrice(t) { return isLaunchTop(t) ? LAUNCH.basicTopPrice : t.price; }
+
   /* ---------- 제작 등급 (3단계) ---------- */
   var PLANS = [
     {
@@ -2603,7 +2664,7 @@
 
   function planTops(pid) { return TOPS.filter(function (t) { return t.plan === (pid || state.plan); }); }
   function selectedTops() { return planTops().filter(function (t) { return !!state.tops[t.id]; }); }
-  function topsSum() { return selectedTops().reduce(function (a, t) { return a + t.price; }, 0); }
+  function topsSum() { return selectedTops().reduce(function (a, t) { return a + topPrice(t); }, 0); }
   function total() { return curPlan().price + topsSum(); }
   function revCount() { return curPlan().rev + selectedTops().length * 2; }
 
@@ -2716,7 +2777,7 @@
       '<span class="ic"><svg aria-hidden="true"><use href="#ic-' + t.ic + '"/></svg></span>' +
       '<span><span class="tname">' + esc(t.name) + '<span class="rec">추천</span></span>' +
       '<span class="tdesc">' + esc(t.desc) + '</span></span>' +
-      '<span class="tprice">+' + fmt(t.price) + '</span>' +
+      '<span class="tprice">' + (isLaunchTop(t) ? '<s>+' + fmt(t.price) + '</s><b>+' + fmt(LAUNCH.basicTopPrice) + '</b>' : '+' + fmt(t.price)) + '</span>' +
       '<span class="tick"><svg aria-hidden="true"><use href="#ic-check"/></svg></span>' +
       '</button>';
   }
@@ -2736,7 +2797,7 @@
       var price = groups[g][0].price;
       return '<div class="top-group">' +
         '<div class="tg-head"><h3>' + esc(m[0]) + '</h3>' +
-        '<span class="price-chip">+' + fmt(price) + '원</span>' +
+        '<span class="price-chip">' + (LAUNCH.on && state.plan === 'basic' ? '<s>+' + fmt(price) + '</s><b>+' + fmt(LAUNCH.basicTopPrice) + '원</b>' : '+' + fmt(price) + '원') + '</span>' +
         '<p>' + esc(m[1]) + '</p></div>' +
         '<div class="top-grid">' + groups[g].map(toppingHTML).join('') + '</div>' +
         '</div>';
@@ -2976,13 +3037,14 @@
       '</svg>';
 
     var rows = sel.map(function (t, i) {
-      return '<tr><td class="mid">' + (i + 1) + '</td><td>' + esc(t.name) + '</td><td class="num">' + fmt(t.price) + '원</td></tr>';
+      return '<tr><td class="mid">' + (i + 1) + '</td><td>' + esc(t.name) + (isLaunchTop(t) ? ' <span style="color:#8A7E68;font-size:10.5px">(런칭 균일가)</span>' : '') + '</td><td class="num">' + fmt(topPrice(t)) + '원</td></tr>';
     }).join('');
 
     var topsTable = sel.length
       ? '<table><thead><tr><th style="width:26px">#</th><th>선택한 토핑</th><th class="num" style="width:90px">단가</th></tr></thead><tbody>' +
         rows +
-        '<tr class="sum-row"><td></td><td>토핑 소계 (' + sel.length + '가지)</td><td class="num">' + fmt(sum) + '원</td></tr></tbody></table>'
+        '<tr class="sum-row"><td></td><td>토핑 소계 (' + sel.length + '가지)</td><td class="num">' + fmt(sum) + '원</td></tr></tbody></table>' +
+        (plan.id === 'basic' && LAUNCH.on ? '<p class="small" style="margin-top:6px">※ 런칭 기념으로 베이직 토핑을 7,000원 균일가(정가 10,000 / 20,000원)로 적용했습니다.</p>' : '')
       : '<p class="small">선택한 토핑이 없습니다. ' + esc(plan.name) + ' 기본 사양으로 진행합니다.</p>';
 
     return '' +
@@ -3030,7 +3092,7 @@
     '<div class="amount-box">' +
       '<div class="row"><span>' + esc(plan.name) + '</span><span class="num">' + fmt(plan.price) + '원</span></div>' +
       '<div class="row"><span>추가 토핑 ' + sel.length + '가지</span><span class="num">' + fmt(sum) + '원</span></div>' +
-      '<div class="row grand"><span>총 계약 금액</span><span class="num">' + fmt(tot) + '원</span></div>' +
+      '<div class="row grand"><span>총 계약 금액 <span style="font-size:10.5px;color:#8A7E68;font-weight:500">(부가세 별도)</span></span><span class="num">' + fmt(tot) + '원</span></div>' +
       '<div class="inwords">일금 ' + koWon(tot) + '정</div>' +
     '</div>' +
 
@@ -3042,9 +3104,16 @@
       '<li>선택한 토핑마다 상세 내용 확인 후 제작에 들어갑니다.</li>' +
     '</ul>' +
 
-    (memo ? '<h3><span class="no">06</span>요청 사항</h3><p class="small" style="white-space:pre-wrap">' + esc(memo) + '</p>' : '') +
+    '<h3><span class="no">06</span>입금 · 세금 안내</h3>' +
+    '<div class="doc-pay">' +
+      '<p><b>입금 계좌</b> · KB국민은행 <b class="acc">838901-04-060013</b> (예금주 최금란)</p>' +
+      '<p>12월 런칭 기간(법인 설립 전)은 개인 계좌 입금으로 진행하며, 필요 시 <b>3.3% 원천징수</b>로 처리합니다. 세금계산서는 <b>2026년 1월 법인 설립 완료 후</b> 발행됩니다. (부가세 10% 별도)</p>' +
+      '<p>위 계약 금액은 <b>부가세 별도</b> 금액입니다.</p>' +
+    '</div>' +
 
-    '<h3><span class="no">' + (memo ? '07' : '06') + '</span>기타</h3>' +
+    (memo ? '<h3><span class="no">07</span>요청 사항</h3><p class="small" style="white-space:pre-wrap">' + esc(memo) + '</p>' : '') +
+
+    '<h3><span class="no">' + (memo ? '08' : '07') + '</span>기타</h3>' +
     '<p class="small">본 견적서는 위 내용으로 상호 확인한 사항이며, 세부 일정과 준비 자료는 제작 착수 시 협의합니다. 견적 내용과 다르게 추가되는 작업은 별도로 안내드립니다.</p>' +
 
     '<div class="sign">' +
@@ -3096,7 +3165,7 @@
     L.push('');
     L.push('■ 추가 토핑 (' + sel.length + '가지)');
     if (sel.length) {
-      sel.forEach(function (t, i) { L.push((i + 1) + '. ' + t.name + ' — ' + fmt(t.price) + '원'); });
+      sel.forEach(function (t, i) { L.push((i + 1) + '. ' + t.name + ' — ' + fmt(topPrice(t)) + '원' + (isLaunchTop(t) ? ' (런칭 균일가, 정가 ' + fmt(t.price) + '원)' : '')); });
       L.push('- 토핑 소계: ' + fmt(sum) + '원');
     } else {
       L.push('- 선택한 토핑 없음 (' + plan.name + ' 기본 사양으로 진행)');
@@ -3105,13 +3174,20 @@
     L.push('■ 계약 금액');
     L.push('- ' + plan.name + ': ' + fmt(plan.price) + '원');
     L.push('- 추가 토핑: ' + fmt(sum) + '원');
-    L.push('- 총 계약 금액: ' + fmt(tot) + '원 (일금 ' + koWon(tot) + '정)');
+    L.push('- 총 계약 금액: ' + fmt(tot) + '원 (일금 ' + koWon(tot) + '정) · 부가세 별도');
+    if (plan.id === 'basic' && LAUNCH.on && sel.length) L.push('- 런칭 기념으로 베이직 토핑을 7,000원 균일가(정가 10,000 / 20,000원)로 적용했습니다.');
     L.push('');
     L.push('■ 수정 · 사후 관리');
     L.push('- 기본 수정 ' + plan.rev + '회 + 선택 토핑 ' + sel.length + '종 × 2회 = 총 ' + rev + '회 (제작 기간 내)');
     L.push('- 납품 완료 후 기간이 지난 뒤의 문구·사진·기능 업그레이드 요청은 건당 20,000원');
     L.push('- 월 서버·관리비 0원 (도메인 1년 등록 포함)');
     if (memo) { L.push(''); L.push('■ 요청 사항'); L.push(memo); }
+    L.push('');
+    L.push('■ 입금 · 세금 안내');
+    L.push('- 입금 계좌: KB국민은행 838901-04-060013 (예금주 최금란)');
+    L.push('- 12월 런칭 기간(법인 설립 전)은 개인 계좌 입금으로 진행하며, 필요 시 3.3% 원천징수로 처리합니다.');
+    L.push('- 세금계산서는 2026년 1월 법인 설립 완료 후 발행됩니다. (부가세 10% 별도)');
+    L.push('- 위 금액은 부가세 별도입니다.');
     L.push('');
     L.push('※ 본 견적서는 위 내용으로 상호 확인한 사항이며, 세부 일정과 준비 자료는 제작 착수 시 협의합니다.');
     return L.join('\n');
@@ -3155,10 +3231,16 @@
     L.push('');
     L.push('■ ' + plan.name + ' ' + fmt(plan.price) + '원 — ' + plan.doc);
     L.push('■ 기본 스타일: ' + tone.name + ' / ' + size.name + ' / ' + mood.name + ' / 대문사진 ' + heroObj(state.hero).name);
-    L.push('■ 추가 토핑 (' + sel.length + '가지): ' + (sel.length ? sel.map(function (t) { return t.name + ' ' + fmt(t.price) + '원'; }).join(', ') : '없음'));
+    L.push('■ 추가 토핑 (' + sel.length + '가지): ' + (sel.length ? sel.map(function (t) { return t.name + ' ' + fmt(topPrice(t)) + '원'; }).join(', ') : '없음'));
     L.push('■ 총 견적 금액: ' + fmt(tot) + '원 (일금 ' + koWon(tot) + '정)');
     L.push('■ 수정 횟수: 총 ' + rev + '회');
     if (memo) { L.push(''); L.push('■ 요청 사항'); L.push(memo); }
+    L.push('');
+    L.push('■ 입금 · 세금 안내');
+    L.push('- 입금 계좌: KB국민은행 838901-04-060013 (예금주 최금란)');
+    L.push('- 12월 런칭 기간(법인 설립 전)은 개인 계좌 입금, 필요 시 3.3% 원천징수');
+    L.push('- 세금계산서는 2026년 1월 법인 설립 완료 후 발행 (부가세 10% 별도)');
+    L.push('- 모든 금액 부가세 별도');
     return L.join('\n');
   }
 
