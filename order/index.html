@@ -1373,6 +1373,374 @@
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
   @media (min-width: 960px) { .toast { bottom: 32px; } }
 
+  /* ================= 내 홈페이지 미리보기 ================= */
+  .pv-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    margin-top: 14px;
+    padding: 13px 14px;
+    border: 1.5px dashed var(--accent);
+    border-radius: 13px;
+    background: var(--tint-accent);
+    color: var(--accent-deep);
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .pv-open:active { transform: scale(0.99); }
+
+  .rail-pv {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+
+  .bar-btns { display: flex; gap: 6px; }
+  .bar-btn.ghost {
+    background: rgba(255, 255, 255, 0.13);
+    color: var(--on-navy);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .pv {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    flex-direction: column;
+    background: #0B0F16;
+    color: #F3EFE7;
+  }
+  .pv.open { display: flex; }
+
+  .pv-top {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 12px;
+    background: #11161F;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .pv-name {
+    min-width: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pv-name span { color: rgba(255, 255, 255, 0.5); font-weight: 500; margin-left: 4px; }
+
+  .pv-seg {
+    display: flex;
+    gap: 3px;
+    margin-left: auto;
+    padding: 3px;
+    background: rgba(255, 255, 255, 0.09);
+    border-radius: 999px;
+    flex: 0 0 auto;
+  }
+  .pv-seg button {
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.66);
+    white-space: nowrap;
+  }
+  .pv-seg button[aria-pressed="true"] { background: #F3EFE7; color: #11161F; }
+
+  .pv-x {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #F3EFE7;
+  }
+  .pv-x svg { width: 14px; height: 14px; }
+
+  .pv-stage { flex: 1 1 auto; overflow: auto; padding: 12px; }
+  .pv-frame {
+    width: 390px;
+    max-width: 100%;
+    margin: 0 auto;
+    background: var(--pv-bg, #fff);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    transition: width 0.18s ease, border-radius 0.18s ease;
+  }
+  .pv[data-view="pc"] .pv-frame { width: min(1000px, 100%); border-radius: 10px; }
+
+  .pv-page {
+    --pv-bg: #fff;
+    --pv-ink: #1C2436;
+    --pv-soft: #F3F0E9;
+    --pv-accent: #1C2436;
+    --pv-accent-ink: #fff;
+    --pv-hero: #1C2436;
+    --pv-hero-ink: #F7F0E1;
+    --pv-hero-btn: #E0795C;
+    --pv-hero-btn-ink: #fff;
+    --pv-line: #E4E0D6;
+    --pv-muted: #868C99;
+    --pv-fs: 15px;
+    --pv-r: 8px;
+    --pv-sp: 26px;
+    --pv-display: 'Pretendard', sans-serif;
+    background: var(--pv-bg);
+    color: var(--pv-ink);
+    font-size: var(--pv-fs);
+    line-height: 1.65;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+  }
+
+  .pv-page .ph {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--pv-line);
+  }
+  .pv-page .ph b { font-size: 0.9em; font-weight: 800; letter-spacing: -0.02em; }
+  .pv-page .ph nav { display: flex; gap: 9px; font-size: 0.6em; color: var(--pv-muted); flex-wrap: wrap; justify-content: flex-end; }
+  .pv-page .ph nav span.on { color: var(--pv-accent); font-weight: 800; }
+  .pv-page .ph .lang {
+    font-size: 0.55em;
+    font-weight: 700;
+    border: 1px solid var(--pv-line);
+    border-radius: 999px;
+    padding: 1px 6px;
+    color: var(--pv-muted);
+  }
+
+  .pv-page .tabs {
+    display: flex;
+    gap: 14px;
+    padding: 9px 16px;
+    border-bottom: 1px solid var(--pv-line);
+    background: var(--pv-soft);
+    font-size: 0.6em;
+    color: var(--pv-muted);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .pv-page .tabs span.on { color: var(--pv-accent); font-weight: 800; }
+
+  .pv-hero {
+    position: relative;
+    overflow: hidden;
+    padding: var(--pv-sp) 18px calc(var(--pv-sp) - 4px);
+    background: var(--pv-hero);
+    color: var(--pv-hero-ink);
+  }
+  .pv-hero::after {
+    content: "";
+    position: absolute;
+    right: -34px;
+    top: -30px;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 12px solid currentColor;
+    opacity: 0.1;
+  }
+  .pv-hero .kick { position: relative; font-size: 0.56em; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.72; }
+  .pv-hero h1 {
+    position: relative;
+    margin: 9px 0 9px;
+    font-family: var(--pv-display);
+    font-size: 1.5em;
+    font-weight: 800;
+    line-height: 1.24;
+    letter-spacing: -0.035em;
+  }
+  .pv-hero p { position: relative; font-size: 0.73em; opacity: 0.85; }
+  .pv-btns { position: relative; display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+  .pv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
+    border-radius: calc(var(--pv-r) * 0.65);
+    background: var(--pv-accent);
+    color: var(--pv-accent-ink);
+    font-size: 0.7em;
+    font-weight: 800;
+    border: 1px solid transparent;
+  }
+  .pv-hero .pv-btn { background: var(--pv-hero-btn); color: var(--pv-hero-btn-ink); }
+  .pv-btn.ghost { background: transparent; border-color: currentColor; color: inherit; }
+
+  .pv-sec { padding: var(--pv-sp) 18px; border-top: 1px solid var(--pv-line); }
+  .pv-sec:first-of-type { border-top: 0; }
+  .pv-sec h2 {
+    font-family: var(--pv-display);
+    font-size: 1.02em;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .pv-sec .lead { font-size: 0.7em; color: var(--pv-muted); margin-top: 5px; }
+
+  .pv-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
+  .pv-cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pv-card { border: 1px solid var(--pv-line); border-radius: var(--pv-r); padding: 11px 10px; min-width: 0; }
+  .pv-card b { display: block; font-size: 0.76em; letter-spacing: -0.02em; }
+  .pv-card span { display: block; font-size: 0.63em; color: var(--pv-muted); margin-top: 3px; line-height: 1.5; }
+
+  .pv-gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+  .pv-gal i { display: block; aspect-ratio: 1 / 1.1; border-radius: calc(var(--pv-r) * 0.8); background: var(--g, #C9CED8); }
+
+  .pv-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--pv-line);
+    font-size: 0.72em;
+  }
+  .pv-row:last-of-type { border-bottom: 0; }
+  .pv-row b { font-weight: 700; white-space: nowrap; }
+
+  .pv-quote {
+    margin-top: 8px;
+    padding: 10px 11px;
+    border-radius: var(--pv-r);
+    background: var(--pv-soft);
+    font-size: 0.68em;
+    line-height: 1.6;
+  }
+  .pv-quote em { display: block; font-style: normal; font-size: 0.85em; color: var(--pv-muted); margin-top: 5px; }
+
+  .pv-form { display: grid; gap: 6px; margin-top: 11px; }
+  .pv-form input,
+  .pv-form select,
+  .pv-form textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--pv-line);
+    border-radius: calc(var(--pv-r) * 0.7);
+    background: var(--pv-soft);
+    color: var(--pv-ink);
+    font: inherit;
+    font-size: 0.7em;
+  }
+  .pv-form textarea { min-height: 62px; resize: none; }
+  .pv-form .pv-btn { margin-top: 2px; }
+
+  details.pv-faq { border-bottom: 1px solid var(--pv-line); padding: 10px 0; font-size: 0.72em; }
+  details.pv-faq summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+  details.pv-faq summary::-webkit-details-marker { display: none; }
+  details.pv-faq summary::after { content: "+"; color: var(--pv-muted); }
+  details.pv-faq[open] summary::after { content: "–"; }
+  details.pv-faq p { margin-top: 7px; font-size: 0.92em; color: var(--pv-muted); line-height: 1.6; }
+
+  .pv-map {
+    position: relative;
+    height: 104px;
+    margin-top: 11px;
+    border-radius: var(--pv-r);
+    background:
+      linear-gradient(90deg, transparent 46%, rgba(255, 255, 255, 0.9) 46% 50%, transparent 50%),
+      linear-gradient(0deg, transparent 40%, rgba(255, 255, 255, 0.9) 40% 44%, transparent 44%),
+      var(--pv-soft);
+    border: 1px solid var(--pv-line);
+    overflow: hidden;
+  }
+  .pv-map i {
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border-radius: 50%;
+    background: var(--pv-accent);
+    box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.06);
+  }
+  .pv-addr { font-size: 0.68em; color: var(--pv-muted); margin-top: 8px; }
+
+  .pv-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .pv-chips span {
+    font-size: 0.64em;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--pv-line);
+    color: var(--pv-ink);
+  }
+
+  .pv-notice {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 16px;
+    background: var(--pv-soft);
+    border-top: 1px solid var(--pv-line);
+    font-size: 0.66em;
+    font-weight: 600;
+  }
+  .pv-notice b { color: var(--pv-accent); }
+
+  .pv-video {
+    position: relative;
+    margin-top: 7px;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--pv-r);
+    background: linear-gradient(140deg, #2A3240, #11161F);
+    display: grid;
+    place-items: center;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.66em;
+    letter-spacing: 0.06em;
+  }
+  .pv-video::before {
+    content: "";
+    width: 0;
+    height: 0;
+    border-left: 12px solid currentColor;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    margin-bottom: 4px;
+  }
+
+  .pv-bars { display: flex; align-items: flex-end; gap: 8px; height: 96px; margin-top: 12px; }
+  .pv-bars i { flex: 1; border-radius: 4px 4px 2px 2px; background: var(--pv-accent); opacity: 0.82; }
+
+  .pv-foot {
+    padding: 18px 16px 22px;
+    border-top: 1px solid var(--pv-line);
+    background: var(--pv-soft);
+    font-size: 0.64em;
+    color: var(--pv-muted);
+    line-height: 1.7;
+  }
+  .pv-foot b { display: block; font-size: 1.25em; color: var(--pv-ink); letter-spacing: -0.02em; }
+
+  .pv-page.cen .pv-hero { text-align: center; }
+  .pv-page.cen .pv-btns { justify-content: center; }
+
+  @media (min-width: 720px) {
+    .pv[data-view="pc"] .pv-page .pv-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pv[data-view="pc"] .pv-sec { padding: 34px 40px; }
+    .pv[data-view="pc"] .pv-hero { padding: 46px 40px 40px; }
+    .pv[data-view="pc"] .pv-hero h1 { font-size: 2em; }
+    .pv[data-view="pc"] .pv-page .ph { padding: 14px 40px; }
+    .pv[data-view="pc"] .pv-page .tabs { padding: 10px 40px; }
+    .pv[data-view="pc"] .pv-foot { padding: 22px 40px 26px; }
+    .pv[data-view="pc"] .pv-gal i { aspect-ratio: 1 / 0.8; }
+  }
+
   /* ================= print ================= */
   @media print {
     @page { size: A4; margin: 14mm 15mm; }
@@ -1611,6 +1979,10 @@
         <span class="plate-rev" id="plateRev">수정 총 2회</span>
       </div>
 
+      <button class="pv-open" id="stepPv" type="button">
+        👀 내 홈페이지 미리보기 — 고른 그대로 미리 보기
+      </button>
+
       <div class="notice">
         <svg aria-hidden="true"><use href="#ic-faq"/></svg>
         <div>
@@ -1718,6 +2090,7 @@
     <button class="rail-btn" id="railOpen" type="button">
       <svg aria-hidden="true"><use href="#ic-pages"/></svg> 견적 · 계약서 미리보기
     </button>
+    <button class="rail-btn rail-pv" id="railPv" type="button">👀 내 홈페이지 미리보기</button>
     <div class="rail-note">납품 후 업그레이드 요청은 건당 20,000원</div>
   </aside>
 </main>
@@ -1729,7 +2102,27 @@
     <div class="bar-fig"><span id="barTotal">340,000</span><small>원</small></div>
     <div class="bar-meta" id="barMeta">토핑 0가지 · 수정 총 2회</div>
   </div>
-  <button class="bar-btn" id="barOpen" type="button">견적·계약서 보기</button>
+  <div class="bar-btns">
+    <button class="bar-btn ghost" id="barPv" type="button">👀 미리보기</button>
+    <button class="bar-btn" id="barOpen" type="button">계약서 보기</button>
+  </div>
+</div>
+
+<!-- ============ 내 홈페이지 미리보기 ============ -->
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="내 홈페이지 미리보기" data-view="mobile">
+  <div class="pv-top">
+    <span class="pv-name" id="pvName">👀 내 홈페이지 미리보기</span>
+    <div class="pv-seg">
+      <button type="button" data-pvview="mobile" aria-pressed="true">📱 모바일</button>
+      <button type="button" data-pvview="pc" aria-pressed="false">🖥 PC</button>
+    </div>
+    <button class="pv-x" id="pvClose" type="button" aria-label="닫기">
+      <svg aria-hidden="true"><use href="#ic-close"/></svg>
+    </button>
+  </div>
+  <div class="pv-stage">
+    <div class="pv-frame"><div class="pv-page" id="pvPage"></div></div>
+  </div>
 </div>
 
 <!-- ============ modal ============ -->
@@ -2611,6 +3004,315 @@
     window.location.href = links.mail;
     setTimeout(function () { sending = false; }, 1200);
   }
+
+  /* ---------- 내 홈페이지 미리보기 ---------- */
+  var PV_TONE = {
+    navy:  { bg: '#FFFFFF', ink: '#1C2436', soft: '#F1EEE7', accent: '#1C2436', accentInk: '#FFFFFF', hero: '#1C2436', heroInk: '#F7F0E1', heroBtn: '#E0795C', heroBtnInk: '#FFFFFF', line: '#E4E0D6' },
+    cream: { bg: '#FFFDF8', ink: '#3B2F22', soft: '#F7EEDF', accent: '#C89B6A', accentInk: '#2A1D10', hero: '#C89B6A', heroInk: '#FFF9F0', heroBtn: '#3B2F22', heroBtnInk: '#FFF8EC', line: '#EADFCC' },
+    green: { bg: '#FBFDFA', ink: '#20302A', soft: '#E7F0E6', accent: '#3F6B54', accentInk: '#FFFFFF', hero: '#3F6B54', heroInk: '#EFF7EE', heroBtn: '#F1E6CB', heroBtnInk: '#20302A', line: '#DCE6DA' },
+    mono:  { bg: '#FFFFFF', ink: '#161616', soft: '#F1F1F1', accent: '#161616', accentInk: '#FFFFFF', hero: '#161616', heroInk: '#FFFFFF', heroBtn: '#FFFFFF', heroBtnInk: '#161616', line: '#E2E2E2' },
+    coral: { bg: '#FFFAF7', ink: '#3A2B26', soft: '#FBE7DE', accent: '#E0795C', accentInk: '#FFFFFF', hero: '#FFE9E0', heroInk: '#3A2B26', heroBtn: '#E0795C', heroBtnInk: '#FFFFFF', line: '#F2DDD3' }
+  };
+  var PV_MOOD = {
+    trust:   { r: '8px',  sp: '26px', disp: "'Pretendard', sans-serif", cen: false },
+    bright:  { r: '18px', sp: '24px', disp: "'Pretendard', sans-serif", cen: true },
+    classic: { r: '2px',  sp: '34px', disp: "'Hahmlet', serif", cen: false }
+  };
+  var IND_COPY = {
+    academy: {
+      tag: '배움의 즐거움이 자라는 곳', sub: '아이 한 명 한 명을 살피는 수업',
+      cards: [['정규 수업', '주 2~3회 · 학년별 반'], ['소수 정예', '한 반 6명 이내'], ['상담 환영', '언제든 편하게']],
+      notice: '겨울학기 신규 등록 안내',
+      rows: [['정규 수업 · 학년별 반', '주 3회'], ['심화 · 특강', '주 1회'], ['1:1 클리닉', '예약제']]
+    },
+    cafe: {
+      tag: '매일의 쉼이 되는 한 잔', sub: '직접 내리는 커피와 매일 구운 디저트',
+      cards: [['시그니처 메뉴', '오늘의 원두'], ['디저트', '매일 아침 굽습니다'], ['단체석', '예약 가능']],
+      notice: '이번 주 원두 · 에티오피아',
+      rows: [['시그니처 라떼', '6,500원'], ['오늘의 원두', '5,000원'], ['디저트 세트', '8,000원']]
+    },
+    clinic: {
+      tag: '편안하게 찾아오는 건강', sub: '정확한 진단과 친절한 설명',
+      cards: [['진료 안내', '예약 진료'], ['야간 진료', '평일 늦게까지'], ['주차', '건물 내 주차']],
+      notice: '예방접종 · 건강검진 안내',
+      rows: [['일반 진료', '예약제'], ['검진 프로그램', '예약제'], ['상담 · 처방', '예약제']]
+    },
+    studio: {
+      tag: '당신의 취향을 담는 공간', sub: '원데이 클래스부터 정규 수업까지',
+      cards: [['클래스', '초보자 환영'], ['작품', '직접 만들기'], ['예약', '네이버 예약']],
+      notice: '크리스마스 원데이 클래스 모집',
+      rows: [['원데이 클래스', '40,000원'], ['정규 클래스 (4주)', '160,000원'], ['작품 촬영', '포함']]
+    },
+    etc: {
+      tag: '믿고 찾아주시는 곳', sub: '정성으로 일하겠습니다',
+      cards: [['소개', '우리를 소개합니다'], ['서비스', '무엇을 하는지'], ['문의', '편하게 연락 주세요']],
+      notice: '새로운 소식이 있습니다',
+      rows: [['기본 서비스', '문의'], ['맞춤 상담', '예약'], ['제휴 · 단체', '문의']]
+    }
+  };
+  var TOP_FEATURE = {
+    gallery: 'gallery', sns: 'sns', map: 'map', faq: 'faq', review: 'review', notice: 'notice', menu: 'menu',
+    dark: 'dark', form: 'form', tabs: 'tabs', profile: 'profile', subpage: 'page', multi: 'lang', seo: 'seo',
+    std_dark: 'dark', std_map: 'map', std_faq: 'faq', std_review: 'review', std_staff: 'profile', std_sns: 'sns',
+    std_shorts: 'video', std_book: 'booking', std_lang: 'lang', std_seo: 'seo',
+    pre_mail: 'mail', pre_graph: 'graph', pre_branch: 'branch', pre_check: 'check', pre_lock: 'lock',
+    pre_video: 'video', pre_archive: 'archive'
+  };
+
+  function pvHas(f) {
+    return selectedTops().some(function (t) { return TOP_FEATURE[t.id] === f; });
+  }
+
+  function pvName() {
+    var n = String(state.form.business || '').trim();
+    var d = indObj(state.industry);
+    var cus = String(state.industryCustom || '').trim();
+    if (n) return n;
+    if (state.industry === 'etc' && cus) return 'OO ' + cus;
+    return 'OO ' + (d ? d.name.split(' ')[0] : '우리 가게');
+  }
+
+  function pvSec(title, lead, body) {
+    return '<section class="pv-sec"><h2>' + esc(title) + '</h2>' +
+      (lead ? '<p class="lead">' + esc(lead) + '</p>' : '') + body + '</section>';
+  }
+
+  function pvHTML() {
+    var plan = curPlan();
+    var t = PV_TONE[state.tone] || PV_TONE.navy;
+    var ind = IND_COPY[state.industry] || IND_COPY.etc;
+    var d = indObj(state.industry);
+    var name = pvName();
+    var kick = d ? d.name : '우리 가게';
+    var phone = String(state.form.phone || '').trim() || '010-0000-0000';
+    var owner = String(state.form.owner || '').trim() || '000';
+    var mail = String(state.form.email || '').trim() || 'example@email.com';
+    var navs = state.plan === 'basic'
+      ? ['소개', '안내', '문의']
+      : state.plan === 'standard'
+        ? ['홈', '소개', '예약', '오시는 길']
+        : ['홈', '협회 소개', '자가진단', '자료실', '상담'];
+    if (pvHas('branch') && navs.indexOf('지역본부') === -1) navs = navs.concat(['지역본부']);
+
+    var h = [];
+
+    /* 머리말 + 메뉴 (등급에 따라 메뉴 수가 달라진다) */
+    h.push('<header class="ph"><b>' + esc(name) + '</b><nav>' +
+      navs.map(function (n, i) { return '<span class="' + (i === 0 ? 'on' : '') + '">' + esc(n) + '</span>'; }).join('') +
+      (pvHas('lang') ? '<span class="lang">EN</span>' : '') +
+      '</nav></header>');
+
+    if (state.plan !== 'basic') {
+      h.push('<div class="tabs">' +
+        navs.map(function (n, i) { return '<span class="' + (i === 0 ? 'on' : '') + '">' + esc(n) + '</span>'; }).join('') +
+        '</div>');
+    }
+
+    if (pvHas('notice')) {
+      h.push('<div class="pv-notice">📢 <b>공지</b> ' + esc(ind.notice) + '</div>');
+    }
+
+    /* 첫 화면 */
+    h.push('<section class="pv-hero">' +
+      '<div class="kick">' + esc(kick) + '</div>' +
+      '<h1>' + esc(name) + '<br />' + esc(ind.tag) + '</h1>' +
+      '<p>' + esc(ind.sub) + '</p>' +
+      '<div class="pv-btns">' +
+        '<span class="pv-btn">' + (pvHas('booking') ? '예약하기' : '상담 신청') + '</span>' +
+        '<span class="pv-btn ghost">' + esc(phone) + '</span>' +
+      '</div>' +
+      '</section>');
+
+    /* 기본 소개 카드 (등급에 따라 배치가 바뀌다) */
+    h.push('<section class="pv-sec"><div class="pv-cards three">' +
+      ind.cards.map(function (c) {
+        return '<div class="pv-card"><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span></div>';
+      }).join('') +
+      (state.plan === 'premium' ? '<div class="pv-card"><b>지역본부</b><span>전국 운영</span></div>' : '') +
+      '</div>' +
+      (state.plan === 'premium' ? '<p class="lead">협회 · 기관형 풀 사양으로 구성됩니다.</p>' : '') +
+      '</section>');
+
+    /* 메뉴 · 과정 */
+    if (pvHas('menu')) {
+      h.push(pvSec(kick.indexOf('학원') !== -1 ? '수업 안내' : '메뉴 · 이용 안내',
+        '실제 홈페이지에는 실제 메뉴와 가격이 들어갑니다.',
+        ind.rows.map(function (r) {
+          return '<div class="pv-row"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>';
+        }).join('')));
+    }
+
+    /* 사진 갤러리 */
+    if (pvHas('gallery')) {
+      h.push(pvSec('공간 · 작품 사진', '매장과 작품 사진을 정돈된 갤러리로 보여 줍니다.',
+        '<div class="pv-gal">' +
+        '<i style="--g:linear-gradient(150deg,' + t.accent + 'cc,' + t.soft + ')"></i>' +
+        '<i style="--g:linear-gradient(150deg,' + t.soft + ',' + t.accent + '99)"></i>' +
+        '<i style="--g:linear-gradient(150deg,' + t.accent + '88,' + t.soft + ')"></i>' +
+        '</div>'));
+    }
+
+    /* 대표 · 강사 소개 */
+    if (pvHas('profile')) {
+      h.push(pvSec(state.plan === 'premium' ? '함께하는 사람들' : '대표 · 선생님 소개', '인물 사진과 소개를 정돈된 카드로 보여 줍니다.',
+        '<div class="pv-cards three">' +
+        [['대표', '인사말을 적어 주세요'], ['담당', '경력과 전문 분야'], ['상담', '상담 가능 시간']].map(function (p) {
+          return '<div class="pv-card"><b>' + esc(p[0]) + '</b><span>' + esc(p[1]) + '</span></div>';
+        }).join('') +
+        '</div>'));
+    }
+
+    /* 후기 */
+    if (pvHas('review')) {
+      h.push(pvSec('이용 후기', '실제 후기를 카드로 보여 주어 신뢰를 더합니다.',
+        '<div class="pv-quote">“처음 방문했는데 설명을 자세히 해 주셔서 좋았어요.”<em>— 김○○ 님</em></div>' +
+        '<div class="pv-quote">“아이가 수업을 기다릴 만큼 즐거워합니다.”<em>— 이○○ 님</em></div>'));
+    }
+
+    /* 예약 · 상담 접수 */
+    if (pvHas('booking')) {
+      h.push(pvSec('예약 · 상담 신청', '날짜와 시간을 골라 예약하면 정해 둔 메일로 접수됩니다.',
+        '<div class="pv-form">' +
+        '<input type="text" placeholder="이름" />' +
+        '<input type="tel" placeholder="연락처" />' +
+        '<select><option>날짜 선택</option><option>12월 10일 (수)</option><option>12월 11일 (목)</option></select>' +
+        '<select><option>시간 선택</option><option>오전 10:00</option><option>오후 2:00</option></select>' +
+        '<span class="pv-btn">예약 신청</span></div>'));
+    }
+
+    if (pvHas('form')) {
+      h.push(pvSec('상담 문의', '이름과 연락처를 남기면 정해 둔 메일로 알림이 오게 연결합니다.',
+        '<div class="pv-form">' +
+        '<input type="text" placeholder="이름" />' +
+        '<input type="tel" placeholder="연락처" />' +
+        '<textarea placeholder="문의하실 내용을 적어 주세요."></textarea>' +
+        '<span class="pv-btn">문의 보내기</span></div>'));
+    }
+
+    if (pvHas('check')) {
+      h.push(pvSec('1분 자가진단', '방문자가 1분 만에 해보는 자가진단과 응원 문구를 만듭니다.',
+        '<div class="pv-form"><p class="lead" style="margin:0">오늘의 내 마음 날씨는?</p>' +
+        '<div class="pv-chips"><span>☀️ 좋아요</span><span>⛅ 보통이에요</span><span>🌧 힘들어요</span></div>' +
+        '<span class="pv-btn">1분 자가진단 시작</span></div>'));
+    }
+
+    if (pvHas('lock')) {
+      h.push(pvSec('상담 신청자 전용 설문', '코드를 아는 신청자만 들어오는 설문 · 상담 접수 창구입니다.',
+        '<div class="pv-form"><input type="text" placeholder="인증코드 6자리" />' +
+        '<span class="pv-btn">설문 시작</span>' +
+        '<p class="lead" style="margin:0">상담을 신청하신 분께 코드를 보내 드립니다.</p></div>'));
+    }
+
+    if (pvHas('graph')) {
+      h.push(pvSec('성과 · 지표', '실적과 성장 지표를 보기 좋은 그래프로 구성합니다.',
+        '<div class="pv-bars"><i style="height:34%"></i><i style="height:52%"></i><i style="height:66%"></i><i style="height:84%"></i><i style="height:100%"></i></div>'));
+    }
+
+    if (pvHas('archive')) {
+      h.push(pvSec('운영자 자료실', '전자책 · 영상강의 · 평가 · 수료증 자동 발급까지 한곳에서.',
+        '<div class="pv-row"><span>수업 자료집 (PDF)</span><b>내려받기</b></div>' +
+        '<div class="pv-row"><span>영상 강의 12편</span><b>시청하기</b></div>' +
+        '<div class="pv-row"><span>수료 기준 · 평가</span><b>확인</b></div>' +
+        '<div class="pv-btns"><span class="pv-btn">수료증 발급</span></div>'));
+    }
+
+    if (pvHas('branch')) {
+      h.push(pvSec('지역본부 · 지점', '본점 구조를 그대로 복제해 지점 페이지를 여러 개 운영합니다.',
+        '<div class="pv-row"><span>서울 본부</span><b>02-000-0000</b></div>' +
+        '<div class="pv-row"><span>경기 북부본부</span><b>031-000-0000</b></div>' +
+        '<div class="pv-row"><span>인천 본부</span><b>032-000-0000</b></div>'));
+    }
+
+    if (pvHas('video')) {
+      h.push(pvSec('영상', '짧은 홍보 영상과 현장 영상을 첫 화면에 이어 줍니다.',
+        '<div class="pv-video"><span>브랜드 소개 영상</span></div>'));
+    }
+
+    if (pvHas('mail')) {
+      h.push(pvSec('소식 받기', '전용 도메인 메일과 뉴스레터 발송을 함께 세팅합니다.',
+        '<div class="pv-form"><input type="email" placeholder="이메일 주소" />' +
+        '<span class="pv-btn">뉴스레터 신청</span></div>'));
+    }
+
+    if (pvHas('faq')) {
+      h.push(pvSec('자주 묻는 질문', '눌러서 펼치는 질문 · 답변으로 반복 문의를 줄입니다.',
+        '<details class="pv-faq"><summary>예약 없이 방문해도 되나요?</summary><p>편하게 오시면 됩니다. 다만 상담은 예약을 권해 드립니다.</p></details>' +
+        '<details class="pv-faq"><summary>주차가 가능한가요?</summary><p>건물 내 주차장을 이용하실 수 있습니다.</p></details>' +
+        '<details class="pv-faq"><summary>운영 시간이 어떻게 되나요?</summary><p>평일 10:00–20:00, 토요일 10:00–15:00입니다.</p></details>'));
+    }
+
+    if (pvHas('map')) {
+      h.push(pvSec('오시는 길', pvHas('branch') ? '여러 지점의 주소와 약도를 한 페이지에서 보여 줍니다.' : '주소와 약도를 한눈에 보여 줍니다.',
+        '<div class="pv-map"><i></i></div>' +
+        '<p class="pv-addr">' + esc('서울 ○○구 ○○로 00, 2층') + '<br />' + esc('지하철 ○○역 3번 출구 도보 3분') + '</p>'));
+    }
+
+    if (pvHas('sns')) {
+      h.push(pvSec('채널 안내', '카카오톡 · 블로그 · 인스타로 문의가 바로 이어집니다.',
+        '<div class="pv-chips"><span>카카오톡 채널</span><span>네이버 블로그</span><span>인스타그램</span></div>'));
+    }
+
+    /* 감춤 */
+    var badges = [];
+    if (pvHas('dark')) badges.push('다크모드 지원');
+    if (pvHas('seo')) badges.push('검색 최적화');
+    if (pvHas('lang')) badges.push('영문 · 일문');
+    if (pvHas('page')) badges.push('서브 페이지');
+
+    h.push('<footer class="pv-foot"><b>' + esc(name) + '</b>' +
+      '<p>대표 ' + esc(owner) + ' · ' + esc(phone) + ' · ' + esc(mail) + '</p>' +
+      '<p>' + esc(plan.name) + ' · ' + esc(toneObj(state.tone).name) + ' · ' + esc(sizeObj(state.size).name) + ' 크기 · ' + esc(moodObj(state.mood).name) + '</p>' +
+      (badges.length ? '<div class="pv-chips" style="margin-top:8px">' + badges.map(function (b) { return '<span>' + esc(b) + '</span>'; }).join('') + '</div>' : '') +
+      '</footer>');
+
+    return h.join('');
+  }
+
+  function openPv() {
+    var t = PV_TONE[state.tone] || PV_TONE.navy;
+    var mood = PV_MOOD[state.mood] || PV_MOOD.trust;
+    var el = $('pvPage');
+    el.className = 'pv-page' + (mood.cen ? ' cen' : '');
+    el.setAttribute('style',
+      '--pv-bg:' + t.bg + ';--pv-ink:' + t.ink + ';--pv-soft:' + t.soft + ';--pv-accent:' + t.accent +
+      ';--pv-accent-ink:' + t.accentInk + ';--pv-hero:' + t.hero + ';--pv-hero-ink:' + t.heroInk +
+      ';--pv-hero-btn:' + t.heroBtn + ';--pv-hero-btn-ink:' + t.heroBtnInk + ';--pv-line:' + t.line +
+      ';--pv-fs:' + (state.size === 'big' ? '17px' : '15px') + ';--pv-r:' + mood.r + ';--pv-sp:' + mood.sp +
+      ';--pv-display:' + mood.disp);
+    el.innerHTML = pvHTML();
+    $('pvName').innerHTML = '👀 내 홈페이지 미리보기 <span>' + esc(curPlan().name) + ' · ' + esc(toneObj(state.tone).name) + '</span>';
+    if (modal.classList.contains('open')) closeDoc();
+    $('pv').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    var stage = $('pv').querySelector('.pv-stage');
+    if (stage) stage.scrollTop = 0;
+  }
+
+  function closePv() {
+    $('pv').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  $('stepPv').addEventListener('click', openPv);
+  $('railPv').addEventListener('click', openPv);
+  $('barPv').addEventListener('click', openPv);
+  $('pvClose').addEventListener('click', closePv);
+
+  $('pv').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pvview]');
+    if (!b) return;
+    var v = b.getAttribute('data-pvview');
+    $('pv').setAttribute('data-view', v);
+    document.querySelectorAll('[data-pvview]').forEach(function (x) {
+      x.setAttribute('aria-pressed', x.getAttribute('data-pvview') === v ? 'true' : 'false');
+    });
+    var stage = $('pv').querySelector('.pv-stage');
+    if (stage) stage.scrollTop = 0;
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && $('pv').classList.contains('open')) closePv();
+  });
 
   /* ---------- modal ---------- */
   var modal = $('modal');
