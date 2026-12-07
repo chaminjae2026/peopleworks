@@ -849,6 +849,7 @@
 
   .table-scroll {
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
     border-radius: 14px;
     border: 1px solid var(--line);
@@ -856,7 +857,16 @@
     box-shadow: var(--shadow-sm);
   }
 
-  .ctable { width: 100%; min-width: 660px; border-collapse: collapse; font-size: 13px; }
+  .ctable { width: 100%; min-width: 0; border-collapse: collapse; font-size: 13px; }
+
+  @media (max-width: 640px) {
+    .ctable { font-size: 10.8px; }
+    .ctable th, .ctable td { padding: 9px 6px; }
+    .ctable thead th { font-size: 9.6px; white-space: normal; line-height: 1.35; }
+    .ctable tbody th { font-size: 10.4px; white-space: normal; line-height: 1.35; }
+    .ctable td { line-height: 1.45; }
+    .ctable .us-lead { font-size: 11px; }
+  }
 
   .ctable th, .ctable td {
     padding: 13px 14px;
