@@ -733,6 +733,30 @@
   .send-status .ss-title { display: block; font-weight: 700; margin-bottom: 3px; }
   .send-status a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
+  .send-alt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 8px;
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: var(--ink-mute);
+  }
+  .send-alt a,
+  .send-alt button {
+    border: 0;
+    background: transparent;
+    padding: 2px 0;
+    font: inherit;
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .send-alt a:hover,
+  .send-alt button:hover { color: var(--accent-deep); }
+
   .back-home {
     display: inline-block;
     margin-top: 16px;
@@ -1542,7 +1566,14 @@
         <svg aria-hidden="true"><use href="#ic-mail"/></svg> 신청서 메일로 보내기
       </button>
       <div class="send-status" id="sendStatus" hidden></div>
-      <div class="cta-note">고른 내용은 자동으로 저장되어, 창을 닫아도 그대로 남습니다.<br />보내 주신 신청서는 피플웍스(<b>kimchitouch@gmail.com</b>)로 바로 접수됩니다.</div>
+      <div class="send-alt">
+        <a id="smGmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kimchitouch@gmail.com" target="_blank" rel="noopener">Gmail로 보내기</a>
+        <span>·</span>
+        <a id="smMail" href="mailto:kimchitouch@gmail.com">메일 앱으로 보내기</a>
+        <span>·</span>
+        <button id="copySend" type="button">내용 복사</button>
+      </div>
+      <div class="cta-note">고른 내용은 자동으로 저장되어, 창을 닫아도 그대로 남습니다.<br />신청서는 피플웍스 <b>kimchitouch@gmail.com</b> 으로 보내집니다.</div>
       <button class="reset" id="resetBtn" type="button">입력한 내용 지우고 새 견적 시작</button>
     </section>
 
@@ -2144,8 +2175,8 @@
     return L.join('\n');
   }
 
-  /* ---------- 신청서 메일로 보내기 (FormSubmit) ---------- */
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/kimchitouch@gmail.com';
+  /* ---------- 신청서 메일로 보내기 ---------- */
+  var MAIL_TO = 'kimchitouch@gmail.com';
   var ORDER_URL = 'https://chaminjae2026.github.io/peopleworks/order/';
   var sending = false;
 
@@ -2163,52 +2194,64 @@
     el.innerHTML = '<span class="ss-title">' + esc(title) + '</span>' + (message || '');
   }
 
-  function setBusy(b) {
-    sending = b;
-    ['mSend', 'ctaSend'].forEach(function (id) {
-      var el = $(id);
-      if (!el) return;
-      el.disabled = b;
-      el.innerHTML = b
-        ? '보내는 중…'
-        : '<svg aria-hidden="true"><use href="#ic-mail"/></svg>' + (id === 'ctaSend' ? ' ' : '') + '신청서 메일로 보내기';
-    });
-  }
-
-  function buildPayload() {
+  /* 메일 본문에 들어갈 신청 내용 (짧게 정리) */
+  function buildOrderSummary() {
     var sel = selectedTops();
-    var sum = topsSum(), tot = total(), rev = revCount();
+    var tot = total(), rev = revCount();
     var tone = toneObj(state.tone), size = sizeObj(state.size), mood = moodObj(state.mood);
     var memo = String(state.form.memo || '').trim();
+    var L = [];
+    L.push('[홈페이지 제작 신청] ' + (String(state.form.business || '').trim() || '업체명 미기재') + ' · ' + fmt(tot) + '원');
+    L.push('');
+    L.push('문서번호: ' + docNo + ' / 신청일: ' + today());
+    L.push('업체명: ' + (state.form.business || ''));
+    L.push('업종: ' + (indFull() || state.form.category || ''));
+    L.push('대표자·담당자: ' + (state.form.owner || ''));
+    L.push('연락처: ' + (state.form.phone || ''));
+    L.push('이메일: ' + (state.form.email || ''));
+    if (state.form.blog) L.push('블로그·인스타: ' + state.form.blog);
+    L.push('');
+    L.push('■ 기본판 340,000원 — 반응형 원페이지 · 도메인 1년 · 검색 기본 등록 · 기본 수정 2회 · 월 관리비 0원');
+    L.push('■ 기본 스타일: ' + tone.name + ' / ' + size.name + ' / ' + mood.name);
+    L.push('■ 추가 토핑 (' + sel.length + '가지): ' + (sel.length ? sel.map(function (t) { return t.name + ' ' + fmt(t.price) + '원'; }).join(', ') : '없음'));
+    L.push('■ 총 견적 금액: ' + fmt(tot) + '원 (일금 ' + koWon(tot) + '정)');
+    L.push('■ 수정 횟수: 총 ' + rev + '회');
+    if (memo) { L.push(''); L.push('■ 요청 사항'); L.push(memo); }
+    L.push('');
+    L.push('※ ' + ORDER_URL + ' 에서 작성한 신청서입니다.');
+    return L.join('\n');
+  }
 
-    return {
-      '_subject': '[홈페이지 제작 신청] ' + (String(state.form.business || '').trim() || '업체명 미기재') + ' · ' + fmt(tot) + '원',
-      '_template': 'table',
-      '_captcha': 'false',
-      '_honey': '',
-      '문서번호': docNo,
-      '신청일': today(),
-      '업체명': String(state.form.business || '').trim(),
-      '업종': indFull() || String(state.form.category || '').trim(),
-      '대표자·담당자': String(state.form.owner || '').trim(),
-      '연락처': String(state.form.phone || '').trim(),
-      'email': String(state.form.email || '').trim(),
-      '블로그·인스타': String(state.form.blog || '').trim() || '없음',
-      '기본판': '340,000원 (반응형 원페이지 · 도메인 1년 · 검색 기본 등록 · 기본 수정 2회 · 월 관리비 0원)',
-      '색상 톤': tone.name,
-      '글자 크기': size.name + ' (' + size.desc + ')',
-      '전체 분위기': mood.name,
-      '선택 토핑': sel.length
-        ? sel.map(function (t) { return t.name + ' ' + fmt(t.price) + '원'; }).join(' / ')
-        : '없음 (기본판으로 진행)',
-      '토핑 합계': fmt(sum) + '원',
-      '총 견적 금액': fmt(tot) + '원',
-      '금액(한글)': '일금 ' + koWon(tot) + '정',
-      '수정 횟수': rev + '회',
-      '요청 메모': memo || '없음',
-      '접수 경로': '피플웍스 홈페이지 · 셀프 견적 · 신청서 (' + ORDER_URL + ')',
-      '신청서 전문': buildDocText()
-    };
+  function mailSubject() {
+    return '[홈페이지 제작 신청] ' + (String(state.form.business || '').trim() || '업체명 미기재') + ' · ' + fmt(total()) + '원';
+  }
+
+  function mailtoHref() {
+    return 'mailto:' + MAIL_TO +
+      '?subject=' + encodeURIComponent(mailSubject()) +
+      '&body=' + encodeURIComponent(buildOrderSummary());
+  }
+
+  function gmailHref() {
+    return 'https://mail.google.com/mail/?view=cm&fs=1' +
+      '&to=' + encodeURIComponent(MAIL_TO) +
+      '&su=' + encodeURIComponent(mailSubject()) +
+      '&body=' + encodeURIComponent(buildOrderSummary());
+  }
+
+  /* 지금 내용으로 메일 링크를 새로고침 */
+  function refreshMailLinks() {
+    var mLink = mailtoHref();
+    var gLink = gmailHref();
+    if ($('smMail')) $('smMail').setAttribute('href', mLink);
+    if ($('smGmail')) $('smGmail').setAttribute('href', gLink);
+    return { mail: mLink, gmail: gLink };
+  }
+
+  function copyDocText() {
+    var ok = false;
+    try { ok = legacyCopy(buildDocText()); } catch (e) { ok = false; }
+    showToast(ok ? '신청서 내용을 복사했어요. 메일 본문에 붙여넣어 주세요' : '견적·계약서 미리보기에서 길게 눌러 복사해 주세요');
   }
 
   function sendOrder() {
@@ -2230,45 +2273,17 @@
       return;
     }
 
-    var payload = buildPayload();
-    setSendStatus('', '', '');
-    setBusy(true);
+    sending = true;
+    if (modal.classList.contains('open')) closeDoc();
+    var links = refreshMailLinks();
 
-    fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
-    }).then(function (res) {
-      return res.text().then(function (txt) {
-        var j = null;
-        try { j = JSON.parse(txt); } catch (e) {}
-        return { ok: res.ok, status: res.status, json: j };
-      });
-    }).then(function (r) {
-      setBusy(false);
-      if (modal.classList.contains('open')) closeDoc();
-      var success = r.ok && r.json && (r.json.success === true || String(r.json.success).toLowerCase() === 'true');
+    setSendStatus('ok', '메일 앱이 열립니다',
+      '받는 사람 <b>' + MAIL_TO + '</b> · 내용은 이미 채워져 있습니다. 메일 앱에서 <b>보내기</b>만 눌러 주세요.<br />' +
+      '메일 앱이 열리지 않으면 아래 <b>Gmail로 보내기</b>를 누르시면 됩니다.');
+    showToast('메일 앱을 엽니다');
 
-      if (success) {
-        setSendStatus('ok', '신청서를 보냈습니다',
-          '문서번호 <b>' + esc(docNo) + '</b> · 총 <b>' + esc(fmt(total())) + '원</b><br />' +
-          '내용을 확인하고 1~2일 안에 연락드리겠습니다. 급하시면 <a href="tel:+821022555841">010-2255-5841</a>로 전화 주세요.');
-        showToast('신청서를 보냈습니다');
-        return;
-      }
-
-      var msg = (r.json && (r.json.message || r.json.error)) || ('HTTP ' + r.status);
-      setSendStatus('err', '전송이 끝나지 않았습니다',
-        esc(String(msg)) + '<br />잠시 뒤 다시 보내 보시고, 계속 되지 않으면 <a href="mailto:kimchitouch@gmail.com">kimchitouch@gmail.com</a>으로 알려 주세요. (' +
-        '견적·계약서 미리보기 → 복사로 내용을 그대로 보내실 수 있습니다.)');
-      showToast('전송에 실패했습니다. 다시 시도해 주세요');
-    }).catch(function () {
-      setBusy(false);
-      if (modal.classList.contains('open')) closeDoc();
-      setSendStatus('err', '보내지 못했습니다',
-        '인터넷 연결을 확인한 뒤 다시 시도해 주세요. 계속 되지 않으면 <a href="mailto:kimchitouch@gmail.com">kimchitouch@gmail.com</a>으로 알려 주세요.');
-      showToast('인터넷 연결을 확인해 주세요');
-    });
+    window.location.href = links.mail;
+    setTimeout(function () { sending = false; }, 1200);
   }
 
   /* ---------- modal ---------- */
@@ -2305,6 +2320,9 @@
 
   $('mSend').addEventListener('click', sendOrder);
   $('ctaSend').addEventListener('click', sendOrder);
+  $('copySend').addEventListener('click', copyDocText);
+  $('smMail').addEventListener('click', function () { refreshMailLinks(); });
+  $('smGmail').addEventListener('click', function () { refreshMailLinks(); });
 
   function showTextSheet() {
     $('tsBody').textContent = buildDocText();
@@ -2399,6 +2417,13 @@
   });
 
   /* ---------- init ---------- */
+  document.querySelectorAll('[data-field]').forEach(function (i) {
+    i.addEventListener('input', function () {
+      var el = $('sendStatus');
+      if (el && el.classList.contains('err')) setSendStatus('', '', '');
+    });
+  });
+
   renderTones();
   renderSegs();
   renderIndustries();
