@@ -6,1724 +6,1073 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#FFFFFF" />
 <script>try{if(localStorage.getItem('pw.theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
-<title>주식회사 피플담 | PeopleDam</title>
-<meta name="description" content="(주)피플담은 출판과 디지털 솔루션, 교육과 홍보 · 마케팅, 큐레이션 커머스를 통해 사람과 세상을 따뜻하게 연결하는 종합 콘텐츠·테크 기업입니다." />
+<title>주식회사 피플담 | PeopleDam — 콘텐츠 · 웹 · 교육 · 커머스</title>
+<meta name="description" content="(주)피플담은 출판과 IT·웹 솔루션, 교육, 큐레이션 커머스, 홍보·마케팅을 한 팀이 맡는 종합 콘텐츠·테크 기업입니다. 정찰제 홈페이지 제작 34만 원부터, 월 관리비 0원." />
+<meta property="og:title" content="주식회사 피플담 | PeopleDam" />
+<meta property="og:description" content="사람의 가치를 담는 콘텐츠, 내일을 여는 기술. 출판 · IT · 교육 · 커머스 · 홍보를 한 팀이 맡습니다." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
+  /* ============================================================
+     피플담 · PeopleDam — agency redesign
+     ============================================================ */
   :root {
-    --paper: #FFFFFF;
-    --ivory: #F8F7F4;
-    --ivory-2: #F2EFE8;
-    --night: #121826;
-    --night-2: #1B2A4A;
-    --night-3: #24365C;
-    --gold: #C8A253;
-    --gold-deep: #8F6E33;
-    --gold-pale: #DCC69C;
-    --gold-line: rgba(200, 162, 83, 0.38);
-    --ink: #14181F;
-    --ink-soft: #555C68;
-    --muted: #8A8F99;
-    --line: #E7E3D9;
-    --line-soft: #F0EDE5;
-    --card: #FCFBF8;
-    --hero-img: url("./order/assets/hero-7.jpg");
-    --hero-veil: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(252, 250, 246, 0.86) 44%, rgba(248, 247, 244, 0.94) 100%);
-    --shadow: 0 26px 60px rgba(18, 24, 38, 0.10);
-    --shadow-sm: 0 10px 28px rgba(18, 24, 38, 0.06);
-    --radius: 3px;
-    --serif: "Nanum Myeongjo", "AppleMyungjo", "Batang", "바탕", "Noto Serif KR", Georgia, serif;
+    --bg: #FFFFFF;
+    --bg-soft: #F3F5F8;
+    --bg-soft-2: #EDF0F5;
+    --ink: #0B1528;
+    --ink-2: #33405A;
+    --muted: #68748C;
+    --line: #E2E7F0;
+    --line-strong: #CFD7E4;
+    --card: #FFFFFF;
+    --accent: #2C5BFF;
+    --accent-2: #4E78FF;
+    --accent-ink: #16379F;
+    --accent-soft: #EDF2FF;
+    --navy: #0B1528;
+    --navy-2: #12233E;
+    --navy-3: #0F1D36;
+    --on-navy: #F4F7FC;
+    --on-navy-2: #A3B0C7;
+    --accent-on-dark: #8DB0FF;
+    --navy-line: rgba(255, 255, 255, 0.10);
+    --glass: rgba(255, 255, 255, 0.62);
+    --glass-line: rgba(255, 255, 255, 0.85);
+    --hero-scrim: radial-gradient(ellipse 60% 56% at 50% 45%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.62) 42%, rgba(255, 255, 255, 0.08) 72%, rgba(255, 255, 255, 0) 100%);
+    --hero-edge: linear-gradient(180deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.35) 16%, rgba(255,255,255,0) 34%, rgba(255,255,255,0) 62%, rgba(255,255,255,.72) 88%, rgba(255,255,255,.96) 100%);
+    --hero-img: url("assets/img/hero-studio.jpg");
+    --shadow-s: 0 1px 2px rgba(11, 19, 34, 0.04), 0 8px 20px -12px rgba(11, 19, 34, 0.18);
+    --shadow-m: 0 2px 4px rgba(11, 19, 34, 0.04), 0 22px 44px -26px rgba(11, 19, 34, 0.28);
+    --shadow-l: 0 40px 80px -40px rgba(11, 19, 34, 0.35);
+    --r-s: 10px;
+    --r-m: 16px;
+    --r-l: 22px;
+    --pill: 999px;
+    --container: 1200px;
+    --serif: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
     color-scheme: light;
   }
 
-  /* ---------- dark theme ---------- */
   html[data-theme="dark"] {
+    --bg: #070D1B;
+    --bg-soft: #0A1324;
+    --bg-soft-2: #0D182C;
+    --ink: #F3F6FC;
+    --ink-2: #C6D0E2;
+    --muted: #8E9AB1;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --card: #0E1A2E;
+    --accent: #5B84FF;
+    --accent-2: #7B9CFF;
+    --accent-ink: #A8C0FF;
+    --accent-soft: rgba(91, 132, 255, 0.13);
+    --navy: #08101F;
+    --navy-2: #0C1830;
+    --navy-3: #0A1425;
+    --on-navy: #F3F6FC;
+    --on-navy-2: #9AA8C2;
+    --accent-on-dark: #9BBBFF;
+    --navy-line: rgba(255, 255, 255, 0.09);
+    --glass: rgba(12, 24, 45, 0.55);
+    --glass-line: rgba(255, 255, 255, 0.16);
+    --hero-scrim: radial-gradient(ellipse 60% 56% at 50% 45%, rgba(6, 12, 26, 0.93) 0%, rgba(6, 12, 26, 0.74) 42%, rgba(6, 12, 26, 0.18) 74%, rgba(6, 12, 26, 0) 100%);
+    --hero-edge: linear-gradient(180deg, rgba(6,12,26,.92) 0%, rgba(6,12,26,.45) 18%, rgba(6,12,26,0) 38%, rgba(6,12,26,.25) 68%, rgba(7,13,27,.92) 94%, #070D1B 100%);
+    --shadow-s: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-m: 0 24px 50px -28px rgba(0, 0, 0, 0.8);
+    --shadow-l: 0 50px 90px -50px rgba(0, 0, 0, 0.9);
     color-scheme: dark;
-    --paper: #101623;
-    --ivory: #141B2A;
-    --ivory-2: #18202F;
-    --ink: #F2F0EA;
-    --ink-soft: #B3BAC7;
-    --muted: #8A93A4;
-    --line: #2B3547;
-    --line-soft: #222B3B;
-    --card: #161E2D;
-    --gold-deep: #D9BE8B;
-    --hero-veil: linear-gradient(180deg, rgba(10, 14, 24, 0.88) 0%, rgba(16, 22, 35, 0.88) 46%, rgba(16, 22, 35, 0.95) 100%);
-    --shadow: 0 26px 60px rgba(0, 0, 0, 0.5);
-    --shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.4);
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html {
-    -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
-    scroll-padding-top: 76px;
-  }
-
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
-    background: var(--paper);
+    margin: 0;
+    font-family: var(--serif);
+    background: var(--bg);
     color: var(--ink);
-    line-height: 1.78;
+    line-height: 1.6;
     letter-spacing: -0.012em;
     word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
     overflow-x: hidden;
-    -webkit-tap-highlight-color: transparent;
-    padding-bottom: calc(74px + env(safe-area-inset-bottom));
-    transition: background-color 0.25s ease, color 0.25s ease;
   }
-
-  @media (min-width: 820px) { body { padding-bottom: 0; } }
-
+  img { max-width: 100%; display: block; }
   a { color: inherit; text-decoration: none; }
-  img, svg { display: block; max-width: 100%; }
-  ul { list-style: none; }
+  button { font: inherit; color: inherit; }
+  h1, h2, h3, h4, p, ul, dl, dd, figure { margin: 0; }
+  ul { list-style: none; padding: 0; }
+  :where(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-  .container {
-    width: 100%;
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
+  .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: 28px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  @media (min-width: 860px) { .container { padding: 0 40px; } }
-
-  /* ---------- type ---------- */
+  /* ---------- shared bits ---------- */
   .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 13px;
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gold);
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent);
   }
+  .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--accent); border-radius: 2px; }
+  .eyebrow.on-dark { color: var(--accent-on-dark); }
+  .eyebrow.on-dark::before { background: var(--accent-on-dark); }
 
-  .eyebrow::before {
-    content: "";
-    width: 28px;
-    height: 1px;
-    background: currentColor;
-  }
-
-  h1, h2 {
-    font-family: var(--serif);
-    font-weight: 700;
-    line-height: 1.34;
-    letter-spacing: -0.018em;
-  }
-
-  h3 { font-weight: 700; line-height: 1.4; letter-spacing: -0.024em; }
-
-  .sec {
-    padding: 72px 0;
-    position: relative;
-  }
-
-  @media (min-width: 860px) { .sec { padding: 112px 0; } }
-
-  .sec-head { margin-bottom: 40px; }
-  .sec-head h2 { font-size: clamp(1.72rem, 5.6vw, 2.6rem); margin-top: 16px; }
-  .sec-head p {
-    margin-top: 18px;
-    font-size: 15px;
-    line-height: 1.85;
-    color: var(--ink-soft);
-    max-width: 60ch;
-  }
-
-  @media (min-width: 860px) {
-    .sec-head {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 56px;
-      align-items: end;
-      margin-bottom: 60px;
-    }
-    .sec-head p { margin-top: 0; padding-bottom: 4px; }
-  }
+  .sec { padding: 116px 0; position: relative; }
+  .sec-head { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 20px 56px; align-items: end; margin-bottom: 56px; }
+  .sec-head h2 { font-size: clamp(28px, 3.3vw, 44px); font-weight: 800; line-height: 1.22; letter-spacing: -0.035em; margin-top: 18px; }
+  .sec-head .lead { color: var(--muted); font-size: 16px; line-height: 1.85; max-width: 52ch; justify-self: end; }
+  .sec-head .lead b { color: var(--ink); font-weight: 600; }
 
   /* ---------- buttons ---------- */
   .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 15px 26px;
-    border-radius: 2px;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.005em;
-    border: 1px solid transparent;
-    min-height: 50px;
-    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    height: 52px; padding: 0 26px; border-radius: var(--pill);
+    font-size: 15px; font-weight: 700; letter-spacing: -0.015em;
+    border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+    transition: transform .25s cubic-bezier(.2,.7,.3,1), background .25s, box-shadow .25s, color .25s, border-color .25s;
   }
-
-  .btn-coral {
-    background: var(--gold);
-    color: #14181F;
+  .btn .arrow { width: 15px; height: 15px; transition: transform .25s; }
+  .btn:hover .arrow { transform: translateX(3px); }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 10px 26px -10px rgba(44, 91, 255, 0.6); }
+  .btn-primary:hover { background: var(--accent-2); transform: translateY(-2px); box-shadow: 0 16px 32px -12px rgba(44, 91, 255, 0.65); }
+  .btn-ink { background: var(--ink); color: var(--bg); }
+  .btn-ink:hover { transform: translateY(-2px); box-shadow: var(--shadow-m); }
+  .btn-glass {
+    background: rgba(255, 255, 255, 0.94); color: var(--ink);
+    border-color: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
+    box-shadow: 0 2px 10px -6px rgba(11,19,34,.4);
   }
-  .btn-coral:hover { background: #D4B068; }
+  .btn-glass:hover { background: #fff; transform: translateY(-2px); }
+  html[data-theme="dark"] .btn-glass { background: rgba(14, 24, 44, 0.72); border-color: rgba(255,255,255,.18); }
+  html[data-theme="dark"] .btn-glass:hover { background: rgba(20,32,56,.94); }
+  .btn-line { background: transparent; border-color: var(--line-strong); color: var(--ink); }
+  .btn-line:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .btn-sm { height: 42px; padding: 0 18px; font-size: 13.5px; }
 
-  .btn-white { background: #fff; color: var(--night); }
-  .btn-white:hover { background: var(--ivory-2); }
-
-  .btn-line-light {
-    border-color: rgba(255, 255, 255, 0.34);
+  /* ============================================================
+     PROMO + HEADER
+     ============================================================ */
+  .promo {
+    background: var(--navy);
     color: #fff;
-  }
-  .btn-line-light:hover { border-color: var(--gold-pale); color: var(--gold-pale); }
-
-  .btn-line {
-    border-color: var(--line);
-    color: var(--ink);
-    background: transparent;
-  }
-  .btn-line:hover { border-color: var(--gold); color: var(--gold-deep); }
-
-  .arrow { width: 15px; height: 15px; flex-shrink: 0; }
-
-  /* ================= launch bar ================= */
-  .launchbar {
-    background: var(--ivory);
-    border-bottom: 1px solid var(--line);
-  }
-  .lb-in {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px 12px;
-    min-height: 46px;
-    padding-top: 8px;
-    padding-bottom: 8px;
-    font-size: 12px;
-    color: var(--ink-soft);
-  }
-  .lb-tag {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    color: var(--gold-deep);
-    border: 1px solid var(--gold-line);
-    padding: 3px 8px;
-    border-radius: 1px;
-    white-space: nowrap;
-  }
-  .lb-txt { line-height: 1.6; }
-  .lb-txt b { color: var(--ink); font-weight: 700; }
-  .lb-txt s { color: var(--muted); }
-  .lb-go {
-    margin-left: auto;
-    font-weight: 600;
-    color: var(--ink);
-    white-space: nowrap;
-    border-bottom: 1px solid var(--gold);
-    padding-bottom: 1px;
-  }
-  .vat {
-    font-size: 10.5px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-
-  /* ================= topbar ================= */
-  .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 80;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--line);
-  }
-
-  html[data-theme="dark"] .topbar { background: rgba(16, 22, 35, 0.92); }
-
-  .bar-in {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    height: 62px;
-  }
-
-  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; color: var(--ink); }
-  .brand-mark { width: 30px; height: 30px; flex-shrink: 0; color: var(--gold); }
-  .brand b {
-    display: block;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-  .brand em {
-    display: block;
-    font-style: normal;
-    font-size: 9px;
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-top: 4px;
-  }
-
-  .nav { display: none; gap: 30px; font-size: 13px; font-weight: 500; color: var(--ink-soft); }
-  .nav a { padding: 6px 0; border-bottom: 1px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
-  .nav a:hover { color: var(--ink); border-color: var(--gold); }
-
-  .bar-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 10px 16px;
-    border-radius: 2px;
-    background: var(--night);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-
-  html[data-theme="dark"] .bar-cta { background: var(--gold); color: #14181F; }
-
-  .bar-tools { display: flex; align-items: center; gap: 8px; }
-
-  .theme-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--ink-soft);
-    cursor: pointer;
-    transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
-  }
-
-  .theme-btn:hover { border-color: var(--gold); color: var(--gold-deep); }
-  .theme-btn svg { width: 16px; height: 16px; }
-  .theme-btn .ico-sun { display: none; }
-  .theme-btn .ico-moon { display: block; }
-  html[data-theme="dark"] .theme-btn .ico-sun { display: block; }
-  html[data-theme="dark"] .theme-btn .ico-moon { display: none; }
-
-  @media (min-width: 900px) {
-    .bar-in { height: 76px; }
-    .nav { display: flex; }
-    .brand-mark { width: 34px; height: 34px; }
-    .brand b { font-size: 17px; }
-  }
-
-  /* ================= hero ================= */
-  .hero {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    color: var(--ink);
-    background: var(--paper);
-  }
-
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    background-image: var(--hero-img);
-    background-size: cover;
-    background-position: center 42%;
-    transform: scale(1.03);
-  }
-
-  .hero-veil {
-    position: absolute;
-    inset: 0;
-    background: var(--hero-veil);
-  }
-
-  .hero-inner {
-    position: relative;
-    z-index: 2;
-    flex: 1 0 auto;
-    width: 100%;
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: 64px 24px 56px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-  }
-
-  @media (min-width: 860px) {
-    .hero { min-height: calc(100vh - 122px); min-height: calc(100svh - 122px); }
-    .hero-inner { padding: 88px 40px 76px; justify-content: center; }
-  }
-
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 8px 17px;
-    border-radius: 999px;
-    border: 1px solid var(--gold-line);
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    font-size: 9.5px;
-    font-weight: 600;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: var(--gold-deep);
-  }
-
-  .pill i { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
-
-  html[data-theme="dark"] .pill { background: rgba(255, 255, 255, 0.06); color: var(--gold-pale); }
-
-  .hero h1 {
-    margin-top: 26px;
-    font-size: clamp(2.05rem, 6.4vw, 3.85rem);
-    line-height: 1.32;
-    letter-spacing: -0.024em;
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .hero h1 .hl {
-    position: relative;
-    color: var(--gold-deep);
-    display: inline-block;
-    white-space: nowrap;
-  }
-
-  .hero h1 .hl::after {
-    content: "";
-    position: absolute;
-    left: 0; right: 0; bottom: 3px;
-    height: 2px;
-    background: var(--gold);
-    opacity: 0.75;
-  }
-
-  .hero h1 .hl-plain::after { display: none; }
-
-  html[data-theme="dark"] .hero h1 .hl { color: var(--gold-pale); }
-
-  .hero-lead {
-    margin-top: 24px;
-    font-size: clamp(14.5px, 1.7vw, 16px);
-    line-height: 1.86;
-    color: var(--ink-soft);
-    max-width: 660px;
-  }
-
-  .hero-lead b { color: var(--ink); font-weight: 600; }
-
-  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 32px; width: 100%; }
-  .hero-actions .btn { flex: 1 1 auto; }
-  .hero-actions .btn-line {
-    background: #fff;
-    border-color: var(--line);
-    box-shadow: 0 8px 20px rgba(18, 24, 38, 0.06);
-  }
-  .hero-actions .btn-line:hover { border-color: var(--gold); color: var(--gold-deep); }
-  html[data-theme="dark"] .hero-actions .btn-line {
-    background: transparent;
-    border-color: rgba(255, 255, 255, 0.3);
-    color: #fff;
-    box-shadow: none;
-  }
-  html[data-theme="dark"] .hero-actions .btn-line:hover { border-color: var(--gold-pale); color: var(--gold-pale); }
-
-  .hero-tags {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 30px;
-    padding: 0;
-  }
-
-  .hero-tags li {
-    font-size: 11.5px;
-    font-weight: 500;
-    letter-spacing: 0.005em;
-    padding: 6px 13px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.66);
-    color: var(--ink-soft);
-  }
-
-  html[data-theme="dark"] .hero-tags li {
-    border-color: rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.05);
-    color: rgba(255, 255, 255, 0.72);
-  }
-
-  /* --- showcase --- */
-  .showcase {
-    position: relative;
-    min-width: 0;
-    padding: 6px 0 22px;
-  }
-
-  .sc-card {
-    position: relative;
-    border-radius: 3px;
-    background: #fff;
-    color: var(--night);
-    box-shadow: 0 40px 70px rgba(0, 0, 0, 0.42);
-    overflow: hidden;
-  }
-
-  .sc-bar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 11px 14px;
-    background: #1B2A4A;
-    color: rgba(255, 255, 255, 0.5);
-  }
-
-  .sc-bar span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.26); }
-  .sc-bar span:first-child,
-  .sc-bar span:nth-child(2),
-  .sc-bar span:nth-child(3) { background: rgba(255, 255, 255, 0.26); }
-  .sc-bar em {
-    font-style: normal;
-    margin-left: 10px;
-    font-size: 9px;
-    letter-spacing: 0.12em;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-
-  .sc-body { padding: 20px 18px 19px; }
-
-  .sc-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--line-soft);
-  }
-
-  .sc-top b { font-size: 11.5px; font-weight: 700; letter-spacing: -0.01em; }
-  .sc-top i {
-    font-style: normal;
-    font-size: 8.5px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--gold-deep);
-    border: 1px solid var(--gold-line);
-    padding: 3px 8px;
-    border-radius: 2px;
-  }
-
-  .sc-h {
-    margin-top: 16px;
-    font-family: var(--serif);
-    font-size: 16.5px;
-    font-weight: 700;
-    line-height: 1.45;
-    letter-spacing: -0.02em;
-  }
-
-  .sc-h em { font-style: normal; color: var(--gold-deep); }
-
-  .sc-line { height: 4px; border-radius: 1px; background: #EFECE4; margin-top: 10px; }
-  .sc-line.w70 { width: 70%; }
-  .sc-line.w45 { width: 45%; }
-
-  .sc-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 16px; }
-
-  .sc-tile {
-    border-radius: 2px;
-    padding: 11px 8px;
-    font-size: 8.5px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    line-height: 1.4;
-    color: var(--night);
-    background: var(--ivory);
-    border: 1px solid var(--line-soft);
-  }
-
-  .sc-tile.t1,
-  .sc-tile.t2,
-  .sc-tile.t3,
-  .sc-tile.t4 { background: var(--ivory); }
-  .sc-tile b { display: block; font-family: var(--serif); font-size: 13px; color: var(--gold-deep); margin-bottom: 3px; }
-
-  .sc-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 16px;
-    padding-top: 13px;
-    border-top: 1px solid var(--line-soft);
-  }
-
-  .sc-foot span { font-size: 8.5px; color: var(--muted); font-weight: 500; }
-  .sc-foot b {
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: #fff;
-    background: var(--night);
-    padding: 6px 10px;
-    border-radius: 2px;
-  }
-
-  .float {
-    position: absolute;
-    z-index: 3;
-    border-radius: 2px;
-    padding: 11px 15px;
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.3;
-    letter-spacing: 0.01em;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
-    white-space: nowrap;
-  }
-
-  .float small { display: block; font-size: 8.5px; font-weight: 500; opacity: 0.7; margin-top: 3px; }
-
-  .float-price {
-    right: 2px;
-    top: -8px;
-    background: var(--gold);
-    color: #14181F;
-  }
-
-  .float-zero {
-    left: -4px;
-    bottom: 0;
-    background: var(--night);
-    color: var(--gold-pale);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-  }
-
-  @media (min-width: 900px) {
-    .hero-actions .btn { flex: 0 0 auto; padding: 15px 24px; font-size: 13.5px; }
-  }
-
-  /* --- hero facts --- */
-  .facts { position: relative; z-index: 2; border-top: 1px solid var(--line); background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-
-  .facts-in { display: grid; grid-template-columns: repeat(3, 1fr); }
-
-  .fact { padding: 22px 10px 22px 0; border-right: 1px solid var(--line); }
-  .fact:last-child { border-right: 0; }
-  .fact:not(:first-child) { padding-left: 16px; }
-
-  .fact b {
-    display: block;
-    font-family: var(--serif);
-    font-size: clamp(1.14rem, 4.4vw, 1.56rem);
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    color: var(--gold-deep);
-  }
-
-  .fact span { display: block; margin-top: 7px; font-size: 10.5px; line-height: 1.6; color: var(--ink-soft); }
-
-  html[data-theme="dark"] .facts { border-top-color: rgba(255, 255, 255, 0.1); background: rgba(0, 0, 0, 0.18); }
-  html[data-theme="dark"] .fact { border-right-color: rgba(255, 255, 255, 0.09); }
-  html[data-theme="dark"] .fact b { color: var(--gold-pale); }
-  html[data-theme="dark"] .fact span { color: rgba(255, 255, 255, 0.56); }
-
-  @media (min-width: 860px) {
-    .fact { padding: 30px 26px 30px 0; }
-    .fact:not(:first-child) { padding-left: 36px; }
-    .fact span { font-size: 12px; }
-  }
-
-  /* ================= about ================= */
-  .about { background: var(--ivory); }
-
-  .about .eyebrow { color: var(--gold-deep); }
-
-  .about-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
-
-  .about-body p { font-size: 15px; line-height: 1.92; color: var(--ink-soft); margin-bottom: 18px; }
-  .about-body p strong { color: var(--ink); font-weight: 600; box-shadow: inset 0 -6px 0 rgba(184, 146, 74, 0.18); }
-  .nowrap { white-space: nowrap; }
-
-  .pull {
-    margin-top: 30px;
-    padding: 24px 26px;
-    border-left: 2px solid var(--gold);
-    background: var(--paper);
-    font-family: var(--serif);
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.8;
-    color: var(--ink);
-  }
-
-  .profile {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 4px 24px;
-    align-self: start;
-  }
-
-  .prow {
-    display: grid;
-    grid-template-columns: 86px 1fr;
-    gap: 12px;
-    padding: 17px 0;
-    border-bottom: 1px solid var(--line-soft);
-    font-size: 13.5px;
-  }
-
-  .prow:last-child { border-bottom: 0; }
-  .prow dt { color: var(--muted); font-size: 11px; letter-spacing: 0.06em; padding-top: 3px; }
-  .prow dd { font-weight: 500; color: var(--ink); }
-  .prow dd small { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; margin-top: 3px; }
-
-  /* --- core values --- */
-  .values-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 40px; }
-
-  .value-card {
-    position: relative;
-    padding: 28px 24px 26px;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-  }
-
-  .value-card::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 24px;
-    width: 34px;
-    height: 2px;
-    background: var(--gold);
-  }
-
-  .value-card .vnum {
-    font-family: var(--serif);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--gold);
-  }
-
-  .value-card h3 { margin-top: 14px; font-size: 1.02rem; color: var(--ink); }
-  .value-card h3 span {
-    display: block;
-    margin-top: 6px;
-    font-family: 'Pretendard', sans-serif;
-    font-size: 9.5px;
-    font-weight: 500;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .value-card p { margin-top: 14px; font-size: 13.2px; line-height: 1.8; color: var(--ink-soft); }
-
-  @media (min-width: 760px) {
-    .values-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  }
-
-  @media (min-width: 860px) {
-    .about-grid { grid-template-columns: 1.1fr 0.9fr; gap: 72px; }
-  }
-
-  /* ================= business ================= */
-  .business { background: var(--paper); }
-
-  .business .eyebrow { color: var(--gold-deep); }
-
-  .biz-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-
-  .biz {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    border-radius: var(--radius);
-    padding: 32px 26px 26px;
-    border: 1px solid var(--line);
-    background: var(--card);
-    overflow: hidden;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease;
-  }
-
-  .biz::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 26px;
-    width: 44px;
-    height: 2px;
-    background: var(--gold);
-  }
-
-  .biz:hover { border-color: #D9D3C4; box-shadow: var(--shadow-sm); }
-
-  .biz.b1,
-  .biz.b2,
-  .biz.b3 { --c: var(--gold-deep); --c-soft: var(--ivory); }
-
-  .biz-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 20px; }
-
-  .biz-num {
-    font-family: var(--serif);
-    font-size: 26px;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: 0.02em;
-    color: var(--gold);
-  }
-
-  .biz-tag {
-    font-size: 9.5px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .biz h3 { font-size: 1.22rem; line-height: 1.45; }
-  .biz h3 small {
-    display: block;
-    margin-top: 7px;
-    font-family: 'Pretendard', sans-serif;
-    font-size: 12px;
-    font-weight: 400;
-    color: var(--muted);
-    letter-spacing: 0;
-  }
-
-  .biz-desc { margin-top: 16px; font-size: 13.6px; color: var(--ink-soft); line-height: 1.8; }
-
-  .biz-list { margin: 20px 0 20px; display: grid; gap: 10px; }
-
-  .biz-list li {
-    position: relative;
-    padding-left: 16px;
-    font-size: 13px;
-    line-height: 1.65;
-    color: var(--ink-soft);
-  }
-
-  .biz-list li::before {
-    content: "";
-    position: absolute;
-    left: 0; top: 10px;
-    width: 5px; height: 5px;
-    border-radius: 50%;
-    background: var(--gold);
-    opacity: 0.7;
-  }
-
-  .biz-list b { color: var(--ink); font-weight: 600; }
-
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
-
-  .chips span {
-    font-size: 10.5px;
-    font-weight: 400;
-    padding: 4px 10px;
-    border-radius: 2px;
-    background: transparent;
-    color: var(--ink-soft);
-    border: 1px solid var(--line);
-  }
-
-  .biz-link {
-    margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px solid var(--line-soft);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
     font-size: 12.5px;
-    font-weight: 600;
-    color: var(--ink);
-    transition: color 0.16s ease;
+    letter-spacing: -0.005em;
+    position: relative; z-index: 60;
   }
+  .promo-in { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 40px; padding: 7px 20px; text-align: center; flex-wrap: wrap; }
+  .promo b { color: #fff; font-weight: 700; }
+  .promo .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px; border-radius: var(--pill);
+    background: rgba(141, 176, 255, 0.16); color: #A9C2FF;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
+  }
+  .promo .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent-on-dark); }
+  .promo .go { color: #fff; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,.4); padding-bottom: 1px; }
+  .promo .go:hover { border-color: #fff; }
+  .promo .accent { color: #A9C2FF; }
+  .promo .p-short { display: none; }
 
-  .biz-link svg { color: var(--gold); transition: transform 0.16s ease; }
-  .biz-link:hover { color: var(--gold-deep); }
+  .hdr {
+    position: sticky; top: 0; z-index: 70;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s, box-shadow .3s, background .3s;
+  }
+  .hdr.is-stuck { border-bottom-color: var(--line); box-shadow: 0 10px 30px -24px rgba(11,19,34,.45); }
+  .hdr-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; }
+  .brand { display: inline-flex; align-items: center; gap: 11px; }
+  .brand-mark { width: 34px; height: 34px; color: var(--ink); }
+  .brand b { display: block; font-size: 17.5px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
+  .brand em { display: block; font-style: normal; font-size: 9.5px; font-weight: 600; letter-spacing: 0.26em; color: var(--muted); text-transform: uppercase; margin-top: 3px; }
+  .nav { display: flex; align-items: center; gap: 4px; }
+  .nav a {
+    padding: 9px 14px; border-radius: var(--pill);
+    font-size: 14.5px; font-weight: 600; color: var(--ink-2);
+    transition: color .2s, background .2s;
+  }
+  .nav a:hover { color: var(--ink); background: var(--bg-soft); }
+  .hdr-tools { display: flex; align-items: center; gap: 10px; }
+  .hdr-tel {
+    display: inline-flex; align-items: center; gap: 7px;
+    height: 40px; padding: 0 14px; border-radius: var(--pill);
+    border: 1px solid var(--line); font-size: 13px; font-weight: 700; color: var(--ink-2);
+    letter-spacing: -0.01em; transition: border-color .2s, color .2s, background .2s;
+  }
+  .hdr-tel svg { width: 14px; height: 14px; opacity: .7; }
+  .hdr-tel:hover { border-color: var(--ink); color: var(--ink); }
+  .theme-btn {
+    width: 40px; height: 40px; display: grid; place-items: center;
+    border-radius: 50%; border: 1px solid var(--line); background: transparent;
+    cursor: pointer; color: var(--ink-2); transition: background .2s, color .2s, border-color .2s;
+  }
+  .theme-btn:hover { background: var(--bg-soft); color: var(--ink); }
+  .theme-btn svg { width: 18px; height: 18px; }
+  .theme-btn .ico-moon { display: none; }
+  html[data-theme="dark"] .theme-btn .ico-sun { display: none; }
+  html[data-theme="dark"] .theme-btn .ico-moon { display: block; }
+  .hdr-cta { height: 42px; padding: 0 20px; font-size: 13.5px; }
+  .menu-btn { display: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: transparent; cursor: pointer; place-items: center; }
+  .menu-btn span, .menu-btn::before, .menu-btn::after { content: ""; display: block; width: 16px; height: 1.6px; background: currentColor; border-radius: 2px; }
+  .menu-btn { color: var(--ink); }
+  .mobile-nav { display: none; }
+
+  /* ============================================================
+     HERO
+     ============================================================ */
+  .hero {
+    position: relative; isolation: isolate;
+    min-height: min(94svh, 880px);
+    display: grid; align-items: center;
+    background: var(--bg);
+    padding: 120px 0 0;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: -3;
+    background-image: var(--hero-img);
+    background-size: cover; background-position: center 56%;
+    transform: scale(1.02);
+  }
+  .hero-edge { position: absolute; inset: 0; z-index: -2; background: var(--hero-edge); }
+  .hero-scrim { position: absolute; inset: 0; z-index: -1; background: var(--hero-scrim); }
+  .hero-inner { text-align: center; padding-bottom: 128px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 9px;
+    height: 34px; padding: 0 15px; border-radius: var(--pill);
+    background: var(--glass); border: 1px solid var(--glass-line);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    font-size: 12px; font-weight: 650; color: var(--ink-2); letter-spacing: -0.005em;
+    box-shadow: 0 4px 14px -10px rgba(11,19,34,.6);
+  }
+  .hero-badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(44,91,255,.16); }
+  .hero h1 {
+    font-size: clamp(31px, 5vw, 68px);
+    font-weight: 800; line-height: 1.16; letter-spacing: -0.045em;
+    margin: 26px auto 0; max-width: 17ch;
+    text-wrap: balance;
+  }
+  .hero h1 .hl { color: var(--accent); }
+  .hero h1 .hl-2 { color: var(--ink); }
+  .hero-lead {
+    margin: 24px auto 0; max-width: 46ch;
+    font-size: clamp(14.5px, 1.28vw, 17px); line-height: 1.85;
+    color: var(--ink-2); font-weight: 500;
+  }
+  .hero-lead b { color: var(--ink); font-weight: 700; }
+  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 34px; }
+  .hero-keys {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    margin-top: 46px;
+  }
+  .hero-keys li {
+    padding: 7px 14px; border-radius: var(--pill);
+    background: var(--glass); border: 1px solid var(--glass-line);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    font-size: 12px; font-weight: 600; color: var(--ink-2);
+    transition: background .2s, color .2s, transform .2s;
+  }
+  .hero-keys li:hover { background: #fff; color: var(--ink); transform: translateY(-1px); }
+  html[data-theme="dark"] .hero-keys li:hover { background: rgba(20,28,40,.92); }
+  .hero-scroll {
+    position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%);
+    display: grid; place-items: center; width: 38px; height: 38px;
+    color: var(--ink-2); opacity: .75; animation: bob 2.6s ease-in-out infinite;
+  }
+  .hero-scroll svg { width: 20px; height: 20px; }
+  @keyframes bob { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
+
+  /* stats */
+  .stats { background: var(--bg); border-bottom: 1px solid var(--line); }
+  .stats-in { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { padding: 34px 26px; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat b {
+    display: block; font-size: clamp(28px, 2.9vw, 40px); font-weight: 800;
+    letter-spacing: -0.045em; line-height: 1.1;
+  }
+  .stat b em { font-style: normal; color: var(--accent); font-size: 0.44em; font-weight: 700; letter-spacing: -0.02em; margin-left: 6px; vertical-align: 0.16em; }
+  .stat span { display: block; margin-top: 10px; font-size: 12.5px; color: var(--muted); font-weight: 500; line-height: 1.6; }
+
+  /* keywords band (wefas 시그니처) */
+  .kwords { background: var(--navy); color: var(--on-navy); }
+  .kwords-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: 46px; padding-bottom: 50px; }
+  .kw { padding: 0 34px; border-left: 1px solid var(--navy-line); }
+  .kw:first-child { border-left: 0; padding-left: 0; }
+  .kw .knum { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; color: var(--accent-on-dark); }
+  .kw b { display: block; margin-top: 12px; font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; letter-spacing: -0.02em; line-height: 1; color: #fff; }
+  .kw span { display: block; margin-top: 12px; font-size: 13px; color: var(--on-navy-2); font-weight: 500; }
+
+  /* ============================================================
+     ABOUT
+     ============================================================ */
+  .about { background: var(--bg); }
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr); gap: 72px; align-items: start; }
+  .about-copy p { color: var(--ink-2); font-size: 15.5px; line-height: 1.95; margin-bottom: 20px; max-width: 60ch; }
+  .about-copy strong { color: var(--ink); font-weight: 700; }
+  .about-copy .pull {
+    margin: 30px 0 0; padding-left: 22px; border-left: 2px solid var(--accent);
+    font-size: 18px; font-weight: 700; line-height: 1.7; color: var(--ink); letter-spacing: -0.025em;
+  }
+  .profile { border-top: 1px solid var(--line); }
+  .prow { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+  .prow dt { font-size: 12.5px; color: var(--muted); font-weight: 600; letter-spacing: 0.02em; padding-top: 2px; }
+  .prow dd { font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.6; }
+  .prow dd small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 3px; }
+
+  .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 78px; border-top: 1px solid var(--line); }
+  .value { padding: 34px 34px 8px 0; border-left: 1px solid var(--line); padding-left: 34px; }
+  .value:first-child { border-left: 0; padding-left: 0; }
+  .value .vnum { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: var(--accent); }
+  .value h3 { margin-top: 14px; font-size: 20px; font-weight: 750; letter-spacing: -0.03em; }
+  .value h3 span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; margin-top: 6px; }
+  .value p { margin-top: 14px; font-size: 14px; line-height: 1.85; color: var(--muted); }
+
+  /* message band */
+  .message { background: var(--navy); color: var(--on-navy); padding: 0; overflow: hidden; }
+  .message-in { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 64px; align-items: center; }
+  .message-photo { position: relative; align-self: stretch; margin-top: 0; }
+  .message-photo::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(11,21,40,.34) 0%, rgba(11,21,40,.22) 34%, rgba(11,21,40,.55) 78%, var(--navy) 100%);
+  }
+  html[data-theme="dark"] .message-photo::after { background: linear-gradient(90deg, rgba(8,16,31,.34) 0%, rgba(8,16,31,.22) 34%, rgba(8,16,31,.55) 78%, var(--navy) 100%); }
+  .message-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; border-radius: 0; filter: saturate(0.95) contrast(1.02); }
+  .message-body { padding: 84px 0; }
+  .message-body .eyebrow { color: var(--accent-on-dark); }
+  .message-body .eyebrow::before { background: var(--accent-on-dark); }
+  .message-body blockquote {
+    margin: 26px 0 0; font-size: clamp(19px, 2.1vw, 27px); font-weight: 700;
+    line-height: 1.62; letter-spacing: -0.035em; color: #fff; max-width: 30ch;
+  }
+  .message-body blockquote span { color: var(--accent-on-dark); }
+  .message-body p.msg-sub { margin-top: 22px; color: var(--on-navy-2); font-size: 14.5px; line-height: 1.9; max-width: 54ch; }
+  .sign { margin-top: 30px; display: flex; align-items: center; gap: 14px; }
+  .sign .who { font-size: 13.5px; color: var(--on-navy-2); }
+  .sign .who b { color: #fff; font-weight: 700; font-size: 15px; display: block; margin-bottom: 2px; }
+
+  /* ============================================================
+     BUSINESS
+     ============================================================ */
+  .business { background: var(--bg-soft); }
+  .biz-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; }
+  .biz {
+    grid-column: span 2;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--r-l); overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: var(--shadow-s);
+    transition: transform .4s cubic-bezier(.2,.7,.3,1), box-shadow .4s, border-color .4s;
+  }
+  .biz:nth-child(1), .biz:nth-child(2) { grid-column: span 3; }
+  .biz:hover { transform: translateY(-6px); box-shadow: var(--shadow-m); border-color: var(--line-strong); }
+  .biz-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-soft-2); }
+  .biz:nth-child(1) .biz-media, .biz:nth-child(2) .biz-media { aspect-ratio: 16 / 9.4; }
+  .biz-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.3,1); }
+  .biz:hover .biz-media img { transform: scale(1.035); }
+  .biz-body { padding: 26px 26px 28px; display: flex; flex-direction: column; flex: 1; }
+  .biz-meta { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .biz-meta i { font-style: normal; color: var(--accent); letter-spacing: 0.04em; }
+  .biz h3 { margin-top: 12px; font-size: 23px; font-weight: 780; letter-spacing: -0.035em; line-height: 1.3; }
+  .biz:nth-child(1) h3, .biz:nth-child(2) h3 { font-size: 27px; }
+  .biz h3 small { display: block; margin-top: 6px; font-size: 12.5px; font-weight: 500; color: var(--muted); letter-spacing: -0.005em; }
+  .biz-desc { margin-top: 14px; font-size: 14px; line-height: 1.8; color: var(--ink-2); }
+  .biz-list { margin-top: 18px; display: grid; gap: 9px; }
+  .biz-list li { position: relative; padding-left: 15px; font-size: 13.5px; line-height: 1.65; color: var(--muted); }
+  .biz-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--line-strong); }
+  .biz-list li b { color: var(--ink); font-weight: 700; }
+  .biz-list .vat { font-size: 11px; color: var(--muted); font-weight: 500; }
+  .biz-link {
+    margin-top: auto; padding-top: 22px;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13.5px; font-weight: 700; color: var(--accent);
+  }
+  .biz-link svg { width: 14px; height: 14px; transition: transform .25s; }
   .biz-link:hover svg { transform: translateX(4px); }
 
-  @media (min-width: 700px) {
-    .biz-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .biz { padding: 36px 28px 28px; }
-  }
-
-  @media (min-width: 1024px) {
-    .biz-grid { grid-template-columns: repeat(6, 1fr); gap: 16px; }
-    .biz { grid-column: span 2; padding: 32px 24px 24px; }
-    /* 5개 카드 — 첫 줄 3개, 둘째 줄 2개가 한 줄을 꽉 채운다 */
-    .biz:nth-child(4), .biz:nth-child(5) { grid-column: span 3; }
-    .biz::before { left: 24px; width: 38px; }
-    .biz-top { margin-bottom: 16px; }
-    .biz-num { font-size: 22px; }
-    .biz-tag { font-size: 8.5px; letter-spacing: 0.15em; }
-    .biz h3 { font-size: 1.06rem; line-height: 1.42; }
-    .biz h3 small { margin-top: 6px; font-size: 11px; line-height: 1.5; }
-    .biz-desc { margin-top: 13px; font-size: 12.8px; line-height: 1.75; }
-    .biz-list { margin: 17px 0 18px; gap: 8px; }
-    .biz-list li { padding-left: 13px; font-size: 12.1px; line-height: 1.62; }
-    .biz-list li::before { top: 8px; width: 4px; height: 4px; }
-    .chips { gap: 5px; margin-bottom: 18px; }
-    .chips span { padding: 3px 8px; font-size: 10px; }
-    .biz-link { padding-top: 13px; font-size: 11.5px; gap: 6px; }
-    .biz-link svg { width: 12px; height: 12px; }
-  }
-
-  /* ================= plans ================= */
-  .plans {
-    background: var(--ivory-2);
-    border-top: 1px solid var(--line);
-  }
-
-  .plans .eyebrow { color: var(--gold-deep); }
-
-  .plan-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
-
+  /* ============================================================
+     PLANS
+     ============================================================ */
+  .plans { background: var(--bg); }
+  .plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
   .plan {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 32px 26px 26px;
+    position: relative; display: flex; flex-direction: column;
+    padding: 30px 28px 28px; border-radius: var(--r-l);
+    background: var(--card); border: 1px solid var(--line);
+    transition: transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s, border-color .35s;
   }
-
-  .plan.p-basic,
-  .plan.p-standard,
-  .plan.p-premium { --t: var(--night-2); --t-soft: var(--ivory); }
-
-  .plan.best { border-color: var(--night-2); box-shadow: 0 30px 60px rgba(18, 24, 38, 0.1); }
-
+  .plan:hover { transform: translateY(-4px); box-shadow: var(--shadow-m); border-color: var(--line-strong); }
+  .plan-kind { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; color: var(--muted); }
+  .plan-kind i { width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
+  .plan h3 { margin-top: 16px; font-size: 19px; font-weight: 780; letter-spacing: -0.03em; line-height: 1.35; }
+  .plan h3 small { display: block; margin-top: 6px; font-size: 12.5px; font-weight: 500; color: var(--muted); letter-spacing: -0.005em; }
+  .plan-price { display: flex; align-items: baseline; gap: 8px; margin: 22px 0 4px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .plan-price b { font-size: 42px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+  .plan-price b small { font-size: 15px; font-weight: 600; margin-left: 2px; letter-spacing: -0.02em; }
+  .plan-price span { font-size: 12.5px; color: var(--muted); font-weight: 500; line-height: 1.4; }
+  .plan-price .vat { font-size: 11px; }
+  .plan-inc { margin-top: 20px; display: grid; gap: 12px; }
+  .plan-inc li { display: grid; grid-template-columns: 18px 1fr; gap: 9px; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+  .plan-inc li span { display: block; min-width: 0; }
+  .plan-inc li svg { width: 16px; height: 16px; margin-top: 3px; color: var(--accent); }
+  .plan-inc li b { font-weight: 700; color: var(--ink); }
+  .plan .btn { margin-top: 26px; width: 100%; }
+  .plan.best { background: var(--navy); border-color: transparent; color: var(--on-navy); box-shadow: var(--shadow-l); transform: translateY(-8px); }
+  .plan.best:hover { transform: translateY(-12px); }
+  .plan.best .plan-kind { color: var(--on-navy-2); }
+  .plan.best .plan-kind i { background: var(--accent-on-dark); }
+  .plan.best h3 small, .plan.best .plan-price span { color: var(--on-navy-2); }
+  .plan.best .plan-price { border-bottom-color: var(--navy-line); }
+  .plan.best .plan-price b { color: #fff; }
+  .plan.best .plan-inc li { color: var(--on-navy-2); }
+  .plan.best .plan-inc li b { color: #fff; }
   .best-ribbon {
-    position: absolute;
-    top: 0;
-    right: 24px;
-    background: var(--gold);
-    color: #14181F;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    padding: 6px 12px;
-    border-radius: 0 0 2px 2px;
+    position: absolute; top: 22px; right: 22px;
+    padding: 5px 11px; border-radius: var(--pill);
+    background: var(--accent-on-dark); color: #0B1528;
+    font-size: 10px; font-weight: 800; letter-spacing: 0.14em;
   }
-
-  .plan-kind {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--gold-deep);
-    letter-spacing: 0.24em;
-  }
-
-  .plan-kind i {
-    width: 5px; height: 5px;
-    border-radius: 50%;
-    background: var(--gold);
-  }
-
-  .plan h3 { margin-top: 16px; font-size: 1.32rem; }
-  .plan h3 small { display: block; margin-top: 8px; font-size: 12px; font-weight: 400; color: var(--muted); }
-
-  .plan-price {
-    margin-top: 22px;
-    padding: 20px 0 18px;
-    border-top: 1px solid var(--line-soft);
-    border-bottom: 1px solid var(--line-soft);
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-  }
-
-  .plan-price b {
-    font-family: var(--serif);
-    font-size: clamp(1.9rem, 6.2vw, 2.3rem);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-  }
-
-  .plan-price b small { font-family: 'Pretendard', sans-serif; font-size: 14px; font-weight: 500; margin-left: 3px; }
-  .plan-price span { font-size: 11.5px; color: var(--muted); font-weight: 400; }
-
-  .plan-inc { margin: 20px 0 24px; display: grid; gap: 10px; }
-
-  .plan-inc li {
-    display: flex;
-    gap: 10px;
-    font-size: 13px;
-    line-height: 1.65;
-    color: var(--ink-soft);
-  }
-
-  .plan-inc svg { width: 13px; height: 13px; flex-shrink: 0; margin-top: 5px; color: var(--gold); }
-
-  .plan .btn { width: 100%; margin-top: auto; }
-
-  .plan .btn-tier {
-    background: var(--night);
-    color: #fff;
-    border-color: var(--night);
-  }
-
-  .plan .btn-tier:hover { background: var(--night-2); border-color: var(--night-2); }
-
-  html[data-theme="dark"] .plan .btn-tier { background: var(--gold); color: #14181F; border-color: var(--gold); }
-  html[data-theme="dark"] .plan .btn-tier:hover { background: #D4B068; border-color: #D4B068; }
-
   .plan-note {
-    margin-top: 28px;
-    text-align: center;
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.85;
+    margin-top: 30px; padding: 20px 24px; border-radius: var(--r-m);
+    background: var(--bg-soft); color: var(--muted);
+    font-size: 12.8px; line-height: 1.85;
   }
+  .plan-note b { color: var(--ink); font-weight: 700; }
+  .plan-note .hot { color: var(--accent); font-weight: 700; }
 
-  .plan-note b { color: var(--ink-soft); font-weight: 600; }
-
-  @media (min-width: 860px) {
-    .plan-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
-    .plan { padding: 38px 28px 28px; }
-    .plan.best { transform: translateY(-10px); }
-  }
-
-  /* ---- comparison ---- */
-  .compare-wrap { margin-top: 56px; }
-
-  .compare-title {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 15.5px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    margin-bottom: 16px;
-  }
-
-  .compare-title::before {
-    content: "";
-    width: 22px; height: 1px;
-    background: var(--gold);
-  }
-
-  .table-scroll {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
-    background: var(--paper);
-  }
-
-  .ctable { width: 100%; min-width: 0; border-collapse: collapse; font-size: 13px; }
-
-  @media (max-width: 640px) {
-    .ctable { font-size: 10.8px; }
-    .ctable th, .ctable td { padding: 10px 7px; }
-    .ctable thead th { font-size: 9.4px; white-space: normal; line-height: 1.4; }
-    .ctable tbody th { font-size: 10.2px; white-space: normal; line-height: 1.4; }
-    .ctable td { line-height: 1.55; }
-    .ctable .us-lead { font-size: 11px; }
-  }
-
-  .ctable th, .ctable td {
-    padding: 14px 16px;
-    text-align: left;
-    border-bottom: 1px solid var(--line-soft);
-    vertical-align: top;
-    line-height: 1.6;
-  }
-
-  .ctable thead th {
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    background: var(--paper);
-    color: var(--muted);
-    border-bottom: 1px solid var(--line);
-    white-space: nowrap;
-  }
-
-  .ctable thead th.us {
-    background: var(--night);
-    color: #fff;
-    border-bottom-color: var(--night);
-  }
-
-  html[data-theme="dark"] .ctable thead th.us {
-    background: var(--night-3);
-    border-bottom-color: var(--night-3);
-  }
-
-  .ctable tbody th {
-    font-weight: 500;
-    color: var(--ink);
-    font-size: 12px;
-    white-space: nowrap;
-    background: var(--paper);
-  }
-
-  .ctable td { color: var(--ink-soft); }
-  .ctable td.us { color: var(--ink); font-weight: 600; background: rgba(27, 42, 74, 0.045); }
-  html[data-theme="dark"] .ctable td.us { background: rgba(255, 255, 255, 0.045); }
+  .compare-wrap { margin-top: 68px; }
+  .compare-title { font-size: 17px; font-weight: 750; letter-spacing: -0.03em; margin-bottom: 18px; }
+  .table-scroll { overflow-x: auto; border-radius: var(--r-m); border: 1px solid var(--line); }
+  .ctable { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 13.5px; }
+  .ctable th, .ctable td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .ctable thead th { background: var(--bg-soft); font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+  .ctable thead th.us { color: var(--ink); background: var(--accent-soft); }
+  .ctable tbody th { font-weight: 600; color: var(--ink); width: 24%; font-size: 13px; }
+  .ctable tbody td { color: var(--muted); }
+  .ctable tbody td.us { color: var(--ink); font-weight: 600; background: color-mix(in srgb, var(--accent-soft) 55%, transparent); }
   .ctable tr:last-child th, .ctable tr:last-child td { border-bottom: 0; }
-  .ctable .us-lead { color: var(--gold-deep); font-weight: 700; }
+  .us-lead { color: var(--accent); font-weight: 800; }
+  .cmp-note { margin-top: 12px; font-size: 11.5px; color: var(--muted); }
 
-  .cmp-note { margin-top: 12px; font-size: 11px; color: var(--muted); line-height: 1.7; }
-
-  /* ================= portfolio ================= */
-  .portfolio {
-    background:
-      radial-gradient(ellipse at 86% 0%, rgba(200, 162, 83, 0.10), transparent 52%),
-      var(--paper);
-    color: var(--ink);
+  /* ============================================================
+     SHOWCASE (실제 구축 사례)
+     ============================================================ */
+  .showcase { background: var(--bg); padding-bottom: 96px; }
+  .show-row {
+    display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+    gap: 64px; align-items: center;
+    padding: 54px 0; border-top: 1px solid var(--line);
   }
-
-  .portfolio .eyebrow { color: var(--gold-deep); }
-  .portfolio .sec-head p { color: var(--ink-soft); }
-
-  html[data-theme="dark"] .portfolio {
-    background:
-      radial-gradient(ellipse at 86% 0%, rgba(200, 162, 83, 0.16), transparent 52%),
-      var(--night);
-    color: #fff;
+  .show-row:first-child { border-top: 0; padding-top: 0; }
+  .show-row:nth-child(even) { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); }
+  .show-row:nth-child(even) .show-media { order: 2; }
+  .show-media { position: relative; padding-right: 26px; }
+  .mock-browser {
+    border-radius: 14px; overflow: hidden; background: #fff;
+    border: 1px solid var(--line); box-shadow: 0 34px 70px -40px rgba(11, 21, 40, 0.45);
   }
-  html[data-theme="dark"] .portfolio .eyebrow { color: var(--gold-pale); }
-  html[data-theme="dark"] .portfolio .sec-head p { color: rgba(255, 255, 255, 0.6); }
-
-  .work-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-
-  .work {
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    padding: 28px 24px;
-    border-radius: var(--radius);
-    background: var(--card);
-    border: 1px solid var(--line);
-    transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  .mock-bar {
+    height: 34px; display: flex; align-items: center; gap: 6px; padding: 0 14px;
+    background: #F1F3F7; border-bottom: 1px solid #E3E8F0;
   }
-
-  .work:hover { border-color: var(--gold-line); background: var(--paper); box-shadow: var(--shadow-sm); }
-
-  html[data-theme="dark"] .work { background: rgba(255, 255, 255, 0.03); border-color: rgba(255, 255, 255, 0.09); }
-  html[data-theme="dark"] .work:hover { border-color: rgba(200, 162, 83, 0.5); background: rgba(255, 255, 255, 0.05); box-shadow: none; }
-
-  .wtag {
-    align-self: flex-start;
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    padding: 4px 9px;
-    border-radius: 1px;
-    border: 1px solid var(--gold-line);
-    color: var(--gold-deep);
+  html[data-theme="dark"] .mock-browser { background: #0E1A2E; border-color: rgba(255,255,255,.12); }
+  html[data-theme="dark"] .mock-bar { background: #16233A; border-bottom-color: rgba(255,255,255,.08); }
+  .mock-bar i { width: 8px; height: 8px; border-radius: 50%; background: #D6DCE6; }
+  html[data-theme="dark"] .mock-bar i { background: rgba(255,255,255,.22); }
+  .mock-bar span {
+    margin-left: 8px; flex: 1; max-width: 210px; height: 18px; border-radius: 999px;
+    background: #fff; font-size: 10px; color: #7E889C; display: flex; align-items: center; padding: 0 9px;
   }
-
-  .wtag.coral,
-  .wtag.cyan,
-  .wtag.emerald,
-  .wtag.gold { background: transparent; border-color: var(--gold-line); color: var(--gold-deep); }
-
-  html[data-theme="dark"] .wtag,
-  html[data-theme="dark"] .wtag.coral,
-  html[data-theme="dark"] .wtag.cyan,
-  html[data-theme="dark"] .wtag.emerald,
-  html[data-theme="dark"] .wtag.gold { color: var(--gold-pale); }
-
-  .work h3 { font-family: var(--serif); font-size: 1.08rem; line-height: 1.5; color: var(--ink); font-weight: 700; }
-  .work p { font-size: 13px; line-height: 1.75; color: var(--ink-soft); }
-  html[data-theme="dark"] .work h3 { color: #fff; }
-  html[data-theme="dark"] .work p { color: rgba(255, 255, 255, 0.62); }
-
-  .wres {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 2px;
+  html[data-theme="dark"] .mock-bar span { background: rgba(255,255,255,.1); color: rgba(255,255,255,.5); }
+  .mock-browser img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; display: block; }
+  .mock-phone {
+    position: absolute; right: 0; bottom: -26px; width: 156px; padding: 5px;
+    border-radius: 24px; background: #0B1528;
+    box-shadow: 0 26px 46px -22px rgba(11, 21, 40, 0.55);
   }
+  .mock-phone img { width: 100%; aspect-ratio: 9 / 19; object-fit: cover; object-position: top center; border-radius: 19px; display: block; }
+  .show-copy .show-idx { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; color: var(--accent); }
+  .show-copy h3 { margin-top: 14px; font-size: clamp(23px, 2.3vw, 31px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.3; }
+  .show-copy p { margin-top: 14px; font-size: 14.5px; line-height: 1.85; color: var(--muted); }
+  .show-points { margin-top: 18px; display: grid; gap: 8px; }
+  .show-points li { position: relative; padding-left: 16px; font-size: 13.5px; color: var(--ink-2); }
+  .show-points li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 1.5px; background: var(--accent); }
+  .show-copy .btn { margin-top: 24px; }
 
-  .wres span {
-    font-size: 10px;
-    font-weight: 400;
-    padding: 3px 9px;
-    border-radius: 1px;
-    border: 1px solid var(--line);
-    color: var(--ink-soft);
+  /* ============================================================
+     QUICK CONTACT (플로팅)
+     ============================================================ */
+  .quick { position: fixed; right: 24px; bottom: 24px; z-index: 85; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+  .quick-btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    height: 52px; padding: 0 22px; border-radius: var(--pill);
+    background: var(--navy); color: #fff; border: 1px solid rgba(255,255,255,.14);
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 16px 34px -16px rgba(11, 21, 40, 0.65);
+    transition: transform .25s, box-shadow .25s, background .25s;
   }
-
-  html[data-theme="dark"] .wres span { border-color: rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.66); }
-
-  .work .go {
-    margin-top: auto;
-    padding-top: 14px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--gold-deep);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+  .quick-btn:hover { transform: translateY(-2px); background: #12233E; }
+  .quick-btn i { width: 7px; height: 7px; border-radius: 50%; background: #7B9CFF; box-shadow: 0 0 0 3px rgba(123,156,255,.22); }
+  .quick-btn svg { width: 14px; height: 14px; transition: transform .25s; }
+  .quick-btn .qb-phone { display: none; }
+  .quick.is-open .quick-btn svg { transform: rotate(180deg); }
+  .quick-panel {
+    width: 268px; padding: 18px; border-radius: 18px;
+    background: var(--card); border: 1px solid var(--line);
+    box-shadow: 0 30px 60px -30px rgba(11, 21, 40, 0.45);
+    opacity: 0; transform: translateY(10px) scale(.98); pointer-events: none;
+    transition: opacity .25s, transform .25s;
   }
-
-  .work .go:hover { color: var(--ink); }
-  html[data-theme="dark"] .work .go { color: var(--gold-pale); }
-  html[data-theme="dark"] .work .go:hover { color: #fff; }
-
-  /* --- archive filter tabs --- */
-  .works-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 22px;
-    margin: -12px 0 26px;
-    padding-bottom: 0;
-    border-bottom: 1px solid var(--line);
+  .quick.is-open .quick-panel { opacity: 1; transform: none; pointer-events: auto; }
+  .quick-panel .qp-title { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; color: var(--muted); margin-bottom: 10px; }
+  .quick-panel a {
+    display: block; padding: 12px 12px; border-radius: 12px; border: 1px solid transparent;
+    font-size: 14px; font-weight: 700; transition: background .2s, border-color .2s;
   }
+  .quick-panel a:hover { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 22%, transparent); }
+  .quick-panel a small { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 500; color: var(--muted); }
 
+  /* ============================================================
+     WORKS / ARCHIVE (dark)
+     ============================================================ */
+  .portfolio { background: var(--navy); color: var(--on-navy); padding: 116px 0 124px; }
+  .portfolio .sec-head h2 { color: #fff; }
+  .portfolio .sec-head .lead { color: var(--on-navy-2); }
+  .works-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 34px; }
   .works-tabs .tab {
-    appearance: none;
-    -webkit-appearance: none;
-    display: inline-flex;
-    align-items: baseline;
-    gap: 6px;
-    padding: 10px 0 11px;
-    margin: 0;
-    background: none;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    margin-bottom: -1px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: -0.005em;
-    color: var(--muted);
-    cursor: pointer;
-    transition: color 0.16s ease, border-color 0.16s ease;
+    display: inline-flex; align-items: center; gap: 7px;
+    height: 38px; padding: 0 16px; border-radius: var(--pill);
+    background: transparent; border: 1px solid var(--navy-line);
+    color: var(--on-navy-2); font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .works-tabs .tab:hover { color: #fff; border-color: rgba(255,255,255,.28); }
+  .works-tabs .tab[aria-selected="true"] { background: #fff; border-color: #fff; color: #0B1322; }
+  .works-tabs .cnt { font-size: 11px; opacity: .55; font-weight: 700; }
+  .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .work {
+    display: flex; flex-direction: column; overflow: hidden;
+    border-radius: var(--r-l); background: rgba(255,255,255,.035);
+    border: 1px solid var(--navy-line);
+    transition: transform .4s cubic-bezier(.2,.7,.3,1), background .4s, border-color .4s;
+  }
+  .work:hover { transform: translateY(-6px); background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.2); }
+  .work-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #06090F; }
+  .work-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.3,1), opacity .4s; }
+  .work:hover .work-media img { transform: scale(1.04); }
+  .work-media .play {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    background: linear-gradient(180deg, rgba(4,7,12,.05), rgba(4,7,12,.45));
+  }
+  .work-media .play span {
+    width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255,255,255,.92); color: #0B1322; box-shadow: 0 10px 30px -8px rgba(0,0,0,.6);
+  }
+  .work-media .play svg { width: 18px; height: 18px; margin-left: 2px; }
+  .work-body { padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+  .wtag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-on-dark); }
+  .work h3 { margin-top: 10px; font-size: 17.5px; font-weight: 750; letter-spacing: -0.03em; color: #fff; line-height: 1.4; }
+  .work p { margin-top: 10px; font-size: 13px; line-height: 1.8; color: var(--on-navy-2); }
+  .wres { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: rgba(255,255,255,.5); }
+  .wres span { position: relative; }
+  .wres span + span::before { content: ""; position: absolute; left: -9px; top: 50%; width: 2px; height: 2px; border-radius: 50%; background: rgba(255,255,255,.3); transform: translateY(-50%); }
+  .work .go { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--navy-line); font-size: 12.5px; font-weight: 700; color: #fff; display: inline-flex; align-items: center; gap: 6px; }
+  .work .go:hover { color: var(--accent-on-dark); }
+  .works-empty { color: var(--on-navy-2); font-size: 14px; }
+
+  .brandmark { margin-top: 92px; text-align: center; overflow: hidden; }
+  .brandmark .bm-cap { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.4em; color: rgba(255,255,255,.34); margin-bottom: 18px; }
+  .brandmark b {
+    display: block; font-size: clamp(58px, 13.2vw, 208px); font-weight: 800;
+    letter-spacing: -0.055em; line-height: 0.82; white-space: nowrap;
+    color: transparent; background: linear-gradient(180deg, rgba(170, 196, 255, 0.62) 0%, rgba(255, 255, 255, 0.10) 78%, rgba(255, 255, 255, 0.02) 100%);
+    -webkit-background-clip: text; background-clip: text;
   }
 
-  .works-tabs .tab:hover { color: var(--ink); }
+  /* ============================================================
+     CONTACT
+     ============================================================ */
+  .contact { background: linear-gradient(180deg, var(--navy-2), var(--navy) 60%); color: var(--on-navy); padding: 112px 0 0; position: relative; overflow: hidden; }
+  .contact::before {
+    content: ""; position: absolute; inset: auto -10% -40% 40%; height: 620px;
+    background: radial-gradient(ellipse at center, rgba(80, 128, 255, .22), transparent 62%);
+    pointer-events: none;
+  }
+  .contact-head { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 40px; align-items: end; }
+  .contact h2 { font-size: clamp(28px, 3.6vw, 46px); font-weight: 800; line-height: 1.22; letter-spacing: -0.04em; margin-top: 18px; color: #fff; }
+  .contact-head p { color: var(--on-navy-2); font-size: 15px; line-height: 1.9; max-width: 44ch; justify-self: end; }
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+  .contact-actions .btn-line { border-color: rgba(255,255,255,.22); color: #fff; }
+  .contact-actions .btn-line:hover { border-color: #fff; background: rgba(255,255,255,.06); }
+  .contact-info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 64px; border-top: 1px solid var(--navy-line); }
+  .cc { padding: 26px 28px 30px; border-left: 1px solid var(--navy-line); }
+  .cc:first-child { border-left: 0; padding-left: 0; }
+  .cc .lab { font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em; color: rgba(255,255,255,.42); text-transform: uppercase; }
+  .cc .val { display: block; margin-top: 10px; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: #fff; }
+  .cc .val:hover { color: var(--accent-on-dark); }
+  .cc .sub { margin-top: 6px; font-size: 12px; color: var(--on-navy-2); }
+  .footer { background: var(--navy); color: var(--on-navy-2); padding: 40px 0 40px; border-top: 1px solid var(--navy-line); margin-top: 0; }
+  .footer-in { display: flex; flex-wrap: wrap; gap: 18px 32px; align-items: center; justify-content: space-between; }
+  .f-brand { display: flex; align-items: center; gap: 10px; color: #fff; }
+  .f-brand svg { width: 26px; height: 26px; opacity: .9; }
+  .f-brand b { font-size: 13.5px; font-weight: 700; letter-spacing: -0.03em; }
+  .f-links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 12.5px; }
+  .f-links a:hover { color: #fff; }
+  .f-legal { font-size: 11.5px; line-height: 1.9; color: rgba(255,255,255,.36); margin-top: 26px; }
+  .f-legal .corp { color: rgba(255,255,255,.62); }
+  .f-legal .note { margin-top: 8px; font-size: 11px; color: rgba(255,255,255,.28); }
 
-  .works-tabs .tab .cnt {
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--muted);
+  /* mobile action bar */
+  .action-bar { display: none; }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.2,.7,.3,1), transform .8s cubic-bezier(.2,.7,.3,1); }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 1080px) {
+    .nav { display: none; }
+    .menu-btn { display: grid; }
+    .hdr-cta { display: none; }
+    .hdr-tel { display: none; }
+    .mobile-nav {
+      display: none; position: absolute; left: 0; right: 0; top: 100%;
+      background: var(--bg); border-bottom: 1px solid var(--line);
+      padding: 10px 24px 20px; box-shadow: var(--shadow-m);
+    }
+    .mobile-nav.is-open { display: block; }
+    .mobile-nav a { display: block; padding: 13px 4px; font-size: 15px; font-weight: 600; border-bottom: 1px solid var(--line); }
+    .mobile-nav a:last-child { border-bottom: 0; }
+    .biz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .biz:nth-child(n) { grid-column: span 1; }
+    .biz:nth-child(1) { grid-column: span 2; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .message-in { grid-template-columns: 320px minmax(0,1fr); gap: 40px; }
+    .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .plan-grid { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
+    .plan.best { transform: none; }
+    .plan.best:hover { transform: translateY(-4px); }
+    .contact-head { grid-template-columns: 1fr; }
+    .contact-head p { justify-self: start; }
   }
 
-  .works-tabs .tab[aria-selected="true"] {
-    color: var(--ink);
-    border-bottom-color: var(--gold);
-  }
-
-  .works-tabs .tab[aria-selected="true"] .cnt { color: var(--gold-deep); }
-
-  html[data-theme="dark"] .works-tabs { border-bottom-color: rgba(255, 255, 255, 0.1); }
-  html[data-theme="dark"] .works-tabs .tab { color: rgba(255, 255, 255, 0.5); }
-  html[data-theme="dark"] .works-tabs .tab:hover { color: #fff; }
-  html[data-theme="dark"] .works-tabs .tab .cnt { color: rgba(255, 255, 255, 0.34); }
-  html[data-theme="dark"] .works-tabs .tab[aria-selected="true"] { color: #fff; }
-  html[data-theme="dark"] .works-tabs .tab[aria-selected="true"] .cnt { color: var(--gold-pale); }
-
-  .work[hidden] { display: none; }
-
-  @keyframes workIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: none; }
-  }
-
-  .work.is-in { animation: workIn 0.32s ease both; }
-
-  .works-empty {
-    padding: 34px 0 6px;
-    font-size: 13px;
-    color: var(--muted);
-  }
-
-  html[data-theme="dark"] .works-empty { color: rgba(255, 255, 255, 0.55); }
-
-  @media (prefers-reduced-motion: reduce) {
-    .work.is-in { animation: none; }
-  }
-
-  @media (min-width: 760px) {
-    .work-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
-  }
-
-  @media (min-width: 1080px) {
-    .work-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  }
-
-  /* ================= contact ================= */
-  .contact { background: var(--ivory); }
-  .contact .eyebrow { color: var(--gold-deep); }
-
-  .philo {
-    margin-top: 30px;
-    padding: 30px 28px;
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
-    background: var(--paper);
-  }
-
-  .philo p { font-family: var(--serif); font-size: 16px; line-height: 1.9; color: var(--ink); font-weight: 700; }
-  .philo .who { margin-top: 18px; display: flex; align-items: center; gap: 12px; font-size: 11.5px; color: var(--muted); font-weight: 400; letter-spacing: 0.02em; }
-  .philo .who i { width: 24px; height: 1px; background: var(--gold); display: block; }
-
-  /* --- CTA banner --- */
-  .cta-band {
-    margin-top: 32px;
-    position: relative;
-    overflow: hidden;
-    border-radius: var(--radius);
-    padding: 40px 28px;
-    color: #fff;
-    background:
-      radial-gradient(ellipse at 92% 6%, rgba(184, 146, 74, 0.26), transparent 52%),
-      linear-gradient(145deg, #1B2A4A 0%, #121826 82%);
-  }
-
-  .cta-band::before {
-    content: "";
-    position: absolute;
-    right: 0; top: 0; bottom: 0;
-    width: 1px;
-    background: var(--gold-line);
-  }
-
-  .cta-band-in { position: relative; }
-
-  .cta-band .kick {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gold-pale);
-  }
-
-  .cta-band h2 { margin-top: 14px; font-size: clamp(1.5rem, 5.4vw, 2.1rem); color: #fff; line-height: 1.4; }
-
-  .cta-band p { margin-top: 14px; font-size: 13.5px; line-height: 1.85; color: rgba(255, 255, 255, 0.7); max-width: 46ch; }
-
-  .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-  .cta-actions .btn { flex: 1 1 190px; }
-
-  @media (min-width: 800px) {
-    .cta-band { padding: 52px 52px; }
-    .cta-actions .btn { flex: 0 0 auto; }
-  }
-
-  /* --- contact cards --- */
-  .cc-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 24px; }
-
-  .cc {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 20px 22px;
-    border-radius: var(--radius);
-    background: var(--paper);
-    border: 1px solid var(--line);
-    min-width: 0;
-  }
-
-  .cc .ic {
-    width: 40px; height: 40px;
-    flex-shrink: 0;
-    border-radius: 2px;
-    display: grid;
-    place-items: center;
-    background: var(--ivory-2);
-    color: var(--gold-deep);
-  }
-
-  .cc .ic svg { width: 18px; height: 18px; }
-  .cc .lab { font-size: 9.5px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
-  .cc .val { display: block; margin-top: 4px; font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; overflow-wrap: anywhere; }
-
-  @media (min-width: 700px) { .cc-grid { grid-template-columns: 1fr 1fr; } }
-
-  /* ================= footer ================= */
-  .footer {
-    background: var(--night);
-    color: rgba(255, 255, 255, 0.62);
-    padding: 44px 0 calc(32px + env(safe-area-inset-bottom));
-    border-top: 1px solid rgba(184, 146, 74, 0.4);
-  }
-
-  .footer-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 24px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .f-brand { display: flex; align-items: center; gap: 11px; }
-  .f-brand svg { width: 32px; height: 32px; color: var(--gold-pale); }
-  .f-brand b { display: block; color: #fff; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
-  .f-brand em { display: block; font-style: normal; font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255, 255, 255, 0.42); margin-top: 4px; }
-
-  .f-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 12px; }
-  .f-links a:hover { color: var(--gold-pale); }
-
-  .f-legal { margin-top: 22px; display: grid; gap: 5px; font-size: 11.5px; line-height: 1.8; color: rgba(255, 255, 255, 0.48); }
-  .f-legal .corp { color: rgba(255, 255, 255, 0.8); font-weight: 500; }
-
-  .f-note {
-    margin-top: 20px;
-    padding-top: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 10.5px;
-    line-height: 1.75;
-    color: rgba(255, 255, 255, 0.36);
-    max-width: 80ch;
-  }
-
-  /* ================= mobile bar ================= */
-  .action-bar {
-    position: fixed;
-    left: 0; right: 0; bottom: 0;
-    z-index: 90;
-    display: flex;
-    gap: 8px;
-    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(18, 24, 38, 0.97);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .action-bar .btn { flex: 1; min-height: 46px; font-size: 13.5px; border-radius: 2px; }
-  .action-bar .btn-line-light { background: transparent; }
-
-  @media (min-width: 820px) { .action-bar { display: none; } }
-
-  @media (max-width: 560px) {
-    .lb-txt s { display: none; }
-    .lb-go { display: none; }
-    .badge { padding: 7px 11px; font-size: 10.5px; }
-    .hero-actions { gap: 8px; }
-    .hero-actions .btn { flex: 1 1 100%; }
-    .works-tabs { gap: 2px 16px; }
-    .works-tabs .tab { font-size: 12px; }
+  @media (max-width: 760px) {
+    .container { padding-inline: 20px; }
+    .sec { padding: 76px 0; }
+    .portfolio, .contact { padding-top: 76px; }
+    .sec-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 34px; }
+    .sec-head .lead { justify-self: start; font-size: 14.5px; }
+    .hero { min-height: auto; padding-top: 104px; }
+    .hero-inner { padding-bottom: 96px; }
+    .hero h1 { max-width: 12ch; }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .hero-actions .btn { width: 100%; }
+    .hero-keys { gap: 6px; margin-top: 32px; }
+    .hero-keys li { font-size: 11px; padding: 6px 11px; }
+    .stats-in { grid-template-columns: repeat(2, 1fr); }
+    .kwords-in { grid-template-columns: 1fr; padding-top: 8px; padding-bottom: 10px; }
+    .kw { border-left: 0; padding: 22px 0; border-top: 1px solid var(--navy-line); }
+    .kw:first-child { border-top: 0; }
+    .kw b { font-size: 26px; }
+    .brandmark { margin-top: 56px; }
+    .brandmark .bm-cap { margin-bottom: 12px; letter-spacing: 0.3em; }
+    .stat { padding: 24px 18px; }
+    .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--line); }
+    .values { grid-template-columns: 1fr; margin-top: 52px; }
+    .value { border-left: 0; padding: 26px 0 0; border-top: 1px solid var(--line); }
+    .value:first-child { border-top: 0; padding-top: 0; }
+    .biz-grid { grid-template-columns: 1fr; gap: 16px; }
+    .biz:nth-child(n) { grid-column: span 1; }
+    .biz-media, .biz:nth-child(1) .biz-media, .biz:nth-child(2) .biz-media { aspect-ratio: 16 / 10; }
+    .biz h3, .biz:nth-child(1) h3, .biz:nth-child(2) h3 { font-size: 21px; }
+    .message-in { grid-template-columns: 1fr; gap: 0; }
+    .message-photo { height: 340px; }
+    .message-photo img { height: 340px; object-position: center 14%; }
+    .message-body { padding: 40px 0 56px; }
+    .work-grid { grid-template-columns: 1fr; }
+    .contact-info { grid-template-columns: 1fr; margin-top: 44px; }
+    .cc { border-left: 0; border-top: 1px solid var(--navy-line); padding: 20px 0 22px; }
+    .cc:first-child { border-top: 0; }
+    .action-bar {
+      display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      border-top: 1px solid var(--line);
+    }
+    .action-bar .btn { flex: 1; }
+    .action-bar .btn-line { background: var(--bg); }
+    body { padding-bottom: 0; }
+    .footer { padding-bottom: 92px; }
+    .promo-in { font-size: 11.5px; gap: 8px; }
+    .promo .go { display: none; }
+    .promo .tag { display: none; }
+    .promo .p-long { display: none; }
+    .promo .p-short { display: inline; }
+    .hero h1 { max-width: 100%; font-size: clamp(25px, 7vw, 33px); }
+    .hero h1 br { display: inline; }
+    .hdr-in { height: 64px; }
+    .brand b { font-size: 16px; }
+    .compare-wrap { margin-top: 44px; }
+    .show-row, .show-row:nth-child(even) { grid-template-columns: 1fr; gap: 40px; padding: 38px 0; }
+    .show-row:nth-child(even) .show-media { order: 0; }
+    .show-media { padding-right: 0; }
+    .mock-phone { width: 108px; right: -6px; bottom: -20px; padding: 4px; border-radius: 18px; }
+    .mock-phone img { border-radius: 14px; }
+    .quick { right: 14px; bottom: calc(80px + env(safe-area-inset-bottom)); gap: 8px; }
+    .quick-btn {
+      width: 52px; height: 52px; padding: 0; border-radius: 50%;
+      justify-content: center; font-size: 0; gap: 0;
+    }
+    .quick-btn i { display: none; }
+    .quick-btn > svg { display: none; }
+    .quick-btn .qb-phone { display: block; width: 22px; height: 22px; }
+    .quick-panel { width: min(248px, calc(100vw - 40px)); }
   }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    * { transition: none !important; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
 
-  <!-- ============ TOP BAR ============ -->
-  <header class="topbar">
-    <div class="bar-in container">
-      <a class="brand" href="#top" aria-label="피플담 홈으로">
-        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <circle cx="17" cy="19" r="11" stroke="currentColor" stroke-width="2"/>
-          <circle cx="31" cy="19" r="11" stroke="currentColor" stroke-width="2" opacity="0.6"/>
-          <circle cx="24" cy="30" r="11" stroke="currentColor" stroke-width="2" opacity="0.35"/>
-          <circle cx="24" cy="22.5" r="2.4" fill="currentColor"/>
-        </svg>
-        <span>
-          <b>피플담</b>
-          <em>PeopleDam</em>
-        </span>
+<!-- ============ PROMO ============ -->
+<div class="promo">
+  <div class="promo-in">
+    <span class="tag"><span class="dot"></span>런칭 기념</span>
+    <span class="p-long">선착순 <b>10개 업체</b> 한정 · 베이직 토핑 <span class="accent"><s>10,000~20,000원</s> → 7,000원</span> 균일가</span>
+    <span class="p-short">선착순 <b>10개 업체</b> · 베이직 토핑 <b class="accent">7,000원</b> 균일가</span>
+    <a class="go" href="./order/">신청하기 →</a>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="hdr">
+  <div class="container hdr-in">
+    <a class="brand" href="#top" aria-label="피플담 홈으로">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="17" cy="19" r="11" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="31" cy="19" r="11" stroke="currentColor" stroke-width="2.2" opacity="0.55"/>
+        <circle cx="24" cy="30" r="11" stroke="currentColor" stroke-width="2.2" opacity="0.3"/>
+        <circle cx="24" cy="22.5" r="2.6" fill="currentColor"/>
+      </svg>
+      <span>
+        <b>피플담</b>
+        <em>PeopleDam</em>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#about">회사 소개</a>
+      <a href="#business">사업 영역</a>
+      <a href="#plans">제작 등급</a>
+      <a href="#portfolio">아카이브</a>
+      <a href="#contact">문의</a>
+    </nav>
+
+    <div class="hdr-tools">
+      <a class="hdr-tel" href="tel:+821022555841">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        010-2255-5841
       </a>
-
-      <nav class="nav" aria-label="주요 메뉴">
-        <a href="#about">회사 소개</a>
-        <a href="#business">사업 영역</a>
-        <a href="#plans">제작 등급</a>
-        <a href="#portfolio">아카이브</a>
-        <a href="#contact">문의</a>
-      </nav>
-
-      <div class="bar-tools">
-        <button class="theme-btn" type="button" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드">
-          <svg class="ico-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/>
-            <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.2 5.2l1.5 1.5M17.3 17.3l1.5 1.5M18.8 5.2l-1.5 1.5M6.7 17.3l-1.5 1.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-          </svg>
-          <svg class="ico-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-          </svg>
-        </button>
-        <a class="bar-cta" href="./order/">
-          셀프 견적
-          <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <!-- ============ LAUNCH BAR ============ -->
-  <div class="launchbar">
-    <div class="container lb-in">
-      <span class="lb-tag">런칭 기념</span>
-      <span class="lb-txt">선착순 <b>10개 업체</b> 한정 · 베이직 토핑 <s>10,000~20,000원</s> <b>7,000원</b> 균일가</span>
-      <a class="lb-go" href="./order/">신청하기 →</a>
+      <button class="theme-btn" type="button" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드">
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.2 5.2l1.5 1.5M17.3 17.3l1.5 1.5M18.8 5.2l-1.5 1.5M6.7 17.3l-1.5 1.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <a class="btn btn-primary hdr-cta" href="./order/">
+        셀프 견적
+        <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="menu-btn" type="button" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><span></span></button>
     </div>
   </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴">
+    <a href="#about">회사 소개</a>
+    <a href="#business">사업 영역</a>
+    <a href="#plans">제작 등급</a>
+    <a href="#portfolio">아카이브</a>
+    <a href="#contact">문의</a>
+    <a href="./order/">셀프 견적 · 신청서</a>
+  </nav>
+</header>
 
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="top">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-veil" aria-hidden="true"></div>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-edge" aria-hidden="true"></div>
+  <div class="hero-scrim" aria-hidden="true"></div>
 
-    <div class="hero-inner">
-      <p class="pill"><i></i>PEOPLE-CENTERED INNOVATION</p>
-      <h1>사람의 가치를 담는 <span class="hl">콘텐츠</span>,<br />내일을 여는 <span class="hl hl-plain">기술</span></h1>
-      <p class="hero-lead">
-        (주)피플담은 출판과 디지털 솔루션, 교육과 홍보 · 마케팅, 큐레이션 커머스를 통해
-        사람과 세상을 따뜻하게 연결하는 <b class="nowrap">종합 콘텐츠 · 테크 기업</b>입니다.
+  <div class="container hero-inner">
+    <span class="hero-badge"><i></i>출판 · IT · 교육 · 커머스 · 홍보 — 다섯 사업을 한 팀이</span>
+
+    <h1>사람의 가치를 담는 <span class="hl">콘텐츠</span>,<br />내일을 여는 <span class="hl-2">기술</span></h1>
+
+    <p class="hero-lead">
+      피플담은 출판과 디지털 솔루션, 교육과 홍보 · 마케팅, 큐레이션 커머스를 통해
+      사람과 세상을 따뜻하게 연결하는 <b>종합 콘텐츠 · 테크 기업</b>입니다.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="./order/">
+        셀프 견적 · 신청서
+        <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="btn btn-glass" href="#business">사업영역 둘러보기</a>
+      <a class="btn btn-glass" href="#contact">프로젝트 · 제휴 문의</a>
+    </div>
+
+    <ul class="hero-keys" aria-label="주요 사업 키워드">
+      <li>출판 · 14종</li>
+      <li>홈페이지 제작</li>
+      <li>맞춤 웹앱</li>
+      <li>AI 솔루션</li>
+      <li>교육 · 평생동행</li>
+      <li>큐레이션 커머스</li>
+      <li>홍보 · 마케팅</li>
+      <li>월 관리비 0원</li>
+    </ul>
+  </div>
+
+  <a class="hero-scroll" href="#about" aria-label="아래로">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</section>
+
+<!-- ============ STATS ============ -->
+<div class="stats">
+  <div class="container stats-in">
+    <div class="stat">
+      <b>14<em>종</em></b>
+      <span>도서출판 피플 출간 도서<br />학습 교재 · 인문 · 동화 · 에세이</span>
+    </div>
+    <div class="stat">
+      <b>34<em>만 원~</em></b>
+      <span>홈페이지 제작 정찰제<br />베이직 · 스탠다드 · 프리미엄</span>
+    </div>
+    <div class="stat">
+      <b>0<em>원</em></b>
+      <span>월 관리비<br />어느 등급이든 도메인 1년 포함</span>
+    </div>
+    <div class="stat">
+      <b>5<em>개 사업</em></b>
+      <span>출판 · IT · 교육 · 커머스<br />홍보 · 마케팅까지</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ KEYWORDS ============ -->
+<section class="kwords" aria-label="피플담의 세 가지 키워드">
+  <div class="container kwords-in">
+    <div class="kw">
+      <span class="knum">01</span>
+      <b>PEOPLE</b>
+      <span>사람을 먼저 생각하는 기획 — 고객의 하루를 기준으로 설계합니다.</span>
+    </div>
+    <div class="kw">
+      <span class="knum">02</span>
+      <b>VALUE</b>
+      <span>끝까지 남는 콘텐츠의 가치 — 쓰임이 증명되는 결과물을 만듭니다.</span>
+    </div>
+    <div class="kw">
+      <span class="knum">03</span>
+      <b>FUTURE</b>
+      <span>내일을 여는 기술 — 웹과 AI로 다음 단계를 준비합니다.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="sec about" id="about">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Our Philosophy</p>
+        <h2>기술이 빨라질수록,<br />기준은 ‘사람’이어야 합니다</h2>
+      </div>
+      <p class="lead">
+        좋은 책 한 권이 한 사람의 생각을 바꾸고, 잘 설계된 웹사이트와 교육 시스템이
+        새로운 기회를 만든다고 믿습니다. <b>다섯 사업은 한 팀이 끝까지 맡을 때 가장 좋은 결과가 나옵니다.</b>
       </p>
-
-      <div class="hero-actions">
-        <a class="btn btn-coral" href="#business">
-          사업영역 둘러보기
-          <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
-        <a class="btn btn-line" href="./order/">셀프 견적 · 신청서</a>
-        <a class="btn btn-line" href="#contact">프로젝트 · 제휴 문의</a>
-      </div>
-
-      <ul class="hero-tags" aria-label="주요 사업 키워드">
-        <li>출판 · 14종</li>
-        <li>홈페이지 제작</li>
-        <li>맞춤 웹앱</li>
-        <li>AI 솔루션</li>
-        <li>교육 · 평생동행</li>
-        <li>큐레이션 커머스</li>
-        <li>홍보 · 마케팅</li>
-        <li>월 관리비 0원</li>
-      </ul>
     </div>
 
-    <div class="facts">
-      <div class="container facts-in">
-        <div class="fact">
-          <b>14종</b>
-          <span>도서출판 피플<br />출간 도서</span>
-        </div>
-        <div class="fact">
-          <b>34만 원~</b>
-          <span>홈페이지 제작<br />월 관리비 0원</span>
-        </div>
-        <div class="fact">
-          <b>5개 사업영역</b>
-          <span>출판 · IT · 교육 · 커머스<br />홍보 · 마케팅까지</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ ABOUT ============ -->
-  <section class="sec about" id="about">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow">Our Philosophy</p>
-          <h2>기술이 빨라질수록,<br />기준은 ‘사람’이어야 합니다</h2>
-        </div>
+    <div class="about-grid">
+      <div class="about-copy reveal">
         <p>
-          우리는 좋은 책 한 권이 한 사람의 생각을 바꾸고,
-          잘 설계된 웹사이트와 교육 시스템이 새로운 기회를 만든다고 믿습니다.
+          <strong>주식회사 피플담</strong>은 깊이 있는 기획력과 실행력을 바탕으로
+          출판 · IT 개발 · 교육 · 라이프스타일 커머스 · 홍보의 경계를 넘나들며
+          일상에 실질적인 가치를 더합니다.
         </p>
+        <p>
+          출판 브랜드 <strong>도서출판 피플</strong>은 학습 교재와 인문 · 동화 · 에세이 14종을 펴냈고,
+          <strong>「작가의 꿈」</strong> 프로그램으로 처음 책을 내는 분들의 원고를 책으로 만들어 드립니다.
+          개발 사업부는 학원과 소상공인의 홈페이지를 정찰제로 만들고, 교육 사업부는
+          CLS에듀케이션과 참인재미래교육협회의 배움을 잇습니다.
+        </p>
+        <p>
+          책을 내고, 홈페이지를 열고, 그 배움을 일상의 물건으로 건네는 일을
+          한 팀이 끝까지 맡는 것 — 그것이 피플담이 일하는 방식입니다.
+        </p>
+        <p class="pull">“좋은 콘텐츠가 사람에게 닿는 순간까지,<br />피플담이 함께 걷겠습니다.”</p>
       </div>
 
-      <div class="about-grid">
-        <div class="about-body">
-          <p>
-            <strong>(주)피플담</strong>은 깊이 있는 기획력과 실행력을 바탕으로
-            출판 · IT 개발 · 교육 · 라이프스타일 커머스 · 홍보의 경계를 넘나들며
-            일상에 실질적인 가치를 더합니다.
-          </p>
-          <p>
-            출판 브랜드 <strong>도서출판 피플</strong>은 학습 교재와 인문 · 동화 · 에세이 14종을 펴냈고,
-            <strong class="nowrap">「작가의 꿈」</strong> 프로그램으로 처음 책을 내는 분들의 원고를 책으로 만들어 드립니다.
-            개발 사업부는 학원과 소상공인의 홈페이지를 정찰제로 만들고, 교육 사업부는
-            CLS에듀케이션과 참인재미래교육협회의 배움을 잇습니다.
-          </p>
-          <p>
-            다섯 사업은 따로 떨어져 있지 않습니다. 책을 내고, 홈페이지를 열고,
-            그 배움을 일상의 물건으로 건네는 일을 한 팀이 끝까지 맡을 때
-            가장 좋은 결과가 나온다고 믿습니다.
-          </p>
-
-          <p class="pull">
-            “좋은 콘텐츠가 사람에게 닿는 순간까지,<br />
-            피플담이 함께 걷겠습니다.”
-          </p>
+      <dl class="profile reveal">
+        <div class="prow">
+          <dt>법인명</dt>
+          <dd>주식회사 피플담<small>PeopleDam Co., Ltd.</small></dd>
         </div>
+        <div class="prow">
+          <dt>설립</dt>
+          <dd>2026년 1월 설립 예정</dd>
+        </div>
+        <div class="prow">
+          <dt>대표</dt>
+          <dd>최금란</dd>
+        </div>
+        <div class="prow">
+          <dt>사업</dt>
+          <dd>도서 출판 · IT 개발 · 교육 · 라이프스타일 커머스 · 홍보</dd>
+        </div>
+        <div class="prow">
+          <dt>출판 브랜드</dt>
+          <dd>도서출판 피플<small>학습 교재 · 인문 · 동화 · 에세이</small></dd>
+        </div>
+        <div class="prow">
+          <dt>문의</dt>
+          <dd>010-2255-5841<small>kimchitouch@gmail.com</small></dd>
+        </div>
+      </dl>
+    </div>
 
-        <dl class="profile">
-          <div class="prow">
-            <dt>법인명</dt>
-            <dd>주식회사 피플담<small>PeopleDam Co., Ltd.</small></dd>
-          </div>
-          <div class="prow">
-            <dt>설립</dt>
-            <dd>2026년 1월 설립 예정</dd>
-          </div>
-          <div class="prow">
-            <dt>대표</dt>
-            <dd>최금란</dd>
-          </div>
-          <div class="prow">
-            <dt>사업</dt>
-            <dd>도서 출판 · IT 개발 · 교육 · 라이프스타일 커머스 · 홍보</dd>
-          </div>
-          <div class="prow">
-            <dt>출판 브랜드</dt>
-            <dd>도서출판 피플<small>학습 교재 · 인문 · 동화 · 에세이</small></dd>
-          </div>
-          <div class="prow">
-            <dt>문의</dt>
-            <dd>010-2255-5841<small>kimchitouch@gmail.com</small></dd>
-          </div>
-        </dl>
-      </div>
+    <div class="values reveal">
+      <article class="value">
+        <span class="vnum">01</span>
+        <h3>진정성 <span>Authenticity</span></h3>
+        <p>현장의 경험과 검증된 지식만을 콘텐츠로 빚어냅니다.</p>
+      </article>
+      <article class="value">
+        <span class="vnum">02</span>
+        <h3>연결성 <span>Connectivity</span></h3>
+        <p>아날로그의 깊이와 디지털의 편리함을 유연하게 잇습니다.</p>
+      </article>
+      <article class="value">
+        <span class="vnum">03</span>
+        <h3>확장성 <span>Scalability</span></h3>
+        <p>배움의 도구가 일상의 라이프스타일까지 이어지는 생태계를 만듭니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-      <div class="values-grid">
-        <article class="value-card">
-          <span class="vnum">01</span>
-          <h3>진정성 <span>Authenticity</span></h3>
-          <p>현장의 경험과 검증된 지식만을 콘텐츠로 빚어냅니다.</p>
-        </article>
-        <article class="value-card">
-          <span class="vnum">02</span>
-          <h3>연결성 <span>Connectivity</span></h3>
-          <p>아날로그의 깊이와 디지털의 편리함을 유연하게 잇습니다.</p>
-        </article>
-        <article class="value-card">
-          <span class="vnum">03</span>
-          <h3>확장성 <span>Scalability</span></h3>
-          <p>배움의 도구가 일상의 라이프스타일까지 이어지는 생태계를 만듭니다.</p>
-        </article>
+<!-- ============ MESSAGE ============ -->
+<section class="message">
+  <div class="message-in">
+    <div class="message-photo">
+      <img src="assets/img/ceo-choi.jpg" alt="주식회사 피플담 대표 최금란" loading="lazy" />
+    </div>
+    <div class="message-body">
+      <p class="eyebrow">Message</p>
+      <blockquote>
+        “도구보다 사람이 먼저입니다.<br />
+        홈페이지 하나를 만들 때도 그 가게를 찾아오는 사람의 마음을,
+        책 한 권을 만들 때도 그 책을 읽을 아이의 얼굴을 생각합니다.”
+      </blockquote>
+      <p class="msg-sub">
+        작은 가게의 첫 홈페이지부터 협회와 기관의 시스템, 한 사람의 첫 책까지.
+        규모는 달라도 기준은 같습니다. 만들고 끝내지 않고, 그 콘텐츠가 누군가에게
+        닿을 때까지 함께 걷는 일.
+      </p>
+      <div class="sign">
+        <div class="who"><b>최금란</b>주식회사 피플담 대표 · 도서출판 피플</div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ BUSINESS ============ -->
-  <section class="sec business" id="business">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow">OUR BUSINESS</p>
-          <h2>5대 핵심<br />사업 영역</h2>
-        </div>
-        <p>
-          전문성을 기반으로 확장되는 피플담의 5대 핵심 비즈니스.
-          출판에서 시작한 힘이 웹과 교육, 라이프스타일 커머스와 홍보로 이어집니다.
-          필요한 하나만 맡기셔도, 다섯을 한 번에 맡기셔도 좋습니다.
-        </p>
+<!-- ============ BUSINESS ============ -->
+<section class="sec business" id="business">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Our Business</p>
+        <h2>5대 핵심 사업 영역</h2>
       </div>
+      <p class="lead">
+        출판에서 시작한 힘이 웹과 교육, 라이프스타일 커머스와 홍보로 이어집니다.
+        필요한 하나만 맡기셔도, <b>다섯을 한 번에 맡기셔도 좋습니다.</b>
+      </p>
+    </div>
 
-      <div class="biz-grid">
-        <article class="biz b1">
-          <div class="biz-top">
-            <span class="biz-num">01</span>
-            <span class="biz-tag">Publishing</span>
-          </div>
-          <h3>
-            출판
-            <small>도서출판 피플 · 단행본 / 교재</small>
-          </h3>
+    <div class="biz-grid">
+      <article class="biz reveal">
+        <div class="biz-media">
+          <img src="assets/img/biz-publishing.jpg" alt="도서출판 피플이 펴낸 단행본과 교재 표지" loading="lazy" />
+        </div>
+        <div class="biz-body">
+          <p class="biz-meta"><i>01</i>Publishing</p>
+          <h3>출판 <small>도서출판 피플 · 단행본 / 교재</small></h3>
           <p class="biz-desc">
             기획부터 편집 · 조판 · 표지 · 인쇄 · 유통까지.
-            단행본과 교재 14종, 한 사람의 원고가 서점에 놓이는 책이 되도록 끝까지 만듭니다.
+            한 사람의 원고가 서점에 놓이는 책이 되도록 끝까지 만듭니다.
           </p>
           <ul class="biz-list">
             <li>학습 교재 · 인문 · 동화 · 에세이 <b>14종</b> 출간</li>
             <li>「작가의 꿈」 1인 출판 <b>30만 ~ 120만 원</b></li>
             <li>교보문고 퍼플 · 스마트스토어 유통, 전자책 제작</li>
           </ul>
-          <div class="chips" aria-label="대표 도서">
-            <span>마음 씨앗</span>
-            <span>고학년 파닉스</span>
-            <span>AI를 지휘하는 수학</span>
-            <span>1932 경성</span>
-          </div>
           <a class="biz-link" href="https://chaminjae.or.kr/peoplebook/">
             도서출판 피플 사이트
-            <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-        </article>
+        </div>
+      </article>
 
-        <article class="biz b2">
-          <div class="biz-top">
-            <span class="biz-num">02</span>
-            <span class="biz-tag">Web &amp; Software</span>
-          </div>
-          <h3>
-            IT · 웹 솔루션
-            <small>홈페이지 · 맞춤 웹앱 · AI</small>
-          </h3>
+      <article class="biz reveal">
+        <div class="biz-media">
+          <img src="assets/img/biz-web.jpg" alt="피플담이 제작한 학원 홈페이지 화면" loading="lazy" />
+        </div>
+        <div class="biz-body">
+          <p class="biz-meta"><i>02</i>Web &amp; Software</p>
+          <h3>IT · 웹 솔루션 <small>홈페이지 · 맞춤 웹앱 · AI</small></h3>
           <p class="biz-desc">
-            홈페이지 제작 34만 ~ 150만 원, 월 관리비 0원.
-            꼭 필요한 기능만 토핑처럼 얹고, 맞춤 웹앱과 AI 솔루션까지 만듭니다.
+            꼭 필요한 기능만 토핑처럼 얹는 정찰제 홈페이지.
+            맞춤 웹앱과 AI 솔루션까지 같은 팀이 만듭니다.
           </p>
           <ul class="biz-list">
             <li>반응형 홈페이지 3등급 <b>34 · 80 · 150만 원</b> <span class="vat">부가세 별도</span></li>
             <li>도메인 1년 포함 · 월 관리비 <b>0원</b></li>
-            <li>맞춤 웹앱 · AI 솔루션 — 학습 앱, 편지 앱, 자가진단</li>
+            <li>맞춤 웹앱 · AI — 학습 앱, 편지 앱, 자가진단</li>
           </ul>
-          <div class="chips" aria-label="기술 스택">
-            <span>반응형 웹</span>
-            <span>웹앱</span>
-            <span>AI</span>
-          </div>
           <a class="biz-link" href="./order/">
             셀프 견적 · 신청서 바로가기
-            <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-        </article>
+        </div>
+      </article>
 
-        <article class="biz b3">
-          <div class="biz-top">
-            <span class="biz-num">03</span>
-            <span class="biz-tag">Education</span>
-          </div>
-          <h3>
-            교육
-            <small>CLS에듀케이션 · 참인재미래교육협회</small>
-          </h3>
+      <article class="biz reveal">
+        <div class="biz-media">
+          <img src="assets/img/biz-edu.jpg" alt="AI수학동화 학습지와 오늘편지 앱" loading="lazy" />
+        </div>
+        <div class="biz-body">
+          <p class="biz-meta"><i>03</i>Education</p>
+          <h3>교육 <small>CLS에듀케이션 · 참인재미래교육협회</small></h3>
           <p class="biz-desc">
             학원 교육과 평생동행 교육, 지도자 양성과 학습 콘텐츠를
             한 흐름으로 이어 배움의 도구를 만듭니다.
@@ -1733,530 +1082,494 @@
             <li>참인재 평생동행 교육 · 지도자 양성 과정</li>
             <li>학습 콘텐츠 · 학부모 편지 앱 · AI 수학 학습지</li>
           </ul>
-          <div class="chips" aria-label="교육 분야">
-            <span>학원 교육</span>
-            <span>평생동행</span>
-            <span>지도자 과정</span>
-          </div>
           <a class="biz-link" href="https://chaminjae.or.kr/">
             교육 사업 보기
-            <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-        </article>
+        </div>
+      </article>
 
-        <article class="biz b4">
-          <div class="biz-top">
-            <span class="biz-num">04</span>
-            <span class="biz-tag">Curated Commerce</span>
-          </div>
-          <h3>
-            큐레이션 커머스
-            <small>교구 · 도서 · 굿즈</small>
-          </h3>
+      <article class="biz reveal">
+        <div class="biz-media">
+          <img src="assets/img/biz-commerce.jpg" alt="도서출판 피플 네이버 스마트스토어 화면" loading="lazy" />
+        </div>
+        <div class="biz-body">
+          <p class="biz-meta"><i>04</i>Curated Commerce</p>
+          <h3>큐레이션 커머스 <small>교구 · 도서 · 굿즈</small></h3>
           <p class="biz-desc">
             교육과 라이프스타일에 맞는 교구 · 도서 · 굿즈를 골라
-            스마트스토어로 유통하고, 일상에서 쓰이는 물건으로 건넵니다.
+            스마트스토어로 유통합니다.
           </p>
           <ul class="biz-list">
             <li>교육 · 라이프스타일 교구 큐레이션</li>
             <li>도서 · 굿즈 기획과 유통</li>
             <li>네이버 스마트스토어 운영</li>
           </ul>
-          <div class="chips" aria-label="커머스 채널">
-            <span>스마트스토어</span>
-            <span>교구</span>
-            <span>도서 · 굿즈</span>
-          </div>
           <a class="biz-link" href="https://smartstore.naver.com/peoplebooks">
             스마트스토어 보기
-            <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-        </article>
+        </div>
+      </article>
 
-        <article class="biz b5">
-          <div class="biz-top">
-            <span class="biz-num">05</span>
-            <span class="biz-tag">Marketing &amp; PR</span>
-          </div>
-          <h3>
-            홍보 · 마케팅
-            <small>블로그 · 브랜드 스토리 · 숏츠</small>
-          </h3>
+      <article class="biz reveal">
+        <div class="biz-media">
+          <img src="assets/img/biz-marketing.jpg" alt="블로그와 숏츠 영상 운영 화면" loading="lazy" />
+        </div>
+        <div class="biz-body">
+          <p class="biz-meta"><i>05</i>Marketing &amp; PR</p>
+          <h3>홍보 · 마케팅 <small>블로그 · 브랜드 스토리 · 숏츠</small></h3>
           <p class="biz-desc">
             네이버 블로그와 브랜드 스토리, 숏츠 영상으로 알리고
-            검색 · 플레이스 채널까지 이어 붙여, 찾는 사람이 먼저 닿게 합니다.
+            검색 · 플레이스까지 이어 붙입니다.
           </p>
           <ul class="biz-list">
             <li>네이버 블로그 · 브랜드 스토리 운영</li>
             <li>숏츠 · 홍보 영상 기획과 제작</li>
             <li>검색 최적화(SEO / AEO) · 플레이스 연동</li>
           </ul>
-          <div class="chips" aria-label="홍보 채널">
-            <span>블로그</span>
-            <span>숏츠 영상</span>
-            <span>SEO · AEO</span>
-          </div>
           <a class="biz-link" href="#contact">
             홍보 · 콘텐츠 상담하기
-            <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PLANS ============ -->
-  <section class="sec plans" id="plans">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow">Production Lineup</p>
-          <h2>필요한 만큼만,<br />3가지 제작 등급</h2>
         </div>
-        <p>
-          작은 가게의 소개 페이지부터 협회 · 기관의 풀 사양까지.
-          등급을 고르시면 그 등급에 맞는 토핑만 골라 담을 수 있습니다.
-          <b>어느 등급이든 월 관리비는 0원</b>입니다.
-        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOWCASE ============ -->
+<section class="sec showcase" id="showcase">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Built by PeopleDam</p>
+        <h2>직접 만든 화면으로 말합니다</h2>
       </div>
-
-      <div class="plan-grid">
-        <article class="plan p-basic">
-          <span class="plan-kind"><i></i>BASIC</span>
-          <h3>베이직 · 소개형<small>처음 시작하는 가게 · 1인 사업</small></h3>
-          <div class="plan-price">
-            <b>34<small>만 원</small></b>
-            <span>부터 · <span class="vat">부가세 별도</span></span>
-          </div>
-          <ul class="plan-inc">
-            <li>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              반응형 원페이지 소개 홈페이지
-            </li>
-            <li>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              도메인 1년 등록 · 검색 기본 등록
-            </li>
-            <li>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              기본 수정 2회
-            </li>
-            <li>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              베이직 토핑 <b>7,000원</b> 균일가 (런칭 기념)
-            </li>
-            <li>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              월 관리비 0원
-            </li>
-          </ul>
-          <a class="btn btn-tier" href="./order/?plan=basic">
-            이 사양으로 토핑 고르기
-            <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </article>
-
-        <article class="plan p-standard best">
-          <span class="best-ribbon">BEST</span>
-          <span class="plan-kind"><i></i>STANDARD</span>
-          <h3>스탠다드 · 확장형<small>학원 · 병원 · 브랜드가 있는 가게</small></h3>
-          <div class="plan-price">
-            <b>80<small>만 원</small></b>
-            <span>부터 · <span class="vat">부가세 별도</span></span>
-          </div>
-          <ul class="plan-inc">
-            <li>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              메인 + 서브 <b>4페이지</b>
-            </li>
-            <li>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              예약 · 문의 · 브랜딩 세팅
-            </li>
-            <li>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              강사 · 팀 소개 및 후기 구성
-            </li>
-            <li>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              기본 수정 4회
-            </li>
-            <li>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              2~5만 원 토핑 선택 · 월 관리비 0원
-            </li>
-          </ul>
-          <a class="btn btn-tier" href="./order/?plan=standard">
-            이 사양으로 토핑 고르기
-            <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </article>
-
-        <article class="plan p-premium">
-          <span class="plan-kind"><i></i>PREMIUM</span>
-          <h3>프리미엄 · 맞춤 개발형<small>협회 · 기관 · 다지점 운영</small></h3>
-          <div class="plan-price">
-            <b>150<small>만 원</small></b>
-            <span>부터 · <span class="vat">부가세 별도</span></span>
-          </div>
-          <ul class="plan-inc">
-            <li>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              협회 · 기관 풀 사양
-            </li>
-            <li>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              지점 · 지역본부 복제 템플릿
-            </li>
-            <li>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              1분 자가진단 · 설문 · 자료실
-            </li>
-            <li>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              수료증 자동 발급 · 전용 웹 기능
-            </li>
-            <li>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              기본 수정 6회 · 월 관리비 0원
-            </li>
-          </ul>
-          <a class="btn btn-tier" href="./order/?plan=premium">
-            이 사양으로 토핑 고르기
-            <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </article>
-      </div>
-
-      <p class="plan-note">
-        <b>런칭 기념</b> 선착순 10개 업체 한정 · 베이직 토핑 <b>7,000원</b> 균일가 (정가 10,000~20,000원)<br />
-        표시 금액은 <b>정찰제 시작가</b>이며 <b>부가세 별도</b>입니다. 등급을 고르면 필요한 토핑만 추가해 총액을 바로 확인하실 수 있습니다.<br />
-        모든 등급 <b>월 관리비 0원</b> · 도메인 1년 등록 포함.
+      <p class="lead">
+        상담 동선까지 설계한 학원 홈페이지, 전국 지역본부를 같은 틀로 운영하는 협회 사이트.
+        <b>말이 아니라 실제 화면으로 보여 드립니다.</b>
       </p>
+    </div>
 
-      <!-- 비교표 -->
-      <div class="compare-wrap">
-        <h3 class="compare-title">한눈에 보는 비교</h3>
-        <div class="table-scroll">
-          <table class="ctable">
-            <thead>
-              <tr>
-                <th scope="col">항목</th>
-                <th scope="col">일반 외주 제작사</th>
-                <th scope="col">월정액 구독형</th>
-                <th scope="col" class="us">피플담</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">초기 제작비</th>
-                <td>수백만 원대 견적</td>
-                <td>낮은 편</td>
-                <td class="us"><span class="us-lead">정찰제 34만 원부터</span></td>
-              </tr>
-              <tr>
-                <th scope="row">월 유지비</th>
-                <td>별도 유지보수 견적</td>
-                <td>매달 1~4만 원</td>
-                <td class="us"><span class="us-lead">0원</span></td>
-              </tr>
-              <tr>
-                <th scope="row">기능 추가</th>
-                <td>건별 추가 견적</td>
-                <td>상위 요금제로 변경</td>
-                <td class="us">필요한 토핑만 1만~30만 원</td>
-              </tr>
-              <tr>
-                <th scope="row">수정</th>
-                <td>건당 협의</td>
-                <td>요금제에 따라 제한</td>
-                <td class="us">기본 2~6회 포함</td>
-              </tr>
-              <tr>
-                <th scope="row">출판 · 교육 · 커머스</th>
-                <td>다른 업체에 따로</td>
-                <td>별도 서비스</td>
-                <td class="us"><span class="us-lead">한 회사에서 원스톱</span></td>
-              </tr>
-              <tr>
-                <th scope="row">도메인</th>
-                <td>별도 비용인 경우 많음</td>
-                <td>기간 · 요금 조건 있음</td>
-                <td class="us">1년 등록 포함</td>
-              </tr>
-            </tbody>
-          </table>
+    <div class="show-row reveal">
+      <div class="show-media">
+        <div class="mock-browser">
+          <div class="mock-bar"><i></i><i></i><i></i><span>jeongjik-academy.kr</span></div>
+          <img src="assets/img/shot-jeongjik.jpg" alt="부천 정직학원 PC 홈페이지 화면" loading="lazy" />
         </div>
-        <p class="cmp-note">※ 일반적인 시장 사례를 기준으로 정리한 비교이며, 업체마다 조건이 다를 수 있습니다.</p>
+        <div class="mock-phone"><img src="assets/img/m-jeongjik.jpg" alt="부천 정직학원 모바일 홈페이지 화면" loading="lazy" /></div>
+      </div>
+      <div class="show-copy">
+        <span class="show-idx">CASE 01 · ACADEMY WEB</span>
+        <h3>부천 정직학원<br />학부모가 바로 상담하는 원페이지</h3>
+        <p>과목 나열이 아니라 "정직하게 가르치고 끝까지 책임집니다"는 한 문장을 첫 화면에 세우고, 교습비·과목·특징을 한 번에 읽게 정리했습니다. 상담 버튼은 스크롤 어디서나 손에 닿습니다.</p>
+        <ul class="show-points">
+          <li>학원 소개 · 과목 안내 · 상담 신청을 한 화면에</li>
+          <li>초3 ~ 고3, 교습비와 반 편성 표까지</li>
+          <li>모바일에서 바로 전화 연결</li>
+        </ul>
+        <a class="btn btn-line btn-sm" href="./samples/jeongjik/">샘플 사이트 보기 →</a>
       </div>
     </div>
-  </section>
 
-  <!-- ============ WORKS & ARCHIVE ============ -->
-  <section class="sec portfolio" id="portfolio">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow">WORKS &amp; ARCHIVE</p>
-          <h2>주요 성과 및<br />프로젝트 아카이브</h2>
+    <div class="show-row reveal">
+      <div class="show-media">
+        <div class="mock-browser">
+          <div class="mock-bar"><i></i><i></i><i></i><span>withsky-academy.kr</span></div>
+          <img src="assets/img/shot-withsky.jpg" alt="위드스카이학원 PC 홈페이지 화면" loading="lazy" />
         </div>
-        <p>
-          피플담이 기획하고 완성한 기록들. 출판 · 웹 · 교육 · 홍보 분야의 실제 프로젝트를
-          탭으로 나누어 보실 수 있습니다. 원하시는 분야를 눌러 보세요.
-        </p>
+        <div class="mock-phone"><img src="assets/img/m-withsky.jpg" alt="위드스카이학원 모바일 홈페이지 화면" loading="lazy" /></div>
       </div>
-
-      <div class="works-tabs" role="tablist" aria-label="아카이브 분류">
-        <button class="tab" type="button" role="tab" data-filter="all" aria-selected="true">전체 <span class="cnt">9</span></button>
-        <button class="tab" type="button" role="tab" data-filter="publishing" aria-selected="false">출판 도서 <span class="cnt">2</span></button>
-        <button class="tab" type="button" role="tab" data-filter="web" aria-selected="false">웹사이트 · 솔루션 <span class="cnt">4</span></button>
-        <button class="tab" type="button" role="tab" data-filter="education" aria-selected="false">교육 · 행사 <span class="cnt">4</span></button>
-        <button class="tab" type="button" role="tab" data-filter="marketing" aria-selected="false">홍보 · 마케팅 <span class="cnt">2</span></button>
+      <div class="show-copy">
+        <span class="show-idx">CASE 02 · ACADEMY WEB</span>
+        <h3>자양동 위드스카이학원<br />학년과 반이 한눈에 보이는 안내</h3>
+        <p>국 · 영 · 수 전문 학원의 강점을 숫자로 먼저 보여 주고, 학년별 반 편성과 시간표, 오시는 길을 학부모 눈높이에 맞춰 정리했습니다.</p>
+        <ul class="show-points">
+          <li>수능 1등급·평균 10권 같은 결과 지표 전면 배치</li>
+          <li>17~18년 경력 · 원장 직강 · 담임 그대로</li>
+          <li>과목별 커리큘럼과 내신 대비 안내</li>
+        </ul>
+        <a class="btn btn-line btn-sm" href="./samples/withsky/">샘플 사이트 보기 →</a>
       </div>
+    </div>
 
-      <div class="work-grid" id="worksGrid">
-        <article class="work" data-category="publishing marketing">
+    <div class="show-row reveal">
+      <div class="show-media">
+        <div class="mock-browser">
+          <div class="mock-bar"><i></i><i></i><i></i><span>chaminjae.or.kr</span></div>
+          <img src="assets/img/shot-chaminjae.jpg" alt="참인재미래교육협회 PC 홈페이지 화면" loading="lazy" />
+        </div>
+        <div class="mock-phone"><img src="assets/img/m-chaminjae.jpg" alt="참인재미래교육협회 모바일 홈페이지 화면" loading="lazy" /></div>
+      </div>
+      <div class="show-copy">
+        <span class="show-idx">CASE 03 · ASSOCIATION</span>
+        <h3>참인재미래교육협회<br />전국 지역본부를 같은 틀로 운영</h3>
+        <p>비영리 협회의 홈페이지와 전국 지역본부 페이지를 한 구조로 묶었습니다. 나눔 상담 · 설문 · 운영자 자료실 · 수료증 발급까지 회원이 한곳에서 끝냅니다.</p>
+        <ul class="show-points">
+          <li>지역본부 복제 템플릿 · 본점과 동일한 구성</li>
+          <li>1분 마음 날씨 · 1차 서면 상담 접수</li>
+          <li>지도자 과정 · 수료증 발급 연동</li>
+        </ul>
+        <a class="btn btn-line btn-sm" href="https://chaminjae.or.kr/">사이트 열기 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANS ============ -->
+<section class="sec plans" id="plans">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Production Lineup</p>
+        <h2>필요한 만큼만, 3가지 제작 등급</h2>
+      </div>
+      <p class="lead">
+        작은 가게의 소개 페이지부터 협회 · 기관의 풀 사양까지.
+        등급을 고르시면 그 등급에 맞는 토핑만 골라 담을 수 있습니다.
+        <b>어느 등급이든 월 관리비는 0원입니다.</b>
+      </p>
+    </div>
+
+    <div class="plan-grid">
+      <article class="plan reveal">
+        <span class="plan-kind"><i></i>BASIC</span>
+        <h3>베이직 · 소개형<small>처음 시작하는 가게 · 1인 사업</small></h3>
+        <div class="plan-price">
+          <b>34<small>만 원</small></b>
+          <span>부터 · <span class="vat">부가세 별도</span></span>
+        </div>
+        <ul class="plan-inc">
+          <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>반응형 원페이지 소개 홈페이지</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>도메인 1년 등록 · 검색 기본 등록</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>기본 수정 2회</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>베이직 토핑 <b>7,000원</b> 균일가 (런칭 기념)</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>월 관리비 0원</span></li>
+        </ul>
+        <a class="btn btn-line" href="./order/?plan=basic">
+          이 사양으로 토핑 고르기
+          <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <article class="plan best reveal">
+        <span class="best-ribbon">BEST</span>
+        <span class="plan-kind"><i></i>STANDARD</span>
+        <h3>스탠다드 · 확장형<small>학원 · 병원 · 브랜드가 있는 가게</small></h3>
+        <div class="plan-price">
+          <b>80<small>만 원</small></b>
+          <span>부터 · <span class="vat">부가세 별도</span></span>
+        </div>
+        <ul class="plan-inc">
+          <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>메인 + 서브 <b>4페이지</b></span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>예약 · 문의 · 브랜딩 세팅</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>강사 · 팀 소개 및 후기 구성</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>기본 수정 4회</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>2~5만 원 토핑 선택 · 월 관리비 0원</span></li>
+        </ul>
+        <a class="btn btn-primary" href="./order/?plan=standard">
+          이 사양으로 토핑 고르기
+          <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <article class="plan reveal">
+        <span class="plan-kind"><i></i>PREMIUM</span>
+        <h3>프리미엄 · 맞춤 개발형<small>협회 · 기관 · 다지점 운영</small></h3>
+        <div class="plan-price">
+          <b>150<small>만 원</small></b>
+          <span>부터 · <span class="vat">부가세 별도</span></span>
+        </div>
+        <ul class="plan-inc">
+          <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>협회 · 기관 풀 사양</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>지점 · 지역본부 복제 템플릿</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1분 자가진단 · 설문 · 자료실</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>수료증 자동 발급 · 전용 웹 기능</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>기본 수정 6회 · 월 관리비 0원</span></li>
+        </ul>
+        <a class="btn btn-line" href="./order/?plan=premium">
+          이 사양으로 토핑 고르기
+          <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+    </div>
+
+    <p class="plan-note">
+      <b>런칭 기념</b> 선착순 10개 업체 한정 · 베이직 토핑 <span class="hot">7,000원</span> 균일가 (정가 10,000~20,000원)<br />
+      표시 금액은 <b>정찰제 시작가</b>이며 <b>부가세 별도</b>입니다. 등급을 고르면 필요한 토핑만 추가해 총액을 바로 확인하실 수 있습니다.<br />
+      모든 등급 <b>월 관리비 0원</b> · 도메인 1년 등록 포함.
+    </p>
+
+    <div class="compare-wrap reveal">
+      <h3 class="compare-title">한눈에 보는 비교</h3>
+      <div class="table-scroll">
+        <table class="ctable">
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">일반 외주 제작사</th>
+              <th scope="col">월정액 구독형</th>
+              <th scope="col" class="us">피플담</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">초기 제작비</th>
+              <td>수백만 원대 견적</td>
+              <td>낮은 편</td>
+              <td class="us"><span class="us-lead">정찰제 34만 원부터</span></td>
+            </tr>
+            <tr>
+              <th scope="row">월 유지비</th>
+              <td>별도 유지보수 견적</td>
+              <td>매달 1~4만 원</td>
+              <td class="us"><span class="us-lead">0원</span></td>
+            </tr>
+            <tr>
+              <th scope="row">기능 추가</th>
+              <td>건별 추가 견적</td>
+              <td>상위 요금제로 변경</td>
+              <td class="us">필요한 토핑만 1만~30만 원</td>
+            </tr>
+            <tr>
+              <th scope="row">수정</th>
+              <td>건당 협의</td>
+              <td>요금제에 따라 제한</td>
+              <td class="us">기본 2~6회 포함</td>
+            </tr>
+            <tr>
+              <th scope="row">출판 · 교육 · 커머스</th>
+              <td>다른 업체에 따로</td>
+              <td>별도 서비스</td>
+              <td class="us"><span class="us-lead">한 회사에서 원스톱</span></td>
+            </tr>
+            <tr>
+              <th scope="row">도메인</th>
+              <td>별도 비용인 경우 많음</td>
+              <td>기간 · 요금 조건 있음</td>
+              <td class="us">1년 등록 포함</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-note">※ 일반적인 시장 사례를 기준으로 정리한 비교이며, 업체마다 조건이 다를 수 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKS ============ -->
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow on-dark">Works &amp; Archive</p>
+        <h2>주요 성과 및<br />프로젝트 아카이브</h2>
+      </div>
+      <p class="lead">
+        피플담이 기획하고 완성한 기록들. 출판 · 웹 · 교육 · 홍보 분야의 실제 프로젝트를
+        탭으로 나누어 보실 수 있습니다.
+      </p>
+    </div>
+
+    <div class="works-tabs" role="tablist" aria-label="아카이브 분류">
+      <button class="tab" type="button" role="tab" data-filter="all" aria-selected="true">전체 <span class="cnt">9</span></button>
+      <button class="tab" type="button" role="tab" data-filter="publishing" aria-selected="false">출판 도서 <span class="cnt">2</span></button>
+      <button class="tab" type="button" role="tab" data-filter="web" aria-selected="false">웹사이트 · 솔루션 <span class="cnt">4</span></button>
+      <button class="tab" type="button" role="tab" data-filter="education" aria-selected="false">교육 · 행사 <span class="cnt">4</span></button>
+      <button class="tab" type="button" role="tab" data-filter="marketing" aria-selected="false">홍보 · 마케팅 <span class="cnt">2</span></button>
+    </div>
+
+    <div class="work-grid" id="worksGrid">
+      <article class="work" data-category="publishing marketing">
+        <div class="work-media">
+          <img src="assets/img/archive-covers.jpg" alt="도서출판 피플이 펴낸 14종 도서 표지" loading="lazy" />
+        </div>
+        <div class="work-body">
           <span class="wtag">Publishing</span>
           <h3>도서출판 피플 · 14종</h3>
-          <p>
-            학습 교재와 인문 · 동화 · 에세이 14종. 출간 도서 소개와 신간 소식,
-            전자책과 종이책 유통까지 출판 브랜드의 채널을 한곳에서 운영합니다.
-          </p>
-          <div class="wres">
-            <span>14종 도서</span>
-            <span>교보문고 퍼플</span>
-            <span>스마트스토어</span>
-          </div>
+          <p>학습 교재와 인문 · 동화 · 에세이 14종. 출간 도서 소개와 신간 소식, 전자책과 종이책 유통까지 한곳에서 운영합니다.</p>
+          <div class="wres"><span>14종 도서</span><span>교보문고 퍼플</span><span>스마트스토어</span></div>
           <a class="go" href="https://chaminjae.or.kr/peoplebook/">사이트 열기 →</a>
-        </article>
+        </div>
+      </article>
 
-        <article class="work" data-category="publishing">
+      <article class="work" data-category="publishing">
+        <div class="work-media">
+          <img src="assets/img/archive-writer.jpg" alt="작가의 꿈 1인 출판 프로그램 페이지" loading="lazy" />
+        </div>
+        <div class="work-body">
           <span class="wtag">Publishing</span>
           <h3>「작가의 꿈」 1인 출판</h3>
-          <p>
-            처음 책을 내는 분의 원고를 책으로 만들어 드리는 1인 출판 프로그램.
-            기획 · 편집 · 표지 · 인쇄를 한 흐름으로 맡고, 30만 ~ 120만 원으로 견적합니다.
-          </p>
-          <div class="wres">
-            <span>1인 출판</span>
-            <span>30만 ~ 120만 원</span>
-            <span>원고 상담</span>
-          </div>
+          <p>처음 책을 내는 분의 원고를 책으로 만들어 드리는 1인 출판 프로그램. 기획 · 편집 · 표지 · 인쇄를 한 흐름으로 맡습니다.</p>
+          <div class="wres"><span>1인 출판</span><span>30만 ~ 120만 원</span><span>원고 상담</span></div>
           <a class="go" href="https://chaminjae.or.kr/peoplebook/writer/">프로그램 보기 →</a>
-        </article>
+        </div>
+      </article>
 
-        <article class="work" data-category="web">
+      <article class="work" data-category="web">
+        <div class="work-media">
+          <img src="assets/img/shot-jeongjik.jpg" alt="부천 정직학원 홈페이지 화면" loading="lazy" style="object-position: left top;" />
+        </div>
+        <div class="work-body">
           <span class="wtag">Academy Web</span>
           <h3>부천 정직학원</h3>
-          <p>
-            초 · 중 · 고 전과목 학원의 표준형 원페이지. 학원 소개, 과목 안내,
-            상담 신청까지 한 화면에서 이어지도록 구성한 샘플입니다.
-          </p>
-          <div class="wres">
-            <span>원페이지</span>
-            <span>모바일 최적화</span>
-            <span>상담 동선</span>
-          </div>
+          <p>초 · 중 · 고 전과목 학원의 표준형 원페이지. 학원 소개, 과목 안내, 상담 신청까지 한 화면에서 이어지도록 구성했습니다.</p>
+          <div class="wres"><span>원페이지</span><span>모바일 최적화</span><span>상담 동선</span></div>
           <a class="go" href="./samples/jeongjik/">샘플 사이트 보기 →</a>
-        </article>
+        </div>
+      </article>
 
-        <article class="work" data-category="web">
+      <article class="work" data-category="web">
+        <div class="work-media">
+          <img src="assets/img/shot-withsky.jpg" alt="자양동 위드스카이학원 홈페이지 화면" loading="lazy" style="object-position: left top;" />
+        </div>
+        <div class="work-body">
           <span class="wtag">Academy Web</span>
           <h3>자양동 위드스카이학원</h3>
-          <p>
-            국 · 영 · 수 전문 학원의 홈페이지 샘플. 학년별 반 편성과
-            시간표, 오시는 길을 학부모 눈높이에 맞춰 정리했습니다.
-          </p>
-          <div class="wres">
-            <span>원페이지</span>
-            <span>과목별 안내</span>
-            <span>지도 · 연락</span>
-          </div>
+          <p>국 · 영 · 수 전문 학원의 홈페이지. 학년별 반 편성과 시간표, 오시는 길을 학부모 눈높이에 맞춰 정리했습니다.</p>
+          <div class="wres"><span>원페이지</span><span>과목별 안내</span><span>지도 · 연락</span></div>
           <a class="go" href="./samples/withsky/">샘플 사이트 보기 →</a>
-        </article>
+        </div>
+      </article>
 
-        <article class="work" data-category="web education">
+      <article class="work" data-category="web education">
+        <div class="work-media">
+          <img src="assets/img/shot-chaminjae.jpg" alt="참인재미래교육협회 홈페이지 화면" loading="lazy" style="object-position: left top;" />
+        </div>
+        <div class="work-body">
           <span class="wtag">Association</span>
           <h3>참인재미래교육협회</h3>
-          <p>
-            비영리 협회의 홈페이지와 전국 지역본부 페이지. 나눔 상담과
-            설문, 운영자 자료실까지 한 구조로 묶어 운영 중입니다.
-          </p>
-          <div class="wres">
-            <span>전국 지역본부</span>
-            <span>나눔 상담 · 설문</span>
-            <span>운영자 자료실</span>
-          </div>
+          <p>비영리 협회의 홈페이지와 전국 지역본부 페이지. 나눔 상담과 설문, 운영자 자료실까지 한 구조로 묶어 운영 중입니다.</p>
+          <div class="wres"><span>전국 지역본부</span><span>나눔 상담 · 설문</span><span>운영자 자료실</span></div>
           <a class="go" href="https://chaminjae.or.kr/">사이트 열기 →</a>
-        </article>
+        </div>
+      </article>
 
-        <article class="work" data-category="web education">
+      <article class="work" data-category="web education">
+        <div class="work-media">
+          <img src="assets/img/shot-aimath.jpg" alt="AI수학동화 학습지 화면" loading="lazy" style="object-position: 68% top;" />
+        </div>
+        <div class="work-body">
           <span class="wtag">Education App</span>
           <h3>CLS에듀케이션 · AI수학동화</h3>
-          <p>
-            학원 홈페이지와 학습 웹앱. 초5 ~ 중3 21개 단원을 A4 한 장 학습지로
-            인쇄하는 AI수학동화 학습지를 직접 기획하고 만들었습니다.
-          </p>
-          <div class="wres">
-            <span>학습 웹앱</span>
-            <span>189개 조합</span>
-            <span>인쇄 최적화</span>
-          </div>
+          <p>학원 홈페이지와 학습 웹앱. 초5 ~ 중3 21개 단원을 A4 한 장 학습지로 인쇄하는 AI수학동화 학습지를 직접 기획하고 만들었습니다.</p>
+          <div class="wres"><span>학습 웹앱</span><span>189개 조합</span><span>인쇄 최적화</span></div>
           <a class="go" href="https://chaminjae.or.kr/ai-math/">학습지 열기 →</a>
-        </article>
+        </div>
+      </article>
 
-        <article class="work" data-category="web education">
+      <article class="work" data-category="web education">
+        <div class="work-media">
+          <img src="assets/img/shot-letter.jpg" alt="오늘편지 학부모 편지 앱 화면" loading="lazy" style="object-position: center top;" />
+        </div>
+        <div class="work-body">
           <span class="wtag">Education App</span>
           <h3>오늘편지 · 학부모 편지 앱</h3>
-          <p>
-            학원 · 예체능 · 교회에서 어머님과 학생에게 보낼 편지를
-            기관의 철학과 톤에 맞춰 만들어 주는 모바일 앱입니다.
-          </p>
-          <div class="wres">
-            <span>모바일 앱</span>
-            <span>일괄 작성</span>
-            <span>내 샘플 등록</span>
-          </div>
+          <p>학원 · 예체능 · 교회에서 어머님과 학생에게 보낼 편지를 기관의 철학과 톤에 맞춰 만들어 주는 모바일 앱입니다.</p>
+          <div class="wres"><span>모바일 앱</span><span>일괄 작성</span><span>내 샘플 등록</span></div>
           <a class="go" href="https://chaminjae.or.kr/cls-letter/">앱 열기 →</a>
-        </article>
+        </div>
+      </article>
 
-        <article class="work" data-category="education">
-          <span class="wtag">Event</span>
+      <article class="work" data-category="education">
+        <div class="work-media">
+          <img src="assets/img/archive-nohoedae.jpg" alt="평양노회 주일학교연합회 노회대회 기록 영상" loading="lazy" />
+          <span class="play" aria-hidden="true"><span>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+          </span></span>
+        </div>
+        <div class="work-body">
+          <span class="wtag">Event · Video</span>
           <h3>평양노회 주일학교연합회 노회대회</h3>
-          <p>
-            예랑 초등부가 참가한 노회대회의 기록 영상. 사진 18장과 댄스 영상으로
-            1분 57초 · 1080p 영상을 만들고, 다음 해에 함께하고 싶은 마음이 들도록 담았습니다.
-          </p>
-          <div class="wres">
-            <span>행사 기록 영상</span>
-            <span>1분 57초</span>
-            <span>1080p</span>
-          </div>
+          <p>예랑 초등부가 참가한 노회대회의 기록 영상. 사진 18장과 댄스 영상으로 1분 57초 · 1080p 영상을 만들었습니다.</p>
+          <div class="wres"><span>행사 기록 영상</span><span>1분 57초</span><span>1080p</span></div>
           <span class="go">자체 제작 · 교육 · 행사</span>
-        </article>
+        </div>
+      </article>
 
-        <article class="work" data-category="marketing">
+      <article class="work" data-category="marketing">
+        <div class="work-media">
+          <img src="assets/img/archive-blog.jpg" alt="도서출판 피플 네이버 블로그 신간 포스트" loading="lazy" style="object-position: center top;" />
+        </div>
+        <div class="work-body">
           <span class="wtag">Marketing</span>
           <h3>브랜드 채널 운영 · 블로그 · 숏츠</h3>
-          <p>
-            도서출판 피플과 CLS에듀케이션의 네이버 블로그 · 숏츠 · 스마트스토어를
-            한 세트로 운영합니다. 신간과 소식을 채널마다 결을 달리해 올리고,
-            검색과 플레이스에서 먼저 보이도록 다듬습니다.
-          </p>
-          <div class="wres">
-            <span>네이버 블로그</span>
-            <span>숏츠 영상</span>
-            <span>스마트스토어 · 플레이스</span>
-          </div>
+          <p>도서출판 피플과 CLS에듀케이션의 네이버 블로그 · 숏츠 · 스마트스토어를 한 세트로 운영합니다. 채널마다 결을 달리해 올리고 검색과 플레이스에서 먼저 보이도록 다듬습니다.</p>
+          <div class="wres"><span>네이버 블로그</span><span>숏츠 영상</span><span>스마트스토어 · 플레이스</span></div>
           <span class="go">진행 중 · 홍보 · 마케팅</span>
-        </article>
-      </div>
-
-      <p class="works-empty" id="worksEmpty" hidden>해당 분야의 프로젝트가 아직 없습니다.</p>
+        </div>
+      </article>
     </div>
-  </section>
 
-  <!-- ============ CONTACT ============ -->
-  <section class="sec contact" id="contact">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow">Contact</p>
-          <h2>새로운 프로젝트나 협업을<br />고민하고 계신가요?</h2>
-        </div>
-        <p>
-          홈페이지 구축부터 도서 출간, 교육 프로그램 기획 및 유통 제휴까지 —
-          <span class="nowrap">(주)피플담</span>의 전문 팀이 가장 합리적인 해답을 제안해 드립니다.
-        </p>
+    <p class="works-empty" id="worksEmpty" hidden>해당 분야의 프로젝트가 아직 없습니다.</p>
+
+    <div class="brandmark" aria-hidden="true">
+      <span class="bm-cap">PEOPLE · VALUE · FUTURE</span>
+      <b>PEOPLEDAM</b>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-head reveal">
+      <div>
+        <p class="eyebrow on-dark">Contact</p>
+        <h2>새로운 프로젝트나 협업을<br />고민하고 계신가요?</h2>
       </div>
+      <p>
+        홈페이지 구축부터 도서 출간, 교육 프로그램 기획 및 유통 제휴까지 —
+        피플담의 전문 팀이 가장 합리적인 해답을 제안해 드립니다.
+      </p>
+    </div>
 
-      <div class="philo">
-        <p>
-          “도구보다 사람이 먼저입니다. 홈페이지 하나를 만들 때도 그 가게를 찾아오는
-          사람의 마음을 생각하고, 책 한 권을 만들 때도 그 책을 읽을 아이의 얼굴을 생각합니다.
-          좋은 콘텐츠가 사람에게 닿는 순간까지 함께 걷겠습니다.”
-        </p>
-        <div class="who"><i></i> 주식회사 피플담 대표 최금란</div>
+    <div class="contact-actions reveal">
+      <a class="btn btn-primary" href="mailto:kimchitouch@gmail.com">
+        1:1 프로젝트 문의하기
+        <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="btn btn-line" href="./order/">셀프 견적 · 신청서</a>
+    </div>
+
+    <div class="contact-info reveal">
+      <div class="cc">
+        <span class="lab">Phone</span>
+        <a class="val" href="tel:+821022555841">010-2255-5841</a>
+        <p class="sub">평일 10:00 – 19:00</p>
       </div>
-
-      <div class="cta-band">
-        <div class="cta-band-in">
-          <p class="kick">Free Estimate</p>
-          <h2>1분이면 예상 금액이 나옵니다</h2>
-          <p>
-            업종과 제작 등급, 필요한 기능만 고르시면 총액과 견적서 초안까지 바로 확인하실 수 있습니다.
-            작성한 내용은 신청서로 바로 보내실 수 있습니다.
-          </p>
-          <div class="cta-actions">
-            <a class="btn btn-coral" href="mailto:kimchitouch@gmail.com">
-              1:1 프로젝트 문의하기
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a class="btn btn-line-light" href="./order/">셀프 견적 · 신청서</a>
-          </div>
-        </div>
+      <div class="cc">
+        <span class="lab">E-mail</span>
+        <span class="val">kimchitouch@gmail.com</span>
+        <p class="sub">견적서 · 제안서 요청</p>
       </div>
-
-      <div class="cc-grid">
-        <div class="cc">
-          <span class="ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-          </span>
-          <div>
-            <span class="lab">Phone</span>
-            <a class="val" href="tel:+821022555841">010-2255-5841</a>
-          </div>
-        </div>
-        <div class="cc">
-          <span class="ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.4" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-          </span>
-          <div>
-            <span class="lab">E-mail</span>
-            <span class="val">kimchitouch@gmail.com</span>
-          </div>
-        </div>
+      <div class="cc">
+        <span class="lab">Self Estimate</span>
+        <a class="val" href="./order/">1분 셀프 견적 →</a>
+        <p class="sub">업종 · 등급 · 토핑만 고르면 총액 확인</p>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- ============ FOOTER ============ -->
   <footer class="footer">
     <div class="container">
-      <div class="footer-top">
+      <div class="footer-in">
         <div class="f-brand">
           <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-            <circle cx="17" cy="19" r="11" stroke="currentColor" stroke-width="2"/>
-            <circle cx="31" cy="19" r="11" stroke="currentColor" stroke-width="2" opacity="0.6"/>
-            <circle cx="24" cy="30" r="11" stroke="currentColor" stroke-width="2" opacity="0.35"/>
-            <circle cx="24" cy="22.5" r="2.4" fill="currentColor"/>
+            <circle cx="17" cy="19" r="11" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="31" cy="19" r="11" stroke="currentColor" stroke-width="2.2" opacity="0.55"/>
+            <circle cx="24" cy="30" r="11" stroke="currentColor" stroke-width="2.2" opacity="0.3"/>
+            <circle cx="24" cy="22.5" r="2.6" fill="currentColor"/>
           </svg>
-          <div>
-            <b>주식회사 피플담</b>
-            <em>PeopleDam Co., Ltd.</em>
-          </div>
+          <b>주식회사 피플담</b>
         </div>
-
         <nav class="f-links" aria-label="바닥글 메뉴">
           <a href="#about">회사 소개</a>
           <a href="#business">사업 영역</a>
           <a href="#plans">제작 등급</a>
           <a href="#portfolio">아카이브</a>
-          <a href="./order/">셀프 견적 · 신청서</a>
+          <a href="./order/">셀프 견적</a>
           <a href="#contact">문의</a>
         </nav>
       </div>
@@ -2265,104 +1578,160 @@
         <p class="corp">주식회사 피플담 (PeopleDam) · 2026년 1월 법인 설립 예정 · 대표 최금란</p>
         <p>사업자등록번호 : 설립 후 기입 &nbsp;|&nbsp; 주소 : 설립 후 기입 &nbsp;|&nbsp; 통신판매업 신고 : 설립 후 기입</p>
         <p>대표 문의 : 010-2255-5841 · kimchitouch@gmail.com</p>
+        <p class="note">본 페이지는 주식회사 피플담 공식 홈페이지 시안입니다. 법인 설립과 함께 사업자 정보 · 주소 · 대표 연락처가 확정되면 그대로 반영됩니다. © 2026 PeopleDam. All rights reserved.</p>
       </div>
-
-      <p class="f-note">
-        본 페이지는 주식회사 피플담 공식 홈페이지 시안입니다.
-        법인 설립과 함께 사업자 정보 · 주소 · 대표 연락처가 확정되면 그대로 반영됩니다.
-        &copy; 2026 PeopleDam. All rights reserved.
-      </p>
     </div>
   </footer>
+</section>
 
-  <!-- ============ MOBILE ACTION BAR ============ -->
-  <div class="action-bar">
-    <a class="btn btn-line-light" href="tel:+821022555841">전화 상담</a>
-    <a class="btn btn-coral" href="./order/">셀프 견적 · 신청서</a>
+<!-- ============ QUICK CONTACT ============ -->
+<div class="quick" id="quick">
+  <div class="quick-panel" id="quickPanel">
+    <p class="qp-title">빠른 상담</p>
+    <a href="tel:+821022555841">전화 상담<small>010-2255-5841 · 평일 10:00 – 19:00</small></a>
+    <a href="./order/">셀프 견적 · 신청서<small>1분이면 예상 총액 확인</small></a>
+    <a href="mailto:kimchitouch@gmail.com">이메일 문의<small>kimchitouch@gmail.com</small></a>
   </div>
+  <button class="quick-btn" type="button" id="quickBtn" aria-expanded="false" aria-controls="quickPanel" aria-label="빠른 상담 열기">
+    <i></i><span class="qb-txt">빠른 상담</span>
+    <svg class="qb-phone" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 15l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</div>
 
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var btn = document.getElementById('themeToggle');
-      if (!btn) return;
+<!-- ============ MOBILE ACTION BAR ============ -->
+<div class="action-bar">
+  <a class="btn btn-line" href="tel:+821022555841">전화 상담</a>
+  <a class="btn btn-primary" href="./order/">셀프 견적 · 신청서</a>
+</div>
 
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    if (btn) {
       function refresh() {
         var dark = root.getAttribute('data-theme') === 'dark';
         btn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
         btn.setAttribute('title', dark ? '라이트 모드' : '다크 모드');
         btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', dark ? '#101623' : '#FFFFFF');
+        if (meta) meta.setAttribute('content', dark ? '#070A10' : '#FFFFFF');
       }
-
       refresh();
-
       btn.addEventListener('click', function () {
         var dark = root.getAttribute('data-theme') === 'dark';
         root.setAttribute('data-theme', dark ? 'light' : 'dark');
         try { localStorage.setItem('pw.theme', dark ? 'light' : 'dark'); } catch (e) {}
         refresh();
       });
-    })();
-  </script>
+    }
 
-  <script>
-    (function () {
-      var tabs = Array.prototype.slice.call(document.querySelectorAll('.works-tabs .tab'));
-      var grid = document.getElementById('worksGrid');
-      var empty = document.getElementById('worksEmpty');
-      if (!tabs.length || !grid) return;
+    var hdr = document.getElementById('hdr');
+    function onScroll() {
+      if (!hdr) return;
+      hdr.classList.toggle('is-stuck', window.scrollY > 8);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
-      var cards = Array.prototype.slice.call(grid.querySelectorAll('.work'));
-
-      function categories(card) {
-        return (card.getAttribute('data-category') || '').split(/\s+/).filter(Boolean);
-      }
-
-      function matches(card, filter) {
-        return filter === 'all' || categories(card).indexOf(filter) !== -1;
-      }
-
-      // 탭별 개수를 실제 카드 수에 맞춰 다시 매긴다.
-      tabs.forEach(function (tab) {
-        var filter = tab.getAttribute('data-filter');
-        var count = tab.querySelector('.cnt');
-        if (!count) return;
-        var n = filter === 'all'
-          ? cards.length
-          : cards.filter(function (card) { return matches(card, filter); }).length;
-        count.textContent = n;
+    var menuBtn = document.getElementById('menuBtn');
+    var mobileNav = document.getElementById('mobileNav');
+    if (menuBtn && mobileNav) {
+      menuBtn.addEventListener('click', function () {
+        var open = mobileNav.classList.toggle('is-open');
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
-
-      function apply(filter) {
-        var shown = 0;
-        cards.forEach(function (card) {
-          var hit = matches(card, filter);
-          card.hidden = !hit;
-          card.classList.remove('is-in');
-          if (hit) {
-            shown += 1;
-            // 다시 그릴 때 짧게 떠오르게 한다.
-            void card.offsetWidth;
-            card.classList.add('is-in');
-          }
-        });
-        if (empty) empty.hidden = shown !== 0;
-      }
-
-      tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          tabs.forEach(function (other) {
-            other.setAttribute('aria-selected', other === tab ? 'true' : 'false');
-          });
-          apply(tab.getAttribute('data-filter'));
-        });
+      mobileNav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) {
+          mobileNav.classList.remove('is-open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
       });
+    }
 
-      apply('all');
-    })();
-  </script>
+    var quick = document.getElementById('quick');
+    var quickBtn = document.getElementById('quickBtn');
+    if (quick && quickBtn) {
+      quickBtn.addEventListener('click', function () {
+        var open = quick.classList.toggle('is-open');
+        quickBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', function (e) {
+        if (!quick.contains(e.target)) {
+          quick.classList.remove('is-open');
+          quickBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  })();
+</script>
+
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.works-tabs .tab'));
+    var grid = document.getElementById('worksGrid');
+    var empty = document.getElementById('worksEmpty');
+    if (!tabs.length || !grid) return;
+
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.work'));
+
+    function categories(card) {
+      return (card.getAttribute('data-category') || '').split(/\s+/).filter(Boolean);
+    }
+    function matches(card, filter) {
+      return filter === 'all' || categories(card).indexOf(filter) !== -1;
+    }
+
+    tabs.forEach(function (tab) {
+      var filter = tab.getAttribute('data-filter');
+      var count = tab.querySelector('.cnt');
+      if (!count) return;
+      var n = filter === 'all' ? cards.length : cards.filter(function (c) { return matches(c, filter); }).length;
+      count.textContent = n;
+    });
+
+    function apply(filter) {
+      var shown = 0;
+      cards.forEach(function (card) {
+        var hit = matches(card, filter);
+        card.hidden = !hit;
+        if (hit) shown += 1;
+      });
+      if (empty) empty.hidden = shown !== 0;
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (other) {
+          other.setAttribute('aria-selected', other === tab ? 'true' : 'false');
+        });
+        apply(tab.getAttribute('data-filter'));
+      });
+    });
+
+    apply('all');
+  })();
+</script>
+
+<script>
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      Array.prototype.forEach.call(items, function (el) { el.classList.add('is-in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  })();
+</script>
 
 </body>
 </html>
