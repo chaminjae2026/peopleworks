@@ -2639,7 +2639,11 @@
     { id: 'pre_lock',    plan: 'premium', grp: 3, price: 200000, name: '인증코드 잠금 설문·상담 접수 시스템', desc: '코드를 아는 신청자만 들어오는 설문·상담 접수 창구를 만듭니다.', ic: 'lock' },
     { id: 'pre_video',   plan: 'premium', grp: 3, price: 200000, name: '브랜드 홍보 숏츠 영상 2편', desc: '기관·브랜드 소개 숏츠 영상을 2편 기획·제작합니다.', ic: 'banner' },
 
-    { id: 'pre_archive', plan: 'premium', grp: 4, price: 300000, name: '운영자 자료실(전자책·영상강의·평가·수료증 자동 발급)', desc: '전자책·영상강의·평가와 수료증 자동 발급까지 운영자 자료실로 만듭니다.', ic: 'pages' }
+    { id: 'pre_archive', plan: 'premium', grp: 4, price: 300000, name: '운영자 자료실(전자책·영상강의·평가·수료증 자동 발급)', desc: '전자책·영상강의·평가와 수료증 자동 발급까지 운영자 자료실로 만듭니다.', ic: 'pages' },
+
+    /* 등급과 관계없이 함께 맡길 수 있는 제작 — 금액은 상담 후 확정 */
+    { id: 'ppt',      plan: 'basic', all: true, grp: 9, price: 0, ask: true, noRev: true, name: '📊 회사·학원 소개서 PPT 제작', desc: '회사·학원 소개서, 강의안, 사업계획서·제안서를 10장 / 20장 / 30장으로 맞춤 제작합니다. 원고가 없으면 기획부터 함께합니다.', ic: 'pages' },
+    { id: 'branding', plan: 'basic', all: true, grp: 9, price: 0, ask: true, noRev: true, name: '🎯 학원 컨설팅 · 브랜딩 컨셉 기획', desc: '네이밍·슬로건, 커리큘럼과 홍보 방향, 톤앤매너를 함께 잡습니다. 학원·소상공인·비영리 단체 모두 가능합니다.', ic: 'star' }
   ];
 
   /* 등급 × 가격대별 묶음 제목 */
@@ -2660,6 +2664,10 @@
       4: ['풀 사양 토핑', '자료실·수료증 자동 발급']
     }
   };
+  /* 등급 공통 토핑 묶음 (PPT · 브랜딩 컨설팅) */
+  ['basic', 'standard', 'premium'].forEach(function (k) {
+    GROUP_META[k][9] = ['함께 맡기면 좋은 제작', 'PPT · 브랜딩 컨설팅 · 금액은 상담 후 확정'];
+  });
 
   var TONES = [
     { id: 'navy',  name: '깔끔 네이비', a: '#0B1528', b: '#E9EEF7' },
@@ -2896,11 +2904,15 @@
     return d.em + ' ' + d.name + (d.custom && cus ? ' — ' + cus : '');
   }
 
-  function planTops(pid) { return TOPS.filter(function (t) { return t.plan === (pid || state.plan); }); }
+  function planTops(pid) { return TOPS.filter(function (t) { return t.all || t.plan === (pid || state.plan); }); }
   function selectedTops() { return planTops().filter(function (t) { return !!state.tops[t.id]; }); }
   function topsSum() { return selectedTops().reduce(function (a, t) { return a + topPrice(t); }, 0); }
   function total() { return curPlan().price + topsSum(); }
-  function revCount() { return curPlan().rev + selectedTops().length * 2; }
+  /* PPT·브랜딩처럼 금액을 상담 후 확정하는 항목은 수정 횟수에 넣지 않는다 */
+  function revTops() { return selectedTops().filter(function (t) { return !t.noRev; }); }
+  function revCount() { return curPlan().rev + revTops().length * 2; }
+  function askTops() { return selectedTops().filter(function (t) { return !!t.ask; }); }
+  function priceLabel(t) { return t.ask ? '상담 후 확정' : fmt(topPrice(t)) + '원'; }
 
   function showToast(msg) {
     var el = $('toast');
@@ -3039,7 +3051,7 @@
       '<span class="ic"><svg aria-hidden="true"><use href="#ic-' + t.ic + '"/></svg></span>' +
       '<span><span class="tname">' + esc(t.name) + '<span class="rec">추천</span></span>' +
       '<span class="tdesc">' + esc(t.desc) + '</span></span>' +
-      '<span class="tprice">' + (isLaunchTop(t) ? '<s>+' + fmt(t.price) + '</s><b>+' + fmt(LAUNCH.basicTopPrice) + '</b>' : '+' + fmt(t.price)) + '</span>' +
+      '<span class="tprice">' + (t.ask ? '<b>상담 후 확정</b>' : (isLaunchTop(t) ? '<s>+' + fmt(t.price) + '</s><b>+' + fmt(LAUNCH.basicTopPrice) + '</b>' : '+' + fmt(t.price))) + '</span>' +
       '<span class="tick"><svg aria-hidden="true"><use href="#ic-check"/></svg></span>' +
       '</button>';
   }
@@ -3057,9 +3069,12 @@
     $('topGroups').innerHTML = order.map(function (g) {
       var m = meta[g] || ['토핑', ''];
       var price = groups[g][0].price;
+      var chip = groups[g][0].ask
+        ? '<b>상담 후 확정</b>'
+        : (LAUNCH.on && state.plan === 'basic' ? '<s>+' + fmt(price) + '</s><b>+' + fmt(LAUNCH.basicTopPrice) + '원</b>' : '+' + fmt(price) + '원');
       return '<div class="top-group">' +
         '<div class="tg-head"><h3>' + esc(m[0]) + '</h3>' +
-        '<span class="price-chip">' + (LAUNCH.on && state.plan === 'basic' ? '<s>+' + fmt(price) + '</s><b>+' + fmt(LAUNCH.basicTopPrice) + '원</b>' : '+' + fmt(price) + '원') + '</span>' +
+        '<span class="price-chip">' + chip + '</span>' +
         '<p>' + esc(m[1]) + '</p></div>' +
         '<div class="top-grid">' + groups[g].map(toppingHTML).join('') + '</div>' +
         '</div>';
@@ -3380,15 +3395,17 @@
         '<text x="50" y="79" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" font-weight="700" fill="#1E45D6" letter-spacing="0.6">대표이사인</text>' +
       '</svg>';
 
+    var asks = askTops();
     var rows = sel.map(function (t, i) {
-      return '<tr><td class="mid">' + (i + 1) + '</td><td>' + esc(t.name) + (isLaunchTop(t) ? ' <span style="color:#68748C;font-size:10.5px">(런칭 균일가)</span>' : '') + '</td><td class="num">' + fmt(topPrice(t)) + '원</td></tr>';
+      return '<tr><td class="mid">' + (i + 1) + '</td><td>' + esc(t.name) + (isLaunchTop(t) ? ' <span style="color:#68748C;font-size:10.5px">(런칭 균일가)</span>' : '') + '</td><td class="num">' + (t.ask ? '상담 후 확정' : fmt(topPrice(t)) + '원') + '</td></tr>';
     }).join('');
 
     var topsTable = sel.length
       ? '<table><thead><tr><th style="width:26px">#</th><th>선택한 토핑</th><th class="num" style="width:90px">단가</th></tr></thead><tbody>' +
         rows +
         '<tr class="sum-row"><td></td><td>토핑 소계 (' + sel.length + '가지)</td><td class="num">' + fmt(sum) + '원</td></tr></tbody></table>' +
-        (plan.id === 'basic' && LAUNCH.on ? '<p class="small" style="margin-top:6px">※ 런칭 기념으로 베이직 토핑을 7,000원 균일가(정가 10,000 / 20,000원)로 적용했습니다.</p>' : '')
+        (plan.id === 'basic' && LAUNCH.on ? '<p class="small" style="margin-top:6px">※ 런칭 기념으로 베이직 토핑을 7,000원 균일가(정가 10,000 / 20,000원)로 적용했습니다.</p>' : '') +
+        (asks.length ? '<p class="small" style="margin-top:6px">※ ' + asks.map(function (t) { return esc(t.name); }).join(', ') + ' 항목은 상담 후 금액을 확정하며, 위 소계·총액에 포함되지 않습니다.</p>' : '')
       : '<p class="small">선택한 토핑이 없습니다. ' + esc(plan.name) + ' 기본 사양으로 진행합니다.</p>';
 
     return '' +
@@ -3437,13 +3454,14 @@
     '<div class="amount-box">' +
       '<div class="row"><span>' + esc(plan.name) + '</span><span class="num">' + fmt(plan.price) + '원</span></div>' +
       '<div class="row"><span>추가 토핑 ' + sel.length + '가지</span><span class="num">' + fmt(sum) + '원</span></div>' +
+      (asks.length ? '<div class="row"><span>상담 후 확정 ' + asks.length + '건 (PPT · 브랜딩 컨설팅)</span><span class="num">상담 후 확정</span></div>' : '') +
       '<div class="row grand"><span>총 계약 금액 <span style="font-size:10.5px;color:#68748C;font-weight:500">(부가세 별도)</span></span><span class="num">' + fmt(tot) + '원</span></div>' +
       '<div class="inwords">일금 ' + koWon(tot) + '정</div>' +
     '</div>' +
 
     '<h3><span class="no">05</span>수정 · 사후 관리</h3>' +
     '<ul class="plain">' +
-      '<li>기본 수정 ' + plan.rev + '회 + 선택 토핑 ' + sel.length + '종 × 2회 = <b>총 ' + rev + '회</b> (제작 기간 내, 문구·사진·연락처·색상 등)</li>' +
+      '<li>기본 수정 ' + plan.rev + '회 + 선택 토핑 ' + revTops().length + '종 × 2회 = <b>총 ' + rev + '회</b> (제작 기간 내, 문구·사진·연락처·색상 등)</li>' +
       '<li>납품 완료 후 기간이 지난 뒤의 문구·사진·기능 업그레이드 요청은 <b>건당 20,000원</b></li>' +
       '<li><b>월 서버·관리비 0원</b> — 도메인 1년 등록 포함, 매달 나가는 유지비 없음</li>' +
       '<li>선택한 토핑마다 상세 내용 확인 후 제작에 들어갑니다.</li>' +
@@ -3511,8 +3529,9 @@
     L.push('');
     L.push('■ 추가 토핑 (' + sel.length + '가지)');
     if (sel.length) {
-      sel.forEach(function (t, i) { L.push((i + 1) + '. ' + t.name + ' — ' + fmt(topPrice(t)) + '원' + (isLaunchTop(t) ? ' (런칭 균일가, 정가 ' + fmt(t.price) + '원)' : '')); });
+      sel.forEach(function (t, i) { L.push((i + 1) + '. ' + t.name + ' — ' + priceLabel(t) + (t.ask ? '' : (isLaunchTop(t) ? ' (런칭 균일가, 정가 ' + fmt(t.price) + '원)' : ''))); });
       L.push('- 토핑 소계: ' + fmt(sum) + '원');
+      if (askTops().length) L.push('- ' + askTops().map(function (t) { return t.name; }).join(', ') + ' 항목은 상담 후 금액을 확정하며, 위 소계·총액에 포함되지 않습니다.');
     } else {
       L.push('- 선택한 토핑 없음 (' + plan.name + ' 기본 사양으로 진행)');
     }
@@ -3524,7 +3543,7 @@
     if (plan.id === 'basic' && LAUNCH.on && sel.length) L.push('- 런칭 기념으로 베이직 토핑을 7,000원 균일가(정가 10,000 / 20,000원)로 적용했습니다.');
     L.push('');
     L.push('■ 수정 · 사후 관리');
-    L.push('- 기본 수정 ' + plan.rev + '회 + 선택 토핑 ' + sel.length + '종 × 2회 = 총 ' + rev + '회 (제작 기간 내)');
+    L.push('- 기본 수정 ' + plan.rev + '회 + 선택 토핑 ' + revTops().length + '종 × 2회 = 총 ' + rev + '회 (제작 기간 내)');
     L.push('- 납품 완료 후 기간이 지난 뒤의 문구·사진·기능 업그레이드 요청은 건당 20,000원');
     L.push('- 월 서버·관리비 0원 (도메인 1년 등록 포함)');
     if (memo) { L.push(''); L.push('■ 요청 사항'); L.push(memo); }
@@ -3578,7 +3597,8 @@
     L.push('');
     L.push('■ ' + plan.name + ' ' + fmt(plan.price) + '원 — ' + plan.doc);
     L.push('■ 기본 스타일: ' + tone.name + ' / ' + size.name + ' / ' + mood.name + ' / 대문사진 ' + heroObj(state.hero).name);
-    L.push('■ 추가 토핑 (' + sel.length + '가지): ' + (sel.length ? sel.map(function (t) { return t.name + ' ' + fmt(topPrice(t)) + '원'; }).join(', ') : '없음'));
+    L.push('■ 추가 토핑 (' + sel.length + '가지): ' + (sel.length ? sel.map(function (t) { return t.name + ' ' + priceLabel(t); }).join(', ') : '없음'));
+    if (askTops().length) L.push('  (PPT · 브랜딩 컨설팅은 상담 후 금액 확정 — 총액 미포함)');
     L.push('■ 총 견적 금액: ' + fmt(tot) + '원 (일금 ' + koWon(tot) + '정)');
     L.push('■ 수정 횟수: 총 ' + rev + '회');
     if (memo) { L.push(''); L.push('■ 요청 사항'); L.push(memo); }

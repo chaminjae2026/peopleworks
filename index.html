@@ -401,6 +401,59 @@
   .biz-link svg { width: 14px; height: 14px; transition: transform .25s; }
   .biz-link:hover svg { transform: translateX(4px); }
 
+  /* ---------- 제작 흐름 (브랜딩 → 제작 → 운영) ---------- */
+  .biz-flow {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px; margin: 0 0 22px;
+  }
+  .biz-flow li {
+    position: relative;
+    padding: 20px 22px 20px 24px;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--r-m);
+  }
+  .biz-flow li .fi {
+    display: inline-block; margin-bottom: 8px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent);
+  }
+  .biz-flow li b { display: block; font-size: 16px; font-weight: 760; letter-spacing: -0.025em; line-height: 1.35; }
+  .biz-flow li p { margin-top: 7px; font-size: 13px; line-height: 1.68; color: var(--muted); }
+  .biz-flow li:not(:last-child)::after {
+    content: ""; position: absolute; top: 50%; right: -16px; width: 16px; height: 1.5px;
+    background: linear-gradient(90deg, var(--line-strong), var(--accent));
+  }
+
+  /* ---------- PPT · 브랜딩 카드의 그림 대신 그린 화면 ---------- */
+  .biz-media.is-deck,
+  .biz-media.is-brand {
+    display: grid; place-items: center;
+    background: radial-gradient(120% 130% at 20% 10%, #16294C 0%, #0B1528 58%, #060D1B 100%);
+  }
+  .deck { position: relative; width: 58%; aspect-ratio: 16 / 9; }
+  .deck .slide {
+    position: absolute; inset: 0; display: flex; flex-direction: column; gap: 7%;
+    padding: 8% 8%; border-radius: 7px; background: #fff;
+    box-shadow: 0 14px 34px rgba(2, 8, 20, 0.42);
+  }
+  .deck .slide b {
+    font-size: 9.5px; font-weight: 800; letter-spacing: 0.12em; color: var(--accent);
+  }
+  .deck .slide span { display: block; height: 5px; border-radius: 3px; background: #E6EBF5; }
+  .deck .slide span:last-child { width: 58%; }
+  .deck .s1 { transform: translate(-15%, -12%) rotate(-7deg) scale(0.86); opacity: 0.45; }
+  .deck .s2 { transform: translate(-6%, -4%) rotate(-2.5deg) scale(0.94); opacity: 0.72; }
+  .deck .s3 b { color: #0B1528; }
+  .brand-board {
+    width: 64%; padding: 18px 20px 18px; border-radius: 10px; background: #fff;
+    box-shadow: 0 14px 34px rgba(2, 8, 20, 0.42);
+  }
+  .bb-name { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent); }
+  .bb-title { display: block; margin-top: 8px; font-size: 15px; font-weight: 800; letter-spacing: -0.03em; color: #0B1528; }
+  .bb-swatches { display: flex; gap: 7px; margin-top: 14px; }
+  .bb-swatches i { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(11, 21, 40, 0.08); }
+  .bb-lines { display: grid; gap: 6px; margin-top: 14px; }
+  .bb-lines span { height: 5px; border-radius: 3px; background: #E6EBF5; }
+  .bb-lines span:last-child { width: 55%; }
+
   /* ============================================================
      PLANS
      ============================================================ */
@@ -694,6 +747,9 @@
     .value { border-left: 0; padding: 26px 0 0; border-top: 1px solid var(--line); }
     .value:first-child { border-top: 0; padding-top: 0; }
     .biz-grid { grid-template-columns: 1fr; gap: 16px; }
+    .biz-flow { grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
+    .biz-flow li { padding: 16px 18px; }
+    .biz-flow li:not(:last-child)::after { display: none; }
     .biz:nth-child(n) { grid-column: span 1; }
     .biz-media, .biz:nth-child(1) .biz-media, .biz:nth-child(2) .biz-media { aspect-ratio: 16 / 10; }
     .biz h3, .biz:nth-child(1) h3, .biz:nth-child(2) h3 { font-size: 21px; }
@@ -857,9 +913,10 @@
       </span>
     </a>
 
-    <nav class="nav" aria-label="주요 메뉴">
+      <nav class="nav" aria-label="주요 메뉴">
       <a href="#about">회사 소개</a>
       <a href="#business">사업 영역</a>
+      <a href="./ppt/">PPT·컨설팅</a>
       <a href="#plans">제작 등급</a>
       <a href="#portfolio">아카이브</a>
       <a href="#contact">문의</a>
@@ -895,6 +952,7 @@
   <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴">
     <a href="#about">회사 소개</a>
     <a href="#business">사업 영역</a>
+    <a href="./ppt/">PPT·컨설팅</a>
     <a href="#plans">제작 등급</a>
     <a href="#portfolio">아카이브</a>
     <a href="#contact">문의</a>
@@ -932,6 +990,8 @@
     <ul class="hero-keys" aria-label="주요 사업 키워드">
       <li>출판 · 도서출판 피플</li>
       <li>웹 · 피플원 랩</li>
+      <li>PPT 제작 대행</li>
+      <li>학원 컨설팅 · 브랜딩</li>
       <li>교육 · 피플원 아카데미</li>
       <li>커머스 · 피플원 스토어</li>
       <li>홈페이지 정찰제</li>
@@ -1012,6 +1072,7 @@
           출판·콘텐츠 사업부 <strong>도서출판 피플</strong>은 학습 교재와 인문 · 동화 · 에세이 14종을 펴냈고,
           <strong>「작가의 꿈」</strong> 프로그램으로 처음 책을 내는 분들의 원고를 책으로 만들어 드립니다.
           웹·솔루션 사업부 <strong>피플원 랩</strong>은 기업·협회·학원 맞춤형 홈페이지를 정찰제로 만들고,
+          회사·학원 소개서 PPT 제작과 브랜딩·컨설팅까지 함께 맡습니다.
           교육·연수 사업부 <strong>피플원 아카데미</strong>는 CLS에듀케이션과 참인재미래교육협회의 배움을 잇습니다.
         </p>
         <p>
@@ -1096,13 +1157,31 @@
     <div class="sec-head reveal">
       <div>
         <p class="eyebrow">OUR BUSINESS</p>
-        <h2>사람과 세상을 연결하는<br />피플원의 4가지 핵심 역량</h2>
+        <h2>브랜딩에서 제작·운영까지<br />한 팀이 끝까지 맡습니다</h2>
       </div>
       <p class="lead">
-        출판에서 시작한 힘이 웹과 교육, 라이프스타일 커머스로 이어집니다.
-        필요한 하나만 맡기셔도, <b>네 가지를 한 번에 맡기셔도 좋습니다.</b>
+        이름과 방향을 잡는 <b>브랜딩·컨설팅</b>에서 시작해, 홈페이지·PPT·책으로 형태를 만들고,
+        그 뒤의 운영·홍보까지 이어집니다. 필요한 하나만 맡기셔도, <b>전 과정을 한 번에 맡기셔도 좋습니다.</b>
       </p>
     </div>
+
+    <ol class="biz-flow reveal">
+      <li>
+        <span class="fi">STEP 01</span>
+        <b>브랜딩 · 컨셉 기획</b>
+        <p>네이밍·슬로건, 커리큘럼과 홍보 방향, 톤앤매너를 함께 잡는 학원·단체 컨설팅</p>
+      </li>
+      <li>
+        <span class="fi">STEP 02</span>
+        <b>제작 — 홈페이지 · PPT · 책</b>
+        <p>기획을 그대로 결과물로. 홈페이지, 소개서·제안서 PPT, 책과 교재까지</p>
+      </li>
+      <li>
+        <span class="fi">STEP 03</span>
+        <b>운영 · 홍보 지원</b>
+        <p>블로그·숏츠·SNS 운영과 수정·업그레이드로 납품 뒤에도 계속 돕습니다</p>
+      </li>
+    </ol>
 
     <div class="biz-grid">
       <article class="biz reveal">
@@ -1152,11 +1231,66 @@
       </article>
 
       <article class="biz reveal">
+        <div class="biz-media is-deck" aria-hidden="true">
+          <div class="deck">
+            <div class="slide s1"><b>COMPANY</b><span></span><span></span></div>
+            <div class="slide s2"><b>PROPOSAL</b><span></span><span></span></div>
+            <div class="slide s3"><b>학원 소개서</b><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="biz-body">
+          <p class="biz-meta"><i>03</i>Presentation &amp; Deck</p>
+          <h3>PPT 제작 대행 <small>피플원 랩 · 회사·학원 소개서부터 사업계획서까지 읽히는 슬라이드</small></h3>
+          <p class="biz-desc">
+            회사·학원 소개서, 강의안, 사업계획서·제안서까지 — 흗어진 내용을 한 장씩 읽히는 흐름으로 정리해
+            발표 자리에서 바로 쓸 수 있는 PPT로 만듭니다. 원고가 없어도 기획부터 함께합니다.
+          </p>
+          <ul class="biz-list">
+            <li>회사·학원 소개서 · 강의안 · 사업계획서 / 제안서</li>
+            <li><b>10장 / 20장 / 30장</b> 맞춤 구성 · 원고 보유·기획 포함 상담</li>
+            <li>홈페이지·블로그와 <b>같은 톤앤매너</b>로 맞춰 제작</li>
+          </ul>
+          <a class="biz-link" href="./ppt/">
+            PPT 제작 안내 · 상담
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="biz reveal">
+        <div class="biz-media is-brand" aria-hidden="true">
+          <div class="brand-board">
+            <span class="bb-name">BRAND CONCEPT</span>
+            <b class="bb-title">학원 · 단체의 이름과 방향</b>
+            <div class="bb-swatches"><i style="background:#0B1528"></i><i style="background:#2C5BFF"></i><i style="background:#7DD3FC"></i><i style="background:#F3EFFA"></i></div>
+            <div class="bb-lines"><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="biz-body">
+          <p class="biz-meta"><i>04</i>Branding &amp; Consulting</p>
+          <h3>학원 컨설팅 · 브랜딩 컨셉 <small>학원·소상공인·비영리 단체의 이름과 방향을 함께 잡습니다</small></h3>
+          <p class="biz-desc">
+            무엇을, 누구에게, 어떻게 알릴지부터 정리합니다. 네이밍과 슬로건, 커리큘럼과 홍보 방향,
+            톤앤매너를 함께 잡고 그 결과를 홈페이지·PPT·블로그로 이어 붙입니다.
+          </p>
+          <ul class="biz-list">
+            <li>네이밍 · 슬로건 · 브랜드 스토리</li>
+            <li>학원 커리큘럼 · 학부모 소통 · 홍보 방향</li>
+            <li>홈페이지 · PPT · 블로그 <b>톤앤매너 통일</b></li>
+          </ul>
+          <a class="biz-link" href="#contact">
+            브랜딩 · 컨설팅 상담
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="biz reveal">
         <div class="biz-media">
           <img src="assets/img/biz-edu.jpg" alt="피플원 아카데미 AI수학동화 학습지와 오늘편지 앱" loading="lazy" />
         </div>
         <div class="biz-body">
-          <p class="biz-meta"><i>03</i>Education &amp; Academy</p>
+          <p class="biz-meta"><i>05</i>Education &amp; Academy</p>
           <h3>교육·연수 사업부 <small>피플원 아카데미 · 스스로 배우고 함께 성장하는 사람 중심 교육</small></h3>
           <p class="biz-desc">
             미래 인재를 위한 학습 코칭, 학부모·지도자 연수 및 민간자격 교육 과정을 통해
@@ -1179,7 +1313,7 @@
           <img src="assets/img/biz-commerce.jpg" alt="피플원 스토어 네이버 스마트스토어 화면" loading="lazy" />
         </div>
         <div class="biz-body">
-          <p class="biz-meta"><i>04</i>Curation Commerce</p>
+          <p class="biz-meta"><i>06</i>Curation Commerce</p>
           <h3>커머스·유통 사업부 <small>피플원 스토어 · 일상의 품격을 높이는 스마트한 큐레이션</small></h3>
           <p class="biz-desc">
             자체 제작 교육 교구·도서부터 엄선된 리빙·생활가전 상품까지,
@@ -1360,7 +1494,8 @@
     <p class="plan-note">
       <b>런칭 기념</b> 선착순 10개 업체 한정 · 베이직 토핑 <span class="hot">7,000원</span> 균일가 (정가 10,000~20,000원)<br />
       표시 금액은 <b>정찰제 시작가</b>이며 <b>부가세 별도</b>입니다. 등급을 고르면 필요한 토핑만 추가해 총액을 바로 확인하실 수 있습니다.<br />
-      모든 등급 <b>월 관리비 0원</b> · 도메인 1년 등록 포함.
+      모든 등급 <b>월 관리비 0원</b> · 도메인 1년 등록 포함.<br />
+      <b>PPT 제작 대행 · 학원 컨설팅(브랜딩)</b>은 등급과 관계없이 함께 맡기실 수 있습니다 — <a href="./ppt/" style="color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px">PPT 제작 안내 보기 →</a> (금액은 상담 후 확정)
     </p>
 
     <div class="compare-wrap reveal">
@@ -1405,6 +1540,12 @@
               <td>다른 업체에 따로</td>
               <td>별도 서비스</td>
               <td class="us"><span class="us-lead">한 회사에서 원스톱</span></td>
+            </tr>
+            <tr>
+              <th scope="row">PPT · 브랜딩 컨설팅</th>
+              <td>따로 찾아야 함</td>
+              <td>없음</td>
+              <td class="us">기획부터 한 팀이 함께</td>
             </tr>
             <tr>
               <th scope="row">도메인</th>
