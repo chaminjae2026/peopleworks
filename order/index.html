@@ -872,6 +872,13 @@
     color: var(--ink-soft);
   }
   .topping .tprice s { font-size: 9.5px; margin-right: 0; opacity: 0.8; }
+  .topping.is-ask .tname { padding-right: 26px; flex-wrap: wrap; row-gap: 5px; }
+  .topping .ask-chip {
+    flex: 0 0 auto; align-self: center;
+    padding: 1px 7px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent-deep);
+    font-size: 10px; font-weight: 800; letter-spacing: 0.01em; white-space: nowrap;
+  }
   .topping .tick {
     position: absolute;
     bottom: 12px; right: 13px;
@@ -3047,11 +3054,11 @@
 
   function toppingHTML(t) {
     var rec = isRec(t);
-    return '<button type="button" class="topping' + (rec ? ' rec-on' : '') + '" data-top="' + t.id + '" aria-pressed="' + (!!state.tops[t.id]) + '">' +
+    return '<button type="button" class="topping' + (rec ? ' rec-on' : '') + (t.ask ? ' is-ask' : '') + '" data-top="' + t.id + '" aria-pressed="' + (!!state.tops[t.id]) + '">' +
       '<span class="ic"><svg aria-hidden="true"><use href="#ic-' + t.ic + '"/></svg></span>' +
-      '<span><span class="tname">' + esc(t.name) + '<span class="rec">추천</span></span>' +
+      '<span><span class="tname">' + esc(t.name) + '<span class="rec">추천</span>' + (t.ask ? '<span class="ask-chip">상담 후 확정</span>' : '') + '</span>' +
       '<span class="tdesc">' + esc(t.desc) + '</span></span>' +
-      '<span class="tprice">' + (t.ask ? '<b>상담 후 확정</b>' : (isLaunchTop(t) ? '<s>+' + fmt(t.price) + '</s><b>+' + fmt(LAUNCH.basicTopPrice) + '</b>' : '+' + fmt(t.price))) + '</span>' +
+      (t.ask ? '' : '<span class="tprice">' + (isLaunchTop(t) ? '<s>+' + fmt(t.price) + '</s><b>+' + fmt(LAUNCH.basicTopPrice) + '</b>' : '+' + fmt(t.price)) + '</span>') +
       '<span class="tick"><svg aria-hidden="true"><use href="#ic-check"/></svg></span>' +
       '</button>';
   }
