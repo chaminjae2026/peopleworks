@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#121826" />
 <title>주식회사 피플웍스 | PeopleWorks</title>
+<meta name="description" content="(주)피플웍스는 출판과 디지털 솔루션, 교육과 큐레이션 커머스를 통해 사람과 세상을 따뜻하게 연결하는 종합 콘텐츠·테크 기업입니다." />
 <style>
   :root {
     --paper: #FFFFFF;
@@ -327,6 +328,10 @@
     opacity: 0.7;
   }
 
+  .hero h1 .hl-plain::after { display: none; }
+
+  .hero h1 .hl-br { display: inline; }
+
   .hero-lead {
     margin-top: 22px;
     font-size: 15px;
@@ -437,7 +442,7 @@
   .sc-line.w70 { width: 70%; }
   .sc-line.w45 { width: 45%; }
 
-  .sc-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 16px; }
+  .sc-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 16px; }
 
   .sc-tile {
     border-radius: 2px;
@@ -453,7 +458,8 @@
 
   .sc-tile.t1,
   .sc-tile.t2,
-  .sc-tile.t3 { background: var(--ivory); }
+  .sc-tile.t3,
+  .sc-tile.t4 { background: var(--ivory); }
   .sc-tile b { display: block; font-family: var(--serif); font-size: 13px; color: var(--gold-deep); margin-bottom: 3px; }
 
   .sc-foot {
@@ -514,7 +520,7 @@
       padding-top: 92px;
       padding-bottom: 100px;
     }
-    .hero-actions .btn { flex: 0 0 auto; }
+    .hero-actions .btn { flex: 0 0 auto; padding: 14px 18px; font-size: 13.5px; }
     .showcase { padding: 12px 8px 28px; }
   }
 
@@ -593,6 +599,53 @@
   .prow dt { color: var(--muted); font-size: 11px; letter-spacing: 0.06em; padding-top: 3px; }
   .prow dd { font-weight: 500; color: var(--ink); }
   .prow dd small { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; margin-top: 3px; }
+
+  /* --- core values --- */
+  .values-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 40px; }
+
+  .value-card {
+    position: relative;
+    padding: 28px 24px 26px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .value-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 24px;
+    width: 34px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .value-card .vnum {
+    font-family: var(--serif);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+  }
+
+  .value-card h3 { margin-top: 14px; font-size: 1.02rem; color: var(--night); }
+  .value-card h3 span {
+    display: block;
+    margin-top: 6px;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .value-card p { margin-top: 14px; font-size: 13.2px; line-height: 1.8; color: var(--ink-soft); }
+
+  @media (min-width: 760px) {
+    .values-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  }
 
   @media (min-width: 860px) {
     .about-grid { grid-template-columns: 1.1fr 0.9fr; gap: 72px; }
@@ -715,9 +768,28 @@
   .biz-link:hover { color: var(--gold-deep); }
   .biz-link:hover svg { transform: translateX(4px); }
 
-  @media (min-width: 780px) {
-    .biz-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (min-width: 700px) {
+    .biz-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .biz { padding: 36px 28px 28px; }
+  }
+
+  @media (min-width: 1024px) {
+    .biz-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .biz { padding: 30px 20px 22px; }
+    .biz::before { left: 20px; width: 34px; }
+    .biz-top { margin-bottom: 16px; }
+    .biz-num { font-size: 21px; }
+    .biz-tag { font-size: 8px; letter-spacing: 0.14em; }
+    .biz h3 { font-size: 1rem; line-height: 1.42; }
+    .biz h3 small { margin-top: 6px; font-size: 10.5px; line-height: 1.5; }
+    .biz-desc { margin-top: 12px; font-size: 12.2px; line-height: 1.72; }
+    .biz-list { margin: 16px 0 18px; gap: 8px; }
+    .biz-list li { padding-left: 13px; font-size: 11.6px; line-height: 1.62; }
+    .biz-list li::before { top: 8px; width: 4px; height: 4px; }
+    .chips { gap: 4px; margin-bottom: 18px; }
+    .chips span { padding: 3px 7px; font-size: 9.5px; }
+    .biz-link { padding-top: 13px; font-size: 11px; gap: 6px; }
+    .biz-link svg { width: 12px; height: 12px; }
   }
 
   /* ================= plans ================= */
@@ -991,6 +1063,73 @@
 
   .work .go:hover { color: #fff; }
 
+  /* --- archive filter tabs --- */
+  .works-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 22px;
+    margin: -12px 0 26px;
+    padding-bottom: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .works-tabs .tab {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 10px 0 11px;
+    margin: 0;
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .works-tabs .tab:hover { color: #fff; }
+
+  .works-tabs .tab .cnt {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.34);
+  }
+
+  .works-tabs .tab[aria-selected="true"] {
+    color: #fff;
+    border-bottom-color: var(--gold);
+  }
+
+  .works-tabs .tab[aria-selected="true"] .cnt { color: var(--gold-pale); }
+
+  .work[hidden] { display: none; }
+
+  @keyframes workIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .work.is-in { animation: workIn 0.32s ease both; }
+
+  .works-empty {
+    padding: 34px 0 6px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work.is-in { animation: none; }
+  }
+
   @media (min-width: 760px) {
     .work-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
   }
@@ -1146,6 +1285,10 @@
     .lb-txt s { display: none; }
     .lb-go { display: none; }
     .badge { padding: 7px 11px; font-size: 10.5px; }
+    .hero-actions { gap: 8px; }
+    .hero-actions .btn { flex: 1 1 100%; }
+    .works-tabs { gap: 2px 16px; }
+    .works-tabs .tab { font-size: 12px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1176,7 +1319,7 @@
         <a href="#about">회사 소개</a>
         <a href="#business">사업 영역</a>
         <a href="#plans">제작 등급</a>
-        <a href="#portfolio">포트폴리오</a>
+        <a href="#portfolio">아카이브</a>
         <a href="#contact">문의</a>
       </nav>
 
@@ -1202,27 +1345,28 @@
   <section class="hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">People · Content · Technology</p>
-        <h1>사람의 가치를<br /><span class="hl">콘텐츠와 기술</span>로<br />잇습니다</h1>
+        <p class="eyebrow">PEOPLE-CENTERED INNOVATION</p>
+        <h1>사람의 가치를 담는<br /><span class="hl">콘텐츠</span>,<br />내일을 여는 <span class="hl hl-plain">기술</span></h1>
         <p class="hero-lead">
-          책을 만들고, 홈페이지와 앱을 짓고, 그 이야기를 세상에 알립니다.
-          <b>사람을 먼저 생각하는 교육 · 출판 · 기술의 모회사</b>입니다.
+          (주)피플웍스는 출판과 디지털 솔루션, 교육과 큐레이션 커머스를 통해
+          사람과 세상을 따뜻하게 연결하는 <b>종합 콘텐츠 · 테크 기업</b>입니다.
         </p>
 
         <div class="badges" aria-label="핵심 특징">
           <span class="badge coral"><i></i>홈페이지 34만 원부터 · 부가세 별도</span>
           <span class="badge cyan"><i></i>월 관리비 0원</span>
-          <span class="badge gold"><i></i>출판 · 개발 · 홍보 원스톱</span>
+          <span class="badge gold"><i></i>출판 · IT · 교육 · 커머스 원스톱</span>
         </div>
 
         <div class="hero-actions">
-          <a class="btn btn-coral" href="./order/">
-            셀프 견적 · 신청서
+          <a class="btn btn-coral" href="#business">
+            사업영역 둘러보기
             <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
-          <a class="btn btn-line-light" href="#plans">3가지 제작 등급 보기</a>
+          <a class="btn btn-line-light" href="./order/">셀프 견적 · 신청서</a>
+          <a class="btn btn-line-light" href="#contact">프로젝트 · 제휴 문의</a>
         </div>
       </div>
 
@@ -1243,7 +1387,8 @@
             <div class="sc-tiles">
               <div class="sc-tile t1"><b>01</b>출판</div>
               <div class="sc-tile t2"><b>02</b>웹 · SW</div>
-              <div class="sc-tile t3"><b>03</b>홍보</div>
+              <div class="sc-tile t3"><b>03</b>교육</div>
+              <div class="sc-tile t4"><b>04</b>커머스</div>
             </div>
             <div class="sc-foot">
               <span>디자인 · 제작 · 유지관리</span>
@@ -1267,8 +1412,8 @@
           <span>홈페이지 제작<br />월 관리비 0원</span>
         </div>
         <div class="fact">
-          <b>3개 사업부</b>
-          <span>출판 · 개발 · 홍보<br />한곳에서</span>
+          <b>4개 사업영역</b>
+          <span>출판 · IT · 교육 · 커머스<br />한곳에서</span>
         </div>
       </div>
     </div>
@@ -1279,32 +1424,32 @@
     <div class="container">
       <div class="sec-head">
         <div>
-          <p class="eyebrow">About</p>
-          <h2>사람을 먼저<br />생각하는 회사</h2>
+          <p class="eyebrow">Our Philosophy</p>
+          <h2>기술이 빨라질수록,<br />기준은 ‘사람’이어야 합니다</h2>
         </div>
         <p>
-          피플웍스는 한 사람의 이야기가 책이 되고, 홈페이지가 되고, 영상이 되어
-          세상과 만나도록 돕는 회사입니다. 만들 줄 아는 사람들이 모여
-          기획부터 제작 · 유통 · 홍보까지 한 흐름으로 맡습니다.
+          우리는 좋은 책 한 권이 한 사람의 생각을 바꾸고,
+          잘 설계된 웹사이트와 교육 시스템이 새로운 기회를 만든다고 믿습니다.
         </p>
       </div>
 
       <div class="about-grid">
         <div class="about-body">
           <p>
-            학원과 작은 가게, 비영리 단체가 좋은 콘텐츠를 가지고도 알릴 방법을 몰라
-            멈춰 있는 경우를 너무 많이 보았습니다. 피플웍스는 그 자리에서
-            <strong>기술과 콘텐츠를 함께 다루는 회사</strong>로 출발합니다.
+            <strong>(주)피플웍스</strong>는 깊이 있는 기획력과 실행력을 바탕으로
+            출판 · IT 개발 · 교육 · 라이프스타일 커머스의 경계를 넘나들며
+            일상에 실질적인 가치를 더합니다.
           </p>
           <p>
             출판 브랜드 <strong>도서출판 피플</strong>은 학습 교재와 인문 · 동화 · 에세이 14종을 펴냈고,
             <strong class="nowrap">「작가의 꿈」</strong> 프로그램으로 처음 책을 내는 분들의 원고를 책으로 만들어 드립니다.
-            개발 사업부는 학원과 소상공인의 홈페이지를 정찰제로 만들고, 홍보 사업부는
-            그렇게 만든 것들을 영상과 글로 알립니다.
+            개발 사업부는 학원과 소상공인의 홈페이지를 정찰제로 만들고, 교육 사업부는
+            CLS에듀케이션과 참인재미래교육협회의 배움을 잇습니다.
           </p>
           <p>
-            세 사업은 따로 떨어져 있지 않습니다. 책을 내고, 홈페이지를 열고,
-            그 소식을 전하는 일을 한 팀이 끝까지 맡을 때 가장 좋은 결과가 나온다고 믿습니다.
+            네 사업은 따로 떨어져 있지 않습니다. 책을 내고, 홈페이지를 열고,
+            그 배움을 일상의 물건으로 건네는 일을 한 팀이 끝까지 맡을 때
+            가장 좋은 결과가 나온다고 믿습니다.
           </p>
 
           <p class="pull">
@@ -1328,7 +1473,7 @@
           </div>
           <div class="prow">
             <dt>사업</dt>
-            <dd>도서 출판 · 웹/소프트웨어 개발 · 홍보 콘텐츠 대행</dd>
+            <dd>도서 출판 · IT 개발 · 교육 · 라이프스타일 커머스</dd>
           </div>
           <div class="prow">
             <dt>출판 브랜드</dt>
@@ -1340,6 +1485,24 @@
           </div>
         </dl>
       </div>
+
+      <div class="values-grid">
+        <article class="value-card">
+          <span class="vnum">01</span>
+          <h3>진정성 <span>Authenticity</span></h3>
+          <p>현장의 경험과 검증된 지식만을 콘텐츠로 빚어냅니다.</p>
+        </article>
+        <article class="value-card">
+          <span class="vnum">02</span>
+          <h3>연결성 <span>Connectivity</span></h3>
+          <p>아날로그의 깊이와 디지털의 편리함을 유연하게 잇습니다.</p>
+        </article>
+        <article class="value-card">
+          <span class="vnum">03</span>
+          <h3>확장성 <span>Scalability</span></h3>
+          <p>배움의 도구가 일상의 라이프스타일까지 이어지는 생태계를 만듭니다.</p>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -1348,12 +1511,13 @@
     <div class="container">
       <div class="sec-head">
         <div>
-          <p class="eyebrow">Business</p>
-          <h2>3대 핵심<br />사업 영역</h2>
+          <p class="eyebrow">OUR BUSINESS</p>
+          <h2>4대 핵심<br />사업 영역</h2>
         </div>
         <p>
-          책을 만드는 힘, 웹을 짓는 기술, 알리는 감각. 세 가지를 한 회사 안에 두고
-          서로의 일을 이어 줍니다. 필요한 하나만 맡기셔도, 셋을 한 번에 맡기셔도 좋습니다.
+          전문성을 기반으로 확장되는 피플웍스의 4대 핵심 비즈니스.
+          출판에서 시작한 힘이 웹과 교육, 라이프스타일 커머스로 이어집니다.
+          필요한 하나만 맡기셔도, 넷을 한 번에 맡기셔도 좋습니다.
         </p>
       </div>
 
@@ -1364,24 +1528,23 @@
             <span class="biz-tag">Publishing</span>
           </div>
           <h3>
-            출판 사업부
-            <small>도서출판 피플</small>
+            출판
+            <small>도서출판 피플 · 단행본 / 교재</small>
           </h3>
           <p class="biz-desc">
             기획부터 편집 · 조판 · 표지 · 인쇄 · 유통까지.
-            한 사람의 원고가 서점에 놓이는 책이 되도록 끝까지 만듭니다.
+            단행본과 교재 14종, 한 사람의 원고가 서점에 놓이는 책이 되도록 끝까지 만듭니다.
           </p>
           <ul class="biz-list">
             <li>학습 교재 · 인문 · 동화 · 에세이 <b>14종</b> 출간</li>
-            <li>「작가의 꿈」 1인 출판 — 원고 30만 ~ 120만 원</li>
-            <li>전자책 제작, 교보문고 퍼플 · 스마트스토어 유통 대행</li>
+            <li>「작가의 꿈」 1인 출판 <b>30만 ~ 120만 원</b></li>
+            <li>교보문고 퍼플 · 스마트스토어 유통, 전자책 제작</li>
           </ul>
           <div class="chips" aria-label="대표 도서">
             <span>마음 씨앗</span>
             <span>고학년 파닉스</span>
             <span>AI를 지휘하는 수학</span>
             <span>1932 경성</span>
-            <span>수능국어 워크북</span>
           </div>
           <a class="biz-link" href="https://chaminjae.or.kr/peoplebook/">
             도서출판 피플 사이트
@@ -1397,24 +1560,22 @@
             <span class="biz-tag">Web &amp; Software</span>
           </div>
           <h3>
-            웹 · 소프트웨어 개발 사업부
-            <small>홈페이지 · 학습 웹앱</small>
+            IT · 웹 솔루션
+            <small>홈페이지 · 맞춤 웹앱 · AI</small>
           </h3>
           <p class="biz-desc">
-            학원과 소상공인의 홈페이지를 정찰제로,
-            꼭 필요한 기능만 토핑처럼 얹는 방식으로 만듭니다.
+            홈페이지 제작 34만 ~ 150만 원, 월 관리비 0원.
+            꼭 필요한 기능만 토핑처럼 얹고, 맞춤 웹앱과 AI 솔루션까지 만듭니다.
           </p>
           <ul class="biz-list">
-            <li>반응형 홈페이지 <b>34만 원 · 80만 원 · 150만 원</b> 3등급 <span class="vat">부가세 별도</span></li>
-            <li>도메인 1년 포함, 월 관리비 <b>0원</b></li>
-            <li>등급별 전용 토핑 — 필요한 기능만 골라 추가</li>
-            <li>학습 웹앱 개발 — 학부모 편지 앱, AI 수학동화 학습지</li>
+            <li>반응형 홈페이지 3등급 <b>34 · 80 · 150만 원</b> <span class="vat">부가세 별도</span></li>
+            <li>도메인 1년 포함 · 월 관리비 <b>0원</b></li>
+            <li>맞춤 웹앱 · AI 솔루션 — 학습 앱, 편지 앱, 자가진단</li>
           </ul>
           <div class="chips" aria-label="기술 스택">
             <span>반응형 웹</span>
-            <span>모바일 우선</span>
-            <span>검색 최적화</span>
             <span>웹앱</span>
+            <span>AI</span>
           </div>
           <a class="biz-link" href="./order/">
             셀프 견적 · 신청서 바로가기
@@ -1427,29 +1588,59 @@
         <article class="biz b3">
           <div class="biz-top">
             <span class="biz-num">03</span>
-            <span class="biz-tag">Promotion</span>
+            <span class="biz-tag">Education</span>
           </div>
           <h3>
-            홍보 · 마케팅 대행 사업부
-            <small>영상 · 블로그 · 카피</small>
+            교육
+            <small>CLS에듀케이션 · 참인재미래교육협회</small>
           </h3>
           <p class="biz-desc">
-            만든 것만으로는 부족합니다. 학원과 기관의 이야기를
-            짧은 영상과 글로 정리해, 찾는 사람에게 닿게 합니다.
+            학원 교육과 평생동행 교육, 지도자 양성과 학습 콘텐츠를
+            한 흐름으로 이어 배움의 도구를 만듭니다.
           </p>
           <ul class="biz-list">
-            <li>학원 · 기관 홍보 숏츠 영상 기획 · 촬영 · 편집</li>
-            <li>네이버 블로그 세팅과 채널별 글쓰기</li>
-            <li>브랜드 카피라이팅 · 홈페이지 · 스토어 문구 통합</li>
+            <li>CLS에듀케이션 학원 교육 · 진학 상담</li>
+            <li>참인재 평생동행 교육 · 지도자 양성 과정</li>
+            <li>학습 콘텐츠 · 학부모 편지 앱 · AI 수학 학습지</li>
           </ul>
-          <div class="chips" aria-label="홍보 채널">
-            <span>숏츠 영상</span>
-            <span>네이버 블로그</span>
-            <span>스마트스토어</span>
-            <span>브랜드 문장</span>
+          <div class="chips" aria-label="교육 분야">
+            <span>학원 교육</span>
+            <span>평생동행</span>
+            <span>지도자 과정</span>
           </div>
-          <a class="biz-link" href="#contact">
-            홍보 상담하기
+          <a class="biz-link" href="https://chaminjae.or.kr/">
+            교육 사업 보기
+            <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </article>
+
+        <article class="biz b4">
+          <div class="biz-top">
+            <span class="biz-num">04</span>
+            <span class="biz-tag">Curated Commerce</span>
+          </div>
+          <h3>
+            큐레이션 커머스
+            <small>교구 · 도서 · 굿즈</small>
+          </h3>
+          <p class="biz-desc">
+            교육과 라이프스타일에 맞는 교구 · 도서 · 굿즈를 골라
+            스마트스토어로 유통하고, 일상에서 쓰이는 물건으로 건넵니다.
+          </p>
+          <ul class="biz-list">
+            <li>교육 · 라이프스타일 교구 큐레이션</li>
+            <li>도서 · 굿즈 기획과 유통</li>
+            <li>네이버 스마트스토어 운영</li>
+          </ul>
+          <div class="chips" aria-label="커머스 채널">
+            <span>스마트스토어</span>
+            <span>교구</span>
+            <span>도서 · 굿즈</span>
+          </div>
+          <a class="biz-link" href="https://smartstore.naver.com/peoplebooks">
+            스마트스토어 보기
             <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -1633,7 +1824,7 @@
                 <td class="us">기본 2~6회 포함</td>
               </tr>
               <tr>
-                <th scope="row">출판 · 홍보</th>
+                <th scope="row">출판 · 교육 · 커머스</th>
                 <td>다른 업체에 따로</td>
                 <td>별도 서비스</td>
                 <td class="us"><span class="us-lead">한 회사에서 원스톱</span></td>
@@ -1652,53 +1843,60 @@
     </div>
   </section>
 
-  <!-- ============ PORTFOLIO ============ -->
+  <!-- ============ WORKS & ARCHIVE ============ -->
   <section class="sec portfolio" id="portfolio">
     <div class="container">
       <div class="sec-head">
         <div>
-          <p class="eyebrow">Portfolio</p>
-          <h2>말보다<br />결과물로 보여 드립니다</h2>
+          <p class="eyebrow">WORKS &amp; ARCHIVE</p>
+          <h2>주요 성과 및<br />프로젝트 아카이브</h2>
         </div>
         <p>
-          지금까지 만든 사이트와 책, 학원 홈페이지 표준형 샘플입니다.
-          출판 · 웹 · 홍보가 한 회사에서 이어지는 방식을 그대로 보실 수 있습니다.
+          피플웍스가 기획하고 완성한 기록들. 출판 · 웹 · 교육 분야의 실제 프로젝트를
+          탭으로 나누어 보실 수 있습니다. 원하시는 분야를 눌러 보세요.
         </p>
       </div>
 
-      <div class="work-grid">
-        <article class="work">
-          <span class="wtag coral">Publishing</span>
-          <h3>도서출판 피플 공식 사이트</h3>
+      <div class="works-tabs" role="tablist" aria-label="아카이브 분류">
+        <button class="tab" type="button" role="tab" data-filter="all" aria-selected="true">전체 <span class="cnt">8</span></button>
+        <button class="tab" type="button" role="tab" data-filter="publishing" aria-selected="false">출판 도서 <span class="cnt">2</span></button>
+        <button class="tab" type="button" role="tab" data-filter="web" aria-selected="false">웹사이트 · 솔루션 <span class="cnt">4</span></button>
+        <button class="tab" type="button" role="tab" data-filter="education" aria-selected="false">교육 · 행사 <span class="cnt">4</span></button>
+      </div>
+
+      <div class="work-grid" id="worksGrid">
+        <article class="work" data-category="publishing">
+          <span class="wtag">Publishing</span>
+          <h3>도서출판 피플 · 14종</h3>
           <p>
-            출간 도서 소개와 「작가의 꿈」 1인 출판 안내, 신간 소식까지 담은
-            출판 브랜드 홈페이지입니다. 블로그와 스마트스토어를 함께 운영합니다.
+            학습 교재와 인문 · 동화 · 에세이 14종. 출간 도서 소개와 신간 소식,
+            전자책과 종이책 유통까지 출판 브랜드의 채널을 한곳에서 운영합니다.
           </p>
           <div class="wres">
             <span>14종 도서</span>
-            <span>네이버 블로그</span>
+            <span>교보문고 퍼플</span>
             <span>스마트스토어</span>
           </div>
           <a class="go" href="https://chaminjae.or.kr/peoplebook/">사이트 열기 →</a>
         </article>
 
-        <article class="work">
-          <span class="wtag cyan">Association</span>
-          <h3>참인재미래교육협회</h3>
+        <article class="work" data-category="publishing">
+          <span class="wtag">Publishing</span>
+          <h3>「작가의 꿈」 1인 출판</h3>
           <p>
-            비영리 협회의 홈페이지와 전국 지역본부 페이지. 나눔 상담과
-            설문, 운영자 자료실까지 한 구조로 묶어 운영 중입니다.
+            처음 책을 내는 분의 원고를 책으로 만들어 드리는 1인 출판 프로그램.
+            기획 · 편집 · 표지 · 인쇄를 한 흐름으로 맡고, 30만 ~ 120만 원으로 견적합니다.
           </p>
           <div class="wres">
-            <span>전국 지역본부</span>
-            <span>나눔 상담 · 설문</span>
-            <span>운영자 자료실</span>
+            <span>1인 출판</span>
+            <span>30만 ~ 120만 원</span>
+            <span>원고 상담</span>
           </div>
-          <a class="go" href="https://chaminjae.or.kr/">사이트 열기 →</a>
+          <a class="go" href="https://chaminjae.or.kr/peoplebook/writer/">프로그램 보기 →</a>
         </article>
 
-        <article class="work">
-          <span class="wtag emerald">Academy Web</span>
+        <article class="work" data-category="web">
+          <span class="wtag">Academy Web</span>
           <h3>부천 정직학원</h3>
           <p>
             초 · 중 · 고 전과목 학원의 표준형 원페이지. 학원 소개, 과목 안내,
@@ -1712,8 +1910,8 @@
           <a class="go" href="./samples/jeongjik/">샘플 사이트 보기 →</a>
         </article>
 
-        <article class="work">
-          <span class="wtag gold">Academy Web</span>
+        <article class="work" data-category="web">
+          <span class="wtag">Academy Web</span>
           <h3>자양동 위드스카이학원</h3>
           <p>
             국 · 영 · 수 전문 학원의 홈페이지 샘플. 학년별 반 편성과
@@ -1726,7 +1924,69 @@
           </div>
           <a class="go" href="./samples/withsky/">샘플 사이트 보기 →</a>
         </article>
+
+        <article class="work" data-category="web education">
+          <span class="wtag">Association</span>
+          <h3>참인재미래교육협회</h3>
+          <p>
+            비영리 협회의 홈페이지와 전국 지역본부 페이지. 나눔 상담과
+            설문, 운영자 자료실까지 한 구조로 묶어 운영 중입니다.
+          </p>
+          <div class="wres">
+            <span>전국 지역본부</span>
+            <span>나눔 상담 · 설문</span>
+            <span>운영자 자료실</span>
+          </div>
+          <a class="go" href="https://chaminjae.or.kr/">사이트 열기 →</a>
+        </article>
+
+        <article class="work" data-category="web education">
+          <span class="wtag">Education App</span>
+          <h3>CLS에듀케이션 · AI수학동화</h3>
+          <p>
+            학원 홈페이지와 학습 웹앱. 초5 ~ 중3 21개 단원을 A4 한 장 학습지로
+            인쇄하는 AI수학동화 학습지를 직접 기획하고 만들었습니다.
+          </p>
+          <div class="wres">
+            <span>학습 웹앱</span>
+            <span>189개 조합</span>
+            <span>인쇄 최적화</span>
+          </div>
+          <a class="go" href="https://chaminjae.or.kr/ai-math/">학습지 열기 →</a>
+        </article>
+
+        <article class="work" data-category="web education">
+          <span class="wtag">Education App</span>
+          <h3>오늘편지 · 학부모 편지 앱</h3>
+          <p>
+            학원 · 예체능 · 교회에서 어머님과 학생에게 보낼 편지를
+            기관의 철학과 톤에 맞춰 만들어 주는 모바일 앱입니다.
+          </p>
+          <div class="wres">
+            <span>모바일 앱</span>
+            <span>일괄 작성</span>
+            <span>내 샘플 등록</span>
+          </div>
+          <a class="go" href="https://chaminjae.or.kr/cls-letter/">앱 열기 →</a>
+        </article>
+
+        <article class="work" data-category="education">
+          <span class="wtag">Event</span>
+          <h3>평양노회 주일학교연합회 노회대회</h3>
+          <p>
+            예랑 초등부가 참가한 노회대회의 기록 영상. 사진 18장과 댄스 영상으로
+            1분 57초 · 1080p 영상을 만들고, 다음 해에 함께하고 싶은 마음이 들도록 담았습니다.
+          </p>
+          <div class="wres">
+            <span>행사 기록 영상</span>
+            <span>1분 57초</span>
+            <span>1080p</span>
+          </div>
+          <span class="go">자체 제작 · 교육 · 행사</span>
+        </article>
       </div>
+
+      <p class="works-empty" id="worksEmpty" hidden>해당 분야의 프로젝트가 아직 없습니다.</p>
     </div>
   </section>
 
@@ -1736,11 +1996,11 @@
       <div class="sec-head">
         <div>
           <p class="eyebrow">Contact</p>
-          <h2>만들고 싶은 것이<br />있으신가요?</h2>
+          <h2>새로운 프로젝트나 협업을<br />고민하고 계신가요?</h2>
         </div>
         <p>
-          책 한 권, 홈페이지 하나, 홍보 영상 한 편. 지금 필요한 것부터
-          편하게 말씀해 주세요. 상담과 견적은 무료입니다.
+          홈페이지 구축부터 도서 출간, 교육 프로그램 기획 및 유통 제휴까지 —
+          <span class="nowrap">(주)피플웍스</span>의 전문 팀이 가장 합리적인 해답을 제안해 드립니다.
         </p>
       </div>
 
@@ -1762,13 +2022,13 @@
             작성한 내용은 신청서로 바로 보내실 수 있습니다.
           </p>
           <div class="cta-actions">
-            <a class="btn btn-coral" href="./order/">
-              셀프 견적 · 신청서 바로가기
+            <a class="btn btn-coral" href="mailto:kimchitouch@gmail.com">
+              1:1 프로젝트 문의하기
               <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-            <a class="btn btn-line-light" href="tel:+821022555841">전화 상담하기</a>
+            <a class="btn btn-line-light" href="./order/">셀프 견적 · 신청서</a>
           </div>
         </div>
       </div>
@@ -1817,7 +2077,7 @@
           <a href="#about">회사 소개</a>
           <a href="#business">사업 영역</a>
           <a href="#plans">제작 등급</a>
-          <a href="#portfolio">포트폴리오</a>
+          <a href="#portfolio">아카이브</a>
           <a href="./order/">셀프 견적 · 신청서</a>
           <a href="#contact">문의</a>
         </nav>
@@ -1842,6 +2102,63 @@
     <a class="btn btn-line-light" href="tel:+821022555841">전화 상담</a>
     <a class="btn btn-coral" href="./order/">셀프 견적 · 신청서</a>
   </div>
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.works-tabs .tab'));
+      var grid = document.getElementById('worksGrid');
+      var empty = document.getElementById('worksEmpty');
+      if (!tabs.length || !grid) return;
+
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.work'));
+
+      function categories(card) {
+        return (card.getAttribute('data-category') || '').split(/\s+/).filter(Boolean);
+      }
+
+      function matches(card, filter) {
+        return filter === 'all' || categories(card).indexOf(filter) !== -1;
+      }
+
+      // 탭별 개수를 실제 카드 수에 맞춰 다시 매긴다.
+      tabs.forEach(function (tab) {
+        var filter = tab.getAttribute('data-filter');
+        var count = tab.querySelector('.cnt');
+        if (!count) return;
+        var n = filter === 'all'
+          ? cards.length
+          : cards.filter(function (card) { return matches(card, filter); }).length;
+        count.textContent = n;
+      });
+
+      function apply(filter) {
+        var shown = 0;
+        cards.forEach(function (card) {
+          var hit = matches(card, filter);
+          card.hidden = !hit;
+          card.classList.remove('is-in');
+          if (hit) {
+            shown += 1;
+            // 다시 그릴 때 짧게 떠오르게 한다.
+            void card.offsetWidth;
+            card.classList.add('is-in');
+          }
+        });
+        if (empty) empty.hidden = shown !== 0;
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (other) {
+            other.setAttribute('aria-selected', other === tab ? 'true' : 'false');
+          });
+          apply(tab.getAttribute('data-filter'));
+        });
+      });
+
+      apply('all');
+    })();
+  </script>
 
 </body>
 </html>
