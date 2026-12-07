@@ -2541,8 +2541,8 @@
   /* ---------- data ---------- */
   /* 런칭 기념: 선착순 10개 업체 한정, 베이직 토핑 7,000원 균일가 (정가 10,000 / 20,000원) */
   var LAUNCH = { seats: 10, basicTopPrice: 7000, on: true };
-  function isLaunchTop(t) { return LAUNCH.on && t.plan === 'basic'; }
-  function topPrice(t) { return isLaunchTop(t) ? LAUNCH.basicTopPrice : t.price; }
+  function isLaunchTop(t) { return LAUNCH.on && t.plan === 'basic' && !t.ask; }
+  function topPrice(t) { return t.ask ? 0 : (isLaunchTop(t) ? LAUNCH.basicTopPrice : t.price); }
 
   /* ---------- 제작 등급 (3단계) ---------- */
   var PLANS = [

@@ -404,7 +404,7 @@
   /* ---------- 제작 흐름 (브랜딩 → 제작 → 운영) ---------- */
   .biz-flow {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px; margin: 0 0 22px;
+    gap: 16px; margin: 0 0 22px; list-style: none; padding: 0;
   }
   .biz-flow li {
     position: relative;
@@ -418,8 +418,9 @@
   .biz-flow li b { display: block; font-size: 16px; font-weight: 760; letter-spacing: -0.025em; line-height: 1.35; }
   .biz-flow li p { margin-top: 7px; font-size: 13px; line-height: 1.68; color: var(--muted); }
   .biz-flow li:not(:last-child)::after {
-    content: ""; position: absolute; top: 50%; right: -16px; width: 16px; height: 1.5px;
-    background: linear-gradient(90deg, var(--line-strong), var(--accent));
+    content: ""; position: absolute; top: 50%; right: -13px; width: 8px; height: 8px;
+    border-top: 1.6px solid var(--line-strong); border-right: 1.6px solid var(--line-strong);
+    transform: translateY(-50%) rotate(45deg);
   }
 
   /* ---------- PPT · 브랜딩 카드의 그림 대신 그린 화면 ---------- */
@@ -1242,7 +1243,7 @@
           <p class="biz-meta"><i>03</i>Presentation &amp; Deck</p>
           <h3>PPT 제작 대행 <small>피플원 랩 · 회사·학원 소개서부터 사업계획서까지 읽히는 슬라이드</small></h3>
           <p class="biz-desc">
-            회사·학원 소개서, 강의안, 사업계획서·제안서까지 — 흗어진 내용을 한 장씩 읽히는 흐름으로 정리해
+            회사·학원 소개서, 강의안, 사업계획서·제안서까지 — 흩어진 내용을 한 장씩 읽히는 흐름으로 정리해
             발표 자리에서 바로 쓸 수 있는 PPT로 만듭니다. 원고가 없어도 기획부터 함께합니다.
           </p>
           <ul class="biz-list">
