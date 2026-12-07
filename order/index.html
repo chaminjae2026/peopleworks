@@ -730,7 +730,7 @@
     font-size: 14px;
     font-weight: 700;
     line-height: 1.4;
-    padding-right: 44px;
+    padding-right: 98px;
   }
   .topping .tdesc {
     display: block;
@@ -760,11 +760,17 @@
   .topping .tprice {
     position: absolute;
     top: 13px; right: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1px;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 700;
+    line-height: 1.25;
     color: var(--ink-soft);
   }
+  .topping .tprice s { font-size: 9.5px; margin-right: 0; opacity: 0.8; }
   .topping .tick {
     position: absolute;
     bottom: 12px; right: 13px;
@@ -2290,7 +2296,7 @@
     </section>
 
     <p class="foot-note">
-      베이직 340,000원 · 스탠다드 800,000원 · 프리미엄 1,500,000원 · 토핑 10,000원 ~ 300,000원<br />
+      베이직 340,000원 · 스탠다드 800,000원 · 프리미엄 1,500,000원 (부가세 별도) · 베이직 토핑 7,000원(런칭) · 토핑 10,000원 ~ 300,000원<br />
       도메인 1년 등록 포함, 월 서버·관리비 0원 · 납품 후 업그레이드 요청 건당 20,000원 · <b>모든 금액 부가세 별도</b>.
     </p>
     <a class="back-home" href="../">← 주식회사 피플웍스 홈페이지로</a>
