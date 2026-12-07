@@ -250,10 +250,9 @@
   .ind-head p { font-size: 11.5px; color: var(--ink-mute); margin-left: auto; }
 
   .indy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  /* 업종 12칸 — 폰 2열 6행, 3열 4행으로 빈칸 없이 꽉 찬다 */
   @media (min-width: 560px) {
     .indy { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    /* 3열로 놓일 때 마지막 '기타' 칸은 한 줄 전체로 */
-    .indy .ind:last-child { grid-column: 1 / -1; }
   }
   @media (min-width: 900px) {
     .indy { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
@@ -297,17 +296,7 @@
   .ind .pin svg { width: 9px; height: 9px; }
   .ind[aria-pressed="true"] .pin { display: grid; }
 
-  /* 폰 두 칸짜리 배치에서는 마지막 칸을 한 줄 전체로 */
-  @media (max-width: 559px) {
-    .indy .ind:last-child {
-      grid-column: 1 / -1;
-      flex-direction: row;
-      justify-content: center;
-      gap: 9px;
-      padding: 13px 44px 13px 16px;
-    }
-    .indy .ind:last-child .pin { top: 50%; right: 13px; transform: translateY(-50%); }
-  }
+  /* 2열(폰)·3열(태블릿·PC) 모두 12칸이 딱 맞아 마지막 칸을 한 줄로 늘리지 않는다 */
 
   .ind-custom { margin-top: 13px; }
   .ind-custom[hidden] { display: none; }
@@ -2707,8 +2696,13 @@
     { id: 'cafe',    em: '☕', name: '카페 · 식당 · 디저트', rec: ['menu', 'gallery', 'map'] },
     { id: 'clinic',  em: '🏥', name: '병원 · 의원 · 클리닉', rec: ['form', 'map', 'faq'] },
     { id: 'studio',  em: '🎨', name: '공방 · 뷰티 · 스튜디오', rec: ['gallery', 'review', 'form'] },
-    { id: 'nonprofit', em: '🤝', name: '비영리단체 · 협회 등', rec: ['notice', 'form', 'sns'] },
-    { id: 'etc',     em: '🏢', name: '일반 기업 · 1인 사업 · 기타', rec: ['gallery', 'form', 'seo'], custom: true }
+    { id: 'nonprofit', em: '🤝', name: '비영리 · 재단 · 협회', rec: ['notice', 'form', 'sns'], nick: '비영리단체' },
+    { id: 'ecommerce', em: '🛒', name: '이커머스 · 온라인 쇼핑몰', rec: ['menu', 'review', 'seo'], nick: '쇼핑몰' },
+    { id: 'lms',     em: '💻', name: '이러닝 · LMS · 온라인 교육', rec: ['subpage', 'form', 'notice'], nick: '이러닝' },
+    { id: 'public',  em: '🏛️', name: '공공기관 · 정부 · 연구', rec: ['notice', 'subpage', 'seo'], nick: '센터' },
+    { id: 'sme',     em: '🏭', name: '중소기업 · 브랜드 · 제조', rec: ['gallery', 'form', 'seo'], nick: '기업' },
+    { id: 'maintenance', em: '🔧', name: '기존 홈페이지 유지보수 · 리뉴얼', rec: ['seo', 'notice', 'form'], nick: '기업' },
+    { id: 'etc',     em: '🏢', name: '일반 기업 · 1인 사업 · 기타', rec: ['gallery', 'form', 'seo'], nick: '기업', custom: true }
   ];
 
   /* 주요 대상 연령대 — 미리보기 배지 문구가 함께 바뀜다 */
@@ -3611,6 +3605,41 @@
       notice: '함께하는 사람들 · 새 소식 안내',
       rows: [['나눔 · 돌봄 사업', '상시 운영'], ['교육 · 상담 프로그램', '월 1회'], ['회원 · 후원 참여', '문의']]
     },
+    ecommerce: {
+      tag: '고르는 즐거움이 있는 쇼핑몰', sub: '찾기 쉽고 결제 편한 온라인 스토어',
+      cards: [['상품 안내', '대표 · 신상품'], ['주문 · 배송', '안내를 한눈에'], ['리뷰 · 후기', '구매 후기 모음']],
+      notice: '연말 기획전 · 신상품 입고 안내',
+      rows: [['시그니처 상품', '29,000원'], ['베스트 상품', '19,000원'], ['선물 세트', '45,000원']],
+      menuTitle: '상품 · 가격 안내'
+    },
+    lms: {
+      tag: '배움이 이어지는 온라인 교실', sub: '언제 어디서나 듣는 강의와 학습 관리',
+      cards: [['강의 목록', '입문 · 심화 과정'], ['학습 관리', '진도 · 과제 확인'], ['수강 신청', '온라인 접수']],
+      notice: '겨울 학기 수강 신청 · 개강 안내',
+      rows: [['입문 과정 (8주)', '120,000원'], ['심화 과정 (12주)', '180,000원'], ['기업 · 단체 교육', '별도 문의']],
+      menuTitle: '교육 과정 · 커리큘럼'
+    },
+    public: {
+      tag: '신뢰로 이어지는 공공 서비스', sub: '누구나 쉽게 찾고 이해하는 안내',
+      cards: [['기관 소개', '설립 목적 · 연혁'], ['사업 안내', '주요 사업 · 지원'], ['민원 · 문의', '담당자 연결']],
+      notice: '2026년 주요 사업 · 신청 일정 안내',
+      rows: [['주요 사업', '상시'], ['교육 · 행사', '분기별'], ['민원 · 지원 신청', '접수 중']],
+      menuTitle: '사업 · 주요 안내'
+    },
+    sme: {
+      tag: '만드는 정직함이 브랜드가 됩니다', sub: '제품과 기술을 신뢰 있게 전합니다',
+      cards: [['제품 · 기술', '주력 제품 라인'], ['생산 · 품질', '공정과 품질 관리'], ['상담 · 견적', '담당자 연결']],
+      notice: '2026년 카탈로그 · 신제품 안내',
+      rows: [['주력 제품', '규격별 공급'], ['주문 생산 (OEM)', '견적 문의'], ['기술 지원 · A/S', '평일 상담']],
+      menuTitle: '제품 · 서비스 안내'
+    },
+    maintenance: {
+      tag: '지금 홈페이지를 더 튼튼하게', sub: '고장 없이 빠르게, 필요한 만큼만 고칩니다',
+      cards: [['점검 · 보안', '정기 점검 · 백업'], ['수정 · 리뉴얼', '부분 개선부터'], ['긴급 지원', '당일 대응']],
+      notice: '겨울 정기 점검 · 백업 일정 안내',
+      rows: [['정기 점검 · 백업', '월 1회'], ['페이지 수정 · 보완', '요청 시'], ['디자인 리뉴얼', '견적 문의']],
+      menuTitle: '지원 범위 · 작업 안내'
+    },
     etc: {
       tag: '믿고 찾아주시는 곳', sub: '정성으로 일하겠습니다',
       cards: [['소개', '우리를 소개합니다'], ['서비스', '무엇을 하는지'], ['문의', '편하게 연락 주세요']],
@@ -3637,7 +3666,7 @@
     var cus = String(state.industryCustom || '').trim();
     if (n) return n;
     if (state.industry === 'etc' && cus) return 'OO ' + cus;
-    return 'OO ' + (d ? d.name.split(' ')[0] : '우리 가게');
+    return 'OO ' + (d ? (d.nick || d.name.split(' ')[0]) : '우리 가게');
   }
 
   function pvSec(title, lead, body) {
@@ -3704,11 +3733,11 @@
 
     /* 메뉴 · 과정 */
     if (pvHas('menu')) {
-      var menuTitle = state.industry === 'kindy'
+      var menuTitle = ind.menuTitle || (state.industry === 'kindy'
         ? '하루 일과 · 프로그램'
         : state.industry === 'nonprofit'
           ? '사업 · 프로그램 안내'
-          : (kick.indexOf('학원') !== -1 ? '수업 안내' : '메뉴 · 이용 안내');
+          : (kick.indexOf('학원') !== -1 ? '수업 안내' : '메뉴 · 이용 안내'));
       h.push(pvSec(menuTitle,
         '실제 홈페이지에는 실제 메뉴와 가격이 들어갑니다.',
         ind.rows.map(function (r) {
