@@ -1197,11 +1197,26 @@
     padding-top: 18px;
     border-top: 1px solid #DCCFB8;
   }
-  .sign-col { font-size: 11.5px; color: #5C5445; text-align: center; }
+  .sign-col { position: relative; font-size: 11.5px; color: #5C5445; text-align: center; }
   .sign-col .lab { font-size: 10px; letter-spacing: 0.1em; color: #8A7E68; margin-bottom: 4px; }
   .sign-col .nm { font-size: 12.5px; color: #1C2436; min-height: 18px; }
   .sign-col .ln { border-bottom: 1px solid #8A7E68; height: 22px; margin: 2px 8px 3px; }
   .sign-col .st { font-size: 10px; color: #A89B84; }
+  .sign-col .stamp {
+    position: absolute;
+    right: -2px;
+    top: -8px;
+    width: 80px;
+    height: 80px;
+    opacity: 0.93;
+    transform: rotate(-8deg);
+    pointer-events: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  @media (max-width: 430px) {
+    .sign-col .stamp { width: 66px; height: 66px; right: -6px; top: -4px; }
+  }
 
   .seal {
     width: 64px; height: 64px;
@@ -2045,6 +2060,15 @@
     var indD = indObj(state.industry);
     var catDetail = (indD && catVal && catVal !== indD.name) ? catVal : '';
 
+    var STAMP =
+      '<svg class="stamp" viewBox="0 0 100 100" role="img" aria-label="주식회사 피플웍스 대표이사인 인감">' +
+        '<rect x="3.5" y="3.5" width="93" height="93" rx="8" fill="none" stroke="#C0342B" stroke-width="5.5"/>' +
+        '<rect x="10.5" y="10.5" width="79" height="79" rx="3" fill="none" stroke="#C0342B" stroke-width="1.2" opacity="0.92"/>' +
+        '<text x="50" y="35" text-anchor="middle" font-family="Hahmlet, serif" font-size="14" font-weight="700" fill="#C0342B" letter-spacing="1.2">주식회사</text>' +
+        '<text x="50" y="58" text-anchor="middle" font-family="Hahmlet, serif" font-size="17" font-weight="700" fill="#C0342B" letter-spacing="1.6">피플웍스</text>' +
+        '<text x="50" y="79" text-anchor="middle" font-family="Hahmlet, serif" font-size="12" font-weight="700" fill="#C0342B" letter-spacing="0.6">대표이사인</text>' +
+      '</svg>';
+
     var rows = sel.map(function (t, i) {
       return '<tr><td class="mid">' + (i + 1) + '</td><td>' + esc(t.name) + '</td><td class="num">' + fmt(t.price) + '원</td></tr>';
     }).join('');
@@ -2073,9 +2097,11 @@
         (state.form.blog ? '<dt>블로그</dt><dd>' + v('blog', '') + '</dd>' : '') +
       '</dl></div>' +
       '<div class="party"><div class="party-role">제작자 (을)</div><dl>' +
-        '<dt>상호</dt><dd><span class="blank-line"></span></dd>' +
-        '<dt>담당</dt><dd><span class="blank-line"></span></dd>' +
-        '<dt>연락처</dt><dd><span class="blank-line"></span></dd>' +
+        '<dt>상호</dt><dd>주식회사 피플웍스 <small class="sub">PeopleWorks</small></dd>' +
+        '<dt>대표</dt><dd>최금란</dd>' +
+        '<dt>연락처</dt><dd>010-2255-5841</dd>' +
+        '<dt>이메일</dt><dd>kimchitouch@gmail.com</dd>' +
+        '<dt>설립</dt><dd>2026년 1월 설립 예정</dd>' +
       '</dl></div>' +
     '</div>' +
 
@@ -2116,7 +2142,7 @@
 
     '<div class="sign">' +
       '<div class="sign-col"><div class="lab">의뢰인 (갑)</div><div class="nm">' + (state.form.owner ? esc(state.form.owner) : '') + '</div><div class="ln"></div><div class="st">(인)</div></div>' +
-      '<div class="sign-col"><div class="lab">제작자 (을)</div><div class="nm">&nbsp;</div><div class="ln"></div><div class="st">(인)</div></div>' +
+      '<div class="sign-col"><div class="lab">제작자 (을)</div><div class="nm">주식회사 피플웍스</div><div class="ln"></div><div class="st">대표이사 최금란 (인)</div>' + STAMP + '</div>' +
     '</div>' +
     '<div class="seal">계약</div>' +
     '<div class="doc-foot">' + today() + ' · 문서번호 ' + docNo + ' · 홈페이지 셀프 견적 · 신청서로 작성</div>';
@@ -2143,6 +2169,13 @@
     L.push('- 연락처: ' + (state.form.phone || '미기재'));
     L.push('- 이메일: ' + (state.form.email || '미기재'));
     if (state.form.blog) L.push('- 블로그·인스타: ' + state.form.blog);
+    L.push('');
+    L.push('■ 제작자 (을)');
+    L.push('- 상호: 주식회사 피플웍스 (PeopleWorks)');
+    L.push('- 대표: 최금란');
+    L.push('- 연락처: 010-2255-5841');
+    L.push('- 이메일: kimchitouch@gmail.com');
+    L.push('- 2026년 1월 법인 설립 예정');
     L.push('');
     L.push('■ 제작 내용');
     L.push('- 기본판 ' + fmt(BASE) + '원: 반응형 원페이지 홈페이지, 도메인 1년 등록, 검색 기본 등록, 기본 수정 2회, 월 서버·관리비 0원');
