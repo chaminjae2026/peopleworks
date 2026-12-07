@@ -2177,7 +2177,6 @@
 
   /* ---------- 신청서 메일로 보내기 ---------- */
   var MAIL_TO = 'kimchitouch@gmail.com';
-  var ORDER_URL = 'https://chaminjae2026.github.io/peopleworks/order/';
   var sending = false;
 
   function setSendStatus(kind, title, message) {
@@ -2211,14 +2210,12 @@
     L.push('이메일: ' + (state.form.email || ''));
     if (state.form.blog) L.push('블로그·인스타: ' + state.form.blog);
     L.push('');
-    L.push('■ 기본판 340,000원 — 반응형 원페이지 · 도메인 1년 · 검색 기본 등록 · 기본 수정 2회 · 월 관리비 0원');
+    L.push('■ 기본판 340,000원 (도메인 1년 · 검색등록 · 수정 2회 포함)');
     L.push('■ 기본 스타일: ' + tone.name + ' / ' + size.name + ' / ' + mood.name);
     L.push('■ 추가 토핑 (' + sel.length + '가지): ' + (sel.length ? sel.map(function (t) { return t.name + ' ' + fmt(t.price) + '원'; }).join(', ') : '없음'));
     L.push('■ 총 견적 금액: ' + fmt(tot) + '원 (일금 ' + koWon(tot) + '정)');
     L.push('■ 수정 횟수: 총 ' + rev + '회');
     if (memo) { L.push(''); L.push('■ 요청 사항'); L.push(memo); }
-    L.push('');
-    L.push('※ ' + ORDER_URL + ' 에서 작성한 신청서입니다.');
     return L.join('\n');
   }
 
