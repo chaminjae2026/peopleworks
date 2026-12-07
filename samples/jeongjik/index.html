@@ -119,122 +119,153 @@
   @media (max-width: 639px) { .nav-call { display: none; } }
 
   /* ---------- hero ---------- */
-  .hero { position: relative; overflow: hidden; padding: 40px 0 34px; }
-  .hero::before {
-    content: '';
-    position: absolute; inset: 0;
-    background-image:
-      linear-gradient(to right, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px);
-    background-size: 28px 28px;
-    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 78% 8%, #000 10%, transparent 72%);
-            mask-image: radial-gradient(ellipse 90% 80% at 78% 8%, #000 10%, transparent 72%);
-    opacity: .9; pointer-events: none;
+  .hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    min-height: 540px; display: flex; align-items: center;
+    padding: 62px 0 86px;
+    background: #10231A;
+    color: #FBFAF4;
   }
-  .hero::after {
-    content: '';
-    position: absolute; width: 360px; height: 360px; right: -140px; top: -120px;
-    background: radial-gradient(circle, color-mix(in srgb, var(--green) 13%, transparent), transparent 68%);
-    pointer-events: none;
-  }
-  .hero-in { position: relative; display: grid; gap: 28px; }
-  @media (min-width: 900px) {
-    .hero-in { grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); gap: 40px; align-items: start; }
-  }
+  @media (min-width: 900px) { .hero { min-height: 588px; padding: 58px 0 76px; } }
+  @media (max-width: 639px) { .hero { min-height: 484px; padding: 24px 0 62px; } }
 
-  /* ---------- hero photo ---------- */
-  .hero-photo {
-    grid-column: 1 / -1;
-    position: relative; overflow: hidden;
-    border-radius: 22px; border: 1px solid var(--line);
-    background: var(--paper-2); box-shadow: var(--shadow);
+  .hero-bg {
+    position: absolute; inset: 0; z-index: -2;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center 44%;
   }
-  .hero-photo img.shot {
-    display: block; width: 100%;
-    height: clamp(196px, 30vw, 372px);
-    object-fit: cover; object-position: center 46%;
+  @media (max-width: 639px) { .hero-bg { object-position: 64% 42%; } }
+
+  .hero-scrim {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(96deg, rgba(9, 24, 17, 0.93) 0%, rgba(9, 24, 17, 0.86) 36%, rgba(9, 24, 17, 0.5) 66%, rgba(9, 24, 17, 0.2) 100%),
+      linear-gradient(to top, rgba(7, 19, 13, 0.55) 0%, rgba(7, 19, 13, 0.08) 42%, rgba(7, 19, 13, 0) 70%);
   }
-  .hero-photo::after {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(to top, rgba(18, 30, 24, .38), rgba(18, 30, 24, .06) 34%, rgba(18, 30, 24, 0) 56%);
-  }
-  .hero-photo-tag {
-    position: absolute; left: 14px; bottom: 14px; z-index: 2;
-    display: inline-flex; align-items: center; gap: 7px;
-    padding: 5px 13px 5px 7px; border-radius: 999px;
-    background: rgba(255, 253, 248, 0.94); color: var(--green-deep);
-    font-family: 'Hahmlet', serif; font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em;
-    box-shadow: 0 4px 14px rgba(18, 30, 24, 0.18);
-  }
-  .hero-photo-tag img { width: 22px; height: 22px; object-fit: contain; }
   @media (max-width: 639px) {
-    .hero-photo { border-radius: 18px; }
-    .hero-photo img.shot { object-position: center 44%; }
-    .hero-photo-tag { left: 10px; bottom: 10px; font-size: 11.5px; padding: 4px 11px 4px 6px; }
-    .hero-photo-tag img { width: 19px; height: 19px; }
-  }
-  @media (prefers-color-scheme: dark) {
-    .hero-photo-tag { background: rgba(30, 35, 24, 0.92); color: var(--green-deep); }
-    .hero-photo::after { background: linear-gradient(to top, rgba(0, 0, 0, .45), rgba(0, 0, 0, .08) 34%, rgba(0, 0, 0, 0) 56%); }
+    .hero-scrim {
+      background:
+        linear-gradient(180deg, rgba(8, 22, 16, 0.9) 0%, rgba(8, 22, 16, 0.76) 38%, rgba(8, 22, 16, 0.82) 76%, rgba(8, 22, 16, 0.92) 100%);
+    }
   }
 
-  .badge {
-    display: inline-flex; align-items: center; gap: 7px;
-    padding: 6px 12px; border-radius: 999px;
-    background: var(--green-soft); color: var(--green-deep);
-    font-size: 12px; font-weight: 700; letter-spacing: 0.01em;
+  .hero-in { position: relative; }
+  .hero-copy { max-width: 660px; }
+
+  .hero-brand { display: flex; width: fit-content; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .hero-brand img {
+    width: 48px; height: 48px; display: block; border-radius: 13px;
+    background: #FFFFFF; padding: 2px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
   }
-  .badge .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+  .hero-brand .nm { display: flex; flex-direction: column; line-height: 1.3; }
+  .hero-brand .nm strong {
+    font-family: 'Hahmlet', serif; font-size: 19px; font-weight: 700;
+    letter-spacing: -0.01em; color: #FFFFFF;
+  }
+  .hero-brand .nm span {
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.58);
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 14px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #F7F2E3; font-size: 12px; font-weight: 700; letter-spacing: 0.01em;
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  .hero-badge .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: #E4B964;
+    box-shadow: 0 0 0 3px rgba(228, 185, 100, 0.2);
+  }
 
   .hero h1 {
     font-family: 'Hahmlet', 'Pretendard', serif;
-    font-size: clamp(29px, 7.4vw, 46px);
-    line-height: 1.34; font-weight: 700; letter-spacing: -0.035em;
-    margin: 16px 0 0;
+    font-size: clamp(30px, 4.7vw, 56px);
+    line-height: 1.3; font-weight: 700; letter-spacing: -0.04em;
+    margin: 14px 0 0; color: #FFFFFF;
+    text-shadow: 0 2px 26px rgba(0, 0, 0, 0.4);
   }
-  .hero h1 .u {
-    position: relative; white-space: nowrap; color: var(--green);
-  }
+  .hero h1 .u { position: relative; white-space: nowrap; color: #F2CE8B; }
   .hero h1 .u svg {
-    position: absolute; left: 0; right: 0; bottom: -6px; width: 100%; height: 9px;
-    color: color-mix(in srgb, var(--gold) 70%, transparent);
+    position: absolute; left: 0; right: 0; bottom: -8px; width: 100%; height: 9px;
+    color: rgba(242, 206, 139, 0.85);
   }
   .hero p.lead {
-    margin-top: 18px; font-size: 15px; line-height: 1.8; color: var(--ink-soft);
-    max-width: 30em;
+    margin-top: 15px; font-size: 15.5px; line-height: 1.85;
+    color: rgba(250, 247, 237, 0.88); max-width: 33em;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.3);
   }
-  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
-  .chip {
-    font-size: 12px; font-weight: 600; color: var(--ink-soft);
-    border: 1px solid var(--line); background: var(--surface);
+  .hero .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
+  .hero .chip {
+    font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.08);
     padding: 5px 11px; border-radius: 999px;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .hero .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     padding: 13px 20px; border-radius: 14px; font-size: 14.5px; font-weight: 700;
-    transition: transform .16s ease, box-shadow .16s ease;
+    transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
   }
   .btn:active { transform: translateY(1px); }
-  .btn-main { background: var(--green-solid); color: var(--on-green); box-shadow: 0 8px 20px color-mix(in srgb, var(--green) 26%, transparent); }
   .btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+  .hero .btn { padding: 15px 24px; border-radius: 14px; font-size: 15px; }
+  .hero .btn-main {
+    background: #FBF4E1; color: #163A29;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
+  }
+  .hero .btn-main:hover { background: #FFFFFF; }
+  .hero .btn-ghost {
+    background: rgba(255, 255, 255, 0.1); color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.44);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  @media (max-width: 639px) {
+    .hero .btn { flex: 1 1 auto; padding: 14px 16px; font-size: 14.5px; }
+    .hero-brand { gap: 9px; margin-bottom: 14px; }
+    .hero-brand img { width: 38px; height: 38px; border-radius: 11px; }
+    .hero-brand .nm strong { font-size: 16px; }
+    .hero-brand .nm span { font-size: 8.5px; letter-spacing: 0.16em; }
+    .hero p.lead { font-size: 14.5px; line-height: 1.8; margin-top: 13px; }
+  }
 
-  /* hero side card */
+  /* hero summary card */
+  .hero-bridge { position: relative; z-index: 3; margin-top: -60px; }
+  @media (max-width: 639px) { .hero-bridge { margin-top: -36px; } }
   .hero-card {
     background: var(--surface); border: 1px solid var(--line);
-    border-radius: 22px; padding: 20px 20px 8px; box-shadow: var(--shadow);
+    border-radius: 22px; padding: 22px 22px 10px;
+    box-shadow: 0 20px 46px rgba(28, 44, 34, 0.18);
     position: relative;
   }
   .hero-card::before {
-    content: ''; position: absolute; left: 20px; right: 20px; top: 0; height: 3px;
+    content: ''; position: absolute; left: 22px; right: 22px; top: 0; height: 3px;
     border-radius: 0 0 4px 4px;
     background: linear-gradient(90deg, var(--green), var(--gold));
   }
-  .hero-card h2 {
-    font-family: 'Hahmlet', serif; font-size: 15px; font-weight: 700;
-    letter-spacing: -0.01em; margin-bottom: 6px;
+  .hero-card .hd {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px;
+    margin-bottom: 4px;
   }
-  .hero-card .note { font-size: 11.5px; color: var(--ink-soft); margin-bottom: 8px; }
+  .hero-card h2 {
+    font-family: 'Hahmlet', serif; font-size: 18px; font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .hero-card .note { font-size: 12px; color: var(--ink-soft); }
+  .hero-card .kvs { display: grid; }
+  @media (min-width: 760px) {
+    .hero-card { padding: 24px 26px 12px; }
+    .hero-card .hd { justify-content: space-between; }
+    .hero-card .kvs { grid-template-columns: 1fr 1fr; column-gap: 34px; }
+    .hero-card .kvs .kv:nth-child(1),
+    .hero-card .kvs .kv:nth-child(2) { border-top: 0; }
+    .hero-card .kvs .kv:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
   .kv { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 4px 12px; padding: 9px 0; border-top: 1px dashed var(--line); }
   .kv:first-of-type { border-top: 0; }
   .kv dt { font-size: 12px; font-weight: 700; color: var(--green-deep); padding-top: 2px; }
@@ -504,14 +535,19 @@
 <main id="top">
 
   <!-- HERO -->
-  <div class="hero">
+  <div class="hero" id="hero">
+    <img class="hero-bg" src="hero-classroom.jpg" alt="햇살이 드는 정직학원 교실 전경" width="1600" height="900" fetchpriority="high" />
+    <div class="hero-scrim" aria-hidden="true"></div>
     <div class="wrap hero-in">
-      <div class="hero-photo">
-        <img class="shot" src="hero-classroom.jpg" alt="정직학원 교실 전경" width="1600" height="900" fetchpriority="high" />
-        <span class="hero-photo-tag"><img src="logo-mark.png" alt="" width="22" height="22" />정직학원</span>
-      </div>
-      <div>
-        <span class="badge"><span class="dot"></span>경기부천교육지원청 등록 제 4228호</span>
+      <div class="hero-copy">
+        <div class="hero-brand">
+          <img src="logo-mark.png" alt="정직학원 엠블럼" width="48" height="48" />
+          <span class="nm">
+            <strong>정직학원</strong>
+            <span>JUNGJIK ACADEMY · BUCHEON</span>
+          </span>
+        </div>
+        <span class="hero-badge"><span class="dot"></span>경기부천교육지원청 등록 제 4228호</span>
         <h1>정직하게 가르치고,<br />끝까지 <span class="u">책임집니다<svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7.5C42 3.2 96 2.6 198 5.6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span>.</h1>
         <p class="lead">
           부천 괴안동에서 초·중·고 전과목을 관리하는 정직학원입니다.
@@ -533,17 +569,23 @@
           <a class="btn btn-ghost" href="#program">프로그램 보기</a>
         </div>
       </div>
+    </div>
+  </div>
 
+  <div class="hero-bridge">
+    <div class="wrap">
       <div class="hero-card">
-        <h2>정직학원 한눈에</h2>
-        <p class="note">부천 괴안동 · 엄마약국 건물 4층</p>
-        <dl>
+        <div class="hd">
+          <h2>정직학원 한눈에</h2>
+          <p class="note">부천 괴안동 · 엄마약국 건물 4층</p>
+        </div>
+        <div class="kvs">
           <div class="kv"><dt>대상</dt><dd>초등 3학년부터 고등 3학년까지</dd></div>
           <div class="kv"><dt>과목</dt><dd>영어 · 수학 · 국어 · 사회 · 과학 · 역사 (전과목 관리)</dd></div>
           <div class="kv"><dt>고등부</dt><dd>범박고·역곡고 등 수학 집중, 공통수학1·대수·미적분·기하·확률과 통계</dd></div>
           <div class="kv"><dt>영어</dt><dd>삼성영어 셀레나 · TOECA 영어실용능력평가</dd></div>
           <div class="kv"><dt>특징</dt><dd>학교별 시험 범위 맞춤 교재와 프린트, 자기주도 학습 코칭</dd></div>
-        </dl>
+        </div>
       </div>
     </div>
   </div>
