@@ -793,6 +793,23 @@
   .reveal.reveal-right { transform: translate3d(14px, 10px, 0); }
   .reveal.is-in { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0); }
 
+  .kw.reveal b,
+  .kw.reveal span:not(.knum) {
+    display: block;
+    opacity: 0;
+    filter: blur(5px);
+    transform: translate3d(0, 12px, 0);
+    transition: opacity 0.9s cubic-bezier(.22,.8,.28,1), transform 0.9s cubic-bezier(.22,.8,.28,1), filter 0.9s cubic-bezier(.22,.8,.28,1);
+  }
+  .kw.reveal:nth-child(2) { transition-delay: 0.14s; }
+  .kw.reveal:nth-child(3) { transition-delay: 0.28s; }
+  .kw.reveal.is-in b { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0); transition-delay: 0.08s; }
+  .kw.reveal:nth-child(2).is-in b { transition-delay: 0.22s; }
+  .kw.reveal:nth-child(3).is-in b { transition-delay: 0.36s; }
+  .kw.reveal.is-in span:not(.knum) { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0); transition-delay: 0.18s; }
+  .kw.reveal:nth-child(2).is-in span:not(.knum) { transition-delay: 0.32s; }
+  .kw.reveal:nth-child(3).is-in span:not(.knum) { transition-delay: 0.46s; }
+
   .bgm-btn { position: relative; }
   .bgm-btn.is-playing {
     border-color: rgba(44, 91, 255, 0.45);
@@ -962,17 +979,17 @@
 <!-- ============ KEYWORDS ============ -->
 <section class="kwords" aria-label="피플원의 세 가지 의미">
   <div class="container kwords-in">
-    <div class="kw">
+    <div class="kw reveal">
       <span class="knum">01</span>
       <b>으뜸 원 (元) · People First</b>
       <span>기술이 고도화되고 AI가 일상이 되는 시대일수록, 모든 기획과 비즈니스의 출발점이자 최종 목적은 ‘사람’이라는 변치 않는 기준을 지킵니다.</span>
     </div>
-    <div class="kw">
+    <div class="kw reveal">
       <span class="knum">02</span>
       <b>근원 원 (源) · Origin of Value</b>
       <span>현장의 생생한 경험과 깊이 있는 연구에서 비롯된 ‘진짜 콘텐츠’가 모든 교육과 비즈니스 성장의 원천이 됩니다.</span>
     </div>
-    <div class="kw">
+    <div class="kw reveal">
       <span class="knum">03</span>
       <b>하나 원 (One) · All-in-One</b>
       <span>출판(지식), 웹·IT(기술), 교육(성장), 커머스(일상)를 따로 떼어놓지 않고, 한 사람의 성장을 돕는 하나의 생태계로 연결합니다.</span>
