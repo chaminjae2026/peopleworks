@@ -1598,6 +1598,7 @@
 
   .pv-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
   .pv-cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pv-cards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pv-card { border: 1px solid var(--pv-line); border-radius: var(--pv-r); padding: 11px 10px; min-width: 0; }
   .pv-card b { display: block; font-size: 0.76em; letter-spacing: -0.02em; }
   .pv-card span { display: block; font-size: 0.63em; color: var(--pv-muted); margin-top: 3px; line-height: 1.5; }
@@ -1737,6 +1738,10 @@
 
   @media (min-width: 720px) {
     .pv[data-view="pc"] .pv-page .pv-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pv[data-view="pc"] .pv-page .pv-cards.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .pv[data-view="pc"] .pv-page .tabs { display: none; }
+    .pv[data-view="pc"] .pv-hero h1 { max-width: 20em; }
+    .pv[data-view="pc"] .pv-form .pv-btn { justify-self: start; }
     .pv[data-view="pc"] .pv-sec { padding: 34px 40px; }
     .pv[data-view="pc"] .pv-hero { padding: 46px 40px 40px; }
     .pv[data-view="pc"] .pv-hero h1 { font-size: 2em; }
@@ -3129,7 +3134,7 @@
       '</section>');
 
     /* 기본 소개 카드 (등급에 따라 배치가 바뀌다) */
-    h.push('<section class="pv-sec"><div class="pv-cards three">' +
+    h.push('<section class="pv-sec"><div class="pv-cards ' + (state.plan === 'premium' ? 'four' : 'three') + '">' +
       ind.cards.map(function (c) {
         return '<div class="pv-card"><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span></div>';
       }).join('') +
