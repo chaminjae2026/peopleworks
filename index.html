@@ -309,9 +309,10 @@
 
   .theme-btn:hover { border-color: var(--gold); color: var(--gold-deep); }
   .theme-btn svg { width: 16px; height: 16px; }
-  .theme-btn .ico-moon { display: none; }
-  html[data-theme="dark"] .theme-btn .ico-sun { display: none; }
-  html[data-theme="dark"] .theme-btn .ico-moon { display: block; }
+  .theme-btn .ico-sun { display: none; }
+  .theme-btn .ico-moon { display: block; }
+  html[data-theme="dark"] .theme-btn .ico-sun { display: block; }
+  html[data-theme="dark"] .theme-btn .ico-moon { display: none; }
 
   @media (min-width: 900px) {
     .bar-in { height: 76px; }
@@ -361,7 +362,7 @@
   }
 
   @media (min-width: 860px) {
-    .hero { min-height: calc(100vh - 122px); }
+    .hero { min-height: calc(100vh - 122px); min-height: calc(100svh - 122px); }
     .hero-inner { padding: 88px 40px 76px; justify-content: center; }
   }
 
