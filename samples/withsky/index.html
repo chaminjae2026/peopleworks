@@ -255,17 +255,13 @@
       -webkit-backdrop-filter: blur(10px);
     }
     .hero .stat-card:nth-child(odd) {
-      animation: wsWaveFloat 5.4s ease-in-out 1.4s infinite;
+      animation: wsWaveFloat 6.5s ease-in-out 1.4s infinite;
     }
     .hero .stat-card:nth-child(even) {
-      animation: wsWaveFloat 5.4s ease-in-out 2.6s infinite;
+      animation: wsWaveFloat 6.5s ease-in-out 2.8s infinite;
     }
     .hero .stat-num { color: #7DD3FC; }
     .hero .stat-label { color: rgba(255, 255, 255, 0.9); }
-
-    section:not(.hero) h2.ws-reveal.is-in {
-      animation: wsWaveFloat 6.2s ease-in-out 0.9s infinite;
-    }
 
     .btn-primary {
       display: inline-flex;
@@ -305,11 +301,11 @@
 
     .ws-reveal {
       opacity: 0;
-      transform: translate3d(0, 24px, 0);
-      transition: opacity 0.75s cubic-bezier(.2,.8,.2,1), transform 0.75s cubic-bezier(.2,.8,.2,1);
+      transform: translate3d(0, 16px, 0);
+      transition: opacity 0.65s cubic-bezier(.2,.8,.2,1), transform 0.65s cubic-bezier(.2,.8,.2,1);
     }
-    .ws-reveal.ws-left { transform: translate3d(-28px, 0, 0); }
-    .ws-reveal.ws-right { transform: translate3d(28px, 0, 0); }
+    .ws-reveal.ws-left { transform: translate3d(-16px, 0, 0); }
+    .ws-reveal.ws-right { transform: translate3d(16px, 0, 0); }
     .ws-reveal.is-in { opacity: 1; transform: translate3d(0, 0, 0); }
 
     .nav-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
@@ -1076,7 +1072,7 @@
 <audio id="site-bgm" src="bgm.mp3" loop preload="auto"></audio>
 <script>
   (function () {
-    var targets = document.querySelectorAll('section:not(.hero) h2, section:not(.hero) .section-eyebrow, section:not(.hero) .section-sub, section:not(.hero) .card, section:not(.hero) .subject-card, section:not(.hero) .moment-card, section:not(.hero) .review-card, section:not(.hero) .tuition-bar, section:not(.hero) .contact-box, section:not(.hero) .school-chip');
+    var targets = document.querySelectorAll('section:not(.hero) h2, section:not(.hero) .card, section:not(.hero) .moment-card, section:not(.hero) .review-card');
     Array.prototype.forEach.call(targets, function (el, idx) {
       el.classList.add('ws-reveal');
       el.classList.add(idx % 2 === 0 ? 'ws-left' : 'ws-right');
