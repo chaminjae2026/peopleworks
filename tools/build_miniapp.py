@@ -31,7 +31,7 @@ repl = [
 for a, b in repl:
     s = s.replace('href="%s"' % a, 'href="%s"' % b)
 
-# 3) 폴더의 이미지도 함께 복사
+# 3) 폴더의 이미지·오디오도 함께 복사
 shutil.copy(SRC.replace("index.html", "index.html"), DST)
 img_src = os.path.join(BASE, "assets", "img")
 img_dst = os.path.join(DST_DIR, "assets", "img")
@@ -39,6 +39,14 @@ os.makedirs(img_dst, exist_ok=True)
 for f in os.listdir(img_src):
     if f.lower().endswith((".jpg", ".png", ".webp")):
         shutil.copy(os.path.join(img_src, f), os.path.join(img_dst, f))
+
+audio_src = os.path.join(BASE, "assets", "audio")
+audio_dst = os.path.join(DST_DIR, "assets", "audio")
+if os.path.isdir(audio_src):
+    os.makedirs(audio_dst, exist_ok=True)
+    for f in os.listdir(audio_src):
+        if f.lower().endswith((".mp3", ".m4a", ".wav")):
+            shutil.copy(os.path.join(audio_src, f), os.path.join(audio_dst, f))
 
 open(DST, "w", encoding="utf-8").write(s)
 print("built", DST, "| prompt links:", s.count("prompt:"))
