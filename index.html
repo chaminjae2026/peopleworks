@@ -756,49 +756,42 @@
     .reveal { opacity: 1; transform: none; }
   }
   /* ── 모션 & 배경음악 컨트롤 ───────────────────────────────────────── */
-  @keyframes heroFromLeft {
-    0% { opacity: 0; transform: translate3d(-34px, 0, 0); }
-    100% { opacity: 1; transform: translate3d(0, 0, 0); }
-  }
-  @keyframes heroFromRight {
-    0% { opacity: 0; transform: translate3d(34px, 0, 0); }
-    100% { opacity: 1; transform: translate3d(0, 0, 0); }
-  }
-  @keyframes heroFromBottom {
-    0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.97); }
-    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  @keyframes heroBloom {
+    0% { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.97); filter: blur(8px); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
   }
   @keyframes heroWaveFloat {
     0%, 100% { transform: translate3d(0, 0, 0); }
-    50% { transform: translate3d(0, -6px, 0); }
+    50% { transform: translate3d(0, -3px, 0); }
   }
   @keyframes heroEdgeSway {
     0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
-    50% { transform: translate3d(-2%, 2%, 0) scale(1.06); opacity: 0.85; }
+    50% { transform: translate3d(-1.5%, 1.5%, 0) scale(1.04); opacity: 0.88; }
   }
-  .hero-edge { animation: heroEdgeSway 10s ease-in-out infinite; }
-  .hero-badge { animation: heroFromBottom 0.8s cubic-bezier(.2,.8,.2,1) 0.05s both; }
+  .hero-edge { animation: heroEdgeSway 12s ease-in-out infinite; }
+  .hero-badge { animation: heroBloom 0.95s cubic-bezier(.22,.8,.28,1) 0.05s both; }
   .hero h1 .h-line { display: inline-block; }
-  .hero h1 .h-line-1 { animation: heroFromLeft 0.9s cubic-bezier(.22,.85,.3,1) 0.14s both; }
-  .hero h1 .h-line-2 { animation: heroFromRight 0.9s cubic-bezier(.22,.85,.3,1) 0.30s both; }
+  .hero h1 .h-line-1 { animation: heroBloom 1.05s cubic-bezier(.22,.8,.28,1) 0.18s both; }
+  .hero h1 .h-line-2 { animation: heroBloom 1.05s cubic-bezier(.22,.8,.28,1) 0.38s both; }
   .hero h1 .h-line-3 {
     animation:
-      heroFromBottom 0.9s cubic-bezier(.22,.85,.3,1) 0.46s both,
-      heroWaveFloat 5.2s ease-in-out 1.4s infinite;
+      heroBloom 1.1s cubic-bezier(.22,.8,.28,1) 0.58s both,
+      heroWaveFloat 7s ease-in-out 1.8s infinite;
   }
-  .hero-lead { animation: heroFromBottom 0.9s cubic-bezier(.2,.8,.2,1) 0.62s both; }
-  .hero-cta { animation: heroFromBottom 0.9s cubic-bezier(.2,.8,.2,1) 0.76s both; }
-  .hero-tags { animation: heroFromBottom 0.9s cubic-bezier(.2,.8,.2,1) 0.90s both; }
+  .hero-lead { animation: heroBloom 1.05s cubic-bezier(.22,.8,.28,1) 0.78s both; }
+  .hero-cta { animation: heroBloom 0.95s cubic-bezier(.22,.8,.28,1) 0.96s both; }
+  .hero-tags { animation: heroBloom 0.95s cubic-bezier(.22,.8,.28,1) 1.10s both; }
 
   .reveal {
     opacity: 0;
-    transform: translate3d(0, 26px, 0);
-    transition: opacity 0.8s cubic-bezier(.2,.8,.2,1), transform 0.8s cubic-bezier(.2,.8,.2,1);
-    will-change: opacity, transform;
+    filter: blur(4px);
+    transform: translate3d(0, 16px, 0);
+    transition: opacity 0.9s cubic-bezier(.22,.8,.28,1), transform 0.9s cubic-bezier(.22,.8,.28,1), filter 0.9s cubic-bezier(.22,.8,.28,1);
+    will-change: opacity, transform, filter;
   }
-  .reveal.reveal-left { transform: translate3d(-32px, 0, 0); }
-  .reveal.reveal-right { transform: translate3d(32px, 0, 0); }
-  .reveal.is-in { opacity: 1; transform: translate3d(0, 0, 0); }
+  .reveal.reveal-left { transform: translate3d(-14px, 10px, 0); }
+  .reveal.reveal-right { transform: translate3d(14px, 10px, 0); }
+  .reveal.is-in { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0); }
 
   .bgm-btn { position: relative; }
   .bgm-btn.is-playing {
