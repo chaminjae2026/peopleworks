@@ -232,7 +232,7 @@
     position: relative; isolation: isolate;
     min-height: min(94svh, 880px);
     display: grid; align-items: center;
-    background: linear-gradient(135deg, #071226 0%, #0E2954 52%, #1D64B8 85%, #3898E8 100%);
+    background: linear-gradient(155deg, #040B1A 0%, #07132A 55%, #0B1F42 100%);
     color: #FFFFFF;
     padding: 120px 0 0;
     overflow: hidden;
@@ -241,39 +241,39 @@
     position: absolute; inset: 0; z-index: -3;
     background-image: var(--hero-img);
     background-size: cover; background-position: center 56%;
-    opacity: 0.14; mix-blend-mode: luminosity;
+    opacity: 0.08; mix-blend-mode: luminosity;
     transform: scale(1.02);
   }
   .hero-edge {
     position: absolute; inset: 0; z-index: -2;
-    background: radial-gradient(ellipse 75% 65% at 84% 18%, rgba(56, 189, 248, 0.30) 0%, rgba(14, 41, 84, 0) 65%);
+    background: radial-gradient(ellipse 70% 60% at 80% 18%, rgba(44, 91, 255, 0.16) 0%, rgba(7, 19, 42, 0) 68%);
   }
   .hero-scrim {
     position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(180deg, rgba(7, 18, 38, 0.30) 0%, rgba(7, 18, 38, 0.10) 55%, rgba(7, 18, 38, 0.42) 100%);
+    background: linear-gradient(180deg, rgba(4, 11, 26, 0.35) 0%, rgba(4, 11, 26, 0.12) 55%, rgba(4, 11, 26, 0.45) 100%);
   }
   .hero-inner { text-align: center; padding-bottom: 128px; }
   .hero-badge {
     display: inline-flex; align-items: center; gap: 9px;
     height: 34px; padding: 0 15px; border-radius: var(--pill);
-    background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.22);
     -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    font-size: 12px; font-weight: 650; color: #E2EEFF; letter-spacing: -0.005em;
-    box-shadow: 0 4px 14px -10px rgba(7, 18, 38, 0.6);
+    font-size: 12px; font-weight: 650; color: #DCE8FF; letter-spacing: -0.005em;
+    box-shadow: 0 4px 14px -10px rgba(4, 11, 26, 0.6);
   }
   .hero-badge i { width: 6px; height: 6px; border-radius: 50%; background: #7DD3FC; box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.22); }
   .hero h1 {
-    font-size: clamp(31px, 5vw, 68px);
-    font-weight: 800; line-height: 1.16; letter-spacing: -0.045em;
-    margin: 26px auto 0; max-width: 17ch;
+    font-size: clamp(30px, 4.6vw, 62px);
+    font-weight: 800; line-height: 1.34; letter-spacing: -0.04em;
+    margin: 28px auto 0; max-width: 18ch;
     color: #FFFFFF;
     text-wrap: balance;
   }
   .hero h1 .hl { color: #7DD3FC; }
-  .hero h1 .hl-2 { color: #FFFFFF; }
+  .hero h1 .hl-2 { color: #FFFFFF; display: inline-block; font-size: 1.1em; margin-top: 2px; }
   .hero-lead {
-    margin: 24px auto 0; max-width: 42ch;
-    font-size: clamp(17px, 1.55vw, 20px); line-height: 1.75;
+    margin: 26px auto 0; max-width: 42ch;
+    font-size: clamp(17px, 1.55vw, 20px); line-height: 1.85;
     color: rgba(255, 255, 255, 0.94); font-weight: 550;
   }
   .hero-lead b { color: #FFFFFF; font-weight: 750; }
@@ -682,8 +682,8 @@
     .sec-head .lead { justify-self: start; font-size: 14.5px; }
     .hero { min-height: auto; padding-top: 104px; }
     .hero-inner { padding-bottom: 96px; }
-    .hero h1 { max-width: 12ch; }
-    .hero-lead { font-size: 16.5px; line-height: 1.72; margin-top: 20px; }
+    .hero h1 { max-width: 14ch; line-height: 1.36; }
+    .hero-lead { font-size: 16.5px; line-height: 1.82; margin-top: 22px; }
     .hero-actions { flex-direction: column; align-items: stretch; }
     .hero-actions .btn { width: 100%; }
     .hero-keys { gap: 6px; margin-top: 32px; }
@@ -729,7 +729,7 @@
     .promo .tag { display: none; }
     .promo .p-long { display: none; }
     .promo .p-short { display: inline; }
-    .hero h1 { max-width: 100%; font-size: clamp(25px, 7vw, 33px); }
+    .hero h1 { max-width: 100%; font-size: clamp(26px, 7vw, 33px); line-height: 1.38; }
     .hero h1 br { display: inline; }
     .hdr-in { height: 64px; }
     .brand b { font-size: 16px; }
@@ -833,7 +833,7 @@
   <div class="container hero-inner">
     <span class="hero-badge"><i></i>PEOPLE FIRST, ALL IN ONE — PEOPLEONE CO., LTD.</span>
 
-    <h1>사람의 가치를 담고,<br />내일의 길을 여는 <span class="hl">하나</span><br /><span class="hl-2">피플원</span></h1>
+    <h1>사람의 가치를 담고,<br />내일의 길을 여는 <span class="hl">하나.</span><br /><span class="hl-2">피플원입니다.</span></h1>
 
     <p class="hero-lead">
       출판 콘텐츠부터 맞춤형 웹 솔루션, 미래 인재 교육과 라이프스타일 커머스까지 —
