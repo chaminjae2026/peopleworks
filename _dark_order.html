@@ -1467,6 +1467,75 @@
   .pv-x svg { width: 14px; height: 14px; }
 
   .pv-stage { flex: 1 1 auto; overflow: auto; padding: 12px; }
+
+  .pv-bar {
+    flex: 0 0 auto;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    background: #11161F;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .pv-tones {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .pv-tones::-webkit-scrollbar { display: none; }
+  .pv-tones .lab {
+    flex: 0 0 auto;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.5);
+    margin-right: 2px;
+  }
+  .pv-tone {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px 4px 5px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.74);
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pv-tone i {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+  .pv-tone[aria-pressed="true"] { background: #F3EFE7; color: #11161F; border-color: #F3EFE7; }
+
+  .pv-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .pv-acts button {
+    padding: 9px 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.09);
+    color: #F3EFE7;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .pv-acts button:active { transform: translateY(1px); }
+  .pv-acts .primary {
+    grid-column: 1 / -1;
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: transparent;
+  }
+  @media (min-width: 720px) {
+    .pv-acts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pv-acts .primary { grid-column: auto; }
+  }
   .pv-frame {
     width: 390px;
     max-width: 100%;
@@ -2132,6 +2201,14 @@
   </div>
   <div class="pv-stage">
     <div class="pv-frame"><div class="pv-page" id="pvPage"></div></div>
+  </div>
+  <div class="pv-bar">
+    <div class="pv-tones" id="pvTones"></div>
+    <div class="pv-acts">
+      <button type="button" id="pvBack">✏️ 스타일·토핑 다시 고르기</button>
+      <button type="button" id="pvInfo">📝 정보·요청사항 수정</button>
+      <button type="button" class="primary" id="pvDoc">📄 이대로 계약서 · 신청서 보기</button>
+    </div>
   </div>
 </div>
 
@@ -3278,10 +3355,22 @@
     return h.join('');
   }
 
-  function openPv() {
+  var TONE_SHORT = { navy: '네이비', cream: '크림·우드', green: '그린', mono: '블랙·화이트', coral: '코랄' };
+
+  function renderPvTones() {
+    $('pvTones').innerHTML = '<span class="lab">색상 톤</span>' + TONES.map(function (t) {
+      return '<button type="button" class="pv-tone" data-pvtone="' + t.id + '" aria-pressed="' + (state.tone === t.id) + '">' +
+        '<i style="background:linear-gradient(135deg,' + t.a + ' 0 52%,' + t.b + ' 52% 100%)"></i>' +
+        esc(TONE_SHORT[t.id] || t.name) + '</button>';
+    }).join('');
+  }
+
+  function paintPv(resetScroll) {
     var t = PV_TONE[state.tone] || PV_TONE.navy;
     var mood = PV_MOOD[state.mood] || PV_MOOD.trust;
     var el = $('pvPage');
+    var stage = $('pv').querySelector('.pv-stage');
+    var y = stage ? stage.scrollTop : 0;
     el.className = 'pv-page' + (mood.cen ? ' cen' : '');
     el.setAttribute('style',
       '--pv-bg:' + t.bg + ';--pv-ink:' + t.ink + ';--pv-soft:' + t.soft + ';--pv-accent:' + t.accent +
@@ -3291,11 +3380,15 @@
       ';--pv-display:' + mood.disp);
     el.innerHTML = pvHTML();
     $('pvName').innerHTML = '👀 내 홈페이지 미리보기 <span>' + esc(curPlan().name) + ' · ' + esc(toneObj(state.tone).name) + '</span>';
+    renderPvTones();
+    if (stage) stage.scrollTop = resetScroll ? 0 : y;
+  }
+
+  function openPv() {
     if (modal.classList.contains('open')) closeDoc();
+    paintPv(true);
     $('pv').classList.add('open');
     document.body.style.overflow = 'hidden';
-    var stage = $('pv').querySelector('.pv-stage');
-    if (stage) stage.scrollTop = 0;
   }
 
   function closePv() {
@@ -3309,6 +3402,17 @@
   $('pvClose').addEventListener('click', closePv);
 
   $('pv').addEventListener('click', function (e) {
+    var toneBtn = e.target.closest('[data-pvtone]');
+    if (toneBtn) {
+      var tid = toneBtn.getAttribute('data-pvtone');
+      if (tid !== state.tone) {
+        state.tone = tid;
+        LS.set('tone', tid);
+        renderTones();
+        paintPv(false);
+      }
+      return;
+    }
     var b = e.target.closest('[data-pvview]');
     if (!b) return;
     var v = b.getAttribute('data-pvview');
@@ -3322,6 +3426,24 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && $('pv').classList.contains('open')) closePv();
+  });
+
+  /* 미리보기 → 바로 수정 · 계약으로 */
+  $('pvBack').addEventListener('click', function () {
+    closePv();
+    var el = $('step1');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  $('pvInfo').addEventListener('click', function () {
+    closePv();
+    var el = $('step3');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  $('pvDoc').addEventListener('click', function () {
+    closePv();
+    openDoc();
   });
 
   /* ---------- modal ---------- */
