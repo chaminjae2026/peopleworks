@@ -441,6 +441,7 @@
   .invite h2{margin-top:18px;font-size:clamp(24px,4.2vw,38px);font-weight:750;line-height:1.42;letter-spacing:-.03em;color:#fff}
   .invite .lead{margin:18px auto 0;max-width:560px;font-size:14.5px;line-height:1.9;color:rgba(226,235,248,.8)}
   .invite-actions{margin-top:32px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .invite-sign{margin-top:22px;font-size:11.5px;font-weight:650;letter-spacing:.18em;color:rgba(239,221,182,.82)}
   .contact{
     margin:36px auto 0;max-width:660px;display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
     background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:6px;overflow:hidden;
@@ -455,6 +456,34 @@
   .foot .brand{font-size:13px;font-weight:750;letter-spacing:.3em;color:rgba(239,221,182,.8);text-transform:uppercase}
   .foot p{margin-top:10px;font-size:11.5px;line-height:1.9;letter-spacing:.02em}
   .foot p b{color:rgba(233,239,248,.86);font-weight:600}
+
+  /* ============================ 배경음악 버튼 ============================ */
+  .bgm{
+    position:fixed;top:14px;right:14px;z-index:95;
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 13px 8px 11px;border-radius:999px;cursor:pointer;
+    font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.22em;
+    color:rgba(239,221,182,.82);text-transform:uppercase;line-height:1;
+    background:rgba(7,16,36,.68);
+    border:1px solid rgba(224,178,94,.3);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    box-shadow:0 12px 28px -20px rgba(0,0,0,.9);
+    transition:background .3s ease,border-color .3s ease,color .3s ease,transform .25s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .bgm:hover{background:rgba(14,41,84,.86);border-color:rgba(224,178,94,.58);color:#EFDDB6}
+  .bgm:active{transform:scale(.96)}
+  .bgm .eq{display:inline-flex;align-items:flex-end;gap:2px;height:11px}
+  .bgm .eq i{display:block;width:2px;height:3px;border-radius:1px;background:currentColor;opacity:.45;transition:opacity .3s ease}
+  .bgm.is-on{color:#E0B25E;border-color:rgba(224,178,94,.5);background:rgba(10,22,48,.84)}
+  .bgm.is-on .eq i{opacity:1;animation:eqBars 1.15s ease-in-out infinite}
+  .bgm.is-on .eq i:nth-child(2){animation-delay:.16s}
+  .bgm.is-on .eq i:nth-child(3){animation-delay:.32s}
+  .bgm.is-on .eq i:nth-child(4){animation-delay:.48s}
+  @keyframes eqBars{0%,100%{height:3px}50%{height:11px}}
+  @media (max-width:640px){
+    .bgm{top:10px;right:10px;padding:7px 11px 7px 9px;font-size:10px;letter-spacing:.18em}
+  }
 
   /* ============================ 반응형 ============================ */
   @media (max-width:900px){
@@ -507,6 +536,12 @@
 </style>
 </head>
 <body>
+
+<audio id="open-bgm" src="assets/open-bgm.mp3" loop preload="auto" playsinline aria-hidden="true"></audio>
+<button class="bgm" id="bgmToggle" type="button" aria-pressed="false" aria-label="배경음악 켜기" title="배경음악 켜기">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="lbl">BGM</span>
+</button>
 
 <!-- ===================== 봉투 인트로 ===================== -->
 <div class="intro" id="intro" role="presentation">
@@ -587,7 +622,7 @@
 
       <div class="letter reveal d2">
         <p class="letter-meta"><span class="dm">PeopleOne · Launch Letter</span><span class="mm">출범의 편지</span><span>2026. 12.</span></p>
-        <p class="hello">안녕하세요. 최금란입니다.</p>
+        <p class="hello">안녕하세요. 피플원 총괄이사 최금란입니다.</p>
         <p>
           한 해를 마무리하는 자리에서, 몇 해 동안 마음속에만 두었던 이야기를
           이제 편지로 올립니다. <b>2027년 1월 1일, 주식회사 피플원이 첫걸음을 뗍니다.</b>
@@ -622,8 +657,8 @@
         <div class="sign">
           <span class="seal">元</span>
           <span class="who">
-            <b>최금란</b>
-            <span>주식회사 피플원 대표 · 도서출판 피플</span>
+            <b>총괄이사 최금란</b>
+            <span>주식회사 피플원 · 도서출판 피플</span>
           </span>
         </div>
       </div>
@@ -755,6 +790,7 @@
         새해 첫날의 인사가 새 일의 시작이 되기를 바랍니다.<br />
         궁금한 점은 편하게 연락 주십시오. 천천히, 끝까지 듣겠습니다.
       </p>
+      <p class="invite-sign reveal d2">주식회사 피플원 · 총괄이사 최금란</p>
       <div class="invite-actions reveal d3">
         <a class="btn btn-gold" href="https://chaminjae.or.kr/peopleone/" target="_blank" rel="noopener">
           피플원 홈페이지
@@ -780,7 +816,7 @@
   <footer class="foot">
     <p class="brand">Peopleone</p>
     <p>
-      <b>주식회사 피플원 (PeopleOne Co., Ltd.)</b> · 대표 최금란<br />
+      <b>주식회사 피플원 (PeopleOne Co., Ltd.)</b> · 총괄이사 최금란<br />
       2027년 1월 1일 정식 출범 · 010-2255-5841 · kimchitouch@gmail.com
     </p>
     <p>사업자등록번호 · 주소는 법인 설립과 함께 기재됩니다.</p>
@@ -793,8 +829,99 @@
   var intro = document.getElementById('intro');
   var page = document.getElementById('page');
 
-  // 봉투 건너뛰기 (탭/클릭)
+  /* ---------- 배경음악 (BGM) ---------- */
+  var bgm = document.getElementById('open-bgm');
+  var bgmBtn = document.getElementById('bgmToggle');
+  var OFF_KEY = 'peopleone.open.bgmOff';
+  var TARGET_VOL = 0.38;
+  var userOff = false;
+  var fadeTimer = null;
+  try { userOff = sessionStorage.getItem(OFF_KEY) === '1'; } catch (e) {}
+
+  function isPlaying(){ return !!bgm && !bgm.paused && !bgm.ended; }
+
+  function syncBgm(){
+    if(!bgmBtn) return;
+    var on = isPlaying();
+    if(on) bgmBtn.classList.add('is-on'); else bgmBtn.classList.remove('is-on');
+    bgmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    bgmBtn.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기');
+    bgmBtn.title = on ? '배경음악 끄기' : '배경음악 켜기';
+  }
+
+  function fadeTo(target, ms){
+    if(!bgm) return;
+    if(fadeTimer) clearInterval(fadeTimer);
+    var from, steps, i = 0;
+    try { from = bgm.volume; } catch (e) { return; }
+    steps = Math.max(1, Math.round(ms / 40));
+    fadeTimer = setInterval(function(){
+      i++;
+      try { bgm.volume = Math.max(0, Math.min(1, from + (target - from) * (i / steps))); } catch (e) {}
+      if(i >= steps){ clearInterval(fadeTimer); fadeTimer = null; }
+    }, 40);
+  }
+
+  function startBgm(){
+    if(!bgm || userOff || isPlaying()) return;
+    try { bgm.volume = 0; } catch (e) {}
+    var p = bgm.play();
+    if(p && p.then){
+      p.then(function(){ fadeTo(TARGET_VOL, 1400); syncBgm(); }).catch(function(){ syncBgm(); });
+    } else {
+      fadeTo(TARGET_VOL, 1400);
+      syncBgm();
+    }
+  }
+
+  function stopBgm(){
+    if(!bgm) return;
+    if(fadeTimer) clearInterval(fadeTimer);
+    bgm.pause();
+    syncBgm();
+  }
+
+  // 첫 제스처(탭·클릭·키·스크롤)에서 재생 시작 — 모바일 자동재생 정책 대응
+  var GESTURES = ['pointerdown','touchstart','touchend','keydown','scroll'];
+  function disarmBgmGesture(){
+    GESTURES.forEach(function(t){ window.removeEventListener(t, onGesture, true); });
+  }
+  function onGesture(e){
+    if(e && e.target && e.target.closest && e.target.closest('#bgmToggle')) return;
+    startBgm();
+    if(isPlaying()) disarmBgmGesture();
+  }
+  function armBgmGesture(){
+    GESTURES.forEach(function(t){ window.addEventListener(t, onGesture, true); });
+  }
+
+  if(bgm && bgmBtn){
+    if(!userOff){
+      startBgm();          // 데스크톱에서 자동재생이 허용되면 바로 시작
+      armBgmGesture();     // 막혔으면 첫 터치·클릭·스크롤에서 시작
+      bgm.addEventListener('playing', disarmBgmGesture);
+    }
+    bgmBtn.addEventListener('click', function(){
+      if(isPlaying()){
+        userOff = true;
+        try { sessionStorage.setItem(OFF_KEY, '1'); } catch (e) {}
+        stopBgm();
+        disarmBgmGesture();
+      } else {
+        userOff = false;
+        try { sessionStorage.removeItem(OFF_KEY); } catch (e) {}
+        startBgm();
+      }
+      syncBgm();
+    });
+    bgm.addEventListener('play', syncBgm);
+    bgm.addEventListener('pause', syncBgm);
+    syncBgm();
+  }
+
+  // 봉투 건너뛰기 (탭/클릭) — 봉투를 여는 터치가 곧 사용자 제스처이므로 음악도 함께 시작
   function openNow(){
+    startBgm();
     if(!intro || intro.classList.contains('is-open')) return;
     intro.classList.add('is-open');
     intro.style.pointerEvents = 'none';
