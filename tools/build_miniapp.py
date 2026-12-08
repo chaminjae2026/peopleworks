@@ -26,6 +26,7 @@ repl = [
     ("./order/?plan=premium", "prompt:피플원 프리미엄(150만 원) 홈페이지로 견적을 내고 싶어요"),
     ("./order/", "prompt:피플원 홈페이지 셀프 견적서를 작성하고 싶어요"),
     ("./samples/jeongjik/", "prompt:부천 정직학원 샘플 홈페이지를 더 보고 싶어요"),
+    ("./ppt/", "prompt:피플원 PPT 제작 안내를 더 보고 싶어요"),
     ("./samples/withsky/", "prompt:위드스카이학원 샘플 홈페이지를 더 보고 싶어요"),
     ("mailto:kimchitouch@gmail.com", "prompt:피플원에 프로젝트 문의 메일을 보내고 싶어요"),
 ]
