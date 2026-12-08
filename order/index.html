@@ -2200,6 +2200,11 @@
     <rect x="3.5" y="7.5" width="12" height="13" rx="2"/>
     <path d="M7.5 7.5V5.6a2 2 0 0 1 2-2h7.4a2 2 0 0 1 2 2v9.4a2 2 0 0 1-2 2h-1.4"/>
   </symbol>
+  <symbol id="ic-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.5" y="5" width="17" height="15.4" rx="2.4"/>
+    <path d="M3.5 9.6h17M8.2 3.3v3.5M15.8 3.3v3.5"/>
+    <path d="M7.4 12.9h2.1M11 12.9h2.1M14.6 12.9h2.1M7.4 16.4h2.1M11 16.4h2.1"/>
+  </symbol>
   <symbol id="ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="8.6"/>
     <path d="M3.4 12h17.2"/>
@@ -2653,7 +2658,8 @@
 
     /* 등급과 관계없이 함께 맡길 수 있는 제작 — 금액은 상담 후 확정 */
     { id: 'ppt',      plan: 'basic', all: true, grp: 9, price: 0, ask: true, noRev: true, name: '📊 회사·학원 소개서 PPT 제작', desc: '회사·학원 소개서, 강의안, 사업계획서·제안서를 10장 / 20장 / 30장으로 맞춤 제작합니다. 원고가 없으면 기획부터 함께합니다.', ic: 'pages' },
-    { id: 'branding', plan: 'basic', all: true, grp: 9, price: 0, ask: true, noRev: true, name: '🎯 학원 컨설팅 · 브랜딩 컨셉 기획', desc: '네이밍·슬로건, 커리큘럼과 홍보 방향, 톤앤매너를 함께 잡습니다. 학원·소상공인·비영리 단체 모두 가능합니다.', ic: 'star' }
+    { id: 'branding', plan: 'basic', all: true, grp: 9, price: 0, ask: true, noRev: true, name: '🎯 학원 컨설팅 · 브랜딩 컨셉 기획', desc: '네이밍·슬로건, 커리큘럼과 홍보 방향, 톤앤매너를 함께 잡습니다. 학원·소상공인·비영리 단체 모두 가능합니다.', ic: 'star' },
+    { id: 'calendar', plan: 'basic', all: true, grp: 9, price: 0, ask: true, noRev: true, name: '🗓️ 우리 학원 맞춤 탁상달력 기획·디자인', desc: '원장님·선생님들이 그 달의 숫자를 몸으로 표현한 유쾌한 사진에 학원 로고·슬로건과 월별 학사일정을 담아 12개월 탁상달력으로 기획·디자인합니다. 수정 횟수는 별도 협의, 인쇄·제작은 부수에 따라 별도 견적입니다.', ic: 'calendar' }
   ];
 
   /* 등급 × 가격대별 묶음 제목 */
@@ -2676,7 +2682,7 @@
   };
   /* 등급 공통 토핑 묶음 (PPT · 브랜딩 컨설팅) */
   ['basic', 'standard', 'premium'].forEach(function (k) {
-    GROUP_META[k][9] = ['함께 맡기면 좋은 제작', 'PPT · 브랜딩 컨설팅 · 금액은 상담 후 확정'];
+    GROUP_META[k][9] = ['함께 맡기면 좋은 제작', 'PPT · 브랜딩 컨설팅 · 탁상달력 · 금액은 상담 후 확정'];
   });
 
   var TONES = [
@@ -3464,7 +3470,7 @@
     '<div class="amount-box">' +
       '<div class="row"><span>' + esc(plan.name) + '</span><span class="num">' + fmt(plan.price) + '원</span></div>' +
       '<div class="row"><span>추가 토핑 ' + sel.length + '가지</span><span class="num">' + fmt(sum) + '원</span></div>' +
-      (asks.length ? '<div class="row"><span>상담 후 확정 ' + asks.length + '건 (PPT · 브랜딩 컨설팅)</span><span class="num">상담 후 확정</span></div>' : '') +
+      (asks.length ? '<div class="row"><span>상담 후 확정 ' + asks.length + '건 (PPT · 브랜딩 · 탁상달력)</span><span class="num">상담 후 확정</span></div>' : '') +
       '<div class="row grand"><span>총 계약 금액 <span style="font-size:10.5px;color:#68748C;font-weight:500">(부가세 별도)</span></span><span class="num">' + fmt(tot) + '원</span></div>' +
       '<div class="inwords">일금 ' + koWon(tot) + '정</div>' +
     '</div>' +
@@ -3608,7 +3614,7 @@
     L.push('■ ' + plan.name + ' ' + fmt(plan.price) + '원 — ' + plan.doc);
     L.push('■ 기본 스타일: ' + tone.name + ' / ' + size.name + ' / ' + mood.name + ' / 대문사진 ' + heroObj(state.hero).name);
     L.push('■ 추가 토핑 (' + sel.length + '가지): ' + (sel.length ? sel.map(function (t) { return t.name + ' ' + priceLabel(t); }).join(', ') : '없음'));
-    if (askTops().length) L.push('  (PPT · 브랜딩 컨설팅은 상담 후 금액 확정 — 총액 미포함)');
+    if (askTops().length) L.push('  (PPT · 브랜딩 컨설팅 · 탁상달력은 상담 후 금액 확정 — 총액 미포함)');
     L.push('■ 총 견적 금액: ' + fmt(tot) + '원 (일금 ' + koWon(tot) + '정)');
     L.push('■ 수정 횟수: 총 ' + rev + '회');
     if (memo) { L.push(''); L.push('■ 요청 사항'); L.push(memo); }

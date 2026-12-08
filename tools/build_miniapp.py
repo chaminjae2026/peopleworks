@@ -20,6 +20,7 @@ s = re.sub(r'\n<link rel="stylesheet" href="https://cdn\.jsdelivr\.net[^"]*" />'
 
 # 2) 다른 파일로 가는 링크 → prompt:
 repl = [
+    ("./order/?from=calendar", "prompt:피플원 탁상달력 제작 상담을 받고 싶어요"),
     ("./order/?plan=basic", "prompt:피플원 베이직(34만 원) 홈페이지로 견적을 내고 싶어요"),
     ("./order/?plan=standard", "prompt:피플원 스탠다드(80만 원) 홈페이지로 견적을 내고 싶어요"),
     ("./order/?plan=premium", "prompt:피플원 프리미엄(150만 원) 홈페이지로 견적을 내고 싶어요"),

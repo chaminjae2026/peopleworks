@@ -455,6 +455,58 @@
   .bb-lines span { height: 5px; border-radius: 3px; background: #E6EBF5; }
   .bb-lines span:last-child { width: 55%; }
 
+  /* ---------- 탁상달력 카드: 넓은 카드 + 그린 달력 ---------- */
+  .biz.is-wide { grid-column: 1 / -1; flex-direction: row; }
+  .biz.is-wide .biz-media { flex: 0 0 44%; aspect-ratio: 16 / 9.4; }
+  .biz.is-wide .biz-body { flex: 1; justify-content: center; padding: 34px 40px 34px 38px; }
+  .biz-media.is-calendar {
+    display: grid; place-items: center;
+    background: radial-gradient(120% 130% at 20% 10%, #16294C 0%, #0B1528 58%, #060D1B 100%);
+  }
+  .cal-mock {
+    position: relative; display: flex; width: 84%; max-width: 396px;
+    transform: rotate(-1.2deg);
+    filter: drop-shadow(0 16px 30px rgba(2, 8, 20, 0.5));
+  }
+  .cal-leaf {
+    position: relative; display: flex; flex-direction: column;
+    background: #fff; border-radius: 5px; overflow: hidden;
+  }
+  .cal-leaf.cal-photo {
+    flex: 0 0 41%; min-height: 232px;
+    background: linear-gradient(160deg, #E9F1E6 0%, #F3EEE2 62%, #EBD9CC 100%);
+    align-items: flex-start; justify-content: flex-end; padding: 9px;
+  }
+  .cal-leaf.cal-grid { flex: 1; padding: 11px 12px 10px; border-left: 1px solid #E6EBF5; }
+  .cal-num { display: none; }
+  .cal-hero { position: absolute; left: 0; right: 0; top: 14%; bottom: 22%; display: grid; place-items: center; }
+  .cal-hero b {
+    font-size: 64px; font-weight: 900; line-height: 1; letter-spacing: -0.05em;
+    background: linear-gradient(155deg, #E3835F 0%, #C2553B 72%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .cal-hero span {
+    position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%);
+    font-size: 7.5px; font-weight: 800; letter-spacing: 0.1em; color: #B08B6F;
+    white-space: nowrap;
+  }
+  .cal-year { display: block; font-size: 8px; font-weight: 700; letter-spacing: 0.14em; color: #8E9AB1; }
+  .cal-month { display: block; margin-top: 2px; font-size: 12px; font-weight: 800; letter-spacing: 0.02em; color: #0B1528; }
+  .cal-month em { font-style: normal; font-size: 10px; color: #2C5BFF; margin-left: 3px; }
+  .cal-cells {
+    position: relative; flex: 1; margin-top: 9px; min-height: 122px;
+    background-image: radial-gradient(circle, #C9D3E4 1px, transparent 1.15px);
+    background-size: 12.5% 18%;
+  }
+  .cal-cells::after {
+    content: ""; position: absolute; left: 12.5%; top: 38%; width: 12.5%; height: 15%;
+    border-radius: 2px; background: rgba(44, 91, 255, 0.22);
+  }
+  .cal-foot {
+    margin-top: 6px; padding-top: 5px; border-top: 1px solid #EEF1F7;
+    font-size: 7px; font-weight: 700; letter-spacing: 0.04em; color: #8E9AB1;
+  }
+
   /* ============================================================
      PLANS
      ============================================================ */
@@ -752,6 +804,12 @@
     .biz-flow li { padding: 16px 18px; }
     .biz-flow li:not(:last-child)::after { display: none; }
     .biz:nth-child(n) { grid-column: span 1; }
+    .biz.is-wide { flex-direction: column; }
+    .biz.is-wide .biz-media { flex: none; aspect-ratio: 16 / 10; }
+    .biz.is-wide .biz-body { padding: 22px 20px 26px; }
+    .cal-mock { width: 82%; }
+    .cal-leaf.cal-photo { min-height: 150px; }
+    .cal-hero b { font-size: 54px; }
     .biz-media, .biz:nth-child(1) .biz-media, .biz:nth-child(2) .biz-media { aspect-ratio: 16 / 10; }
     .biz h3, .biz:nth-child(1) h3, .biz:nth-child(2) h3 { font-size: 21px; }
     .message-in { padding: 0 20px; }
@@ -992,6 +1050,7 @@
       <li>출판 · 도서출판 피플</li>
       <li>웹 · 피플원 랩</li>
       <li>PPT 제작 대행</li>
+      <li>탁상달력 · 학원 맞춤</li>
       <li>학원 컨설팅 · 브랜딩</li>
       <li>교육 · 피플원 아카데미</li>
       <li>커머스 · 피플원 스토어</li>
@@ -1073,7 +1132,7 @@
           출판·콘텐츠 사업부 <strong>도서출판 피플</strong>은 학습 교재와 인문 · 동화 · 에세이 22권을 펴냈고,
           <strong>「작가의 꿈」</strong> 프로그램으로 처음 책을 내는 분들의 원고를 책으로 만들어 드립니다.
           웹·솔루션 사업부 <strong>피플원 랩</strong>은 기업·협회·학원 맞춤형 홈페이지를 정찰제로 만들고,
-          회사·학원 소개서 PPT 제작과 브랜딩·컨설팅까지 함께 맡습니다.
+          회사·학원 소개서 PPT 제작과 브랜딩·컨설팅, 학원 맞춤 탁상달력까지 함께 맡습니다.
           교육·연수 사업부 <strong>피플원 아카데미</strong>는 CLS에듀케이션과 참인재미래교육협회의 배움을 잇습니다.
         </p>
         <p>
@@ -1165,7 +1224,7 @@
         <h2>브랜딩에서 제작·운영까지<br />한 팀이 끝까지 맡습니다</h2>
       </div>
       <p class="lead">
-        이름과 방향을 잡는 <b>브랜딩·컨설팅</b>에서 시작해, 홈페이지·PPT·책으로 형태를 만들고,
+        이름과 방향을 잡는 <b>브랜딩·컨설팅</b>에서 시작해, 홈페이지·PPT·탁상달력·책으로 형태를 만들고,
         그 뒤의 운영·홍보까지 이어집니다. 필요한 하나만 맡기셔도, <b>전 과정을 한 번에 맡기셔도 좋습니다.</b>
       </p>
     </div>
@@ -1178,8 +1237,8 @@
       </li>
       <li>
         <span class="fi">STEP 02</span>
-        <b>제작 — 홈페이지 · PPT · 책</b>
-        <p>기획을 그대로 결과물로. 홈페이지, 소개서·제안서 PPT, 책과 교재까지</p>
+        <b>제작 — 홈페이지 · PPT · 탁상달력 · 책</b>
+        <p>기획을 그대로 결과물로. 홈페이지, 소개서·제안서 PPT, 학원 맞춤 탁상달력, 책과 교재까지</p>
       </li>
       <li>
         <span class="fi">STEP 03</span>
@@ -1290,12 +1349,47 @@
         </div>
       </article>
 
+      <article class="biz is-wide reveal">
+        <div class="biz-media is-calendar" aria-hidden="true">
+          <div class="cal-mock">
+            <div class="cal-leaf cal-photo">
+              <span class="cal-hero"><b>1</b><span>선생님 숫자 포즈</span></span>
+            </div>
+            <div class="cal-leaf cal-grid">
+              <span class="cal-year">2027</span>
+              <b class="cal-month">JANUARY<em>1월</em></b>
+              <span class="cal-cells"></span>
+              <span class="cal-foot">학원 로고 · 슬로건 · 학사일정</span>
+            </div>
+          </div>
+        </div>
+        <div class="biz-body">
+          <p class="biz-meta"><i>05</i>Promotional &amp; Print</p>
+          <h3>우리 학원 맞춤 탁상달력 기획·디자인 <small>피플원 랩 · 원장님·선생님이 그 달의 숫자가 되는 12개월 탁상달력</small></h3>
+          <p class="biz-desc">
+            새해마다 책상 위에 놓이는 우리 학원 달력 — 원장님과 선생님들이 그 달의 숫자를 몸으로 표현한
+            유쾌한 미니어처 숫자 포즈 사진에 학원 로고·슬로건과 월별 학사일정을 담아,
+            학부모·학생·이웃에게 웃음과 함께 학원의 한 해를 전합니다.
+          </p>
+          <ul class="biz-list">
+            <li>1~12월 <b>숫자 포즈</b> 사진 — 선생님들이 골고루 등장</li>
+            <li>학원 로고 · 슬로건 · 주소 · 연락처 <b>맞춤 표기</b></li>
+            <li>월별 <b>학사일정</b> · 시험·방학·행사 안내를 달력 안에</li>
+            <li>기획부터 <b>인쇄·제작</b>까지 함께 — 부수에 따라 별도 견적</li>
+          </ul>
+          <a class="biz-link" href="./order/?from=calendar">
+            탁상달력 상담 · 견적
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
       <article class="biz reveal">
         <div class="biz-media">
           <img src="assets/img/biz-edu.jpg" alt="피플원 아카데미 AI수학동화 학습지와 오늘편지 앱" loading="lazy" />
         </div>
         <div class="biz-body">
-          <p class="biz-meta"><i>05</i>Education &amp; Academy</p>
+          <p class="biz-meta"><i>06</i>Education &amp; Academy</p>
           <h3>교육·연수 사업부 <small>피플원 아카데미 · 스스로 배우고 함께 성장하는 사람 중심 교육</small></h3>
           <p class="biz-desc">
             미래 인재를 위한 학습 코칭, 학부모·지도자 연수 및 민간자격 교육 과정을 통해
@@ -1318,7 +1412,7 @@
           <img src="assets/img/biz-commerce.jpg" alt="피플원 스토어 네이버 스마트스토어 화면" loading="lazy" />
         </div>
         <div class="biz-body">
-          <p class="biz-meta"><i>06</i>Curation Commerce</p>
+          <p class="biz-meta"><i>07</i>Curation Commerce</p>
           <h3>커머스·유통 사업부 <small>피플원 스토어 · 일상의 품격을 높이는 스마트한 큐레이션</small></h3>
           <p class="biz-desc">
             자체 제작 교육 교구·도서부터 엄선된 리빙·생활가전 상품까지,
@@ -1500,7 +1594,7 @@
       <b>런칭 기념</b> 선착순 10개 업체 한정 · 베이직 토핑 <span class="hot">7,000원</span> 균일가 (정가 10,000~20,000원)<br />
       표시 금액은 <b>정찰제 시작가</b>이며 <b>부가세 별도</b>입니다. 등급을 고르면 필요한 토핑만 추가해 총액을 바로 확인하실 수 있습니다.<br />
       모든 등급 <b>월 관리비 0원</b> · 도메인 1년 등록 포함.<br />
-      <b>PPT 제작 대행 · 학원 컨설팅(브랜딩)</b>은 등급과 관계없이 함께 맡기실 수 있습니다 — <a href="./ppt/" style="color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px">PPT 제작 안내 보기 →</a> (금액은 상담 후 확정)
+      <b>PPT 제작 대행 · 학원 컨설팅(브랜딩) · 학원 맞춤 탁상달력</b>은 등급과 관계없이 함께 맡기실 수 있습니다 — <a href="./ppt/" style="color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px">PPT 제작 안내 보기 →</a> (금액은 상담 후 확정)
     </p>
 
     <div class="compare-wrap reveal">
@@ -1547,7 +1641,7 @@
               <td class="us"><span class="us-lead">한 회사에서 원스톱</span></td>
             </tr>
             <tr>
-              <th scope="row">PPT · 브랜딩 컨설팅</th>
+              <th scope="row">PPT · 브랜딩 · 탁상달력</th>
               <td>따로 찾아야 함</td>
               <td>없음</td>
               <td class="us">기획부터 한 팀이 함께</td>
