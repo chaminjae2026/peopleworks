@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#0B1528" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<title>피플원 관리자 자료실 | PeopleOne</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<script>
+  try {
+    if (sessionStorage.getItem('pw.admin.unlocked') === '1') {
+      document.documentElement.classList.add('unlocked');
+    }
+  } catch (e) {}
+</script>
+<style>
+  :root {
+    --navy: #0B1528;
+    --navy-2: #12233E;
+    --blue: #2C5BFF;
+    --blue-2: #4E78FF;
+    --blue-ink: #16379F;
+    --blue-soft: #EDF2FF;
+    --bg: #F4F6FA;
+    --card: #FFFFFF;
+    --ink: #0B1528;
+    --ink-2: #33405A;
+    --muted: #68748C;
+    --line: #E2E7F0;
+    --line-strong: #CFD7E4;
+    --on-dark: #F4F7FC;
+    --on-dark-2: #B6C3DA;
+    --on-dark-muted: #8FA5C8;
+    --accent-on-dark: #8DB0FF;
+    --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+    --shadow-card: 0 10px 30px -24px rgba(11, 21, 40, 0.32);
+    --shadow-blue: 0 12px 24px -12px rgba(44, 91, 255, 0.58);
+    --r-card: 22px;
+    --r-btn: 14px;
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    letter-spacing: -0.015em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input { font: inherit; }
+  button { color: inherit; }
+  h1, h2, h3, p { margin: 0; }
+  svg { display: block; }
+  :where(a, button, input):focus-visible {
+    outline: 3px solid rgba(44, 91, 255, 0.36);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ============================================================
+     로그인 게이트
+     ============================================================ */
+  .gate {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 26px 18px;
+    overflow: hidden;
+    background: #071022;
+  }
+  .gate::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 18% 8%, rgba(44, 91, 255, 0.46), transparent 43%),
+      radial-gradient(circle at 88% 96%, rgba(78, 120, 255, 0.24), transparent 44%),
+      linear-gradient(165deg, #071022 0%, #0B1528 46%, #0F1D36 100%);
+  }
+  .gate::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 58px 58px;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 82%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 82%);
+    pointer-events: none;
+  }
+  .gate-card {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 430px);
+    padding: 34px 30px 26px;
+    background: #FFFFFF;
+    border-radius: 28px;
+    box-shadow: 0 42px 90px -32px rgba(0, 0, 0, 0.68);
+  }
+  .gate-card.shake { animation: gate-shake 0.36s ease; }
+  @keyframes gate-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(3px); }
+  }
+  .gate-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 26px;
+  }
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .brand-mark svg { width: 100%; height: 100%; }
+  .brand-name { display: block; font-size: 15px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); line-height: 1.2; }
+  .brand-en { display: block; margin-top: 3px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.18em; color: #8793A8; text-transform: uppercase; }
+
+  .gate-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    background: var(--blue-soft);
+    color: var(--blue);
+    margin-bottom: 20px;
+  }
+  .gate-icon svg { width: 27px; height: 27px; }
+  .gate-eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    color: var(--blue);
+    text-transform: uppercase;
+  }
+  .gate h1 {
+    margin-top: 8px;
+    font-size: 29px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.04em;
+  }
+  .gate-desc {
+    margin-top: 11px;
+    font-size: 14.5px;
+    line-height: 1.72;
+    color: var(--muted);
+  }
+  .gate-form { margin-top: 26px; }
+  .gate-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 750;
+    color: var(--ink-2);
+  }
+  .pw-wrap { position: relative; }
+  .pw-wrap input {
+    width: 100%;
+    height: 56px;
+    padding: 0 54px 0 16px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--r-btn);
+    background: #FAFBFD;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+  }
+  .pw-wrap input::placeholder { color: #9AA5B8; font-weight: 500; }
+  .pw-wrap input:focus {
+    outline: none;
+    border-color: var(--blue);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(44, 91, 255, 0.12);
+  }
+  .pw-toggle {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+    color: #74819A;
+    cursor: pointer;
+  }
+  .pw-toggle:hover { background: #EEF2F8; color: var(--ink); }
+  .pw-toggle svg { width: 20px; height: 20px; }
+  .gate-error {
+    min-height: 21px;
+    margin-top: 8px;
+    font-size: 12.5px;
+    font-weight: 650;
+    color: #C12C20;
+  }
+  .gate-submit {
+    width: 100%;
+    min-height: 56px;
+    margin-top: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: var(--r-btn);
+    background: var(--blue);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    box-shadow: var(--shadow-blue);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 0.18s, transform 0.18s, box-shadow 0.18s;
+  }
+  .gate-submit:hover { background: #214EE8; }
+  .gate-submit:active { transform: scale(0.985); }
+  .gate-submit:disabled { opacity: 0.62; cursor: wait; }
+  .gate-submit svg { width: 18px; height: 18px; }
+  .gate-foot {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: #95A0B3;
+  }
+
+  /* ============================================================
+     화면 전환
+     ============================================================ */
+  .admin { display: none; min-height: 100vh; }
+  html.unlocked .gate { display: none; }
+  html.unlocked .admin { display: block; }
+
+  /* ============================================================
+     버튼
+     ============================================================ */
+  .btn {
+    min-height: 52px;
+    padding: 0 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: var(--r-btn);
+    background: transparent;
+    color: var(--ink);
+    font-size: 14.5px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--blue);
+    color: #FFFFFF;
+    box-shadow: var(--shadow-blue);
+  }
+  .btn-primary:hover { background: #214EE8; transform: translateY(-1px); }
+  .btn-soft {
+    background: var(--blue-soft);
+    color: var(--blue-ink);
+  }
+  .btn-soft:hover { background: #E1EAFF; transform: translateY(-1px); }
+  .btn-line {
+    background: #FFFFFF;
+    border-color: var(--line-strong);
+    color: var(--ink-2);
+  }
+  .btn-line:hover { border-color: #96A3B9; color: var(--ink); transform: translateY(-1px); }
+  .btn.is-copied {
+    background: #0D8A5F !important;
+    border-color: #0D8A5F !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 10px 22px -12px rgba(13, 138, 95, 0.58) !important;
+  }
+
+  /* ============================================================
+     히어로
+     ============================================================ */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 28px 0 46px;
+    background: var(--navy);
+    color: #FFFFFF;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 55% 75% at 86% 0%, rgba(44, 91, 255, 0.38), transparent 65%),
+      radial-gradient(ellipse 45% 50% at 4% 100%, rgba(78, 120, 255, 0.16), transparent 72%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 90%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 90%);
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #FFFFFF;
+  }
+  .brand .brand-name { color: #FFFFFF; }
+  .brand .brand-en { color: var(--on-dark-muted); }
+  .top-actions { display: flex; align-items: center; gap: 8px; }
+  .chip-admin {
+    height: 38px;
+    padding: 0 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(141, 176, 255, 0.24);
+    border-radius: 999px;
+    background: rgba(44, 91, 255, 0.18);
+    color: #BDD0FF;
+    font-size: 12px;
+    font-weight: 750;
+  }
+  .chip-admin svg { width: 14px; height: 14px; }
+  .lock-btn {
+    height: 38px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #DCE6F7;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 0.18s, border-color 0.18s;
+  }
+  .lock-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.3); }
+  .lock-btn svg { width: 15px; height: 15px; }
+
+  .hero-copy { max-width: 800px; padding: 58px 0 36px; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-on-dark);
+  }
+  .eyebrow i {
+    display: block;
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent-on-dark);
+  }
+  .hero h1 {
+    margin-top: 18px;
+    font-size: clamp(32px, 5vw, 54px);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.05em;
+  }
+  .hero h1 span { color: var(--accent-on-dark); }
+  .hero-copy > p {
+    max-width: 650px;
+    margin-top: 20px;
+    color: var(--on-dark-2);
+    font-size: 15.5px;
+    line-height: 1.82;
+  }
+  .quick-nav {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+    padding-bottom: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .quick-nav::-webkit-scrollbar { display: none; }
+  .quick-nav a {
+    flex: none;
+    height: 44px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #EAF0FB;
+    font-size: 13.5px;
+    font-weight: 700;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: background 0.18s, border-color 0.18s;
+  }
+  .quick-nav a:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.26); }
+  .quick-nav i {
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--accent-on-dark);
+  }
+
+  /* ============================================================
+     공통 섹션
+     ============================================================ */
+  .sec {
+    padding-top: 72px;
+    scroll-margin-top: 20px;
+  }
+  .sec-last { padding-bottom: 74px; }
+  .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+    margin-bottom: 28px;
+  }
+  .sec-title { display: flex; align-items: center; gap: 12px; }
+  .sec-num {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  .sec-head h2 {
+    font-size: clamp(23px, 2.8vw, 32px);
+    font-weight: 800;
+    line-height: 1.26;
+    letter-spacing: -0.04em;
+  }
+  .sec-head > p {
+    max-width: 400px;
+    text-align: right;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.72;
+  }
+  .sec-head > p b { color: var(--ink); font-weight: 750; }
+
+  /* ============================================================
+     01 · 핵심 사이트
+     ============================================================ */
+  .site-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .site-card {
+    position: relative;
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-card);
+  }
+  .site-card:nth-child(-n + 2) { grid-column: span 3; }
+  .site-card::after {
+    content: "";
+    position: absolute;
+    top: -34px;
+    right: -34px;
+    width: 114px;
+    height: 114px;
+    border-radius: 50%;
+    background: var(--blue-soft);
+    opacity: 0.76;
+    pointer-events: none;
+  }
+  .site-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .site-idx {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--blue);
+  }
+  .site-tag {
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: #F1F4F9;
+    color: #6C7A93;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+  }
+  .site-card h3 {
+    position: relative;
+    z-index: 1;
+    margin-top: 17px;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.035em;
+  }
+  .site-card p {
+    position: relative;
+    z-index: 1;
+    margin-top: 8px;
+    min-height: 48px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .url-box {
+    position: relative;
+    z-index: 1;
+    min-height: 44px;
+    margin-top: 18px;
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #E8EDF5;
+    border-radius: 12px;
+    background: #F5F7FB;
+  }
+  .url-box svg { width: 15px; height: 15px; flex: none; color: #7B88A1; }
+  .url-box code {
+    flex: 1;
+    min-width: 0;
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    color: #40506C;
+  }
+  .btn-row {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  /* ============================================================
+     02 · 제안서 · 매뉴얼
+     ============================================================ */
+  .doc-list { display: grid; gap: 14px; }
+  .doc-card {
+    padding: 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-card);
+  }
+  .doc-main { display: flex; align-items: flex-start; gap: 18px; }
+  .pdf-badge {
+    width: 58px;
+    height: 72px;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border: 1px solid #C9D8FF;
+    border-radius: 14px;
+    background: linear-gradient(160deg, #F1F5FF 0%, #DFE9FF 100%);
+    color: var(--blue);
+    box-shadow: inset 0 1px 0 #FFFFFF;
+  }
+  .pdf-badge span { font-size: 11.5px; font-weight: 850; letter-spacing: 0.12em; }
+  .pdf-badge b { font-size: 10.5px; font-weight: 700; color: #5F78B8; }
+  .doc-info { min-width: 0; }
+  .doc-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .doc-meta span {
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: #4863A8;
+    font-size: 11px;
+    font-weight: 750;
+  }
+  .doc-info h3 {
+    margin-top: 10px;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: -0.035em;
+  }
+  .doc-info p {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+  .doc-file {
+    display: block;
+    margin-top: 8px;
+    color: #8793A8;
+    font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    overflow-wrap: anywhere;
+  }
+  .doc-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  /* ============================================================
+     03 · 카톡 문구
+     ============================================================ */
+  .msg-list { display: grid; gap: 18px; }
+  .msg-card {
+    position: relative;
+    overflow: hidden;
+    padding: 26px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow-card);
+  }
+  .msg-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--blue) 0%, #85A4FF 100%);
+  }
+  .msg-head { display: flex; align-items: flex-start; gap: 14px; }
+  .msg-num {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  .msg-for {
+    display: inline-flex;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .msg-head h3 {
+    margin-top: 8px;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.36;
+    letter-spacing: -0.035em;
+  }
+  .msg-head p {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+  .msg-box {
+    margin: 18px 0 0;
+    padding: 20px;
+    border: 1px solid #E4EAF4;
+    border-radius: 16px;
+    background: #F6F8FC;
+    color: #26344D;
+    font-family: var(--font);
+    font-size: 14.5px;
+    line-height: 1.82;
+    letter-spacing: -0.015em;
+    white-space: pre-wrap;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .btn-copy-msg {
+    width: 100%;
+    min-height: 56px;
+    margin-top: 16px;
+    font-size: 15.5px;
+  }
+
+  /* ============================================================
+     운영 메모 · 푸터
+     ============================================================ */
+  .notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 36px;
+    padding: 22px 24px;
+    border-radius: 20px;
+    background: var(--navy);
+    color: #B8C5DB;
+  }
+  .notice-icon {
+    width: 42px;
+    height: 42px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: rgba(141, 176, 255, 0.14);
+    color: var(--accent-on-dark);
+  }
+  .notice-icon svg { width: 21px; height: 21px; }
+  .notice h3 { color: #FFFFFF; font-size: 15px; font-weight: 750; letter-spacing: -0.02em; }
+  .notice p { margin-top: 6px; color: #A7B6CD; font-size: 13px; line-height: 1.75; }
+
+  .admin-footer {
+    margin-top: 48px;
+    padding: 24px 0 34px;
+    border-top: 1px solid var(--line);
+    color: #7B88A1;
+    font-size: 12px;
+  }
+  .footer-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .footer-links { display: flex; align-items: center; gap: 16px; }
+  .footer-links a,
+  .footer-links button {
+    padding: 8px 4px;
+    border: 0;
+    background: transparent;
+    color: #4C5B75;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .footer-links a:hover,
+  .footer-links button:hover { color: var(--blue); }
+
+  /* ============================================================
+     토스트
+     ============================================================ */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    z-index: 2000;
+    max-width: calc(100vw - 32px);
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    box-shadow: 0 18px 40px -14px rgba(11, 21, 40, 0.62);
+    opacity: 0;
+    transform: translate(-50%, 18px);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.error { background: #B42318; }
+  .toast svg { width: 16px; height: 16px; flex: none; color: #8FE4BE; }
+  .toast.error svg { color: #FFD1CC; }
+
+  /* ============================================================
+     반응형
+     ============================================================ */
+  @media (max-width: 980px) {
+    .sec-head { align-items: flex-start; flex-direction: column; gap: 10px; }
+    .sec-head > p { max-width: 560px; text-align: left; }
+
+    .site-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .site-card,
+    .site-card:nth-child(-n + 2) { grid-column: auto; }
+    .site-card:last-child { grid-column: 1 / -1; }
+    .site-card:last-child .btn-row { max-width: 470px; }
+  }
+
+  @media (max-width: 700px) {
+    .wrap { padding: 0 18px; }
+    .gate { padding: 18px 14px; }
+    .gate-card { padding: 29px 22px 23px; border-radius: 24px; }
+    .brand-mark { width: 34px; height: 34px; }
+    .gate h1 { font-size: 26px; }
+    .gate-desc { font-size: 14px; }
+
+    .hero { padding: 20px 0 36px; }
+    .hero-copy { padding: 42px 0 28px; }
+    .hero h1 { font-size: clamp(30px, 9vw, 38px); }
+    .hero-copy > p { font-size: 14.5px; }
+    .quick-nav { margin-right: -18px; padding-right: 18px; }
+
+    .sec { padding-top: 52px; }
+    .sec-last { padding-bottom: 54px; }
+    .sec-head { margin-bottom: 22px; }
+    .sec-title { gap: 10px; }
+    .sec-num { width: 32px; height: 32px; border-radius: 10px; font-size: 10.5px; }
+
+    .site-grid { grid-template-columns: 1fr; }
+    .site-card,
+    .site-card:nth-child(-n + 2),
+    .site-card:last-child { grid-column: auto; }
+    .site-card { padding: 20px; }
+    .site-card h3 { font-size: 19px; }
+    .site-card p { min-height: 0; }
+    .site-card:last-child .btn-row { max-width: none; }
+
+    .doc-card { padding: 20px; }
+    .doc-main { gap: 14px; }
+    .pdf-badge { width: 50px; height: 64px; border-radius: 12px; }
+    .doc-info h3 { font-size: 18px; }
+    .doc-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .doc-actions .btn:first-child { grid-column: 1 / -1; }
+
+    .msg-card { padding: 22px 20px 20px; }
+    .msg-head { gap: 12px; }
+    .msg-num { width: 40px; height: 40px; border-radius: 12px; font-size: 12px; }
+    .msg-head h3 { font-size: 19px; }
+    .msg-box { padding: 17px 15px; font-size: 14px; line-height: 1.8; }
+
+    .notice { padding: 20px; gap: 13px; }
+    .notice-icon { width: 38px; height: 38px; border-radius: 12px; }
+    .admin-footer { margin-top: 38px; }
+  }
+
+  @media (max-width: 420px) {
+    .chip-admin { display: none; }
+    .brand-en { letter-spacing: 0.13em; }
+    .btn-row { grid-template-columns: 1fr; }
+    .doc-info h3 { font-size: 17px; }
+    .doc-info p { font-size: 13px; }
+    .doc-file { font-size: 10.5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     입장 게이트
+     ============================================================ -->
+<div class="gate" id="gate" aria-labelledby="gateTitle">
+  <div class="gate-card" id="gateCard">
+    <div class="gate-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <circle cx="17" cy="19" r="11" stroke="#0B1528" stroke-width="2.4"/>
+          <circle cx="31" cy="19" r="11" stroke="#2C5BFF" stroke-width="2.4" opacity="0.62"/>
+          <circle cx="24" cy="30" r="11" stroke="#0B1528" stroke-width="2.4" opacity="0.3"/>
+          <circle cx="24" cy="22.5" r="2.8" fill="#2C5BFF"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">주식회사 피플원</span>
+        <span class="brand-en">PeopleOne</span>
+      </span>
+    </div>
+
+    <div class="gate-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="10" width="14" height="10" rx="2.2"/>
+        <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/>
+        <circle cx="12" cy="15" r="1.15" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+
+    <p class="gate-eyebrow">Admin Access</p>
+    <h1 id="gateTitle">관리자 자료실</h1>
+    <p class="gate-desc">영업·운영 담당자를 위한 전용 페이지입니다.<br />비밀번호를 입력하면 바로 열립니다.</p>
+
+    <form class="gate-form" id="gateForm" novalidate>
+      <label for="pw">입장 비밀번호</label>
+      <div class="pw-wrap">
+        <input id="pw" name="pw" type="password" inputmode="text" autocomplete="current-password" placeholder="비밀번호 입력" required aria-describedby="gateError" />
+        <button class="pw-toggle" id="pwToggle" type="button" aria-label="비밀번호 보기" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/>
+            <circle cx="12" cy="12" r="2.7"/>
+          </svg>
+        </button>
+      </div>
+      <p class="gate-error" id="gateError" role="alert" aria-live="polite"></p>
+      <button class="gate-submit" id="gateSubmit" type="submit">
+        자료실 열기
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/>
+        </svg>
+      </button>
+    </form>
+
+    <p class="gate-foot">이 화면은 담당자 외에는 이용하지 마세요.</p>
+  </div>
+</div>
+
+<!-- ============================================================
+     관리자 자료실
+     ============================================================ -->
+<div class="admin" id="admin" aria-hidden="true">
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <a class="brand" href="../" aria-label="피플원 홈페이지로 이동">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="17" cy="19" r="11" stroke="#FFFFFF" stroke-width="2.3"/>
+              <circle cx="31" cy="19" r="11" stroke="#8DB0FF" stroke-width="2.3" opacity="0.8"/>
+              <circle cx="24" cy="30" r="11" stroke="#FFFFFF" stroke-width="2.3" opacity="0.34"/>
+              <circle cx="24" cy="22.5" r="2.7" fill="#8DB0FF"/>
+            </svg>
+          </span>
+          <span>
+            <span class="brand-name">피플원</span>
+            <span class="brand-en">PeopleOne</span>
+          </span>
+        </a>
+        <div class="top-actions">
+          <span class="chip-admin">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="10" width="14" height="10" rx="2"/>
+              <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/>
+            </svg>
+            관리자 전용
+          </span>
+          <button class="lock-btn" id="lockBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="10" width="14" height="10" rx="2"/>
+              <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/>
+            </svg>
+            잠그기
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> PeopleOne Field Kit</span>
+        <h1>영업·운영 자료를<br /><span>한곳에서</span> 바로 꺼내 쓰세요.</h1>
+        <p>핵심 사이트 바로가기, 제안서·매뉴얼 PDF, 대상별 카톡 문구까지.<br />휴대폰에서 열어 버튼 한 번으로 복사하고 붙여넣습니다.</p>
+      </div>
+
+      <nav class="quick-nav" aria-label="자료실 바로가기">
+        <a href="#sites"><i>01</i> 핵심 사이트</a>
+        <a href="#docs"><i>02</i> 제안서·매뉴얼</a>
+        <a href="#messages"><i>03</i> 카톡 문구</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 · 핵심 사이트 -->
+    <section class="sec" id="sites">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-title">
+            <span class="sec-num">01</span>
+            <h2>피플원 핵심 사이트</h2>
+          </div>
+          <p>상대에게 보낼 주소는 <b>링크 복사</b>, 화면은 <b>새 탭 열기</b>로 바로 확인하세요.</p>
+        </div>
+
+        <div class="site-grid">
+          <article class="site-card">
+            <div class="site-top">
+              <span class="site-idx">01</span>
+              <span class="site-tag">MAIN</span>
+            </div>
+            <h3>회사 소개 메인</h3>
+            <p>피플원 공식 홈페이지 · 전체 사업 영역과 제작 등급, 아카이브 안내</p>
+            <div class="url-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.4 1.4"/>
+                <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.4-1.4"/>
+              </svg>
+              <code>chaminjae.or.kr/peopleworks/</code>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="https://chaminjae.or.kr/peopleworks/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>
+                </svg>
+                새 탭 열기
+              </a>
+              <button class="btn btn-soft" type="button" data-copy-url="https://chaminjae.or.kr/peopleworks/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span data-label>링크 복사</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="site-card">
+            <div class="site-top">
+              <span class="site-idx">02</span>
+              <span class="site-tag">QUOTE</span>
+            </div>
+            <h3>셀프 견적·신청서</h3>
+            <p>1분이면 예상 총액 확인 · 홈페이지 제작 상담과 신청 접수</p>
+            <div class="url-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.4 1.4"/>
+                <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.4-1.4"/>
+              </svg>
+              <code>chaminjae.or.kr/peopleworks/order/</code>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="https://chaminjae.or.kr/peopleworks/order/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>
+                </svg>
+                새 탭 열기
+              </a>
+              <button class="btn btn-soft" type="button" data-copy-url="https://chaminjae.or.kr/peopleworks/order/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span data-label>링크 복사</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="site-card">
+            <div class="site-top">
+              <span class="site-idx">03</span>
+              <span class="site-tag">BOOKSTORE</span>
+            </div>
+            <h3>전자서점 신청 바로가기</h3>
+            <p>학원 전용 전자서점 개설·제휴 신청 화면으로 바로 이동</p>
+            <div class="url-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.4 1.4"/>
+                <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.4-1.4"/>
+              </svg>
+              <code>chaminjae.or.kr/peopleworks/order/?from=bookstore</code>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="https://chaminjae.or.kr/peopleworks/order/?from=bookstore" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>
+                </svg>
+                새 탭 열기
+              </a>
+              <button class="btn btn-soft" type="button" data-copy-url="https://chaminjae.or.kr/peopleworks/order/?from=bookstore">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span data-label>링크 복사</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="site-card">
+            <div class="site-top">
+              <span class="site-idx">04</span>
+              <span class="site-tag">PPT</span>
+            </div>
+            <h3>PPT 제작 대행</h3>
+            <p>10·20·30장 구성 · 소개서·강의안·사업계획서 제작 안내</p>
+            <div class="url-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.4 1.4"/>
+                <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.4-1.4"/>
+              </svg>
+              <code>chaminjae.or.kr/peopleworks/ppt/</code>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="https://chaminjae.or.kr/peopleworks/ppt/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>
+                </svg>
+                새 탭 열기
+              </a>
+              <button class="btn btn-soft" type="button" data-copy-url="https://chaminjae.or.kr/peopleworks/ppt/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span data-label>링크 복사</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="site-card">
+            <div class="site-top">
+              <span class="site-idx">05</span>
+              <span class="site-tag">LETTER</span>
+            </div>
+            <h3>2027.01.01 출범 레터지</h3>
+            <p>출범 초대장 · 카카오톡으로 보내면 OG 카드가 함께 표시</p>
+            <div class="url-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.4 1.4"/>
+                <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.4-1.4"/>
+              </svg>
+              <code>chaminjae.or.kr/peopleworks/open/</code>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="https://chaminjae.or.kr/peopleworks/open/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>
+                </svg>
+                새 탭 열기
+              </a>
+              <button class="btn btn-soft" type="button" data-copy-url="https://chaminjae.or.kr/peopleworks/open/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span data-label>링크 복사</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · 자료실 -->
+    <section class="sec" id="docs">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-title">
+            <span class="sec-num">02</span>
+            <h2>제휴 제안서 · 매뉴얼 자료실</h2>
+          </div>
+          <p>PDF는 <b>바로 보기</b>로 확인하고, 상대에게 보낼 때는 <b>링크 복사</b>를 눌러 카톡에 붙여넣으세요.</p>
+        </div>
+
+        <div class="doc-list">
+          <article class="doc-card">
+            <div class="doc-main">
+              <div class="pdf-badge" aria-hidden="true"><span>PDF</span><b>2쪽</b></div>
+              <div class="doc-info">
+                <div class="doc-meta"><span>원장님용</span><span>제휴 제안서</span></div>
+                <h3>학원 원장님용 제휴 제안서</h3>
+                <p>개설비·월 이용료 0원, 판매·결제·세무는 피플원이 전담하는 학원 전용 전자서점 제안</p>
+                <code class="doc-file">files/peopleone-academy-proposal.pdf</code>
+              </div>
+            </div>
+            <div class="doc-actions">
+              <a class="btn btn-primary" href="../files/peopleone-academy-proposal.pdf" target="_blank" rel="noopener" type="application/pdf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/>
+                  <circle cx="12" cy="12" r="2.7"/>
+                </svg>
+                PDF 보기
+              </a>
+              <a class="btn btn-soft" href="../files/peopleone-academy-proposal.pdf" download="피플원_학원제휴_제안서.pdf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16"/>
+                </svg>
+                다운로드
+              </a>
+              <button class="btn btn-line" type="button" data-copy-file="../files/peopleone-academy-proposal.pdf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span data-label>링크 복사</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="doc-card">
+            <div class="doc-main">
+              <div class="pdf-badge" aria-hidden="true"><span>PDF</span><b>2쪽</b></div>
+              <div class="doc-info">
+                <div class="doc-meta"><span>대형학원 · 실장님용</span><span>운영 매뉴얼</span></div>
+                <h3>대형학원 원장님·실장님 도입 및 운영 매뉴얼</h3>
+                <p>도입 3단계 · 실장님 체크리스트 · 학부모 공지·리마인드 문구 · FAQ 수록</p>
+                <code class="doc-file">files/peopleone-academy-manual.pdf</code>
+              </div>
+            </div>
+            <div class="doc-actions">
+              <a class="btn btn-primary" href="../files/peopleone-academy-manual.pdf" target="_blank" rel="noopener" type="application/pdf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/>
+                  <circle cx="12" cy="12" r="2.7"/>
+                </svg>
+                PDF 보기
+              </a>
+              <a class="btn btn-soft" href="../files/peopleone-academy-manual.pdf" download="피플원_대형학원_운영매뉴얼.pdf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16"/>
+                </svg>
+                다운로드
+              </a>
+              <button class="btn btn-line" type="button" data-copy-file="../files/peopleone-academy-manual.pdf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span data-label>링크 복사</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="doc-card">
+            <div class="doc-main">
+              <div class="pdf-badge" aria-hidden="true"><span>PDF</span><b>2쪽</b></div>
+              <div class="doc-info">
+                <div class="doc-meta"><span>총판 파트너용</span><span>제휴 제안서</span></div>
+                <h3>총판 파트너 제휴 제안서</h3>
+                <p>피플원 × 총판 상생 구조 · 온라인 이탈 물량 회수 · 미수금 ZERO · 기존 직배송 그대로</p>
+                <code class="doc-file">files/peopleone-distributor-proposal.pdf</code>
+              </div>
+            </div>
+            <div class="doc-actions">
+              <a class="btn btn-primary" href="../files/peopleone-distributor-proposal.pdf" target="_blank" rel="noopener" type="application/pdf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/>
+                  <circle cx="12" cy="12" r="2.7"/>
+                </svg>
+                PDF 보기
+              </a>
+              <a class="btn btn-soft" href="../files/peopleone-distributor-proposal.pdf" download="피플원_총판_파트너_제휴_제안서.pdf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16"/>
+                </svg>
+                다운로드
+              </a>
+              <button class="btn btn-line" type="button" data-copy-file="../files/peopleone-distributor-proposal.pdf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span data-label>링크 복사</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · 카톡 문구 -->
+    <section class="sec sec-last" id="messages">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-title">
+            <span class="sec-num">03</span>
+            <h2>대상별 바로 쓰는 카톡 문구</h2>
+          </div>
+          <p><b>○○</b>만 상대에 맞게 바꾸고, <b>카톡 문구 복사</b>를 눌러 대화방에 그대로 붙여넣으세요.</p>
+        </div>
+
+        <div class="msg-list">
+          <article class="msg-card">
+            <div class="msg-head">
+              <span class="msg-num">01</span>
+              <div>
+                <span class="msg-for">총판 사장님용</span>
+                <h3>피플원 × 총판 파트너 제안 카톡</h3>
+                <p>이탈 물량 회수·미수금 ZERO·기존 직배송 구조를 한 번에 설명합니다.</p>
+              </div>
+            </div>
+<pre class="msg-box" id="msg-distributor">안녕하세요, ○○ 총판 사장님. 최금란입니다.
+
+피플원이 학원 전용 전자서점을 열고, 총판과 함께하는 상생 구조를 제안드립니다.
+
+· 학원은 전용 링크·QR 안내와 도착한 교재 배부만
+· 피플원은 전용관 개설·학부모 결제·현금영수증·세무까지 전담
+· 총판은 지금처럼 학원으로 일괄 직배송만
+· 결제된 주문만 모아 발주하니 재고 부담 없음
+· 학원별 외상·미수금은 피플원 법인이 총판에 일괄 정산
+
+온라인으로 빠지던 학원 물량은 다시 총판으로 모으고(이탈 물량 회수), 학원별 미수금 부담은 ZERO입니다. 기존 공급 단가와 학원 직배송 방식은 그대로입니다.
+
+제안서: https://chaminjae.or.kr/peopleworks/files/peopleone-distributor-proposal.pdf
+피플원 소개: https://chaminjae.or.kr/peopleworks/
+
+괜찮으시면 조건·공급률 협의부터 시범 학원 연동까지 담당자가 함께하겠습니다. 편하게 답장 주십시오.
+주식회사 피플원 총괄이사 최금란 드림
+010-2255-5841</pre>
+            <button class="btn btn-primary btn-copy-msg" type="button" data-copy-msg="msg-distributor">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span data-label>카톡 문구 복사</span>
+            </button>
+          </article>
+
+          <article class="msg-card">
+            <div class="msg-head">
+              <span class="msg-num">02</span>
+              <div>
+                <span class="msg-for">학원 원장님용</span>
+                <h3>학원 전자서점 제안 카톡</h3>
+                <p>개설비 0원·행정 ZERO·자체교재 인세 정산과 신청 링크를 담았습니다.</p>
+              </div>
+            </div>
+<pre class="msg-box" id="msg-academy">안녕하세요, ○○ 원장님. 최금란입니다.
+
+학원이 교재를 직접 팔고 수납·영수증·세무까지 떠안지 않아도 되도록, 피플원이 학원 전용 전자서점을 열어 드립니다.
+
+· 개설비 0원 · 월 이용료 0원
+· 학원은 전용 링크·QR 안내와 도착한 교재 배부만
+· 결제·현금영수증·세무·미수금·총판 발주는 피플원이 전담 → 학원 행정 ZERO
+· 시중교재는 도서정가제에 따라 정가 판매
+· 학원 자체교재(워크북 등)는 저작권료·콘텐츠 공급 대가로 인세 정산
+· 교재 목록만 주시면 3일 내 전용관 오픈
+
+교재비 매출·세무·감사 부담은 피플원으로 분리하고, 원장님은 수업에만 집중하시면 됩니다.
+
+제안서: https://chaminjae.or.kr/peopleworks/files/peopleone-academy-proposal.pdf
+신청 바로가기: https://chaminjae.or.kr/peopleworks/order/?from=bookstore
+
+궁금하신 점은 편하게 연락 주십시오.
+주식회사 피플원 총괄이사 최금란 드림
+010-2255-5841</pre>
+            <button class="btn btn-primary btn-copy-msg" type="button" data-copy-msg="msg-academy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span data-label>카톡 문구 복사</span>
+            </button>
+          </article>
+
+          <article class="msg-card">
+            <div class="msg-head">
+              <span class="msg-num">03</span>
+              <div>
+                <span class="msg-for">출범 안내용</span>
+                <h3>출범 레터지 짧은 안내</h3>
+                <p>기존 /open/ 레터지를 카톡·문자로 가볍게 전하는 문구입니다.</p>
+              </div>
+            </div>
+<pre class="msg-box" id="msg-open">안녕하세요, 최금란입니다.
+2027년 1월 1일, 주식회사 피플원이 문을 엽니다.
+책 · 홈페이지 · 브랜딩 · PPT를 한 팀이 맡는 회사입니다.
+사람이 으뜸이고 모든 가치가 하나로 이어지는 곳 — 피플원의 첫 편지를 보내 드립니다.
+
+https://chaminjae.or.kr/peopleworks/open/
+
+새해 복 많이 받으세요. 총괄이사 최금란 드림</pre>
+            <button class="btn btn-primary btn-copy-msg" type="button" data-copy-msg="msg-open">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span data-label>카톡 문구 복사</span>
+            </button>
+          </article>
+        </div>
+
+        <aside class="notice" aria-label="운영 안내">
+          <span class="notice-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3 4.5 6v5.4c0 4.4 3 7.8 7.5 9.6 4.5-1.8 7.5-5.2 7.5-9.6V6L12 3Z"/>
+              <path d="m8.8 12 2.2 2.2 4.2-4.4"/>
+            </svg>
+          </span>
+          <div>
+            <h3>운영 메모</h3>
+            <p>이 자료실은 영업·운영에 필요한 공개 링크와 안내 문구만 담습니다. 주민등록번호·계좌 비밀번호·고객 개인정보 등 민감한 정보는 적지 마세요. 공개 저장소에 올라가는 정적 페이지라 입장 비밀번호는 화면을 여는 간단한 잠금입니다.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="admin-footer">
+    <div class="wrap footer-in">
+      <span>© 2026 PeopleOne Co., Ltd. · 주식회사 피플원</span>
+      <div class="footer-links">
+        <a href="../">홈페이지</a>
+        <button id="footerLockBtn" type="button">잠그기</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- 토스트 -->
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="m5 12.5 4.5 4.5L19 7.5"/>
+  </svg>
+  <span id="toastText"></span>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var gate = document.getElementById('gate');
+  var gateCard = document.getElementById('gateCard');
+  var gateForm = document.getElementById('gateForm');
+  var gateSubmit = document.getElementById('gateSubmit');
+  var gateError = document.getElementById('gateError');
+  var pwInput = document.getElementById('pw');
+  var pwToggle = document.getElementById('pwToggle');
+  var admin = document.getElementById('admin');
+  var toast = document.getElementById('toast');
+  var toastText = document.getElementById('toastText');
+  var PASSWORD_SHA256 = '5160db069844106278ea002d704759bf438ada33643bc67b5d2b3000f97f0a8e';
+  var toastTimer = null;
+
+  function isUnlocked() {
+    return root.classList.contains('unlocked');
+  }
+
+  function syncAccessibility() {
+    var unlocked = isUnlocked();
+    gate.setAttribute('aria-hidden', unlocked ? 'true' : 'false');
+    admin.setAttribute('aria-hidden', unlocked ? 'false' : 'true');
+    if (unlocked) {
+      admin.removeAttribute('inert');
+    } else {
+      admin.setAttribute('inert', '');
+    }
+  }
+
+  function setLockedState(locked) {
+    try {
+      if (locked) sessionStorage.removeItem('pw.admin.unlocked');
+      else sessionStorage.setItem('pw.admin.unlocked', '1');
+    } catch (e) {}
+    root.classList.toggle('unlocked', !locked);
+    if (locked) {
+      pwInput.value = '';
+      gateError.textContent = '';
+      window.scrollTo(0, 0);
+      syncAccessibility();
+      setTimeout(function () { pwInput.focus(); }, 60);
+    } else {
+      syncAccessibility();
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function showGateError(message) {
+    gateError.textContent = message;
+    gateCard.classList.remove('shake');
+    void gateCard.offsetWidth;
+    gateCard.classList.add('shake');
+  }
+
+  function toHex(buffer) {
+    return Array.prototype.map.call(new Uint8Array(buffer), function (b) {
+      return b.toString(16).padStart(2, '0');
+    }).join('');
+  }
+
+  function digestSha256(text) {
+    if (window.crypto && window.crypto.subtle) {
+      return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(toHex);
+    }
+    return Promise.resolve(null);
+  }
+
+  function fallbackPasswordMatch(value) {
+    try {
+      return value === atob('cGVvcGxlMjAyNw==');
+    } catch (e) {
+      return false;
+    }
+  }
+
+  gateForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    gateError.textContent = '';
+    var value = pwInput.value.trim();
+    if (!value) {
+      showGateError('비밀번호를 입력해 주세요.');
+      pwInput.focus();
+      return;
+    }
+    gateSubmit.disabled = true;
+    digestSha256(value).then(function (hex) {
+      return hex ? hex === PASSWORD_SHA256 : fallbackPasswordMatch(value);
+    }).catch(function () {
+      return fallbackPasswordMatch(value);
+    }).then(function (ok) {
+      gateSubmit.disabled = false;
+      if (ok) {
+        setLockedState(false);
+      } else {
+        showGateError('비밀번호가 맞지 않습니다. 다시 확인해 주세요.');
+        pwInput.select();
+        pwInput.focus();
+      }
+    });
+  });
+
+  pwToggle.addEventListener('click', function () {
+    var showing = pwInput.type === 'text';
+    pwInput.type = showing ? 'password' : 'text';
+    pwToggle.setAttribute('aria-pressed', showing ? 'false' : 'true');
+    pwToggle.setAttribute('aria-label', showing ? '비밀번호 보기' : '비밀번호 숨기기');
+    pwInput.focus();
+  });
+
+  document.getElementById('lockBtn').addEventListener('click', function () {
+    setLockedState(true);
+  });
+  document.getElementById('footerLockBtn').addEventListener('click', function () {
+    setLockedState(true);
+  });
+
+  /* ---------- 복사 ---------- */
+  function showToast(message, isError) {
+    toastText.textContent = message;
+    toast.classList.toggle('error', !!isError);
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove('show');
+    }, 2300);
+  }
+
+  function legacyCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '0';
+    area.style.left = '-9999px';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.focus();
+    area.select();
+    area.setSelectionRange(0, area.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  function markCopied(button) {
+    if (!button) return;
+    var label = button.querySelector('[data-label]') || button;
+    if (!button.dataset.originalLabel) {
+      button.dataset.originalLabel = label.textContent.trim();
+    }
+    label.textContent = '복사됨';
+    button.classList.add('is-copied');
+    clearTimeout(button._copyTimer);
+    button._copyTimer = setTimeout(function () {
+      button.classList.remove('is-copied');
+      label.textContent = button.dataset.originalLabel;
+    }, 1800);
+  }
+
+  function copyText(text, button, successToast) {
+    var done = function (ok) {
+      if (ok) {
+        showToast(successToast, false);
+        markCopied(button);
+      } else {
+        showToast('복사에 실패했습니다. 길게 눌러 직접 복사해 주세요.', true);
+      }
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        done(true);
+      }).catch(function () {
+        done(legacyCopy(text));
+      });
+    } else {
+      done(legacyCopy(text));
+    }
+  }
+
+  document.querySelectorAll('[data-copy-url]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      copyText(button.getAttribute('data-copy-url'), button, '링크를 복사했습니다');
+    });
+  });
+
+  document.querySelectorAll('[data-copy-file]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var url = new URL(button.getAttribute('data-copy-file'), window.location.href).href;
+      copyText(url, button, 'PDF 링크를 복사했습니다');
+    });
+  });
+
+  document.querySelectorAll('[data-copy-msg]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var source = document.getElementById(button.getAttribute('data-copy-msg'));
+      if (!source) return;
+      copyText(source.textContent.trim(), button, '카톡 문구를 복사했습니다');
+    });
+  });
+
+  syncAccessibility();
+  if (!isUnlocked()) {
+    setTimeout(function () { pwInput.focus(); }, 80);
+  }
+})();
+</script>
+</body>
+</html>
