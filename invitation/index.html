@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>피플원 학원 전용 전자서점 초대장</title>
+<style>
+  :root {
+    --bg: #F4F6FA;
+    --card: #FFFFFF;
+    --navy: #0E2A4F;
+    --navy-2: #163A6A;
+    --blue: #2563EB;
+    --teal: #0E9F8E;
+    --amber: #D98A1C;
+    --text: #111827;
+    --muted: #5B6472;
+    --line: #E5E9F2;
+    --soft: #EEF3FA;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0D1117;
+      --card: #161B22;
+      --text: #F0F3F7;
+      --muted: #9CA3AF;
+      --line: #27303F;
+      --soft: #1E2634;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding: 0 0 calc(40px + env(safe-area-inset-bottom));
+  }
+  .hero {
+    background: linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: #FFFFFF;
+    padding: 36px 20px 32px;
+    text-align: center;
+  }
+  .hero-inner {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #FCD34D;
+    background: rgb(255 255 255 / .12);
+    padding: 6px 13px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+  .hero h1 {
+    margin: 0 0 12px;
+    font-size: 26px;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .hero p {
+    margin: 0 auto 18px;
+    max-width: 480px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #D7E3F4;
+  }
+  .hero-chips {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hero-chip {
+    font-size: 13px;
+    font-weight: 700;
+    background: rgb(255 255 255 / .14);
+    padding: 7px 13px;
+    border-radius: 999px;
+  }
+  .wrap {
+    max-width: 680px;
+    margin: -18px auto 0;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 18px rgb(14 42 79 / .06);
+  }
+  .sec-num {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--blue);
+    margin-bottom: 4px;
+  }
+  .sec-title {
+    margin: 0 0 14px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .work-item {
+    background: var(--soft);
+    border-radius: 14px;
+    padding: 15px;
+    border-left: 4px solid var(--blue);
+  }
+  .work-item.teal { border-left-color: var(--teal); }
+  .work-item.amber { border-left-color: var(--amber); }
+  .work-item h3 {
+    margin: 0 0 5px;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .work-item p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .flow-step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 13px;
+    border-radius: 14px;
+    background: var(--soft);
+  }
+  .step-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .flow-step h4 {
+    margin: 0 0 3px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .flow-step p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .benefit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .benefit {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .check-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: rgb(14 159 142 / .15);
+    color: var(--teal);
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .qa-item {
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+  }
+  .qa-item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .qa-q {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: 0;
+    padding: 4px 0;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+  }
+  .qa-a {
+    display: none;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--muted);
+    padding: 4px 0 6px;
+  }
+  .qa-item.open .qa-a { display: block; }
+  .qa-arrow {
+    font-size: 12px;
+    color: var(--muted);
+    transition: transform 150ms ease;
+  }
+  .qa-item.open .qa-arrow { transform: rotate(180deg); }
+  .cta-card {
+    background: linear-gradient(155deg, var(--navy), var(--navy-2));
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 22px 20px;
+    text-align: center;
+  }
+  .cta-card h2 {
+    margin: 0 0 8px;
+    font-size: 19px;
+    font-weight: 800;
+  }
+  .cta-card p {
+    margin: 0 0 14px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #D7E3F4;
+  }
+  .cta-pill {
+    display: inline-block;
+    background: #FFFFFF;
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 14px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+  .cta-pill:active { transform: scale(.97); }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">주식회사 피플원 · 2027.01.01 정식 출범</span>
+    <h1>교재비 매출·감사 걱정 없는<br>우리 학원 전용 전자서점</h1>
+    <p>사람이 으뜸(元)이고 모든 가치가 하나(One)로 연결되는 주식회사 피플원이 원장님께 학원 전용 전자서점 무료 개설을 제안드립니다.</p>
+    <div class="hero-chips">
+      <span class="hero-chip">개설비 0원</span>
+      <span class="hero-chip">월 이용료 0원</span>
+      <span class="hero-chip">3일 내 오픈</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <div class="sec-num">01 · ABOUT PEOPLEONE</div>
+    <h2 class="sec-title">주식회사 피플원은 이런 회사입니다</h2>
+    <div class="work-grid">
+      <div class="work-item">
+        <h3>피플원 스토어 · 학원 전용 전자서점 무료 운영</h3>
+        <p>학원마다 독립 전용관과 QR을 무료로 열어드리고, 학부모 결제·현금영수증·세무·총판 발주·CS까지 피플원이 전담해 학원의 세무·감사 리스크를 분리합니다.</p>
+      </div>
+      <div class="work-item teal">
+        <h3>도서출판 피플 · 자체교재·워크북 22권 출간 노하우</h3>
+        <p>학습 교재와 인문·동화·에세이 22권을 직접 펴낸 출판 역량으로, 피플원 워크북 공급은 물론 학원 자체교재도 정당한 저작권료·공급 대가로 합법 정산합니다.</p>
+      </div>
+      <div class="work-item amber">
+        <h3>브랜딩 · 홈페이지(피플원 랩) · PPT 올인원 지원</h3>
+        <p>홈페이지가 없는 학원에는 정찰제 반응형 홈페이지(월 관리비 0원)와 학원 소개서·브랜딩까지 한 팀으로 함께 세워드릴 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="sec-num">02 · HOW IT WORKS</div>
+    <h2 class="sec-title">이렇게 단순하게 돌아갑니다</h2>
+    <div class="flow">
+      <div class="flow-step">
+        <span class="step-badge">1</span>
+        <div>
+          <h4>학부모에게 전용 링크·QR 안내</h4>
+          <p>자체 홈페이지가 없어도 카톡방·알림장에 전용 링크나 QR만 공유하면 10초 만에 접속됩니다.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <span class="step-badge">2</span>
+        <div>
+          <h4>학부모 직접 결제 (시중교재 최대 10% 할인)</h4>
+          <p>우리 반에서 쓰는 책만 떠 있어 잘못 살 걱정이 없고, 결제와 현금영수증은 피플원이 처리합니다.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <span class="step-badge">3</span>
+        <div>
+          <h4>총판 학원 직배송 · 결제 명단 제공</h4>
+          <p>모인 주문만큼 총판에서 학원으로 일괄 배송되며, 학원은 결제 완료 명단만 보고 배부하면 끝납니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="sec-num">03 · BENEFITS</div>
+    <h2 class="sec-title">원장님께 드리는 4가지 확실한 이점</h2>
+    <div class="benefit-list">
+      <div class="benefit"><span class="check-dot">✓</span><span><strong>매출 합산·감사 부담 해소</strong> — 교재비가 학원 매출에 잡히지 않아 세무·교육청 점검 부담을 덜어드립니다.</span></div>
+      <div class="benefit"><span class="check-dot">✓</span><span><strong>실장님·강사님 수납 잡무 제로</strong> — 입금 확인, 미수금 독촉, 영수증 발급 업무가 완전히 사라집니다.</span></div>
+      <div class="benefit"><span class="check-dot">✓</span><span><strong>원장님 자금이 묶이지 않는 재고 구조</strong> — 정기 개강은 선주문 일괄배송, 신입생용 데스크 비축분(5~6권)도 위탁·반품 조건으로 운영할 수 있습니다.</span></div>
+      <div class="benefit"><span class="check-dot">✓</span><span><strong>학부모 만족도 상승</strong> — 우리 학원 전용 10% 할인 서점으로 학원 이미지까지 챙기실 수 있습니다.</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="sec-num">04 · Q&amp;A</div>
+    <h2 class="sec-title">자주 묻는 질문</h2>
+    <div class="qa-item open">
+      <button type="button" class="qa-q"><span>Q. 개설비나 월 이용료가 정말 0원인가요?</span><span class="qa-arrow">▼</span></button>
+      <div class="qa-a">네! 쇼핑몰 구축·PG 결제 연동·유지보수 비용을 학원에 받지 않습니다. 지금 쓰시는 교재 목록만 전달해 주시면 3일 내 전용관을 열어드립니다.</div>
+    </div>
+    <div class="qa-item">
+      <button type="button" class="qa-q"><span>Q. 학부모 입장에선 쿠팡보다 뭐가 좋나요?</span><span class="qa-arrow">▼</span></button>
+      <div class="qa-a">도서정가제 기준 최대 10% 할인은 동일하고, 구판·개정판을 헷갈릴 일 없이 반별 지정 교재만 바로 구매할 수 있습니다. 책이 학원으로 직배송되어 아이가 수업 날 책을 안 챙겨 올 걱정도 없습니다.</div>
+    </div>
+    <div class="qa-item">
+      <button type="button" class="qa-q"><span>Q. 학원 자체교재나 워크북도 올릴 수 있나요?</span><span class="qa-arrow">▼</span></button>
+      <div class="qa-a">네! 시중교재는 물론 학원 자체교재·워크북도 함께 올릴 수 있으며, 자체교재는 정당한 저작권료·콘텐츠 공급 대가로 합법 정산해 드립니다.</div>
+    </div>
+    <div class="qa-item">
+      <button type="button" class="qa-q"><span>Q. 다른 학원 이름이나 교재가 보이나요?</span><span class="qa-arrow">▼</span></button>
+      <div class="qa-a">절대 안 보입니다. 해당 학원 전용 링크로 접속하면 오직 우리 학원 이름과 교재만 노출됩니다.</div>
+    </div>
+  </section>
+
+  <section class="cta-card">
+    <h2>주식회사 피플원 · 제휴 및 출범 안내</h2>
+    <p>김연준 대표이사 · 최금란 총괄이사<br>문의 010-2255-5841 · kimchitouch@gmail.com</p>
+    <a class="cta-pill" href="https://chaminjae.or.kr/peopleworks/open/" target="_blank" rel="noopener">피플원 출범 초대장·홈페이지 바로가기 →</a>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll(".qa-q").forEach(btn => {
+  btn.onclick = () => btn.closest(".qa-item").classList.toggle("open");
+});
+</script>
+</body>
+</html>

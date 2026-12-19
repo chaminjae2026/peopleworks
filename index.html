@@ -531,6 +531,7 @@
   .bs-cover.c3 { background: linear-gradient(150deg, #0B1528 0%, #33405A 100%); }
   .bs-book i { font-style: normal; font-size: 9px; font-weight: 800; letter-spacing: -0.02em; color: #0B1528; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .bs-book em { font-style: normal; font-size: 7.5px; font-weight: 600; color: #68748C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bs-book em.bs-em-wrap { white-space: normal; overflow: visible; text-overflow: clip; font-size: 7px; line-height: 1.35; word-break: keep-all; }
   .bs-flow { display: flex; align-items: center; gap: 5px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #EEF1F7; }
   .bs-flow span {
     flex: 1; padding: 4px 2px; border-radius: 4px; background: #EDF2FF;
@@ -559,6 +560,7 @@
     transition: border-color .2s, background .2s;
   }
   .biz-doc .bd-links a:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .biz-previews { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
   .biz-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
 
   /* ============================================================
@@ -863,6 +865,8 @@
     .biz.is-wide .biz-body { padding: 22px 20px 26px; }
     .biz-doc .bd-links { flex-basis: 100%; margin-left: 0; }
     .biz-doc .bd-links a { flex: 1; text-align: center; padding: 7px 10px; }
+    .biz-previews { display: grid; grid-template-columns: 1fr; }
+    .biz-previews .btn { width: 100%; }
     .biz-cta .btn-primary { flex: 1 1 100%; }
     .biz-cta .btn-line { flex: 1; padding: 0 12px; }
     .cal-mock { width: 82%; }
@@ -1543,7 +1547,7 @@
               <div class="bs-book">
                 <span class="bs-cover c1"></span>
                 <i>시중교재</i>
-                <em>도서정가제 준수</em>
+                <em class="bs-em-wrap">도서정가제 범위 내 최대 10% 할인 적용</em>
               </div>
               <div class="bs-book">
                 <span class="bs-cover c2"></span>
@@ -1571,7 +1575,7 @@
           </p>
           <ul class="biz-list">
             <li>학원별 <b>전용관 3일 내 오픈</b> — 개설비·월 이용료 <b>0원</b></li>
-            <li><b>도서정가제 준수</b> · 시중교재 및 자체교재 통합 판매</li>
+            <li><b>도서정가제 범위 내 최대 10% 할인 적용</b> · 시중교재 및 자체교재 통합 판매</li>
             <li>학원 자체교재(워크북 등)는 <b>인세·콘텐츠 공급 대가</b>로 정식 정산</li>
             <li>학원 재고·수납·세무 부담 <b>ZERO</b> — 총판 일괄 발주 · 학원 직배송</li>
           </ul>
@@ -1592,6 +1596,10 @@
                 <a href="./files/peopleone-academy-manual.pdf" download>내려받기</a>
               </span>
             </div>
+          </div>
+          <div class="biz-previews">
+            <a class="btn btn-line btn-sm" href="./cls-bookstore/">1호 시범관(CLS학원) 미리보기 <span aria-hidden="true">→</span></a>
+            <a class="btn btn-line btn-sm" href="./invitation/">초대장 보기 <span aria-hidden="true">→</span></a>
           </div>
           <div class="biz-cta">
             <a class="btn btn-primary btn-sm" href="./bookstore/">
