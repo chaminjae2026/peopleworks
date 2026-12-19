@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#FFFFFF" />
 <script>try{if(localStorage.getItem('pw.theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
 <title>주식회사 피플원 | PeopleOne — 콘텐츠 · 웹 · 교육 · 커머스</title>
-<meta name="description" content="출판 콘텐츠부터 맞춤형 웹 솔루션, 미래 인재 교육과 라이프스타일 커머스까지 — 피플원의 중심에는 언제나 사람이 있습니다." />
+<meta name="description" content="출판 콘텐츠부터 맞춤형 웹 솔루션, 학원 전용 전자서점, 미래 인재 교육과 라이프스타일 커머스까지 — 피플원의 중심에는 언제나 사람이 있습니다." />
 <meta property="og:title" content="주식회사 피플원 | PeopleOne" />
 <meta property="og:description" content="사람이 으뜸(元)이고, 모든 가치가 하나로(One) 연결됩니다. (주)피플원 공식 홈페이지." />
 <meta property="og:type" content="website" />
@@ -507,6 +507,60 @@
     font-size: 7px; font-weight: 700; letter-spacing: 0.04em; color: #8E9AB1;
   }
 
+  /* ---------- 학원 전용 전자서점 카드: 넓은 카드 + 그린 전용관 화면 ---------- */
+  .biz-media.is-bookstore {
+    display: grid; place-items: center;
+    background: radial-gradient(120% 130% at 20% 10%, #16294C 0%, #0B1528 58%, #060D1B 100%);
+  }
+  .bs-mock {
+    width: 86%; max-width: 436px; padding: 15px 16px 15px;
+    border-radius: 10px; background: #fff;
+    box-shadow: 0 14px 34px rgba(2, 8, 20, 0.42);
+  }
+  .bs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .bs-head b { font-size: 14px; font-weight: 800; letter-spacing: -0.03em; color: #0B1528; }
+  .bs-head span { font-size: 8.5px; font-weight: 700; letter-spacing: 0.04em; color: #8E9AB1; white-space: nowrap; }
+  .bs-books { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .bs-book {
+    display: flex; flex-direction: column; gap: 4px; min-width: 0;
+    padding: 6px 6px 7px; border: 1px solid #E6EBF5; border-radius: 7px; background: #F8FAFD;
+  }
+  .bs-cover { display: block; height: 50px; border-radius: 4px; }
+  .bs-cover.c1 { background: linear-gradient(150deg, #2C5BFF 0%, #16379F 100%); }
+  .bs-cover.c2 { background: linear-gradient(150deg, #7DD3FC 0%, #4E78FF 100%); }
+  .bs-cover.c3 { background: linear-gradient(150deg, #0B1528 0%, #33405A 100%); }
+  .bs-book i { font-style: normal; font-size: 9px; font-weight: 800; letter-spacing: -0.02em; color: #0B1528; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bs-book em { font-style: normal; font-size: 7.5px; font-weight: 600; color: #68748C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bs-flow { display: flex; align-items: center; gap: 5px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #EEF1F7; }
+  .bs-flow span {
+    flex: 1; padding: 4px 2px; border-radius: 4px; background: #EDF2FF;
+    font-size: 8px; font-weight: 800; color: #16379F; text-align: center; white-space: nowrap;
+  }
+  .bs-flow i { font-style: normal; font-size: 8px; font-weight: 800; color: #2C5BFF; }
+  .biz-docs { display: grid; gap: 8px; margin-top: 18px; }
+  .biz-doc {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-width: 0;
+    padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--bg-soft);
+  }
+  .biz-doc .bd-tag {
+    flex: none; padding: 4px 7px; border-radius: 5px;
+    background: var(--accent); color: #fff;
+    font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em;
+  }
+  .biz-doc .bd-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+  .biz-doc .bd-txt b { font-size: 12.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1.4; }
+  .biz-doc .bd-txt em { font-style: normal; font-size: 11px; color: var(--muted); line-height: 1.4; }
+  .biz-doc .bd-links { display: flex; gap: 6px; flex: none; margin-left: auto; }
+  .biz-doc .bd-links a {
+    padding: 5px 10px; border-radius: var(--pill);
+    border: 1px solid var(--line-strong); background: var(--card);
+    font-size: 11.5px; font-weight: 700; color: var(--accent); white-space: nowrap;
+    transition: border-color .2s, background .2s;
+  }
+  .biz-doc .bd-links a:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .biz-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+
   /* ============================================================
      PLANS
      ============================================================ */
@@ -807,6 +861,10 @@
     .biz.is-wide { flex-direction: column; }
     .biz.is-wide .biz-media { flex: none; aspect-ratio: 16 / 10; }
     .biz.is-wide .biz-body { padding: 22px 20px 26px; }
+    .biz-doc .bd-links { flex-basis: 100%; margin-left: 0; }
+    .biz-doc .bd-links a { flex: 1; text-align: center; padding: 7px 10px; }
+    .biz-cta .btn-primary { flex: 1 1 100%; }
+    .biz-cta .btn-line { flex: 1; padding: 0 12px; }
     .cal-mock { width: 82%; }
     .cal-leaf.cal-photo { min-height: 150px; }
     .cal-hero b { font-size: 54px; }
@@ -1097,6 +1155,7 @@
       <li>학원 컨설팅 · 브랜딩</li>
       <li>교육 · 피플원 아카데미</li>
       <li>커머스 · 피플원 스토어</li>
+      <li>학원 전용 전자서점</li>
       <li>홈페이지 정찰제</li>
       <li>월 관리비 0원</li>
     </ul>
@@ -1470,6 +1529,78 @@
             피플원 스토어 보기
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
+        </div>
+      </article>
+
+      <article class="biz is-wide reveal">
+        <div class="biz-media is-bookstore" aria-hidden="true">
+          <div class="bs-mock">
+            <div class="bs-head">
+              <b>학원 전용 전자서점</b>
+              <span>○○학원 전용관</span>
+            </div>
+            <div class="bs-books">
+              <div class="bs-book">
+                <span class="bs-cover c1"></span>
+                <i>시중교재</i>
+                <em>도서정가제 준수</em>
+              </div>
+              <div class="bs-book">
+                <span class="bs-cover c2"></span>
+                <i>학원 자체교재</i>
+                <em>인세 · 공급 대가 정산</em>
+              </div>
+              <div class="bs-book">
+                <span class="bs-cover c3"></span>
+                <i>전용관 · QR</i>
+                <em>3일 내 오픈</em>
+              </div>
+            </div>
+            <div class="bs-flow">
+              <span>학부모 결제</span><i>→</i><span>현금영수증 · 세무</span><i>→</i><span>총판 일괄 직배송</span>
+            </div>
+          </div>
+        </div>
+        <div class="biz-body">
+          <p class="biz-meta"><i>08</i>Academy Bookstore</p>
+          <h3>학원 전용 전자서점 <small>교재 폐쇄몰 · 학원은 안내·배부만, 개설·결제·세무는 피플원이 전담</small></h3>
+          <p class="biz-desc">
+            학원이 교재를 직접 팔고 수납하지 않아도 됩니다. 피플원이 학원 이름의 전용 전자서점을 열어
+            학부모 결제·현금영수증·세무 처리와 총판 일괄 발주·직배송까지 맡습니다.
+            학원은 전용 링크·QR 안내와 도착한 교재 배부만 하면 됩니다.
+          </p>
+          <ul class="biz-list">
+            <li>학원별 <b>전용관 3일 내 오픈</b> — 개설비·월 이용료 <b>0원</b></li>
+            <li><b>도서정가제 준수</b> · 시중교재 및 자체교재 통합 판매</li>
+            <li>학원 자체교재(워크북 등)는 <b>인세·콘텐츠 공급 대가</b>로 정식 정산</li>
+            <li>학원 재고·수납·세무 부담 <b>ZERO</b> — 총판 일괄 발주 · 학원 직배송</li>
+          </ul>
+          <div class="biz-docs">
+            <div class="biz-doc">
+              <span class="bd-tag">PDF</span>
+              <span class="bd-txt"><b>학원 전용 전자서점 제휴 제안서</b><em>원장님께 드리는 제휴 제안</em></span>
+              <span class="bd-links">
+                <a href="./files/peopleone-academy-proposal.pdf" target="_blank" rel="noopener">바로 보기</a>
+                <a href="./files/peopleone-academy-proposal.pdf" download>내려받기</a>
+              </span>
+            </div>
+            <div class="biz-doc">
+              <span class="bd-tag">PDF</span>
+              <span class="bd-txt"><b>도입 및 운영 매뉴얼</b><em>대형학원 원장님·실장님용 · 홍보 문구 수록</em></span>
+              <span class="bd-links">
+                <a href="./files/peopleone-academy-manual.pdf" target="_blank" rel="noopener">바로 보기</a>
+                <a href="./files/peopleone-academy-manual.pdf" download>내려받기</a>
+              </span>
+            </div>
+          </div>
+          <div class="biz-cta">
+            <a class="btn btn-primary btn-sm" href="./order/?from=bookstore">
+              학원 전자서점 개설·제휴 신청
+              <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-line btn-sm" href="mailto:kimchitouch@gmail.com?subject=%ED%95%99%EC%9B%90%20%EC%A0%84%EC%9A%A9%20%EC%A0%84%EC%9E%90%EC%84%9C%EC%A0%90%20%EA%B0%9C%EC%84%A4%20%EB%AC%B8%EC%9D%98">메일 문의</a>
+            <a class="btn btn-line btn-sm" href="tel:+821022555841">010-2255-5841</a>
+          </div>
         </div>
       </article>
     </div>

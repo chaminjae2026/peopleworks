@@ -817,6 +817,7 @@
     transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
   }
   .topping:active { transform: scale(0.985); }
+  .topping.is-flash { border-color: var(--accent); box-shadow: 0 0 0 4px var(--tint-accent); }
   .topping .ic {
     width: 38px; height: 38px;
     display: grid; place-items: center;
@@ -2237,6 +2238,11 @@
     <rect x="4.5" y="10" width="15" height="10" rx="2.4"/>
     <path d="M8 10V7.6a4 4 0 0 1 8 0V10"/>
   </symbol>
+  <symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 5.2A2.2 2.2 0 0 1 7.2 3H19v14.2H7.2A2.2 2.2 0 0 0 5 19.4Z"/>
+    <path d="M5 19.4A2.2 2.2 0 0 0 7.2 21H19v-3.8"/>
+    <path d="M8.6 7.4h6.2M8.6 11h4.4"/>
+  </symbol>
 </svg>
 
 <!-- ============ header ============ -->
@@ -2659,7 +2665,8 @@
     /* 등급과 관계없이 함께 맡길 수 있는 제작 — 금액은 상담 후 확정 */
     { id: 'ppt',      plan: 'basic', all: true, grp: 9, price: 0, ask: true, noRev: true, name: '📊 회사·학원 소개서 PPT 제작', desc: '회사·학원 소개서, 강의안, 사업계획서·제안서를 10장 / 20장 / 30장으로 맞춤 제작합니다. 원고가 없으면 기획부터 함께합니다.', ic: 'pages' },
     { id: 'branding', plan: 'basic', all: true, grp: 9, price: 0, ask: true, noRev: true, name: '🎯 학원 컨설팅 · 브랜딩 컨셉 기획', desc: '네이밍·슬로건, 커리큘럼과 홍보 방향, 톤앤매너를 함께 잡습니다. 학원·소상공인·비영리 단체 모두 가능합니다.', ic: 'star' },
-    { id: 'calendar', plan: 'basic', all: true, grp: 9, price: 0, ask: true, noRev: true, name: '🗓️ 우리 학원 맞춤 탁상달력 기획·디자인', desc: '원장님·선생님들이 그 달의 숫자를 몸으로 표현한 유쾌한 사진에 학원 로고·슬로건과 월별 학사일정을 담아 12개월 탁상달력으로 기획·디자인합니다. 수정 횟수는 별도 협의, 인쇄·제작은 부수에 따라 별도 견적입니다.', ic: 'calendar' }
+    { id: 'calendar', plan: 'basic', all: true, grp: 9, price: 0, ask: true, noRev: true, name: '🗓️ 우리 학원 맞춤 탁상달력 기획·디자인', desc: '원장님·선생님들이 그 달의 숫자를 몸으로 표현한 유쾌한 사진에 학원 로고·슬로건과 월별 학사일정을 담아 12개월 탁상달력으로 기획·디자인합니다. 수정 횟수는 별도 협의, 인쇄·제작은 부수에 따라 별도 견적입니다.', ic: 'calendar' },
+    { id: 'bookstore', plan: 'basic', all: true, grp: 9, price: 0, ask: true, noRev: true, name: '📚 학원 전용 전자서점 개설·제휴 신청', desc: '학원 전용 전자서점(교재 폐쇄몰) 전용관 개설과 제휴를 신청합니다. 개설비·월 이용료 0원, 교재 목록을 보내 주시면 학원명 전용 페이지와 QR을 3일 내 발급해 드립니다. 시중교재와 학원 자체교재 모두 가능합니다.', ic: 'book' }
   ];
 
   /* 등급 × 가격대별 묶음 제목 */
@@ -2682,7 +2689,7 @@
   };
   /* 등급 공통 토핑 묶음 (PPT · 브랜딩 컨설팅) */
   ['basic', 'standard', 'premium'].forEach(function (k) {
-    GROUP_META[k][9] = ['함께 맡기면 좋은 제작', 'PPT · 브랜딩 · 탁상달력 · 금액은 상담 후 확정'];
+    GROUP_META[k][9] = ['함께 맡기면 좋은 제작', 'PPT · 브랜딩 · 탁상달력 · 학원 전자서점 · 금액은 상담 후 확정'];
   });
 
   var TONES = [
@@ -3470,7 +3477,7 @@
     '<div class="amount-box">' +
       '<div class="row"><span>' + esc(plan.name) + '</span><span class="num">' + fmt(plan.price) + '원</span></div>' +
       '<div class="row"><span>추가 토핑 ' + sel.length + '가지</span><span class="num">' + fmt(sum) + '원</span></div>' +
-      (asks.length ? '<div class="row"><span>상담 후 확정 ' + asks.length + '건 (PPT · 브랜딩 · 탁상달력)</span><span class="num">상담 후 확정</span></div>' : '') +
+      (asks.length ? '<div class="row"><span>상담 후 확정 ' + asks.length + '건 (PPT · 브랜딩 · 탁상달력 · 전자서점)</span><span class="num">상담 후 확정</span></div>' : '') +
       '<div class="row grand"><span>총 계약 금액 <span style="font-size:10.5px;color:#68748C;font-weight:500">(부가세 별도)</span></span><span class="num">' + fmt(tot) + '원</span></div>' +
       '<div class="inwords">일금 ' + koWon(tot) + '정</div>' +
     '</div>' +
@@ -3614,7 +3621,7 @@
     L.push('■ ' + plan.name + ' ' + fmt(plan.price) + '원 — ' + plan.doc);
     L.push('■ 기본 스타일: ' + tone.name + ' / ' + size.name + ' / ' + mood.name + ' / 대문사진 ' + heroObj(state.hero).name);
     L.push('■ 추가 토핑 (' + sel.length + '가지): ' + (sel.length ? sel.map(function (t) { return t.name + ' ' + priceLabel(t); }).join(', ') : '없음'));
-    if (askTops().length) L.push('  (PPT · 브랜딩 컨설팅 · 탁상달력은 상담 후 금액 확정 — 총액 미포함)');
+    if (askTops().length) L.push('  (PPT · 브랜딩 컨설팅 · 탁상달력 · 학원 전자서점은 상담 후 금액 확정 — 총액 미포함)');
     L.push('■ 총 견적 금액: ' + fmt(tot) + '원 (일금 ' + koWon(tot) + '정)');
     L.push('■ 수정 횟수: 총 ' + rev + '회');
     if (memo) { L.push(''); L.push('■ 요청 사항'); L.push(memo); }
@@ -4282,6 +4289,25 @@
   renderBase();
   renderToppings();
   paintTotals(false);
+
+  /* 주소의 ?from=bookstore 로 들어오면 「학원 전용 전자서점 개설·제휴 신청」을 미리 골라 두고 그 자리로 안내한다 */
+  var urlFrom = '';
+  try { urlFrom = new URLSearchParams(location.search).get('from') || ''; } catch (e) { urlFrom = ''; }
+  if (urlFrom === 'bookstore' && TOPS.some(function (t) { return t.id === 'bookstore'; })) {
+    state.tops.bookstore = true;
+    LS.set('t.bookstore', '1');
+    renderToppings();
+    paintTotals(false);
+    setTimeout(function () {
+      var bsBtn = document.querySelector('[data-top="bookstore"]');
+      if (bsBtn) {
+        bsBtn.classList.add('is-flash');
+        try { bsBtn.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { bsBtn.scrollIntoView(); }
+        setTimeout(function () { bsBtn.classList.remove('is-flash'); }, 2600);
+      }
+      showToast('학원 전용 전자서점 개설·제휴 신청을 골랐어요. 아래 정보를 입력해 주세요');
+    }, 350);
+  }
 
   // when the page comes back from the background, keep numbers true
   document.addEventListener('visibilitychange', function () {
