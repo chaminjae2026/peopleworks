@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#071226">
+<title>피플원 학원 전용 전자서점 · 학원 원장님용 웹 제안서 &amp; 운영 매뉴얼</title>
+<meta name="description" content="학원은 안내만, 판매·결제·세금은 피플원이 전담합니다. 개설비·월 이용료 0원, 도서정가제 범위 내 최대 10% 할인, 3일 내 전용관 오픈. 원장님용 제안서와 실장님 운영 매뉴얼을 스크롤로 읽는 인터랙티브 웹 제안서.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="피플원 학원 전용 전자서점 · 학원 원장님께 드리는 제안">
+<meta property="og:description" content="학원은 안내만, 판매·결제·세금은 피플원이 전담합니다. 개설·이용료 무료 · 법적·세무 리스크 제로 · 시중교재 최대 10% 할인 · 자체교재 인세 정산.">
+<meta property="og:url" content="https://chaminjae.or.kr/peopleworks/proposal-academy/">
+<meta property="og:site_name" content="주식회사 피플원">
+<meta property="og:image" content="https://chaminjae.or.kr/peopleworks/proposal-academy/og-proposal-academy.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="학원 원장님용 웹 제안서 · 학원은 안내만, 판매·결제·세금은 피플원이 전담합니다">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="피플원 학원 전용 전자서점 · 학원 원장님께 드리는 제안">
+<meta name="twitter:description" content="학원은 안내만, 판매·결제·세금은 피플원이 전담합니다. 개설·이용료 무료 · 법적·세무 리스크 제로 · 시중교재 최대 10% 할인.">
+<meta name="twitter:image" content="https://chaminjae.or.kr/peopleworks/proposal-academy/og-proposal-academy.png">
+<link rel="canonical" href="https://chaminjae.or.kr/peopleworks/proposal-academy/">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ============================================================
+     피플원 · 학원 원장님용 웹 제안서 (proposal-academy)
+     ============================================================ */
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --navy-950: #050D1C;
+    --navy-900: #071226;
+    --navy-800: #0B1B36;
+    --navy-700: #12284A;
+    --ink: #0C1A30;
+    --ink-2: #31425E;
+    --muted: #68778F;
+    --line: #E1E8F2;
+    --line-2: #EEF2F8;
+    --bg: #FFFFFF;
+    --bg-soft: #F4F7FB;
+    --bg-soft-2: #EAF0F9;
+    --accent: #2C5BFF;
+    --accent-2: #4E78FF;
+    --accent-deep: #1B41CC;
+    --accent-soft: #EDF2FF;
+    --sky: #8DB0FF;
+    --sky-2: #BFD2FF;
+    --mint: #5EEAD4;
+    --on-navy: #F2F6FD;
+    --on-navy-2: #A9BAD6;
+    --navy-line: rgba(255, 255, 255, .12);
+    --shadow-s: 0 2px 8px rgba(8, 20, 42, .04), 0 12px 28px -18px rgba(8, 20, 42, .25);
+    --shadow-m: 0 2px 6px rgba(8, 20, 42, .05), 0 30px 60px -34px rgba(8, 20, 42, .35);
+    --shadow-glow: 0 24px 60px -24px rgba(44, 91, 255, .55);
+    --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    color-scheme: light;
+  }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; font-family: var(--font); background: var(--bg); color: var(--ink);
+    line-height: 1.6; letter-spacing: -.012em; word-break: keep-all; overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+  ul, ol { list-style: none; padding: 0; }
+  :where(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  .container { width: 100%; max-width: 1160px; margin-inline: auto; padding-inline: 24px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  section[id] { scroll-margin-top: 84px; }
+
+  /* ---------- scroll progress ---------- */
+  .progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 200; pointer-events: none; background: rgba(255, 255, 255, .05); }
+  .progress i {
+    display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0);
+    background: linear-gradient(90deg, #2C5BFF 0%, #7DA2FF 45%, #5EEAD4 100%);
+    box-shadow: 0 0 16px rgba(90, 140, 255, .8);
+  }
+
+  /* ---------- header ---------- */
+  .hdr {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 150;
+    border-bottom: 1px solid transparent;
+    transition: background .3s, border-color .3s, box-shadow .3s, backdrop-filter .3s;
+  }
+  .hdr.is-stuck {
+    background: rgba(6, 16, 34, .82);
+    -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3);
+    border-color: rgba(255, 255, 255, .1); box-shadow: 0 10px 40px -24px rgba(0, 0, 0, .7);
+  }
+  .hdr-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 70px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; flex: none; }
+  .brand-mark { width: 34px; height: 34px; flex: none; }
+  .brand b { display: block; font-size: 17px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+  .brand em { display: block; font-style: normal; font-size: 9.5px; font-weight: 700; letter-spacing: .22em; color: #8DA6CF; text-transform: uppercase; margin-top: 2px; }
+  .hdr-nav { display: flex; align-items: center; gap: 2px; }
+  .hdr-nav a { padding: 8px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: #C6D4EC; transition: background .2s, color .2s; white-space: nowrap; }
+  .hdr-nav a:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+  .hdr-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+  .hdr .btn { height: 40px; padding: 0 16px; font-size: 13px; }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 52px; padding: 0 24px; border-radius: 999px; font-size: 15px; font-weight: 750;
+    letter-spacing: -.015em; border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+    transition: transform .25s var(--ease), background .25s, box-shadow .25s, color .25s, border-color .25s;
+  }
+  .btn svg { width: 16px; height: 16px; flex: none; transition: transform .25s var(--ease); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:hover .arr { transform: translateX(3px); }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 14px 34px -14px rgba(44, 91, 255, .75); }
+  .btn-primary:hover { background: var(--accent-2); box-shadow: 0 20px 40px -14px rgba(44, 91, 255, .8); }
+  .btn-glass { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .22); color: #fff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .btn-glass:hover { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .42); }
+  .btn-white { background: #fff; color: var(--navy-900); }
+  .btn-white:hover { box-shadow: 0 16px 36px -16px rgba(255, 255, 255, .45); }
+  .btn-line { background: transparent; border-color: var(--line); color: var(--ink); }
+  .btn-line:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .btn-mint { background: linear-gradient(100deg, #5EEAD4, #8DB0FF); color: #06142B; box-shadow: 0 16px 36px -16px rgba(94, 234, 212, .55); }
+  .btn-sm { height: 44px; padding: 0 18px; font-size: 13.5px; }
+
+  /* ---------- reveal ---------- */
+  .reveal { opacity: 0; transform: translate3d(0, 30px, 0); transition: opacity .85s var(--ease), transform .85s var(--ease); transition-delay: var(--d, 0ms); }
+  .reveal-l { transform: translate3d(-30px, 0, 0); }
+  .reveal-r { transform: translate3d(30px, 0, 0); }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  /* ============================================================ HERO */
+  .hero {
+    position: relative; overflow: hidden; color: #fff;
+    padding: 156px 0 0;
+    background:
+      radial-gradient(1100px 640px at 80% -12%, rgba(78, 120, 255, .40), transparent 62%),
+      radial-gradient(820px 560px at -8% 112%, rgba(94, 234, 212, .16), transparent 56%),
+      linear-gradient(168deg, #050D1C 0%, #071226 36%, #0D2146 100%);
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 74% 62% at 50% 30%, #000 25%, transparent 78%);
+    mask-image: radial-gradient(ellipse 74% 62% at 50% 30%, #000 25%, transparent 78%);
+  }
+  .hero::after {
+    content: ""; position: absolute; width: 680px; height: 680px; right: -210px; top: -260px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(44, 91, 255, .48), transparent 65%);
+    pointer-events: none; animation: drift 15s ease-in-out infinite alternate;
+  }
+  .hero-glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(520px circle at var(--mx, 70%) var(--my, 30%), rgba(141, 176, 255, .13), transparent 70%); transition: background .3s; }
+  @keyframes drift { to { transform: translate3d(-46px, 34px, 0) scale(1.08); } }
+  .hero-inner { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 48px; align-items: center; padding-bottom: 88px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px; border-radius: 999px;
+    border: 1px solid rgba(141, 176, 255, .35); background: rgba(141, 176, 255, .1);
+    color: #C6D7FF; font-size: 12.5px; font-weight: 700; letter-spacing: .01em;
+  }
+  .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(94, 234, 212, .18); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(94, 234, 212, 0); } }
+  .hero h1 { margin-top: 24px; font-size: clamp(35px, 4.7vw, 64px); font-weight: 850; line-height: 1.13; letter-spacing: -.045em; }
+  .hero h1 .hl { color: #fff; position: relative; white-space: nowrap; }
+  .hero h1 .hl::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: .04em; height: .34em; z-index: -1; border-radius: 4px;
+    background: linear-gradient(90deg, rgba(44, 91, 255, .85), rgba(94, 234, 212, .55)); transform: scaleX(0); transform-origin: 0 50%;
+    animation: mark 1s var(--ease) .55s forwards;
+  }
+  @keyframes mark { to { transform: scaleX(1); } }
+  .hero h1 .grad { background: linear-gradient(100deg, #8DB0FF 0%, #5EEAD4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-lead { margin-top: 22px; max-width: 50ch; font-size: clamp(15.5px, 1.5vw, 18px); line-height: 1.8; color: #C3D2EA; font-weight: 500; }
+  .hero-lead b { color: #fff; font-weight: 700; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .hero-chips li {
+    display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px; border-radius: 999px;
+    background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16);
+    font-size: 13px; font-weight: 650; color: #DCE7F8;
+  }
+  .hero-chips li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--mint); flex: none; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .hero-scroll { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: grid; place-items: center; width: 40px; height: 40px; color: rgba(255, 255, 255, .7); animation: bob 2.6s ease-in-out infinite; z-index: 2; }
+  .hero-scroll svg { width: 20px; height: 20px; }
+  @keyframes bob { 50% { transform: translate(-50%, 6px); } }
+
+  .ha { opacity: 0; animation: rise .9s var(--ease) forwards; animation-delay: var(--d, 0ms); }
+  @keyframes rise { from { opacity: 0; transform: translate3d(0, 26px, 0); } to { opacity: 1; transform: none; } }
+  .ha.hero-mock { animation-name: riseMock; }
+  @keyframes riseMock { from { opacity: 0; transform: translate3d(0, 34px, 0) rotate(0deg); } to { opacity: 1; transform: none; } }
+
+  /* hero mock (proposal cover) */
+  .hero-mock { position: relative; min-height: 470px; padding-bottom: 36px; display: grid; place-items: center; }
+  .hm-orbit { position: absolute; width: 460px; height: 460px; border-radius: 50%; border: 1px dashed rgba(141, 176, 255, .24); animation: spin 40s linear infinite; }
+  .hm-orbit::before, .hm-orbit::after { content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--sky); box-shadow: 0 0 16px rgba(141, 176, 255, .9); }
+  .hm-orbit::before { top: -4px; left: 50%; }
+  .hm-orbit::after { bottom: 22px; right: 12px; background: var(--mint); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hm-card {
+    position: relative; width: min(400px, 100%); border-radius: 24px; overflow: hidden;
+    background: linear-gradient(165deg, #10264C 0%, #0A1A36 60%, #071226 100%);
+    border: 1px solid rgba(141, 176, 255, .28);
+    box-shadow: 0 50px 100px -40px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 255, 255, .04) inset, 0 30px 80px -40px rgba(44, 91, 255, .7);
+    transform: rotate(-2.4deg); transition: transform .5s var(--ease);
+  }
+  .hero-mock:hover .hm-card { transform: rotate(0deg) translateY(-4px); }
+  .hm-bar { display: flex; align-items: center; gap: 10px; padding: 13px 16px; border-bottom: 1px solid rgba(255, 255, 255, .08); background: rgba(255, 255, 255, .03); font-size: 10.5px; color: #8FA6CE; letter-spacing: .04em; }
+  .hm-dots { display: inline-flex; gap: 5px; }
+  .hm-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .18); }
+  .hm-file { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }
+  .hm-page { flex: none; font-weight: 700; color: #B9CCF0; }
+  .hm-cover { padding: 30px 28px 26px; }
+  .hm-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 750; letter-spacing: .1em; color: var(--mint); }
+  .hm-kicker::before { content: ""; width: 16px; height: 2px; background: var(--mint); }
+  .hm-title { display: block; margin-top: 14px; font-size: 25px; font-weight: 850; line-height: 1.28; letter-spacing: -.04em; color: #fff; }
+  .hm-title span { color: var(--sky); }
+  .hm-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 26px; }
+  .hm-stats div { padding: 12px 10px; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); }
+  .hm-stats b { display: flex; align-items: baseline; gap: 1px; font-size: 25px; font-weight: 850; letter-spacing: -.04em; color: #fff; line-height: 1.1; }
+  .hm-stats small { font-size: 12px; font-weight: 750; color: var(--mint); margin-left: 1px; }
+  .hm-stats span { display: block; margin-top: 5px; font-size: 10.5px; color: #93A9CE; font-weight: 600; line-height: 1.35; }
+  .hm-strip { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 18px; border-top: 1px solid rgba(255, 255, 255, .08); background: rgba(44, 91, 255, .16); }
+  .hm-strip span { font-size: 11px; font-weight: 700; color: #D5E2FA; padding: 4px 9px; border-radius: 999px; background: rgba(255, 255, 255, .07); }
+  .hm-chip {
+    position: absolute; display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border-radius: 999px;
+    background: rgba(10, 24, 48, .82); border: 1px solid rgba(141, 176, 255, .38); color: #E4EDFC;
+    font-size: 12px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .8);
+    animation: floaty 5.5s ease-in-out infinite;
+  }
+  .hm-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); flex: none; }
+  .hm-chip-1 { top: 22px; right: -10px; animation-delay: -1.4s; }
+  .hm-chip-2 { bottom: -2px; left: -10px; animation-delay: -3s; }
+  @keyframes floaty { 50% { transform: translateY(-9px); } }
+
+  /* ---------- numbers ribbon ---------- */
+  .ribbon { position: relative; z-index: 3; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .ribbon-in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rstat { padding: 30px 26px 28px; border-left: 1px solid var(--line); }
+  .rstat:first-child { border-left: 0; padding-left: 0; }
+  .rstat b { display: block; font-size: clamp(32px, 3.4vw, 48px); font-weight: 860; letter-spacing: -.05em; line-height: 1.05; color: var(--ink); }
+  .rstat b small { font-size: .46em; font-weight: 800; letter-spacing: -.02em; color: var(--accent); margin-left: 3px; vertical-align: .18em; }
+  .rstat span { display: block; margin-top: 10px; font-size: 12.5px; font-weight: 550; color: var(--muted); line-height: 1.55; }
+
+  /* ============================================================ SECTIONS */
+  .sec { position: relative; padding: 108px 0; overflow: hidden; }
+  .sec-soft { background: var(--bg-soft); }
+  .sec-dark {
+    background: radial-gradient(900px 520px at 88% 0%, rgba(78, 120, 255, .22), transparent 60%), linear-gradient(170deg, #060F22 0%, #0A1A36 55%, #0E2347 100%);
+    color: var(--on-navy);
+  }
+  .bg-num {
+    position: absolute; top: 26px; right: max(18px, calc((100vw - 1160px) / 2 - 10px)); z-index: 0; pointer-events: none;
+    font-size: clamp(110px, 17vw, 240px); font-weight: 900; line-height: 1; letter-spacing: -.06em;
+    color: transparent; -webkit-text-stroke: 1.5px rgba(12, 26, 48, .07);
+  }
+  .sec-dark .bg-num { -webkit-text-stroke-color: rgba(255, 255, 255, .08); }
+  .sec > .container { position: relative; z-index: 1; }
+  .sec-head { max-width: 740px; margin-bottom: 54px; }
+  .sec-kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 800; letter-spacing: .18em; color: var(--accent); text-transform: uppercase; }
+  .sec-kicker::before { content: ""; width: 26px; height: 2px; background: currentColor; border-radius: 2px; }
+  .sec-dark .sec-kicker { color: var(--sky); }
+  .sec-head h2 { margin-top: 16px; font-size: clamp(27px, 3.5vw, 44px); font-weight: 830; line-height: 1.2; letter-spacing: -.04em; }
+  .sec-head p { margin-top: 16px; font-size: 16px; line-height: 1.85; color: var(--muted); max-width: 62ch; }
+  .sec-dark .sec-head p { color: var(--on-navy-2); }
+  .sec-head p b { color: var(--ink); font-weight: 700; }
+  .sec-dark .sec-head p b { color: #fff; }
+
+  /* ---------- 01 pain cards ---------- */
+  .pains { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .pain {
+    position: relative; overflow: hidden; padding: 30px 28px 30px; border-radius: 22px;
+    background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-s);
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
+  }
+  .pain::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(180deg, var(--accent), #8DB0FF); transform: scaleY(0); transform-origin: 50% 0; transition: transform .45s var(--ease); }
+  .pain:hover { transform: translateY(-5px); box-shadow: var(--shadow-m); border-color: #CFDCF8; }
+  .pain:hover::before { transform: scaleY(1); }
+  .pain-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .pain-ico { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); transition: transform .35s var(--ease), background .3s, color .3s; }
+  .pain:hover .pain-ico { transform: scale(1.06) rotate(-4deg); background: var(--accent); color: #fff; }
+  .pain-ico svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pain-n { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--muted); }
+  .pain h3 { font-size: 19.5px; font-weight: 780; letter-spacing: -.03em; line-height: 1.38; }
+  .pain p { margin-top: 10px; font-size: 14.5px; line-height: 1.8; color: var(--muted); }
+
+  /* ---------- 02 parties (dark) ---------- */
+  .parties { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .party {
+    position: relative; padding: 28px 26px; border-radius: 22px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .03));
+    border: 1px solid rgba(255, 255, 255, .14);
+    transition: transform .35s var(--ease), border-color .35s, background .35s, box-shadow .35s;
+  }
+  .party:hover { transform: translateY(-6px); border-color: rgba(141, 176, 255, .55); background: linear-gradient(180deg, rgba(141, 176, 255, .16), rgba(255, 255, 255, .035)); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); }
+  .party:not(:last-child)::after { content: ""; position: absolute; right: -17px; top: 50%; width: 11px; height: 11px; border-top: 2px solid var(--sky); border-right: 2px solid var(--sky); transform: translateY(-50%) rotate(45deg); animation: nudgeX 1.7s ease-in-out infinite; opacity: .95; z-index: 2; }
+  @keyframes nudgeX { 50% { transform: translate(5px, -50%) rotate(45deg); } }
+  .party.is-core { border-color: rgba(141, 176, 255, .5); background: linear-gradient(180deg, rgba(44, 91, 255, .28), rgba(44, 91, 255, .08)); }
+  .party-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .party-role { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--sky); text-transform: uppercase; }
+  .party-badge { font-size: 10.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(94, 234, 212, .16); color: var(--mint); border: 1px solid rgba(94, 234, 212, .3); white-space: nowrap; }
+  .party-name { margin-top: 16px; display: flex; align-items: center; gap: 11px; font-size: 24px; font-weight: 830; letter-spacing: -.035em; color: #fff; }
+  .party-name span { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: rgba(255, 255, 255, .1); color: #fff; flex: none; }
+  .party-name svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .party-do { margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--mint); }
+  .party-list { margin-top: 16px; display: grid; gap: 9px; }
+  .party-list li { position: relative; padding-left: 16px; font-size: 13.5px; line-height: 1.6; color: #C7D5EC; }
+  .party-list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: rgba(141, 176, 255, .7); }
+  .party-list li b { color: #fff; font-weight: 700; }
+
+  .flow-title { margin-top: 64px; display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 800; letter-spacing: .14em; color: var(--sky); text-transform: uppercase; }
+  .flow-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(141, 176, 255, .4), transparent); }
+  .flow4 { margin-top: 26px; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .flow4::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 23px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(141, 176, 255, .25), rgba(141, 176, 255, .8) 45%, rgba(94, 234, 212, .9)); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.3s var(--ease) .15s; }
+  .flow4.is-in::before { transform: scaleX(1); }
+  .fstep { position: relative; text-align: center; padding: 0 6px; }
+  .fstep-n { position: relative; z-index: 1; width: 48px; height: 48px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; font-size: 16px; font-weight: 850; color: #fff; background: #0D2044; border: 2px solid rgba(141, 176, 255, .6); box-shadow: 0 0 0 6px rgba(10, 26, 54, .9); transition: transform .4s var(--ease), background .3s, border-color .3s; }
+  .fstep:hover .fstep-n { transform: scale(1.1); background: var(--accent); border-color: var(--accent-2); }
+  .fstep b { display: block; margin-top: 18px; font-size: 16.5px; font-weight: 780; letter-spacing: -.025em; color: #fff; }
+  .fstep p { margin-top: 7px; font-size: 13px; line-height: 1.65; color: var(--on-navy-2); }
+
+  /* ---------- 03 benefits ---------- */
+  .benes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .bene {
+    position: relative; overflow: hidden; padding: 28px 26px 26px; border-radius: 22px; background: #fff;
+    border: 1px solid var(--line); box-shadow: var(--shadow-s);
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
+  }
+  .bene:hover { transform: translateY(-6px); box-shadow: var(--shadow-m); border-color: #CFDCF8; }
+  .bene-n { position: absolute; top: 16px; right: 22px; font-size: 42px; font-weight: 900; letter-spacing: -.05em; line-height: 1; color: var(--bg-soft-2); transition: color .35s; }
+  .bene:hover .bene-n { color: var(--accent-soft); }
+  .bene-ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); transition: background .3s, color .3s, transform .35s var(--ease); }
+  .bene:hover .bene-ico { background: var(--accent); color: #fff; transform: scale(1.06); }
+  .bene-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .bene h3 { margin-top: 18px; font-size: 18px; font-weight: 780; letter-spacing: -.03em; line-height: 1.4; }
+  .bene h3 em { font-style: normal; color: var(--accent); }
+  .bene p { margin-top: 8px; font-size: 14px; line-height: 1.8; color: var(--muted); }
+  .bene.is-point { background: linear-gradient(160deg, #0B1B36 0%, #12284A 100%); border-color: transparent; color: #fff; }
+  .bene.is-point .bene-n { color: rgba(255, 255, 255, .08); }
+  .bene.is-point .bene-ico { background: rgba(94, 234, 212, .16); color: var(--mint); }
+  .bene.is-point p { color: var(--on-navy-2); }
+  .bene.is-point h3 em { color: var(--mint); }
+
+  /* ---------- 04 compare ---------- */
+  .cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .cmp-card { border-radius: 24px; border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow-s); overflow: hidden; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+  .cmp-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-m); }
+  .cmp-head { padding: 26px 28px 22px; }
+  .cmp-card.is-market .cmp-head { background: linear-gradient(135deg, #EDF2FF, #F8FAFF); border-bottom: 1px solid #DCE6FB; }
+  .cmp-card.is-own .cmp-head { background: linear-gradient(135deg, #071226, #132B52); color: #fff; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+  .cmp-tag { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; color: var(--accent); }
+  .cmp-card.is-own .cmp-tag { color: var(--mint); }
+  .cmp-head h3 { margin-top: 10px; font-size: 24px; font-weight: 830; letter-spacing: -.035em; line-height: 1.25; }
+  .cmp-card.is-own .cmp-head h3 { color: #fff; }
+  .cmp-head h3 small { display: block; margin-top: 5px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: -.01em; }
+  .cmp-card.is-own .cmp-head h3 small { color: var(--on-navy-2); }
+  .cmp-big { margin-top: 18px; display: flex; align-items: baseline; gap: 8px; }
+  .cmp-big b { font-size: clamp(32px, 3.4vw, 46px); font-weight: 860; letter-spacing: -.05em; line-height: 1; color: var(--ink); }
+  .cmp-card.is-own .cmp-big b { color: #fff; }
+  .cmp-big span { font-size: 13px; font-weight: 650; color: var(--muted); }
+  .cmp-card.is-own .cmp-big span { color: var(--on-navy-2); }
+  .cmp-rows { padding: 6px 28px 24px; }
+  .cmp-row { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-top: 1px solid var(--line-2); }
+  .cmp-row:first-child { border-top: 0; }
+  .cmp-row dt { font-size: 12px; font-weight: 750; color: var(--muted); letter-spacing: .02em; padding-top: 3px; }
+  .cmp-row dd { font-size: 14.5px; font-weight: 600; color: var(--ink-2); line-height: 1.65; }
+  .cmp-row dd b { color: var(--accent); font-weight: 750; }
+  .cmp-note { margin-top: 22px; padding: 18px 22px; border-radius: 16px; background: #fff; border: 1px dashed var(--line); font-size: 13.5px; line-height: 1.8; color: var(--muted); }
+  .cmp-note b { color: var(--ink); font-weight: 700; }
+
+  /* ---------- 05 steps & checklist ---------- */
+  .steps3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .step3 { position: relative; padding: 28px 26px; border-radius: 22px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-s); transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s; }
+  .step3:hover { transform: translateY(-5px); box-shadow: var(--shadow-m); border-color: #CFDCF8; }
+  .step3:not(:last-child)::after { content: ""; position: absolute; right: -15px; top: 50%; width: 10px; height: 10px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); transform: translateY(-50%) rotate(45deg); animation: nudgeX2 1.7s ease-in-out infinite; z-index: 2; }
+  @keyframes nudgeX2 { 50% { transform: translate(4px, -50%) rotate(45deg); } }
+  .step3-k { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 11.5px; font-weight: 800; letter-spacing: .1em; }
+  .step3 h3 { margin-top: 16px; font-size: 19px; font-weight: 790; letter-spacing: -.03em; }
+  .step3 p { margin-top: 9px; font-size: 14px; line-height: 1.8; color: var(--muted); }
+  .step3 p code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: var(--bg-soft); padding: 2px 6px; border-radius: 6px; color: var(--ink-2); }
+
+  .kit-sub { margin-top: 72px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .kit-sub h3 { font-size: clamp(22px, 2.4vw, 30px); font-weight: 820; letter-spacing: -.035em; line-height: 1.25; }
+  .kit-sub p { font-size: 14px; color: var(--muted); }
+  .tl { position: relative; margin-top: 26px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .tl::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--accent), #8DB0FF 60%, var(--mint)); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.4s var(--ease) .1s; }
+  .tl.is-in::before { transform: scaleX(1); }
+  .tl-item { position: relative; padding: 26px 22px 24px; border-radius: 20px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-s); transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s; }
+  .tl-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-m); border-color: #CFDCF8; }
+  .tl-item::before { content: ""; position: absolute; top: -5px; left: 24px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); transition: background .3s, transform .3s; }
+  .tl-item:hover::before { background: var(--accent); transform: scale(1.2); }
+  .tl-day { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; background: var(--navy-900); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .04em; }
+  .tl-item.is-day .tl-day { background: var(--accent); box-shadow: 0 8px 20px -8px rgba(44, 91, 255, .8); }
+  .tl-item h4 { margin-top: 14px; font-size: 16.5px; font-weight: 780; letter-spacing: -.025em; line-height: 1.4; }
+  .tl-item p { margin-top: 8px; font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .tl-note { margin-top: 20px; font-size: 13px; line-height: 1.8; color: var(--muted); padding-left: 16px; border-left: 2px solid var(--accent); }
+
+  /* ---------- 06 copy kit ---------- */
+  .copy-grid { display: grid; gap: 18px; }
+  .copy-card { border-radius: 24px; border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow-s); overflow: hidden; transition: border-color .3s, box-shadow .3s; }
+  .copy-card:hover { border-color: #CFDCF8; box-shadow: var(--shadow-m); }
+  .copy-head { display: flex; align-items: center; gap: 14px; padding: 20px 24px; border-bottom: 1px solid var(--line-2); background: linear-gradient(180deg, #FAFCFF, #fff); flex-wrap: wrap; }
+  .copy-no { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--navy-900); color: #fff; font-size: 13px; font-weight: 800; flex: none; }
+  .copy-titles { flex: 1; min-width: 200px; }
+  .copy-titles b { display: block; font-size: 17px; font-weight: 790; letter-spacing: -.03em; line-height: 1.35; }
+  .copy-titles span { display: block; margin-top: 2px; font-size: 12.5px; color: var(--muted); font-weight: 550; }
+  .copy-kind { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 11.5px; font-weight: 750; white-space: nowrap; }
+  .copy-btn {
+    display: inline-flex; align-items: center; gap: 7px; height: 42px; padding: 0 17px; border-radius: 999px; cursor: pointer;
+    background: var(--accent); color: #fff; border: 1px solid transparent; font-size: 13.5px; font-weight: 750;
+    box-shadow: 0 12px 26px -14px rgba(44, 91, 255, .8); transition: transform .25s var(--ease), background .25s, box-shadow .25s;
+  }
+  .copy-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .copy-btn:hover { background: var(--accent-2); transform: translateY(-2px); }
+  .copy-btn.is-copied { background: #0E9F8E; box-shadow: 0 12px 26px -14px rgba(14, 159, 142, .8); }
+  .copy-body { padding: 20px 24px 24px; }
+  .copy-text { margin: 0; padding: 22px 24px; border-radius: 16px; background: #F4F7FB; border: 1px solid #E5ECF7; font-family: var(--font); font-size: 14.5px; line-height: 1.88; color: var(--ink-2); white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
+  .copy-tip { margin-top: 16px; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  .copy-tip b { color: var(--accent); }
+
+  /* ---------- 07 faq ---------- */
+  .faq { display: grid; gap: 12px; max-width: 920px; }
+  .faq-item { border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: var(--shadow-s); overflow: hidden; transition: border-color .3s, box-shadow .3s; }
+  .faq-item.open { border-color: #C9D8FB; box-shadow: var(--shadow-m); }
+  .faq-q { display: flex; align-items: center; gap: 14px; width: 100%; padding: 21px 22px; background: none; border: 0; text-align: left; cursor: pointer; font-size: 16.5px; font-weight: 760; letter-spacing: -.025em; color: var(--ink); line-height: 1.45; }
+  .faq-q .qmark { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 850; transition: background .3s, color .3s; }
+  .faq-item.open .qmark { background: var(--accent); color: #fff; }
+  .faq-q .chev { margin-left: auto; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: var(--muted); transition: transform .35s var(--ease), background .3s, color .3s, border-color .3s; }
+  .faq-q .chev svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .faq-item.open .chev { transform: rotate(180deg); background: var(--accent); border-color: var(--accent); color: #fff; }
+  .faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease); }
+  .faq-item.open .faq-a { grid-template-rows: 1fr; }
+  .faq-a-in { overflow: hidden; }
+  .faq-a p { padding: 0 24px 24px 68px; font-size: 15px; line-height: 1.85; color: var(--ink-2); }
+  .faq-a p b { color: var(--ink); font-weight: 700; }
+
+  /* ---------- final CTA ---------- */
+  .cta {
+    position: relative; overflow: hidden; color: #fff; padding: 104px 0;
+    background: radial-gradient(900px 480px at 15% 10%, rgba(44, 91, 255, .42), transparent 62%), linear-gradient(160deg, #050D1C 0%, #0A1A36 58%, #10264C 100%);
+  }
+  .cta::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, .12) 1px, transparent 1px); background-size: 26px 26px; opacity: .35; -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000, transparent 78%); mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000, transparent 78%); pointer-events: none; }
+  .cta-in { position: relative; z-index: 1; text-align: center; max-width: 980px; margin-inline: auto; }
+  .cta .eyebrow { margin-bottom: 20px; }
+  .cta h2 { font-size: clamp(28px, 4vw, 50px); font-weight: 850; line-height: 1.18; letter-spacing: -.045em; }
+  .cta h2 span { color: var(--mint); }
+  .cta p { margin: 18px auto 0; max-width: 54ch; font-size: 16px; line-height: 1.85; color: #C3D2EA; }
+  .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 32px; max-width: 1020px; margin-left: auto; margin-right: auto; }
+  .cta-actions .btn { height: 48px; padding: 0 20px; font-size: 14px; }
+  .cta-contact { margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; font-size: 13.5px; color: #A9BAD6; }
+  .cta-contact b { color: #fff; font-weight: 700; }
+  .cta-contact a:hover { color: #fff; text-decoration: underline; }
+
+  /* ---------- footer ---------- */
+  .foot { background: #050D1C; color: #8FA3C4; padding: 34px 0 40px; border-top: 1px solid rgba(255, 255, 255, .07); font-size: 12.5px; }
+  .foot-in { display: flex; align-items: center; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap; }
+  .foot-brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 750; font-size: 14px; }
+  .foot-brand .brand-mark { width: 26px; height: 26px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .foot-links a:hover { color: #fff; }
+  .foot-copy { width: 100%; font-size: 11.5px; color: #6C7E9C; }
+
+  /* ---------- toast ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; z-index: 300; transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+    display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 999px;
+    background: rgba(7, 18, 38, .94); color: #fff; font-size: 13.5px; font-weight: 650;
+    border: 1px solid rgba(141, 176, 255, .3); box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .7);
+    transition: opacity .3s, transform .3s var(--ease); max-width: calc(100vw - 32px); text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- mobile bar ---------- */
+  .mobar { display: none; }
+  @media (max-width: 720px) {
+    body { padding-bottom: 76px; }
+    .mobar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 160; display: flex; gap: 8px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(6, 16, 34, .9); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255, 255, 255, .1);
+    }
+    .mobar .btn { flex: 1; height: 46px; padding: 0 10px; font-size: 13.5px; }
+    .toast { bottom: 92px; }
+  }
+
+  /* ============================================================ RESPONSIVE */
+  @media (max-width: 1080px) {
+    .hdr-nav { display: none; }
+  }
+  @media (max-width: 960px) {
+    .hero { padding-top: 118px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; padding-bottom: 72px; }
+    .hero-mock { min-height: 0; order: 2; }
+    .hm-orbit { width: 380px; height: 380px; }
+    .hm-chip-1 { right: 0; }
+    .hm-chip-2 { left: 0; }
+    .parties { grid-template-columns: 1fr; gap: 30px; }
+    .party:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -22px; transform: translateX(-50%) rotate(135deg); animation: nudgeY 1.7s ease-in-out infinite; }
+    @keyframes nudgeY { 50% { transform: translate(-50%, 5px) rotate(135deg); } }
+    .flow4 { grid-template-columns: 1fr; gap: 22px; }
+    .flow4::before { left: 23px; right: auto; top: 4px; bottom: 4px; width: 2px; height: auto; transform: scaleY(0); transform-origin: 50% 0; background: linear-gradient(180deg, rgba(141, 176, 255, .25), rgba(141, 176, 255, .8) 45%, rgba(94, 234, 212, .9)); }
+    .flow4.is-in::before { transform: scaleY(1); }
+    .fstep { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; text-align: left; padding: 0; }
+    .fstep-n { grid-row: 1 / 3; }
+    .fstep b { margin-top: 2px; }
+    .fstep p { margin-top: 2px; }
+    .benes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .steps3 { grid-template-columns: 1fr; }
+    .step3:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -15px; transform: translateX(-50%) rotate(135deg); animation: none; }
+    .tl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tl::before { display: none; }
+  }
+  @media (max-width: 720px) {
+    .container { padding-inline: 18px; }
+    .sec { padding: 72px 0; }
+    .sec-head { margin-bottom: 34px; }
+    .sec-head p { font-size: 15px; }
+    .bg-num { display: none; }
+    .hdr-in { height: 60px; }
+    .hdr .btn-glass { display: none; }
+    .hdr .btn-primary { height: 38px; padding: 0 14px; font-size: 12.5px; }
+    .brand-mark { width: 30px; height: 30px; }
+    .brand b { font-size: 15.5px; }
+    .hero { padding-top: 96px; }
+    .hero-inner { padding-bottom: 56px; gap: 34px; }
+    .hero h1 { font-size: clamp(31px, 8.8vw, 42px); }
+    .hero-lead { font-size: 15px; line-height: 1.75; }
+    .hero-cta .btn { height: 48px; font-size: 14px; padding: 0 18px; }
+    .hero-cta .btn { flex: 1 1 100%; }
+    .hm-card { transform: none; }
+    .hero-mock:hover .hm-card { transform: none; }
+    .hm-chip { display: none; }
+    .hm-orbit { width: 300px; height: 300px; }
+    .hm-cover { padding: 24px 20px 22px; }
+    .hm-title { font-size: 21px; }
+    .hm-stats b { font-size: 21px; }
+    .ribbon-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rstat { padding: 22px 16px 20px; }
+    .rstat:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .rstat:nth-child(1), .rstat:nth-child(2) { border-bottom: 1px solid var(--line); }
+    .rstat b { font-size: 32px; }
+    .pains { grid-template-columns: 1fr; }
+    .pain { padding: 24px 22px; }
+    .benes { grid-template-columns: 1fr; }
+    .cmp { grid-template-columns: 1fr; }
+    .cmp-head { padding: 22px 20px 18px; }
+    .cmp-rows { padding: 4px 20px 20px; }
+    .tl { grid-template-columns: 1fr; gap: 12px; }
+    .copy-head { padding: 16px 18px; }
+    .copy-body { padding: 16px 18px 20px; }
+    .copy-text { padding: 18px 16px; font-size: 13.5px; line-height: 1.82; }
+    .copy-btn { flex: 1 1 100%; justify-content: center; }
+    .faq-q { padding: 17px 16px; font-size: 15px; gap: 11px; }
+    .faq-q .qmark { width: 28px; height: 28px; font-size: 13px; }
+    .faq-a p { padding: 0 18px 20px 18px; font-size: 14.5px; }
+    .cta { padding: 76px 0; }
+    .cta-actions .btn { flex: 1 1 100%; }
+    .foot { padding-bottom: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    .ha { opacity: 1 !important; }
+    .hero h1 .hl::after { transform: scaleX(1); }
+    .flow4::before, .tl::before { transform: scale(1) !important; }
+    .flow4.is-in::before { transform: scale(1) !important; }
+    .hero::after, .hm-orbit { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<!-- ============================================================ HEADER -->
+<header class="hdr" id="hdr">
+  <div class="container hdr-in">
+    <a class="brand" href="../" aria-label="피플원 홈페이지로 이동">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none"><circle cx="17" cy="19" r="11" stroke="#FFFFFF" stroke-width="2.3"/><circle cx="31" cy="19" r="11" stroke="#8DB0FF" stroke-width="2.3" opacity="0.8"/><circle cx="24" cy="30" r="11" stroke="#FFFFFF" stroke-width="2.3" opacity="0.34"/><circle cx="24" cy="22.5" r="2.7" fill="#8DB0FF"/></svg>
+      </span>
+      <span><b>피플원</b><em>PeopleOne</em></span>
+    </a>
+    <nav class="hdr-nav" aria-label="제안서 목차">
+      <a href="#why">도입 이유</a>
+      <a href="#structure">상생 구조</a>
+      <a href="#benefits">원장님 혜택</a>
+      <a href="#compare">교재별 운영</a>
+      <a href="#kit">공지·체크리스트</a>
+      <a href="#faq">Q&amp;A</a>
+    </nav>
+    <div class="hdr-actions">
+      <a class="btn btn-glass" href="../files/peopleone-academy-proposal.pdf" download type="application/pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16"/></svg>
+        제안서 PDF
+      </a>
+      <a class="btn btn-primary" href="../bookstore/">
+        개설 신청
+        <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================ HERO -->
+<section class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow ha" style="--d:60ms"><i></i>학원 전용 전자서점 · 학원 원장님께 드리는 제안</span>
+      <h1 class="ha" style="--d:140ms">학원은 <span class="hl">안내만</span>,<br>판매·결제·세금은<br><span class="grad">피플원이 전담</span>합니다</h1>
+      <p class="hero-lead ha" style="--d:240ms">교재비 매출·세무·감사 부담은 분리하고, 학원은 <b>전용 링크·QR 안내와 배부</b>만. 개설비 0원 · 월 이용료 0원으로 <b>3일 안에</b> 학원 전용 전자서점이 문을 엽니다.</p>
+      <ul class="hero-chips ha" style="--d:320ms" aria-label="핵심 조건">
+        <li>개설·이용료 무료</li>
+        <li>법적·세무 리스크 제로</li>
+        <li>시중교재 최대 10% 할인</li>
+        <li>자체교재 인세 정산</li>
+      </ul>
+      <div class="hero-cta ha" style="--d:400ms">
+        <a class="btn btn-primary" href="../files/peopleone-academy-proposal.pdf" download type="application/pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16"/></svg>
+          원장님 제안서 PDF 다운로드
+        </a>
+        <a class="btn btn-glass" href="../files/peopleone-academy-manual.pdf" download type="application/pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16"/></svg>
+          운영 매뉴얼 PDF 다운로드
+        </a>
+        <a class="btn btn-glass" href="../cls-bookstore/">
+          1호 시범관(CLS) 보기
+          <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
+        </a>
+        <a class="btn btn-mint" href="../bookstore/">
+          전자서점 개설 신청하기
+          <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-mock ha" style="--d:300ms" aria-hidden="true">
+      <div class="hm-orbit"></div>
+      <article class="hm-card">
+        <div class="hm-bar">
+          <span class="hm-dots"><i></i><i></i><i></i></span>
+          <span class="hm-file">peopleone-academy-proposal.pdf</span>
+          <span class="hm-page">01 / 02</span>
+        </div>
+        <div class="hm-cover">
+          <span class="hm-kicker">학원 전용 전자서점 제휴 제안서</span>
+          <strong class="hm-title">학원은 안내만,<br>판매·결제·세금은<br><span>피플원이 전담합니다</span></strong>
+          <div class="hm-stats">
+            <div><b>0<small>원</small></b><span>개설·이용료</span></div>
+            <div><b>3<small>일</small></b><span>전용관 오픈</span></div>
+            <div><b>10<small>%</small></b><span>최대 할인</span></div>
+          </div>
+        </div>
+        <div class="hm-strip"><span>법적·세무 리스크 제로</span><span>시중교재·자체교재 모두 가능</span></div>
+      </article>
+      <div class="hm-chip hm-chip-1"><i></i>현금영수증 자동 발급</div>
+      <div class="hm-chip hm-chip-2"><i></i>일괄 배송 · 결제 명단 정리</div>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#why" aria-label="아래로 스크롤">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</section>
+
+<!-- ============================================================ NUMBERS -->
+<section class="ribbon" aria-label="핵심 숫자 요약">
+  <div class="container ribbon-in">
+    <div class="rstat reveal" style="--d:0ms"><b><span class="num" data-count="0" data-suffix="원">0원</span></b><span>전용관 개설비 · 월 이용료</span></div>
+    <div class="rstat reveal" style="--d:90ms"><b><span class="num" data-count="3" data-suffix="일">3일</span></b><span>교재 목록만 주시면 전용관 오픈</span></div>
+    <div class="rstat reveal" style="--d:180ms"><b><span class="num" data-count="10" data-suffix="%">10%</span></b><span>시중교재 도서정가제 범위 내 최대 할인</span></div>
+    <div class="rstat reveal" style="--d:270ms"><b><span class="num" data-count="0" data-suffix="건">0건</span></b><span>수납 · 현금영수증 · 세무 행정 업무</span></div>
+  </div>
+</section>
+
+<main>
+<!-- ============================================================ 01 -->
+<section class="sec" id="why">
+  <span class="bg-num" aria-hidden="true">01</span>
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-kicker">01 — Why not direct</span>
+      <h2>학원이 교재를 직접 팔기 어려운 이유</h2>
+      <p>교재 판매는 늘 부담스럽습니다. <b>교습비 외 별도 판매 제한</b>부터 수납·세무·독촉까지 — 원장님과 행정실이 감당해 온 네 가지 문제를 피플원이 가져갑니다.</p>
+    </div>
+    <div class="pains">
+      <article class="pain reveal" style="--d:0ms">
+        <div class="pain-top">
+          <span class="pain-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg></span>
+          <span class="pain-n">01</span>
+        </div>
+        <h3>교습비 외 별도 판매 제한</h3>
+        <p>학원법상 학원이 교재 판매로 수익을 내기 어려워 시중교재 판매는 늘 부담스럽습니다.</p>
+      </article>
+      <article class="pain reveal" style="--d:90ms">
+        <div class="pain-top">
+          <span class="pain-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>
+          <span class="pain-n">02</span>
+        </div>
+        <h3>수납·영수증·세무 부담</h3>
+        <p>현금·계좌 입금 확인, 현금영수증 발급, 미수금 독촉, 세무 처리까지 원장님 몫이 됩니다.</p>
+      </article>
+      <article class="pain reveal" style="--d:180ms">
+        <div class="pain-top">
+          <span class="pain-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+          <span class="pain-n">03</span>
+        </div>
+        <h3>학부모 개별 구매의 불편</h3>
+        <p>교보·예스24 등에서 각자 구매하다 보면 늦게 오거나 아예 빠뜨리는 학생이 생깁니다.</p>
+      </article>
+      <article class="pain reveal" style="--d:270ms">
+        <div class="pain-top">
+          <span class="pain-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 11h6M9 15h4"/></svg></span>
+          <span class="pain-n">04</span>
+        </div>
+        <h3>반별 취합·독촉 업무</h3>
+        <p>교재 신청 취합과 입금 확인, 미납 독촉 전화까지 강사와 행정실의 시간이 소모됩니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 02 -->
+<section class="sec sec-dark" id="structure">
+  <span class="bg-num" aria-hidden="true">02</span>
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-kicker">02 — Win · Win · Win</span>
+      <h2>세 당사자가 모두 깔끔해지는 구조</h2>
+      <p>피플원 전자서점이 <b>학원 전용 페이지</b>를 열고, 판매·결제·세무를 전담합니다. 학원은 안내·배부, 총판은 기존처럼 공급·직배송만 하시면 됩니다.</p>
+    </div>
+
+    <div class="parties">
+      <article class="party reveal reveal-l" style="--d:0ms">
+        <div class="party-top">
+          <span class="party-role">Academy</span>
+        </div>
+        <div class="party-name"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12.5V17c1.5 1.4 3.2 2 5 2s3.5-.6 5-2v-4.5"/></svg></span>학원</div>
+        <p class="party-do">안내 · 배부</p>
+        <ul class="party-list">
+          <li>전용 링크·QR을 학부모께 공유</li>
+          <li>입고된 책을 <b>결제 명단대로 배부</b></li>
+          <li><b>결제·세금·법적 부담 없음</b></li>
+        </ul>
+      </article>
+      <article class="party is-core reveal" style="--d:120ms">
+        <div class="party-top">
+          <span class="party-role">PeopleOne</span>
+          <span class="party-badge">판매·세무 전담</span>
+        </div>
+        <div class="party-name"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>피플원</div>
+        <p class="party-do">개설 · 운영 · 결제</p>
+        <ul class="party-list">
+          <li>학원 전용 전자서점 <b>개설·운영</b></li>
+          <li>학부모 결제·현금영수증·세무 처리</li>
+          <li>총판에 <b>일괄 발주·정산</b> 전담</li>
+        </ul>
+      </article>
+      <article class="party reveal reveal-r" style="--d:240ms">
+        <div class="party-top">
+          <span class="party-role">Distributor</span>
+        </div>
+        <div class="party-name"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>총판</div>
+        <p class="party-do">공급 · 직배송</p>
+        <ul class="party-list">
+          <li>기존처럼 공급하고 <b>학원으로 직배송</b></li>
+          <li>온라인 서점으로 빠지던 학원 물량 <b>유지·확대</b></li>
+          <li>주문량만큼 발주해 <b>재고 부담 없음</b></li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="flow-title reveal">한 번에 흐르는 순서</p>
+    <div class="flow4 reveal">
+      <div class="fstep"><span class="fstep-n">1</span><b>학부모 결제</b><p>전용 링크·QR에서 각자 결제 · 현금영수증 자동 발급</p></div>
+      <div class="fstep"><span class="fstep-n">2</span><b>피플원 일괄 발주</b><p>주문을 모아 총판에 발주하고 세무·정산까지 전담</p></div>
+      <div class="fstep"><span class="fstep-n">3</span><b>학원으로 직배송</b><p>총판이 학원으로 한 번에 배송 · 재고 부담 없음</p></div>
+      <div class="fstep"><span class="fstep-n">4</span><b>학원 배부</b><p>결제 명단대로 학생에게 배부하면 끝</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 03 -->
+<section class="sec sec-soft" id="benefits">
+  <span class="bg-num" aria-hidden="true">03</span>
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-kicker">03 — For the principal</span>
+      <h2>원장님께 드리는 6가지 혜택</h2>
+      <p>개설부터 운영까지 무료 — <b>원장님은 안내와 배부만</b> 하시면 됩니다. 교재비 매출·세무·감사 분리, 행정 업무 0건, 도서정가제 범위 내 최대 10% 할인까지.</p>
+    </div>
+    <div class="benes">
+      <article class="bene is-point reveal" style="--d:0ms">
+        <span class="bene-n" aria-hidden="true">01</span>
+        <span class="bene-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span>
+        <h3>무료 개설 · 월 이용료 <em>0원</em></h3>
+        <p>학원 전용관 개설비 0원, 월 이용료 0원으로 바로 시작합니다.</p>
+      </article>
+      <article class="bene reveal" style="--d:80ms">
+        <span class="bene-n" aria-hidden="true">02</span>
+        <span class="bene-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-3.5 7-9V5l-7-3-7 3v7c0 5.5 7 9 7 9z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>법적·세무 리스크 <em>ZERO</em></h3>
+        <p>판매·수납·현금영수증·세무 처리를 피플원 법인이 전담합니다.</p>
+      </article>
+      <article class="bene reveal" style="--d:160ms">
+        <span class="bene-n" aria-hidden="true">03</span>
+        <span class="bene-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><path d="M13.5 13.5h2.5v2.5h-2.5zM17.5 17.5H20V20h-2.5zM13.5 20h2"/></svg></span>
+        <h3>홈페이지 없어도 OK</h3>
+        <p>전용 QR과 카톡 링크만으로 개설. 홈페이지가 있으면 링크만 연결하세요.</p>
+      </article>
+      <article class="bene reveal" style="--d:0ms">
+        <span class="bene-n" aria-hidden="true">04</span>
+        <span class="bene-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+        <h3>시중교재 그대로 · 최대 <em>10%</em></h3>
+        <p>지금 쓰는 교재 그대로, 도서정가제 범위 내 최대 10% 할인을 적용합니다.</p>
+      </article>
+      <article class="bene reveal" style="--d:80ms">
+        <span class="bene-n" aria-hidden="true">05</span>
+        <span class="bene-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+        <h3>자체교재도 <em>수익으로</em></h3>
+        <p>학원 자체교재는 인세·콘텐츠 공급 대가로 정식 정산받으세요.</p>
+      </article>
+      <article class="bene reveal" style="--d:160ms">
+        <span class="bene-n" aria-hidden="true">06</span>
+        <span class="bene-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+        <h3>일괄 배송 · 명단 정리</h3>
+        <p>학원으로 한 번에 배송하고, 결제 완료 학생 명단을 정리해 드립니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 04 -->
+<section class="sec" id="compare">
+  <span class="bg-num" aria-hidden="true">04</span>
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-kicker">04 — Two kinds of textbooks</span>
+      <h2>시중교재도, 자체교재도 됩니다</h2>
+      <p>어떤 교재든 피플원 전용관에서 판매하고, 학원은 <b>같은 방식으로 배부만</b> 하시면 됩니다. 교재 유형에 따라 혜택만 다릅니다.</p>
+    </div>
+    <div class="cmp">
+      <article class="cmp-card is-market reveal reveal-l" style="--d:0ms">
+        <div class="cmp-head">
+          <span class="cmp-tag">시중교재 · MARKET</span>
+          <h3>서점에서 파는 교재<small>도서정가제 범위 내 최대 10% 할인 적용</small></h3>
+          <div class="cmp-big"><b>최대 10%</b><span>학부모 부담 절감</span></div>
+        </div>
+        <dl class="cmp-rows">
+          <div class="cmp-row"><dt>판매 · 결제</dt><dd>피플원이 판매·결제·영수증 처리</dd></div>
+          <div class="cmp-row"><dt>가격</dt><dd>도서정가제 범위 내 <b>최대 10% 할인</b> 적용</dd></div>
+          <div class="cmp-row"><dt>학원 정산</dt><dd>판매 리베이트 없음 — <b>수납·세무 부담 ZERO</b></dd></div>
+          <div class="cmp-row"><dt>운영 지원</dt><dd>선생님용 증정본 등 운영 지원</dd></div>
+        </dl>
+      </article>
+      <article class="cmp-card is-own reveal reveal-r" style="--d:120ms">
+        <div class="cmp-head">
+          <span class="cmp-tag">자체교재 · OWN</span>
+          <h3>학원이 직접 만든 교재<small>학원·저자와 협의한 공급가로 판매</small></h3>
+          <div class="cmp-big"><b>인세 정산</b><span>저작권료 · 콘텐츠 공급 대가</span></div>
+        </div>
+        <dl class="cmp-rows">
+          <div class="cmp-row"><dt>판매 · 결제</dt><dd>피플원이 판매·결제·영수증 처리</dd></div>
+          <div class="cmp-row"><dt>가격</dt><dd>학원·저자와 협의한 공급가로 판매</dd></div>
+          <div class="cmp-row"><dt>학원 정산</dt><dd>저작권료(인세)·콘텐츠 공급 대가로 <b>정식 정산</b></dd></div>
+          <div class="cmp-row"><dt>운영 지원</dt><dd>선생님용 증정본 등 운영 지원</dd></div>
+        </dl>
+      </article>
+    </div>
+    <p class="cmp-note reveal">※ 시중교재는 학원법·세무상 안전을 위해 학원에 판매 리베이트를 드리지 않습니다. 대신 원장님이 부담하시던 <b>수납·영수증·세무를 피플원이 모두 가져갑니다.</b></p>
+  </div>
+</section>
+
+<!-- ============================================================ 05 -->
+<section class="sec sec-soft" id="kit">
+  <span class="bg-num" aria-hidden="true">05</span>
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-kicker">05 — Onboarding &amp; checklist</span>
+      <h2>도입 3단계, 그리고 D-7 ~ D-DAY</h2>
+      <p>교재 목록만 주시면 <b>3일 내 전용관 오픈</b>. 개강 준비는 <b>D-7 링크 발송 → D-3 리마인드 → D-2 명단 확인 → D-DAY 배부</b> 순서로 한눈에 따라 하시면 됩니다.</p>
+    </div>
+
+    <div class="steps3">
+      <article class="step3 reveal" style="--d:0ms">
+        <span class="step3-k">STEP 01</span>
+        <h3>교재 목록 전달</h3>
+        <p>지금 쓰시는 시중교재·자체교재 목록을 카톡이나 이메일로 보내 주세요.</p>
+      </article>
+      <article class="step3 reveal" style="--d:110ms">
+        <span class="step3-k">STEP 02</span>
+        <h3>전용관 개설 · QR 발급</h3>
+        <p>피플원 홈페이지에 학원별 전용 페이지를 열고 링크와 QR을 <b>3일 내</b> 발급해 드립니다. <code>chaminjae.or.kr/peopleworks</code></p>
+      </article>
+      <article class="step3 reveal" style="--d:220ms">
+        <span class="step3-k">STEP 03</span>
+        <h3>학부모 주문 → 배부</h3>
+        <p>학부모가 결제하면 학원으로 일괄 배송. 결제 명단대로 나눠 주시면 끝입니다.</p>
+      </article>
+    </div>
+
+    <div class="kit-sub reveal">
+      <h3>실장님 체크리스트 — 개강 준비 한눈에</h3>
+      <p>개강 1주 전 링크 발송 → 마감일 명단 확인 → 도착 교재 배부</p>
+    </div>
+    <div class="tl">
+      <article class="tl-item reveal" style="--d:0ms">
+        <span class="tl-day">D-7</span>
+        <h4>개강 1주 전 — 학부모 전체 공지문 발송</h4>
+        <p>전용 링크·QR을 첨부해 발송합니다. 아래 ①번 안내문을 학원명·기간만 바꿔 카카오톡·알림장에 그대로 올려주세요.</p>
+      </article>
+      <article class="tl-item reveal" style="--d:100ms">
+        <span class="tl-day">D-3</span>
+        <h4>개강 3일 전 — 미구매 학부모께 리마인드 문자</h4>
+        <p>아래 ②번 문구를 그대로 사용해 전용 링크와 함께 발송합니다.</p>
+      </article>
+      <article class="tl-item reveal" style="--d:200ms">
+        <span class="tl-day">D-2</span>
+        <h4>주문 마감일 — 결제 완료 학생 명단 확인</h4>
+        <p>피플원이 전달하는 결제 완료 명단으로 누락·오구매 학생을 점검합니다.</p>
+      </article>
+      <article class="tl-item is-day reveal" style="--d:300ms">
+        <span class="tl-day">D-DAY</span>
+        <h4>배송 도착 — 인수 확인 후 명단대로 교재 배부</h4>
+        <p>결제 완료 명단을 출력해 반별로 나눠 주시면 끝입니다.</p>
+      </article>
+    </div>
+    <p class="tl-note reveal">※ 권장 일정: 개강 1주 전 공지 → 3일 전 리마인드 → 2일 전 주문 마감 → 배송 도착 후 배부. 주문은 선주문 일괄배송이라 <b>학원 재고 부담이 없습니다.</b></p>
+  </div>
+</section>
+
+<!-- ============================================================ 06 -->
+<section class="sec" id="copykit">
+  <span class="bg-num" aria-hidden="true">06</span>
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-kicker">06 — Copy &amp; paste</span>
+      <h2>바로 복사해 쓰는 학부모 공지문</h2>
+      <p><b>○○ 부분만</b> 학원명·기간·전용 링크로 바꿔 그대로 복사해 사용하세요. 카카오톡 학부모방 · 알림장 · 가정통신문에 그대로 붙여넣으면 됩니다.</p>
+    </div>
+
+    <div class="copy-grid">
+      <article class="copy-card reveal">
+        <div class="copy-head">
+          <span class="copy-no" aria-hidden="true">01</span>
+          <div class="copy-titles">
+            <b>학부모 전체 공지용 안내문</b>
+            <span>카카오톡 학부모방 · 알림장 · 가정통신문용</span>
+          </div>
+          <span class="copy-kind">전체 공지</span>
+          <button class="copy-btn" type="button" data-copy-target="noticeText">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-copy-label>전체 복사</span>
+          </button>
+        </div>
+        <div class="copy-body">
+          <pre class="copy-text" id="noticeText">[○○학원] 새 학기 교재, 피플원 전용 전자서점에서 도서정가제 범위 내 최대 10% 할인 적용!
+안녕하세요, ○○학원입니다. 이번 학기 교재는 피플원 '○○학원 전용 전자서점'에서 편리하게 구매하실 수 있습니다.
+• 전용 링크 : 피플원 홈페이지(chaminjae.or.kr/peopleworks) 내 ○○학원 전용관 (QR 첨부)
+• 구매 기간 : ○월 ○일(○) ~ ○월 ○일(○)
+• 구매 방법 : 링크·QR 접속 → 교재 선택 → 학생 이름·반 입력 → 카드·간편결제
+• 학부모 혜택 : 도서정가제 범위 내 최대 10% 할인 적용 · 현금영수증 자동 발급
+• 교재 수령 : 학원으로 일괄 배송 → 개강일 학원에서 직접 배부
+※ 교재비 결제는 학원이 아닌 피플원에서 처리됩니다. 문의는 학원 행정실로 연락 주세요.</pre>
+          <p class="copy-tip"><b>TIP</b> ○○에는 학원명을, ○월 ○일에는 실제 기간을 넣고, 학원별 전용 링크와 QR 이미지를 함께 첨부하세요.</p>
+        </div>
+      </article>
+
+      <article class="copy-card reveal" style="--d:100ms">
+        <div class="copy-head">
+          <span class="copy-no" aria-hidden="true">02</span>
+          <div class="copy-titles">
+            <b>개강 3일 전 — 미구매 학부모 리마인드 문자</b>
+            <span>문자 · 카카오톡 단문용</span>
+          </div>
+          <span class="copy-kind">리마인드</span>
+          <button class="copy-btn" type="button" data-copy-target="remindText">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-copy-label>전체 복사</span>
+          </button>
+        </div>
+        <div class="copy-body">
+          <pre class="copy-text" id="remindText">[○○학원] 아직 교재를 구매하지 않으셨나요?
+○○학원 전용 링크 : 피플원 홈페이지(chaminjae.or.kr/peopleworks) 내 전용관
+개강일 학원에서 한 번에 배부하니, ○월 ○일까지 구매해 주세요.</pre>
+          <p class="copy-tip"><b>TIP</b> D-3에 발송하면 개강일 배부 전에 미구매 학생을 미리 확인할 수 있습니다.</p>
+        </div>
+      </article>
+
+      <article class="copy-card reveal" style="--d:180ms">
+        <div class="copy-head">
+          <span class="copy-no" aria-hidden="true">03</span>
+          <div class="copy-titles">
+            <b>원장님·총판용 핵심 장점 5줄 요약</b>
+            <span>제안 · 설명용 한 줄 요약</span>
+          </div>
+          <span class="copy-kind">설명용</span>
+          <button class="copy-btn" type="button" data-copy-target="summaryText">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-copy-label>전체 복사</span>
+          </button>
+        </div>
+        <div class="copy-body">
+          <pre class="copy-text" id="summaryText">1. 매출·세무·감사 분리 — 교재비가 학원 매출로 합산되지 않습니다.
+2. 행정 0건 — 수납·미수금·현금영수증·교재 취합을 피플원이 처리합니다.
+3. 학부모 혜택 — 도서정가제 범위 내 최대 10% 할인 적용으로 학부모 만족도가 올라갑니다.
+4. 자체교재 정식 정산 — 워크북·자체교재를 저작권료·공급 대가로 정산받습니다.
+5. 비용 0원 — 개설비·월 이용료 0원, 교재 목록만 주시면 3일 내 오픈합니다.</pre>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 07 -->
+<section class="sec sec-soft" id="faq">
+  <span class="bg-num" aria-hidden="true">07</span>
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-kicker">07 — FAQ</span>
+      <h2>자주 묻는 질문</h2>
+      <p>원장님과 실장님이 가장 많이 묻는 것들만 모았습니다.</p>
+    </div>
+    <div class="faq">
+      <article class="faq-item open reveal" style="--d:0ms">
+        <button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-a1">
+          <span class="qmark" aria-hidden="true">Q</span>
+          학원이 직접 결제받지 않아도 되나요?
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a" id="faq-a1"><div class="faq-a-in"><p>네. 결제는 모두 <b>피플원 법인 명의</b>로 진행되고, 현금영수증 발급과 세무 처리도 피플원이 담당합니다.</p></div></div>
+      </article>
+      <article class="faq-item reveal" style="--d:50ms">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2">
+          <span class="qmark" aria-hidden="true">Q</span>
+          학원법이나 교육청 지도에 걸리지 않나요?
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a" id="faq-a2"><div class="faq-a-in"><p>학원은 <b>교재 안내·수령·배부만</b> 하고, 판매·수납은 별도 법인 피플원이 맡습니다. 교재비 매출이 학원 매출로 합산되지 않아 교습비 외 별도 수납·세무·감사 부담이 없습니다.</p></div></div>
+      </article>
+      <article class="faq-item reveal" style="--d:100ms">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3">
+          <span class="qmark" aria-hidden="true">Q</span>
+          홈페이지가 없는 학원도 가능한가요?
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a" id="faq-a3"><div class="faq-a-in"><p>네. <b>전용 QR코드와 카카오톡 링크</b>만 있으면 됩니다. 홈페이지가 있으면(예: CLS학원) 메뉴에 링크만 달아 주세요.</p></div></div>
+      </article>
+      <article class="faq-item reveal" style="--d:150ms">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4">
+          <span class="qmark" aria-hidden="true">Q</span>
+          자체교재(워크북)도 판매할 수 있나요?
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a" id="faq-a4"><div class="faq-a-in"><p>네. 학원·저자와 정식으로 <b>저작권료(인세)·콘텐츠 공급 대가</b>를 정산해 드립니다. 선생님용 증정본도 지원합니다.</p></div></div>
+      </article>
+      <article class="faq-item reveal" style="--d:200ms">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5">
+          <span class="qmark" aria-hidden="true">Q</span>
+          기존 총판과의 거래는 어떻게 되나요?
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a" id="faq-a5"><div class="faq-a-in"><p>그대로입니다. <b>총판이 학원으로 직배송</b>하고, 온라인 서점에서 개별 구매로 빠지던 물량을 학원 안으로 가져옵니다.</p></div></div>
+      </article>
+      <article class="faq-item reveal" style="--d:250ms">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a6">
+          <span class="qmark" aria-hidden="true">Q</span>
+          학부모 할인은 어떻게 적용되나요?
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a" id="faq-a6"><div class="faq-a-in"><p>전용관에서 시중교재 결제 시 <b>도서정가제 범위 내 최대 10% 할인</b>이 자동 반영됩니다. 현금영수증도 자동 발급됩니다.</p></div></div>
+      </article>
+      <article class="faq-item reveal" style="--d:300ms">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a7">
+          <span class="qmark" aria-hidden="true">Q</span>
+          월 이용료 같은 비용이 있나요?
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a" id="faq-a7"><div class="faq-a-in"><p><b>개설비 0원, 월 이용료 0원</b>입니다. 교재 목록만 주시면 3일 내 전용관을 열어 드립니다.</p></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================================================ FINAL CTA -->
+<section class="cta" id="start">
+  <div class="container cta-in">
+    <span class="eyebrow reveal"><i></i>원장님 제안서 · 지금 시작하시면 됩니다</span>
+    <h2 class="reveal" style="--d:80ms">전용관 개설,<br><span>3일이면</span> 문을 엽니다</h2>
+    <p class="reveal" style="--d:160ms">교재 목록 정리부터 전용관 개설·QR 발급까지 담당자가 함께합니다. 제안서와 운영 매뉴얼을 PDF로 내려받아 두시거나, 아래에서 바로 신청하세요.</p>
+    <div class="cta-actions reveal" style="--d:240ms">
+      <a class="btn btn-white" href="../files/peopleone-academy-proposal.pdf" download type="application/pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16"/></svg>
+        원장님 제안서 PDF 다운로드
+      </a>
+      <a class="btn btn-glass" href="../files/peopleone-academy-manual.pdf" download type="application/pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16"/></svg>
+        운영 매뉴얼 PDF 다운로드
+      </a>
+      <a class="btn btn-glass" href="../cls-bookstore/">
+        1호 시범관(CLS) 보기
+        <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
+      </a>
+      <a class="btn btn-primary" href="../bookstore/">
+        전자서점 개설 신청하기
+        <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
+      </a>
+    </div>
+    <div class="cta-contact reveal" style="--d:320ms">
+      <span>주식회사 피플원 (PeopleOne Co., Ltd.)</span>
+      <a href="tel:+821022555841"><b>010-2255-5841</b></a>
+      <a href="mailto:kimchitouch@gmail.com"><b>kimchitouch@gmail.com</b></a>
+      <a href="../">chaminjae.or.kr/peopleworks/</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="container foot-in">
+    <div class="foot-brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="17" cy="19" r="11" stroke="#FFFFFF" stroke-width="2.3"/><circle cx="31" cy="19" r="11" stroke="#8DB0FF" stroke-width="2.3" opacity="0.8"/><circle cx="24" cy="30" r="11" stroke="#FFFFFF" stroke-width="2.3" opacity="0.34"/><circle cx="24" cy="22.5" r="2.7" fill="#8DB0FF"/></svg></span>
+      주식회사 피플원
+    </div>
+    <nav class="foot-links" aria-label="관련 페이지">
+      <a href="../">피플원 홈페이지</a>
+      <a href="../bookstore/">전자서점 신청</a>
+      <a href="../proposal-distributor/">총판 제안서</a>
+      <a href="../author-guide/">강사·저자 입점 안내</a>
+      <a href="../cls-bookstore/">1호 시범관 CLS</a>
+    </nav>
+    <p class="foot-copy">주식회사 피플원 (PeopleOne Co., Ltd.) · 총괄이사 최금란 · 010-2255-5841 · kimchitouch@gmail.com · © 2026 PeopleOne Co., Ltd. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="mobar" role="group" aria-label="빠른 실행">
+  <a class="btn btn-glass" href="../files/peopleone-academy-proposal.pdf" download type="application/pdf">제안서 PDF</a>
+  <a class="btn btn-primary" href="../bookstore/">개설 신청하기</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- scroll progress + sticky header ---------- */
+  var bar = document.getElementById('progressBar');
+  var hdr = document.getElementById('hdr');
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var y = window.scrollY || doc.scrollTop;
+      var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      if (hdr) hdr.classList.toggle('is-stuck', y > 24);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* ---------- hero pointer glow ---------- */
+  var hero = document.querySelector('.hero');
+  var glow = document.querySelector('.hero-glow');
+  if (hero && glow && !reduce && window.matchMedia('(hover: hover)').matches) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      glow.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      glow.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (!('IntersectionObserver' in window) || reduce) {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- count-up numbers ---------- */
+  var nums = Array.prototype.slice.call(document.querySelectorAll('.num[data-count]'));
+  function fmtCount(n) { return String(n); }
+  function animateNum(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+    var suffix = el.getAttribute('data-suffix') || '';
+    if (reduce || target === 0) { el.innerHTML = fmtCount(target) + '<small>' + suffix + '</small>'; return; }
+    var start = null, dur = 1100;
+    function step(ts) {
+      if (!start) start = ts;
+      var t = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - t, 3);
+      var val = Math.round(target * eased);
+      el.innerHTML = fmtCount(val) + '<small>' + suffix + '</small>';
+      if (t < 1) window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+  }
+  if (!('IntersectionObserver' in window) || reduce) {
+    nums.forEach(function (el) { el.innerHTML = (parseInt(el.getAttribute('data-count'), 10) || 0) + '<small>' + (el.getAttribute('data-suffix') || '') + '</small>'; });
+  } else {
+    var ioNum = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { animateNum(entry.target); ioNum.unobserve(entry.target); }
+      });
+    }, { threshold: 0.4 });
+    nums.forEach(function (el) { ioNum.observe(el); });
+  }
+
+  /* ---------- FAQ accordion ---------- */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function (item) {
+    var btn = item.querySelector('.faq-q');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function (other) {
+        other.classList.remove('open');
+        var b = other.querySelector('.faq-q');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ---------- copy buttons ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function markCopied(btn) {
+    var label = btn.querySelector('[data-copy-label]');
+    if (!btn.dataset.originalLabel && label) btn.dataset.originalLabel = label.textContent.trim();
+    btn.classList.add('is-copied');
+    if (label) label.textContent = '복사됨 ✓';
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () {
+      btn.classList.remove('is-copied');
+      if (label) label.textContent = btn.dataset.originalLabel || '전체 복사';
+    }, 2100);
+  }
+  var copyBtns = Array.prototype.slice.call(document.querySelectorAll('[data-copy-target]'));
+  copyBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (!target) return;
+      var text = target.textContent.replace(/\s+$/, '');
+      var done = function (ok) {
+        if (ok) { markCopied(btn); showToast('복사했습니다. 카카오톡·알림장에 그대로 붙여넣으세요.'); }
+        else { showToast('복사에 실패했습니다. 길게 눌러 직접 복사해 주세요.'); }
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(legacyCopy(text)); });
+      } else {
+        done(legacyCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

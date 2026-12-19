@@ -300,11 +300,11 @@
     transition: background .2s, color .2s, transform .2s;
   }
   .hero-keys li:hover, html[data-theme="dark"] .hero-keys li:hover { background: rgba(255, 255, 255, 0.24); color: #FFFFFF; transform: translateY(-1px); }
-  /* 히어로: 학원 전용 전자서점 바로가기 퀵 바 */
+  /* 히어로: 학원 전용 전자서점 바로가기 퀵 독 */
   .hero-bs {
-    display: flex; align-items: center; justify-content: center; gap: 14px;
-    width: fit-content; max-width: 100%; margin: 24px auto 0; padding: 8px 10px 8px 18px;
-    border-radius: var(--pill);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    width: fit-content; max-width: 100%; margin: 24px auto 0; padding: 12px 14px;
+    border-radius: 24px;
     background: rgba(255, 255, 255, 0.09);
     border: 1px solid rgba(255, 255, 255, 0.22);
     -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
@@ -319,7 +319,23 @@
     content: ""; width: 6px; height: 6px; border-radius: 50%;
     background: #7DD3FC; box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.22);
   }
-  .hero-bs-links { display: flex; align-items: center; gap: 6px; }
+  .hero-bs-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+  .hero-bs-pdf {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; padding-top: 8px; border-top: 1px dashed rgba(255, 255, 255, 0.16);
+  }
+  .hero-bs-pdf > span { font-size: 11px; font-weight: 750; letter-spacing: 0.04em; color: #9FB6DE; margin-right: 2px; white-space: nowrap; }
+  .hbs.is-web { background: rgba(255, 255, 255, 0.13); border-color: rgba(255, 255, 255, 0.34); color: #FFFFFF; }
+  .hbs-web-tag {
+    display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 5px;
+    background: rgba(94, 234, 212, 0.16); border: 1px solid rgba(94, 234, 212, 0.36);
+    color: #8FF3E3; font-size: 9.5px; font-weight: 800; letter-spacing: 0.02em;
+  }
+  .hbs.is-pdf {
+    height: 30px; padding: 0 11px; font-size: 11.5px; border-style: dashed;
+    border-color: rgba(255, 255, 255, 0.26); color: #D5E2FA; background: rgba(255, 255, 255, 0.04);
+  }
+  .hbs.is-pdf .hbs-pdf { height: 16px; font-size: 8.5px; padding: 0 5px; }
   .hbs {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     height: 40px; padding: 0 14px; border-radius: var(--pill);
@@ -608,6 +624,25 @@
     transition: border-color .2s, background .2s;
   }
   .biz-doc .bd-links a:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .biz-weblinks { display: grid; gap: 8px; margin-top: 16px; }
+  .biz-weblink {
+    display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-radius: 13px;
+    border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line));
+    background: var(--accent-soft);
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+  }
+  .biz-weblink:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 10px 22px -16px rgba(44, 91, 255, 0.6); }
+  .biz-weblink .bwl-tag {
+    flex: none; padding: 4px 7px; border-radius: 5px; background: var(--accent); color: #fff;
+    font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em;
+  }
+  .biz-weblink .bwl-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+  .biz-weblink .bwl-txt b { font-size: 12.5px; font-weight: 750; color: var(--ink); letter-spacing: -0.02em; line-height: 1.4; }
+  .biz-weblink .bwl-txt em { font-style: normal; font-size: 11px; color: var(--muted); line-height: 1.4; }
+  .biz-weblink .bwl-arrow { flex: none; color: var(--accent); font-weight: 800; font-size: 14px; transition: transform .2s; }
+  .biz-weblink:hover .bwl-arrow { transform: translateX(3px); }
+  .biz-inline-link { color: var(--accent); font-weight: 700; border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); white-space: nowrap; }
+  .biz-inline-link:hover { border-color: var(--accent); }
   .biz-previews { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
   .biz-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
 
@@ -900,7 +935,10 @@
     .hero-bs-head { padding-left: 3px; font-size: 11.5px; }
     .hero-bs-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
     .hbs { height: 40px; padding: 0 8px; font-size: 11.5px; gap: 5px; }
-    .hbs.is-main, .hbs.is-wide { grid-column: 1 / -1; }
+    .hbs.is-main, .hbs.is-wide, .hero-bs-links .hbs:nth-child(4) { grid-column: 1 / -1; }
+    .hero-bs-pdf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 7px; padding-top: 7px; }
+    .hero-bs-pdf > span { grid-column: 1 / -1; padding-left: 3px; margin: 0; font-size: 10.5px; }
+    .hbs.is-pdf { height: 32px; padding: 0 6px; font-size: 11px; }
     .hero-keys { gap: 6px; margin-top: 24px; }
     .hero-keys li { font-size: 11px; padding: 6px 11px; }
     .hero-scroll { display: none; }
@@ -1108,6 +1146,8 @@
     .hero-bs { margin-top: 8px; padding: 7px; }
     .hero-bs-links { margin-top: 4px; gap: 4px; }
     .hbs { height: 36px; padding: 0 6px; font-size: 11px; gap: 4px; }
+    .hbs-web-tag { height: 16px; padding: 0 4px; font-size: 8.5px; }
+    .hbs.is-pdf { height: 30px; font-size: 10.5px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-edge, .hero-badge, .hero h1 .h-line, .hero-lead, .hero-cta, .hero-tags, .bgm-eq i, .bgm-ico-wait { animation: none !important; }
@@ -1194,6 +1234,9 @@
     <a href="#portfolio">아카이브</a>
     <a href="#contact">문의</a>
     <a href="#sec-bookstore">학원 전자서점</a>
+    <a class="is-bs" href="./proposal-academy/">원장님 제안서 (웹으로 보기)</a>
+    <a class="is-bs" href="./proposal-distributor/">총판 제안서 (웹으로 보기)</a>
+    <a class="is-bs" href="./author-guide/">강사·저자 입점 안내</a>
     <a class="is-bs" href="./bookstore/">전자서점 신청</a>
     <a href="./order/">셀프 견적 · 신청서</a>
   </nav>
@@ -1233,12 +1276,20 @@
           전자서점 개설·총판 신청
           <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="hbs" href="./files/peopleone-academy-proposal.pdf" target="_blank" rel="noopener">원장님 제안서 <span class="hbs-pdf">PDF</span></a>
-        <a class="hbs" href="./files/peopleone-academy-manual.pdf" target="_blank" rel="noopener">운영 매뉴얼 <span class="hbs-pdf">PDF</span></a>
+        <a class="hbs is-web" href="./proposal-academy/">원장님 제안서 <span class="hbs-web-tag">웹으로 보기</span></a>
+        <a class="hbs is-web" href="./proposal-distributor/">총판 제안서 <span class="hbs-web-tag">웹으로 보기</span></a>
+        <a class="hbs is-web" href="./author-guide/">강사·저자 입점 안내</a>
         <a class="hbs is-wide" href="./cls-bookstore/">
           1호 시범관(CLS)
           <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
+      </div>
+      <div class="hero-bs-pdf" role="group" aria-label="PDF 다운로드">
+        <span>PDF 다운로드</span>
+        <a class="hbs is-pdf" href="./files/peopleone-academy-proposal.pdf" download type="application/pdf">원장님 제안서 <span class="hbs-pdf">PDF</span></a>
+        <a class="hbs is-pdf" href="./files/peopleone-academy-manual.pdf" download type="application/pdf">운영 매뉴얼 <span class="hbs-pdf">PDF</span></a>
+        <a class="hbs is-pdf" href="./files/peopleone-distributor-proposal.pdf" download type="application/pdf">총판 제안서 <span class="hbs-pdf">PDF</span></a>
+        <a class="hbs is-pdf" href="./files/peopleone-author-settlement-guide.pdf" download type="application/pdf">정산 안내서 <span class="hbs-pdf">PDF</span></a>
       </div>
     </div>
 
@@ -1669,7 +1720,25 @@
             <li><b>도서정가제 범위 내 최대 10% 할인 적용</b> · 시중교재 및 자체교재 통합 판매</li>
             <li>학원 자체교재(워크북 등)는 <b>인세·콘텐츠 공급 대가</b>로 정식 정산</li>
             <li>학원 재고·수납·세무 부담 <b>ZERO</b> — 총판 일괄 발주 · 학원 직배송</li>
+            <li>외부 강사·저자도 <b>입점비 0원</b>으로 입점 — 자체교재 판매 수량은 <b>매월 10일 자동 정산</b> <a class="biz-inline-link" href="./author-guide/">강사·저자 입점 안내 →</a></li>
           </ul>
+          <div class="biz-weblinks" role="group" aria-label="웹 제안서 바로 보기">
+            <a class="biz-weblink" href="./proposal-academy/">
+              <span class="bwl-tag">WEB</span>
+              <span class="bwl-txt"><b>원장님 제안서 · 운영 매뉴얼 (웹으로 보기)</b><em>스크롤로 읽는 인터랙티브 제안서 · 복사 버튼 · Q&amp;A</em></span>
+              <span class="bwl-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="biz-weblink" href="./proposal-distributor/">
+              <span class="bwl-tag">WEB</span>
+              <span class="bwl-txt"><b>총판 제안서 (웹으로 보기)</b><em>피플원 × 총판 상생 구조 · 4가지 핵심 혜택 · 제휴 절차</em></span>
+              <span class="bwl-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="biz-weblink" href="./author-guide/">
+              <span class="bwl-tag">WEB</span>
+              <span class="bwl-txt"><b>강사·저자 입점 안내</b><em>외부 강사·저자 입점 · 정산 시뮬레이터 · 매월 10일 자동 정산</em></span>
+              <span class="bwl-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
           <div class="biz-docs">
             <div class="biz-doc">
               <span class="bd-tag">PDF</span>
@@ -1685,6 +1754,22 @@
               <span class="bd-links">
                 <a href="./files/peopleone-academy-manual.pdf" target="_blank" rel="noopener">바로 보기</a>
                 <a href="./files/peopleone-academy-manual.pdf" download>내려받기</a>
+              </span>
+            </div>
+            <div class="biz-doc">
+              <span class="bd-tag">PDF</span>
+              <span class="bd-txt"><b>총판 파트너 제휴 제안서</b><em>총판 사장님께 드리는 제안</em></span>
+              <span class="bd-links">
+                <a href="./files/peopleone-distributor-proposal.pdf" target="_blank" rel="noopener">바로 보기</a>
+                <a href="./files/peopleone-distributor-proposal.pdf" download>내려받기</a>
+              </span>
+            </div>
+            <div class="biz-doc">
+              <span class="bd-tag">PDF</span>
+              <span class="bd-txt"><b>외부 강사·저자 입점 및 정산 안내서</b><em>입점비 0원 · 매월 10일 자동 정산</em></span>
+              <span class="bd-links">
+                <a href="./files/peopleone-author-settlement-guide.pdf" target="_blank" rel="noopener">바로 보기</a>
+                <a href="./files/peopleone-author-settlement-guide.pdf" download>내려받기</a>
               </span>
             </div>
           </div>

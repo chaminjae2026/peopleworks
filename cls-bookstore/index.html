@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CLS학원 전용 전자서점</title>
+<meta name="description" content="아름다운 동행, CLS에듀케이션 · 시중교재 최대 10% 할인 및 학원 자체교재 전용관">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CLS에듀케이션">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="CLS학원 전용 전자서점">
+<meta property="og:description" content="아름다운 동행, CLS에듀케이션 · 시중교재 최대 10% 할인 및 학원 자체교재 전용관">
+<meta property="og:image" content="https://chaminjae.or.kr/peopleworks/cls-bookstore/og-cls-bookstore.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CLS학원 전용 전자서점 · 아름다운 동행, CLS">
+<meta property="og:url" content="https://chaminjae.or.kr/peopleworks/cls-bookstore/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CLS학원 전용 전자서점">
+<meta name="twitter:description" content="아름다운 동행, CLS에듀케이션 · 시중교재 최대 10% 할인 및 학원 자체교재 전용관">
+<meta name="twitter:image" content="https://chaminjae.or.kr/peopleworks/cls-bookstore/og-cls-bookstore.png">
+<link rel="canonical" href="https://chaminjae.or.kr/peopleworks/cls-bookstore/">
 <style>
   :root {
     --ground: #F6F7F9;
@@ -588,7 +604,7 @@
 
   <div class="card">
     <h2 class="section-title">1. 반 · 교재 선택</h2>
-    <div class="discount-notice">시중교재는 정가에서 10% 할인이 자동 반영됩니다.</div>
+    <div class="discount-notice">시중교재·추천도서는 정가에서 10% 할인이 자동 반영됩니다.</div>
     <div class="sub-chips" id="levelChips"></div>
     <div id="seriesQuickBar" style="margin-bottom:10px; display:none;">
       <button type="button" class="chip" id="selectAllWorkbookBtn" style="width:100%; border-radius:12px;">고등국어 워크북 8권 시리즈 한 번에 담기</button>
@@ -660,11 +676,20 @@ const WORKBOOK_8_SERIES = [
   { id: "wb-8", level: "고등국어 워크북", title: "수능국어 워크북 8편 · 화법·작문 실전편", pub: "도서출판 피플 · 자체 워크북", price: 10000, img: "covers/wb8.jpg", desc: "2028 통합수능 대비 유형 A+ 단일 12단원, 4주 완성 화법·작문 실전 워크북입니다." }
 ];
 
+const RECOMMENDED_BOOKS = [
+  { id: "rec-aimath1", level: "✨ 추천도서", title: "AI를 지휘하는 수학 1 · 계산을 넘어 개념으로", pub: "도서출판 피플 · 수학 개념 교양서", listPrice: 17000, price: 15300, img: "covers/rec_aimath1.jpg", desc: "계산은 AI가 하더라도 문제를 정의하고 답을 검증하는 일은 개념을 아는 사람의 몫. 수·분수·비율·도형의 뿌리를 이야기로 짚는 《AI를 지휘하는 수학》 전 3권의 입문편입니다. (209쪽)" },
+  { id: "rec-eng1", level: "✨ 추천도서", title: "이야기로 먼저 만나는 중1 영문법 1편", pub: "도서출판 피플 · 김연준(Josh쌤)", listPrice: 13000, price: 11700, img: "covers/rec_eng1.jpg", desc: "교실 이야기로 문법 원리를 먼저 만나고 A·B·C단계로 굳히는 겨울방학 8주 완성 워크북입니다. be동사·일반동사 현재형·명사와 관사·현재진행형·조동사까지 중1 1학기 문법을 다룹니다. (88쪽)" },
+  { id: "rec-science1", level: "✨ 추천도서", title: "겨울방학 8주 완성! 이야기로 먼저 만나는 중1 과학", pub: "도서출판 피플 · 예비중 학습서", listPrice: 13000, price: 11700, img: "covers/rec_science1.jpg", desc: "2022 개정 교육과정 중1 과학 1~7단원을 이야기로 먼저 만나고 빈칸으로 굳히는 예비중 개념 워크북입니다. (50쪽)" },
+  { id: "rec-gugeo", level: "✨ 추천도서", title: "예비중을 위한 중등국어 길라잡이", pub: "도서출판 피플 · 국어 12주 완성", listPrice: 13000, price: 11700, img: "covers/rec_gugeo.jpg", desc: "중등 국어 3년의 뼈대를 겨울방학 12주에 미리 세우는 워크북입니다. 개념·핵심 용어·따라 쓰기·실전 지문으로 주 3회 학습합니다. (64쪽)" },
+  { id: "rec-shooter", level: "✨ 추천도서", title: "사격이 가르쳐준 멈춤의 기술", pub: "도서출판 피플 · 김연재 에세이", listPrice: 17000, price: 15300, img: "covers/rec_shooter.jpg", desc: "‘과녁은 늘 제자리에 있었다, 흔들리는 것은 언제나 나였다.’ 사격선수 김연재가 사선 위에서 길어 올린 멈춤과 몰입의 기록입니다. (208쪽)" },
+  { id: "rec-nogachi", level: "✨ 추천도서", title: "AI 시대, 무가치함과 싸우는 법", pub: "도서출판 피플 · 한사람 에세이", listPrice: 15000, price: 13500, img: "covers/rec_nogachi.jpg", desc: "완벽한 대답 앞에서 자꾸만 작아지는 당신에게. AI 시대에 ‘기계가 흉내 낼 수 없는 나만의 가치’를 다시 찾아가는 자기 성찰 에세이입니다. (64쪽 · 전자책 9,900원 별도)" }
+];
+
 const ACADEMIES = {
   cls: {
     name: "CLS학원",
     slug: "운영 · 결제 전담: 주식회사 피플원 (010-2255-5841)",
-    levels: ["전체", "중1 영어(월수금반)", "수학반 중1", "수학반 중2", "고등국어 워크북"],
+    levels: ["전체", "중1 영어(월수금반)", "수학반 중1", "수학반 중2", "고등국어 워크북", "✨ 추천도서"],
     books: [
       { id: "eng-sg-1", level: "중1 영어(월수금반)", title: "[송곡중] 백발백중 동아(윤) 기말고사", pub: "에듀원 · 시중교재", listPrice: 16000, price: 14400, img: "covers/baekbal_donga.jpg", desc: "송곡중 중1 동아(윤정미) 기말고사 대비 기출문제집입니다. 어휘·대화·문법·독해·서술형까지 실전 기출로 마무리합니다." },
       { id: "eng-sg-2", level: "중1 영어(월수금반)", title: "[송곡중] 내신영어 워크북 7과", pub: "CLS 자체교재 · 부가세 포함", price: 13800, desc: "송곡중 동아(윤) 7과 본문 빈칸·핵심 문법·서술형 영작을 집중 훈련하는 CLS 자체 내신 워크북입니다." },
@@ -679,7 +704,8 @@ const ACADEMIES = {
       { id: "m1-gaenyeom", level: "수학반 중1", title: "개념원리 중학 수학 1-1", pub: "개념원리 · 시중교재", listPrice: 18000, price: 16200, img: "covers/gaenyeom_11.jpg", desc: "소인수분해, 정수와 유리수, 문자와 식, 좌표평면과 그래프의 원리를 단계별로 잡는 중1-1 대표 개념기본서입니다." },
       { id: "m2-ssen", level: "수학반 중2", title: "쎈 중등 수학 1-1", pub: "좋은책신사고 · 시중교재", listPrice: 17000, price: 15300, img: "covers/ssen_11.jpg", desc: "A·B·C 3단계 수준별 문제와 155개 유형 분류로 학교 시험 출제 유형을 총망라한 수학 유형 기본서입니다." },
       { id: "m2-gaenyeom", level: "수학반 중2", title: "개념원리 중학 수학 2-1", pub: "개념원리 · 시중교재", listPrice: 18000, price: 16200, img: "covers/gaenyeom_21.jpg", desc: "유리수와 순환소수, 식의 계산, 일차부등식, 연립일차방정식, 일차함수를 체계적으로 다지는 중2-1 개념기본서입니다." },
-      ...WORKBOOK_8_SERIES.map(b => ({ ...b, id: "cls-" + b.id }))
+      ...WORKBOOK_8_SERIES.map(b => ({ ...b, id: "cls-" + b.id })),
+      ...RECOMMENDED_BOOKS
     ]
   }
 };
