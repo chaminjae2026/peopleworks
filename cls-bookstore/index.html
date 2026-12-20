@@ -833,7 +833,7 @@ function schoolBooks(dept, subject, level, schools, volsByGrade, prefix) {
   BOOKS.push(mk({
     id: "rtj-" + n, depts: ["초등부", "중등부"], subject: "영어", level: "초·중등 영어",
     title: `주니어 리딩튜터 ${n} (리딩튜터 주니어)`,
-    pub: "NE능률", listPrice: 15000,
+    pub: "NE능률", listPrice: 15000, img: `covers/rtj_${n}.jpg`,
     desc: `리딩튜터 주니어 ${n} (2024 개정판). 중학 영어 독해 기본기를 다지는 주니어 리딩튜터 시리즈입니다.`,
     aliases: ["리딩튜터 주니어", "Junior Reading Tutor", "NE능률"],
     coverTag: "초·중등", coverTitle: `리딩튜터|주니어 ${n}`, coverNum: "JR " + n
@@ -845,7 +845,7 @@ function schoolBooks(dept, subject, level, schools, volsByGrade, prefix) {
   BOOKS.push(mk({
     id: "whats-g-" + n, dept: "초등부", subject: "영어", level: "초등영어",
     title: `왓츠그래머 스타트 ${n} (What's Grammar Start ${n})`,
-    pub: "쎄듀", listPrice: 14000,
+    pub: "쎄듀", listPrice: 14000, img: `covers/whats_g_${n}.jpg`,
     desc: `초등 저학년을 위한 첫 영문법, What's Grammar 왓츠 그래머 스타트 ${n}입니다. 기초 문법 개념을 그림과 함께 익힙니다.`,
     aliases: ["What's Grammar Start", "와츠그래머"],
     coverTag: "초등영어", coverTitle: `왓츠|스타트${n}`, coverNum: "START " + n
@@ -855,7 +855,7 @@ function schoolBooks(dept, subject, level, schools, volsByGrade, prefix) {
   BOOKS.push(mk({
     id: "bricks-g-" + n, dept: "초등부", subject: "영어", level: "초등영어",
     title: `브릭스그래머 ${n} (Bricks Grammar ${n})`,
-    pub: "사회평론", listPrice: 13000,
+    pub: "사회평론", listPrice: 13000, img: `covers/bricks_g_${n}.jpg`,
     desc: `초등·중학 기초 영문법을 체계적으로 다지는 Bricks Grammar 브릭스그래머 ${n}입니다.`,
     aliases: ["Bricks Grammar", "브릭스 그래머"],
     coverTag: "초등영어", coverTitle: `브릭스|그래머${n}`, coverNum: "GRAMMAR " + n
@@ -866,7 +866,7 @@ function schoolBooks(dept, subject, level, schools, volsByGrade, prefix) {
     BOOKS.push(mk({
       id: `bricks-r-${lvl}-${n}`, dept: "초등부", subject: "영어", level: "초등영어",
       title: `브릭스리딩 ${lvl}\u2011${n} (Bricks Reading ${lvl}-${n})`,
-      pub: "사회평론", listPrice: price,
+      pub: "사회평론", listPrice: price, img: `covers/bricks_r_${lvl}_${n}.jpg`,
       desc: `Bricks Reading 브릭스리딩 ${lvl}-${n}입니다. 단계별 지문 독해와 어휘 학습으로 독해력을 쌓습니다.`,
       aliases: ["Bricks Reading", "브릭스 리딩"],
       coverTag: "초등영어", coverTitle: "브릭스|리딩", coverNum: lvl + "-" + n
@@ -902,6 +902,7 @@ BOOKS.push(mk({
 });
 
 /* ═══ 3. 초등부 · 수학 (디딤돌 원리·기본·응용 4·5·6학년) ═══ */
+const DIDIMDOL_KEY = { "원리": "wonri", "기본": "gibon", "응용": "eungyong" };
 [
   ["원리", 14000, "개념을 눈높이로 풀어 상위권을 향한 첫걸음을 내딛는"],
   ["기본", 16500, "교과서 개념과 기본 문제를 반복해 기본기를 다지는"],
@@ -911,7 +912,7 @@ BOOKS.push(mk({
     BOOKS.push(mk({
       id: `didimdol-${kind}-${g}`, dept: "초등부", subject: "수학", level: "초등수학", theme: "math",
       title: `디딤돌 초등수학 ${kind} ${g}학년`,
-      pub: "디딤돌", listPrice: price,
+      pub: "디딤돌", listPrice: price, img: `covers/didimdol_${DIDIMDOL_KEY[kind]}_${g}.jpg`,
       desc: `${g}학년 ${intro} 디딤돌 초등수학 ${kind}입니다.`,
       aliases: ["디딤돌", `디딤돌 ${kind}`],
       coverTag: "초등수학", coverTitle: `디딤돌|${kind}`, coverNum: g + "학년"
@@ -944,7 +945,7 @@ BOOKS.push(mk({
   BOOKS.push(mk({
     id: "bbaek-mid-" + code, dept: "중등부", subject: "영어", level: "중등영어",
     title: `백발백중 1학기 중간 영어 ${label}`,
-    pub: "에듀원", listPrice: price,
+    pub: "에듀원", listPrice: price, img: `covers/baekbal_mid_${code}.jpg`,
     desc: `중학 영어 1학기 중간고사 대비 ${full} 교과서 맞춤 기출문제집입니다. 어휘·대화·문법·독해·서술형을 실전 기출로 정리합니다.`,
     aliases: ["백발백중", "1학기 중간", full],
     coverTag: "중등영어", coverTitle: "백발백중|중간", coverNum: label
@@ -963,7 +964,7 @@ BOOKS.push(mk({
   BOOKS.push(mk({
     id: "ginside-" + n, dept: "중등부", subject: "영어", level: "중등영어",
     title: `그래머 인사이드 ${n} (Grammar Inside ${n})`,
-    pub: "NE능률", listPrice: 18000,
+    pub: "NE능률", listPrice: 18000, img: `covers/ginside_${n}.jpg`,
     desc: `중학 영문법 Grammar Inside 그래머 인사이드 Level ${n} (2026 개정)입니다.`,
     aliases: ["Grammar Inside", "그래머 인사이드", "인싸이드"],
     coverTag: "중등영어", coverTitle: "그래머|인사이드", coverNum: "LEVEL " + n
@@ -1016,7 +1017,7 @@ BOOKS.push(mk({
   BOOKS.push(mk({
     id: "o2-" + sem, dept: "중등부", subject: "과학", level: "중등과학", theme: "science",
     title: `오투 중학 과학 ${sem.replace("-", "\u2011")}`, 
-    pub: "비상교육", listPrice: price,
+    pub: "비상교육", listPrice: price, img: `covers/o2_${sem.replace("-", "_")}.jpg`,
     desc: `개념+탐구+문제 시스템으로 내신을 대비하는 오투 중학 과학 ${sem} (2026년)입니다.`,
     aliases: ["오투", "오투 과학", "비상교육", `오투 ${sem}`],
     coverTag: "중등과학", coverTitle: `오투 중학 과학`, coverNum: sem
@@ -1062,8 +1063,8 @@ BOOKS.push(mk({
 /* ═══ 11. 고등부 · 영어 ═══ */
 [
   ["기본", "Basic", 19000, "1001 Sentences", "covers/cheonilmun_basic.jpg", "고1 대상 구문 기본서"],
-  ["핵심", "Essential", 18000, "500 Sentences", "", "고2 대상 구문 핵심서"],
-  ["완성", "Master", 19000, "500 Sentences", "", "고2~3 대상 구문 완성서"]
+  ["핵심", "Essential", 18000, "500 Sentences", "covers/cheonilmun_essential.jpg", "고2 대상 구문 핵심서"],
+  ["완성", "Master", 19000, "500 Sentences", "covers/cheonilmun_master.jpg", "고2~3 대상 구문 완성서"]
 ].forEach(([ko, en, price, sent, img, target]) => {
   BOOKS.push(mk({
     id: "cheonilmun-" + en.toLowerCase(), dept: "고등부", subject: "영어", level: "고등영어",
@@ -1081,7 +1082,7 @@ BOOKS.push(mk({
   BOOKS.push(mk({
     id: "mothertong-" + (i + 1), dept: "고등부", subject: "영어", level: "고등영어",
     title: `마더텅 모의고사 ${g} · 영어 독해`,
-    pub: "마더텅", listPrice: price,
+    pub: "마더텅", listPrice: price, img: `covers/mothertong_${i + 1}.jpg`,
     desc: `${full}입니다. 최신 학력평가·수능 기출을 유형별로 정리한 영어 독해 기출문제집입니다.`,
     aliases: ["마더텅", "모의고사", "전국연합", "학력평가", "기출"],
     coverTag: "고등영어", coverTitle: "마더텅|모의고사", coverNum: `고${i + 1} 독해`
@@ -1108,7 +1109,7 @@ BOOKS.push(mk({
 BOOKS.push(mk({
   id: "first-button", dept: "고등부", subject: "영어", level: "고등영어",
   title: "첫단추 독해유형편 (2025 개정)",
-  pub: "쎄듀", listPrice: 19000,
+  pub: "쎄듀", listPrice: 19000, img: "covers/first_button.jpg",
   desc: "수능 영어 독해 유형 첫걸음, 첫단추 독해유형편(2025 개정)입니다. 독해 17개 유형의 해결 전략과 미니 모의고사를 담았습니다.",
   aliases: ["첫단추", "첫단추 독해", "독해유형편"],
   coverTag: "고등영어", coverTitle: "첫단추|독해", coverNum: "유형편"
@@ -1116,7 +1117,7 @@ BOOKS.push(mk({
 BOOKS.push(mk({
   id: "ebs-tukang-eng", dept: "고등부", subject: "영어", level: "고등영어",
   title: "EBS 수능특강 영어 (2027학년도)",
-  pub: "EBS 한국교육방송공사", listPrice: 13500,
+  pub: "EBS 한국교육방송공사", listPrice: 13500, img: "covers/ebs_tukang_eng.jpg",
   desc: "2027학년도 수능 대비 EBS 수능특강 영어영역 영어입니다. 최신 수능 출제 경향을 반영한 수능 연계 기본서입니다.",
   aliases: ["수능특강 영어", "EBS 수능특강", "수특 영어"],
   coverTag: "고등영어", coverTitle: "EBS|수능특강", coverNum: "영어"
@@ -1124,7 +1125,7 @@ BOOKS.push(mk({
 BOOKS.push(mk({
   id: "ebs-wansung-eng", dept: "고등부", subject: "영어", level: "고등영어",
   title: "EBS 수능완성 영어 (2027학년도)",
-  pub: "EBS 한국교육방송공사", listPrice: 15600,
+  pub: "EBS 한국교육방송공사", listPrice: 15600, img: "covers/ebs_wansung_eng.jpg",
   desc: "2027학년도 수능 대비 EBS 수능완성 영어영역 영어입니다. 수능특강에 이어 실전 감각을 완성하는 수능 연계 교재입니다.",
   aliases: ["수능완성", "수능특강 완성", "EBS 수능완성", "수완 영어"],
   coverTag: "고등영어", coverTitle: "EBS|수능완성", coverNum: "영어"
@@ -1139,11 +1140,12 @@ schoolBooks(
 );
 
 /* ═══ 13. 고등부 · 수학 (개념원리) ═══ */
+const GAEN_KEY = { "확률과 통계": "prob", "미적분": "calc", "기하": "geo", "수학Ⅰ": "math1", "수학Ⅱ": "math2" };
 [["확률과 통계", "확통"], ["미적분", ""], ["기하", ""], ["수학Ⅰ", ""], ["수학Ⅱ", ""]].forEach(([name, short]) => {
   BOOKS.push(mk({
     id: "gaenyeom-hs-" + name, dept: "고등부", subject: "수학", level: "고등수학", theme: "math",
     title: `개념원리 고등 ${name}`,
-    pub: "개념원리", listPrice: 19000,
+    pub: "개념원리", listPrice: 19000, img: `covers/gaenyeom_hs_${GAEN_KEY[name]}.jpg`,
     desc: `고등 ${name} 개념기본서 개념원리입니다. 교과서 개념을 충실히 담고 단계별 문제로 원리를 익힙니다.`,
     aliases: ["개념원리", short || name].filter(Boolean),
     coverTag: "고등수학", coverTitle: `개념원리|${name === "확률과 통계" ? "확률통계" : name}`, coverNum: "고등"
@@ -1168,7 +1170,7 @@ BOOKS.push(mk({
 BOOKS.push(mk({
   id: "wanja-bio", dept: "고등부", subject: "과학", level: "고등과학", theme: "science",
   title: "완자 고등 생명과학 (22개정)",
-  pub: "비상교육", listPrice: 24000,
+  pub: "비상교육", listPrice: 24000, img: "covers/wanja_bio.jpg",
   desc: "2022 개정 교육과정 완자 고등 생명과학입니다. 교과서 개념을 쉽고 체계적으로 정리한 내신·수능 대비 자율 학습서입니다.",
   aliases: ["완자", "완자 생명", "생명과학"],
   coverTag: "고등과학", coverTitle: "완자|생명과학", coverNum: "22개정"
@@ -1176,7 +1178,7 @@ BOOKS.push(mk({
 BOOKS.push(mk({
   id: "wanja-chem", dept: "고등부", subject: "과학", level: "고등과학", theme: "science",
   title: "완자 고등 화학 (22개정)",
-  pub: "비상교육", listPrice: 24000,
+  pub: "비상교육", listPrice: 24000, img: "covers/wanja_chem.jpg",
   desc: "2022 개정 교육과정 완자 고등 화학입니다. 교과서 개념을 쉽고 체계적으로 정리한 내신·수능 대비 자율 학습서입니다.",
   aliases: ["완자", "완자 화학", "화학"],
   coverTag: "고등과학", coverTitle: "완자|화학", coverNum: "22개정"
