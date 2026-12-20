@@ -559,6 +559,9 @@
     .cta { padding: 76px 0; }
     .cta-actions .btn { flex: 1 1 100%; }
     .foot { padding-bottom: 28px; }
+    /* 히어로 CTA 버튼들이 하단 고정 바 영역에 걸칠 때는 고정 바를 잠시 숨겨 탭 가림을 막는다 */
+    .mobar { transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+    html.dock-zone .mobar { opacity: 0; visibility: hidden; transform: translateY(100%); }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -569,6 +572,16 @@
     .flow4::before, .tl::before { transform: scale(1) !important; }
     .flow4.is-in::before { transform: scale(1) !important; }
     .hero::after, .hm-orbit { animation: none !important; }
+  }
+
+  /* ── 모바일 터치감: 탭 지연 제거 · 탭 하이라이트 · 누름 피드백 ───────── */
+  a, button, .btn, .hbs {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(44, 91, 255, 0.22);
+  }
+  :is(a, button, .btn, .hbs):active:not(.hero-scroll) {
+    transform: scale(0.97) !important;
+    transition: transform .08s;
   }
 </style>
 </head>
@@ -1170,6 +1183,20 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   onScroll();
+
+  /* ---------- hero CTA 가 하단 고정 바에 가리지 않도록 ---------- */
+  var heroCta = document.querySelector('.hero-cta');
+  var mobar = document.querySelector('.mobar');
+  function syncMobar() {
+    if (!heroCta) return;
+    var r = heroCta.getBoundingClientRect();
+    var zone = (mobar ? mobar.offsetHeight : 0) + 16;
+    var blocking = r.top < window.innerHeight && r.bottom > window.innerHeight - zone;
+    document.documentElement.classList.toggle('dock-zone', blocking);
+  }
+  window.addEventListener('scroll', syncMobar, { passive: true });
+  window.addEventListener('resize', syncMobar);
+  syncMobar();
 
   /* ---------- hero pointer glow ---------- */
   var hero = document.querySelector('.hero');

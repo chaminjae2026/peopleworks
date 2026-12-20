@@ -579,6 +579,16 @@
     display: none;
   }
   .toast.show { display: block; }
+
+  /* ── 모바일 터치감: 탭 지연 제거 · 탭 하이라이트 · 누름 피드백 ───────── */
+  a, button, .btn, .hbs {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(44, 91, 255, 0.22);
+  }
+  :is(a, button, .btn, .hbs):active:not(.hero-scroll) {
+    transform: scale(0.97) !important;
+    transition: transform .08s;
+  }
 </style>
 </head>
 <body>

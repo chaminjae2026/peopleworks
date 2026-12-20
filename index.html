@@ -758,8 +758,10 @@
   /* ============================================================
      QUICK CONTACT (플로팅)
      ============================================================ */
-  .quick { position: fixed; right: 24px; bottom: 24px; z-index: 85; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+  /* 컨테이너 자체는 탭을 가로채지 않는다(닫힌 패널 크기만큼의 투명 영역이 버튼 탭을 먹던 문제 방지) */
+  .quick { position: fixed; right: 24px; bottom: 24px; z-index: 85; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; pointer-events: none; }
   .quick-btn {
+    pointer-events: auto;
     display: inline-flex; align-items: center; gap: 9px;
     height: 52px; padding: 0 22px; border-radius: var(--pill);
     background: var(--navy); color: #fff; border: 1px solid rgba(255,255,255,.14);
@@ -934,11 +936,11 @@
     .hero-bs { display: block; width: 100%; margin-top: 12px; padding: 9px; border-radius: 16px; }
     .hero-bs-head { padding-left: 3px; font-size: 11.5px; }
     .hero-bs-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
-    .hbs { height: 40px; padding: 0 8px; font-size: 11.5px; gap: 5px; }
+    .hbs { height: 44px; padding: 0 8px; font-size: 11.5px; gap: 5px; }
     .hbs.is-main, .hbs.is-wide, .hero-bs-links .hbs:nth-child(4) { grid-column: 1 / -1; }
     .hero-bs-pdf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 7px; padding-top: 7px; }
     .hero-bs-pdf > span { grid-column: 1 / -1; padding-left: 3px; margin: 0; font-size: 10.5px; }
-    .hbs.is-pdf { height: 32px; padding: 0 6px; font-size: 11px; }
+    .hbs.is-pdf { height: 38px; padding: 0 6px; font-size: 11px; }
     .hero-keys { gap: 6px; margin-top: 24px; }
     .hero-keys li { font-size: 11px; padding: 6px 11px; }
     .hero-scroll { display: none; }
@@ -1015,6 +1017,10 @@
     .quick-btn > svg { display: none; }
     .quick-btn .qb-phone { display: block; width: 22px; height: 22px; }
     .quick-panel { width: min(248px, calc(100vw - 40px)); }
+    /* 히어로 전자서점 독이 플로팅 버튼·하단 고정 바 영역에 걸칠 때는 두 고정 요소를 잠시 숨겨 탭 가림을 막는다 */
+    .quick, .action-bar { transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+    html.dock-zone .quick { opacity: 0; visibility: hidden; transform: translateY(8px) scale(.9); }
+    html.dock-zone .action-bar { opacity: 0; visibility: hidden; transform: translateY(100%); }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1085,7 +1091,7 @@
     border-radius: 999px; border: 1px solid var(--line); background: transparent;
     color: var(--ink-2); cursor: pointer;
     transition: background .2s, color .2s, border-color .2s, box-shadow .2s;
-    -webkit-tap-highlight-color: transparent;
+    -webkit-tap-highlight-color: rgba(44, 91, 255, 0.22);
   }
   .bgm-btn:hover { background: var(--bg-soft); color: var(--ink); }
   .bgm-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -1145,13 +1151,23 @@
     .hero-actions .btn { height: 38px; font-size: 13px; }
     .hero-bs { margin-top: 8px; padding: 7px; }
     .hero-bs-links { margin-top: 4px; gap: 4px; }
-    .hbs { height: 36px; padding: 0 6px; font-size: 11px; gap: 4px; }
+    .hbs { height: 42px; padding: 0 6px; font-size: 11px; gap: 4px; }
     .hbs-web-tag { height: 16px; padding: 0 4px; font-size: 8.5px; }
-    .hbs.is-pdf { height: 30px; font-size: 10.5px; }
+    .hbs.is-pdf { height: 36px; font-size: 10.5px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-edge, .hero-badge, .hero h1 .h-line, .hero-lead, .hero-cta, .hero-tags, .bgm-eq i, .bgm-ico-wait { animation: none !important; }
     .reveal, .reveal.reveal-left, .reveal.reveal-right { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ── 모바일 터치감: 탭 지연 제거 · 탭 하이라이트 · 누름 피드백 ───────── */
+  a, button, .btn, .hbs {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(44, 91, 255, 0.22);
+  }
+  :is(a, button, .btn, .hbs):active:not(.hero-scroll) {
+    transform: scale(0.97) !important;
+    transition: transform .08s;
   }
 </style>
 </head>
@@ -2294,6 +2310,20 @@
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+
+    /* 히어로 전자서점 독이 하단 고정 영역(플로팅 버튼·액션 바)에 겹치는 동안 고정 요소를 숨긴다 */
+    var heroDock = document.querySelector('.hero-bs');
+    var actionBar = document.querySelector('.action-bar');
+    function syncDock() {
+      if (!heroDock) return;
+      var r = heroDock.getBoundingClientRect();
+      var zone = (actionBar ? actionBar.offsetHeight : 0) + 72 + 16;
+      var blocking = r.top < window.innerHeight && r.bottom > window.innerHeight - zone;
+      root.classList.toggle('dock-zone', blocking);
+    }
+    window.addEventListener('scroll', syncDock, { passive: true });
+    window.addEventListener('resize', syncDock);
+    syncDock();
 
     var menuBtn = document.getElementById('menuBtn');
     var mobileNav = document.getElementById('mobileNav');
