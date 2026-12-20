@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CLS학원 전용 전자서점</title>
-<meta name="description" content="아름다운 동행, CLS에듀케이션 · 시중교재 최대 10% 할인 및 학원 자체교재 전용관">
+<meta name="description" content="아름다운 동행, CLS에듀케이션 · 초·중·고 시중교재 도서정가제 범위 내 최대 10% 할인 및 학교별 내신교재·학원 자체교재 전용관">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CLS에듀케이션">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="CLS학원 전용 전자서점">
-<meta property="og:description" content="아름다운 동행, CLS에듀케이션 · 시중교재 최대 10% 할인 및 학원 자체교재 전용관">
+<meta property="og:description" content="아름다운 동행, CLS에듀케이션 · 초·중·고 시중교재 도서정가제 범위 내 최대 10% 할인 및 학교별 내신교재·학원 자체교재 전용관">
 <meta property="og:image" content="https://chaminjae.or.kr/peopleworks/cls-bookstore/og-cls-bookstore.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://chaminjae.or.kr/peopleworks/cls-bookstore/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CLS학원 전용 전자서점">
-<meta name="twitter:description" content="아름다운 동행, CLS에듀케이션 · 시중교재 최대 10% 할인 및 학원 자체교재 전용관">
+<meta name="twitter:description" content="아름다운 동행, CLS에듀케이션 · 초·중·고 시중교재 도서정가제 범위 내 최대 10% 할인 및 학교별 내신교재·학원 자체교재 전용관">
 <meta name="twitter:image" content="https://chaminjae.or.kr/peopleworks/cls-bookstore/og-cls-bookstore.png">
 <link rel="canonical" href="https://chaminjae.or.kr/peopleworks/cls-bookstore/">
 <style>
@@ -272,7 +272,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 6px 6px 6px 9px;
+    padding: 6px 5px 6px 8px;
     color: #FFFFFF;
     box-shadow: 0 2px 6px rgb(0 0 0 / .16);
     background: linear-gradient(160deg, #0E2A4F, #173B6D);
@@ -301,9 +301,13 @@
     letter-spacing: -0.02em;
     color: #93C5FD;
     line-height: 1.1;
+    position: relative;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .cover-title {
-    font-size: 9.5px;
+    font-size: 8.5px;
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -0.03em;
@@ -311,11 +315,16 @@
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    position: relative;
   }
   .cover-num {
-    font-size: 9px;
+    font-size: 8px;
     font-weight: 800;
     color: #FBBF24;
+    position: relative;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .book-hint {
     font-size: 11px;
@@ -580,6 +589,95 @@
   }
   .toast.show { display: block; }
 
+  /* ── 부서 탭 · 검색 · 학교별 내신 선택 ─────────────────────────── */
+  .dept-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    overflow: visible;
+    padding-bottom: 0;
+    margin-bottom: 4px;
+  }
+  .dept-tabs .chip { padding: 0 6px; font-size: 14px; }
+  @media (max-width: 430px) {
+    .dept-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .search-box { margin: 12px 0 10px; }
+  .search-box input {
+    min-height: 46px;
+    border-radius: 14px;
+    font-size: 15px;
+  }
+  .result-count {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+    margin: 0 2px 10px;
+  }
+  .school-panel {
+    background: var(--fill);
+    border-radius: 16px;
+    padding: 12px;
+    margin-top: 6px;
+  }
+  .school-title {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+  }
+  .school-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .pick-grid { display: grid; gap: 6px; margin-bottom: 8px; }
+  .pick-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pick-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pick-chip {
+    appearance: none;
+    border: 0;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 42px;
+    padding: 0 8px;
+    border-radius: 11px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: transform 120ms ease-out;
+    touch-action: manipulation;
+  }
+  .pick-chip:active { transform: scale(.97); }
+  .pick-chip.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .pick-chip .cnt {
+    font-size: 10px;
+    font-weight: 800;
+    background: #FBBF24;
+    color: #111214;
+    border-radius: 999px;
+    padding: 1px 5px;
+    line-height: 1.35;
+  }
+  .grade-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .grade-chip { min-height: 36px; padding: 0 13px; font-size: 13px; font-weight: 600; border-radius: 999px; }
+  .school-panel .book-row { background: var(--card); }
+  .school-panel .book-list { gap: 6px; }
+
   /* ── 모바일 터치감: 탭 지연 제거 · 탭 하이라이트 · 누름 피드백 ───────── */
   a, button, .btn, .hbs {
     touch-action: manipulation;
@@ -613,9 +711,14 @@
   </div>
 
   <div class="card">
-    <h2 class="section-title">1. 반 · 교재 선택</h2>
-    <div class="discount-notice">시중교재·추천도서는 정가에서 10% 할인이 자동 반영됩니다.</div>
-    <div class="sub-chips" id="levelChips"></div>
+    <h2 class="section-title">1. 부서 · 교재 선택</h2>
+    <div class="discount-notice">도서정가제 범위 내 최대 10% 할인 적용 — 시중교재·추천도서에 자동 반영됩니다. (시범 운영 테스트 가격)</div>
+    <div class="tabs dept-tabs" id="deptTabs" role="tablist" aria-label="부서 선택"></div>
+    <div class="search-box">
+      <input id="bookSearch" type="search" autocomplete="off" placeholder="교재명 · 학교명 검색 (예: 리딩튜터, 혜원여고)" aria-label="교재 검색">
+    </div>
+    <div class="sub-chips" id="subjectChips" aria-label="과목 선택"></div>
+    <div class="result-count" id="resultCount" aria-live="polite"></div>
     <div id="seriesQuickBar" style="margin-bottom:10px; display:none;">
       <button type="button" class="chip" id="selectAllWorkbookBtn" style="width:100%; border-radius:12px;">고등국어 워크북 8권 시리즈 한 번에 담기</button>
     </div>
@@ -675,55 +778,474 @@
 </div>
 
 <script>
-const WORKBOOK_8_SERIES = [
-  { id: "wb-1", level: "고등국어 워크북", title: "수능국어 워크북 1편 · 비문학 ① 인문·사회·법", pub: "도서출판 피플 · 자체 워크북", price: 13000, img: "covers/wb1.jpg", desc: "철학·사회·법 15주제(유형 A 15단원 + 유형 A+ 15단원, 총 30단원)로 개념의 뼈대와 논리 구조를 잡는 워크북입니다." },
-  { id: "wb-2", level: "고등국어 워크북", title: "수능국어 워크북 2편 · 비문학 ② 경제·금융", pub: "도서출판 피플 · 자체 워크북", price: 13000, img: "covers/wb2.jpg", desc: "금리·환율·채권·세금 등 경제 지문을 인과 사슬로 읽어내는 30단원 집중 워크북입니다." },
-  { id: "wb-3", level: "고등국어 워크북", title: "수능국어 워크북 3편 · 비문학 ③ 과학·기술·AI", pub: "도서출판 피플 · 자체 워크북", price: 13000, img: "covers/wb3.jpg", desc: "항상성·엔트로피·반도체·AI 지문을 낯선 용어에 흔들리지 않고 독해하도록 훈련하는 30단원 워크북입니다." },
-  { id: "wb-4", level: "고등국어 워크북", title: "수능국어 워크북 4편 · 비문학 ④ 예술·매체·주제통합", pub: "도서출판 피플 · 자체 워크북", price: 13000, img: "covers/wb4.jpg", desc: "예술·매체 개념과 (가)+(나) 주제통합 5세트를 포함한 30단원 실전 워크북입니다." },
-  { id: "wb-5", level: "고등국어 워크북", title: "수능국어 워크북 5편 · 문학 ① 고전시가·현대시", pub: "도서출판 피플 · 자체 워크북", price: 13000, img: "covers/wb5.jpg", desc: "옛말 해독에서 시적 화자·표현법까지 시 두 갈래를 체계적으로 다지는 30단원 워크북입니다." },
-  { id: "wb-6", level: "고등국어 워크북", title: "수능국어 워크북 6편 · 문학 ② 고전소설·현대소설", pub: "도서출판 피플 · 자체 워크북", price: 13000, img: "covers/wb6.jpg", desc: "호칭·서사 구조에서 시점·서술자까지 소설 두 갈래를 완벽 정리하는 30단원 워크북입니다." },
-  { id: "wb-7", level: "고등국어 워크북", title: "수능국어 워크북 7편 · 문법 기초편", pub: "도서출판 피플 · 자체 워크북", price: 13000, img: "covers/wb7.jpg", desc: "음운 변동·품사·문장 성분·중세국어 등 내신과 언어와 매체를 대비하는 30단원 워크북입니다." },
-  { id: "wb-8", level: "고등국어 워크북", title: "수능국어 워크북 8편 · 화법·작문 실전편", pub: "도서출판 피플 · 자체 워크북", price: 10000, img: "covers/wb8.jpg", desc: "2028 통합수능 대비 유형 A+ 단일 12단원, 4주 완성 화법·작문 실전 워크북입니다." }
-];
+/* ─────────────────────────────────────────────────────────────────────
+   가격 기준
+   1) 시중교재: 출판사 정가(listPrice)에서 도서정가제 범위 내 10% 할인(price)
+   2) CLS 자체 내신교재: 학원 테스트 기준가 13,800원 (부가세 포함, 할인 없음)
+   3) 도서출판 피플·추천도서: 정가 13,000~17,000원에서 10% 할인
+   ※ 시범 운영용 테스트 가격이며 실제 교재·정가 확정 시 갱신합니다.
+   ───────────────────────────────────────────────────────────────────── */
+const d10 = (n) => Math.round(n * 0.9);
 
-const RECOMMENDED_BOOKS = [
-  { id: "rec-aimath1", level: "✨ 추천도서", title: "AI를 지휘하는 수학 1 · 계산을 넘어 개념으로", pub: "도서출판 피플 · 수학 개념 교양서", listPrice: 17000, price: 15300, img: "covers/rec_aimath1.jpg", desc: "계산은 AI가 하더라도 문제를 정의하고 답을 검증하는 일은 개념을 아는 사람의 몫. 수·분수·비율·도형의 뿌리를 이야기로 짚는 《AI를 지휘하는 수학》 전 3권의 입문편입니다. (209쪽)" },
-  { id: "rec-eng1", level: "✨ 추천도서", title: "이야기로 먼저 만나는 중1 영문법 1편", pub: "도서출판 피플 · 김연준(Josh쌤)", listPrice: 13000, price: 11700, img: "covers/rec_eng1.jpg", desc: "교실 이야기로 문법 원리를 먼저 만나고 A·B·C단계로 굳히는 겨울방학 8주 완성 워크북입니다. be동사·일반동사 현재형·명사와 관사·현재진행형·조동사까지 중1 1학기 문법을 다룹니다. (88쪽)" },
-  { id: "rec-science1", level: "✨ 추천도서", title: "겨울방학 8주 완성! 이야기로 먼저 만나는 중1 과학", pub: "도서출판 피플 · 예비중 학습서", listPrice: 13000, price: 11700, img: "covers/rec_science1.jpg", desc: "2022 개정 교육과정 중1 과학 1~7단원을 이야기로 먼저 만나고 빈칸으로 굳히는 예비중 개념 워크북입니다. (50쪽)" },
-  { id: "rec-gugeo", level: "✨ 추천도서", title: "예비중을 위한 중등국어 길라잡이", pub: "도서출판 피플 · 국어 12주 완성", listPrice: 13000, price: 11700, img: "covers/rec_gugeo.jpg", desc: "중등 국어 3년의 뼈대를 겨울방학 12주에 미리 세우는 워크북입니다. 개념·핵심 용어·따라 쓰기·실전 지문으로 주 3회 학습합니다. (64쪽)" },
-  { id: "rec-shooter", level: "✨ 추천도서", title: "사격이 가르쳐준 멈춤의 기술", pub: "도서출판 피플 · 김연재 에세이", listPrice: 17000, price: 15300, img: "covers/rec_shooter.jpg", desc: "‘과녁은 늘 제자리에 있었다, 흔들리는 것은 언제나 나였다.’ 사격선수 김연재가 사선 위에서 길어 올린 멈춤과 몰입의 기록입니다. (208쪽)" },
-  { id: "rec-nogachi", level: "✨ 추천도서", title: "AI 시대, 무가치함과 싸우는 법", pub: "도서출판 피플 · 한사람 에세이", listPrice: 15000, price: 13500, img: "covers/rec_nogachi.jpg", desc: "완벽한 대답 앞에서 자꾸만 작아지는 당신에게. AI 시대에 ‘기계가 흉내 낼 수 없는 나만의 가치’를 다시 찾아가는 자기 성찰 에세이입니다. (64쪽 · 전자책 9,900원 별도)" }
-];
-
-const ACADEMIES = {
-  cls: {
-    name: "CLS학원",
-    slug: "운영 · 결제 전담: 주식회사 피플원 (010-2255-5841)",
-    levels: ["전체", "중1 영어(월수금반)", "수학반 중1", "수학반 중2", "고등국어 워크북", "✨ 추천도서"],
-    books: [
-      { id: "eng-sg-1", level: "중1 영어(월수금반)", title: "[송곡중] 백발백중 동아(윤) 기말고사", pub: "에듀원 · 시중교재", listPrice: 16000, price: 14400, img: "covers/baekbal_donga.jpg", desc: "송곡중 중1 동아(윤정미) 기말고사 대비 기출문제집입니다. 어휘·대화·문법·독해·서술형까지 실전 기출로 마무리합니다." },
-      { id: "eng-sg-2", level: "중1 영어(월수금반)", title: "[송곡중] 내신영어 워크북 7과", pub: "CLS 자체교재 · 부가세 포함", price: 13800, desc: "송곡중 동아(윤) 7과 본문 빈칸·핵심 문법·서술형 영작을 집중 훈련하는 CLS 자체 내신 워크북입니다." },
-      { id: "eng-sg-3", level: "중1 영어(월수금반)", title: "[송곡중] 내신영어 워크북 8과", pub: "CLS 자체교재 · 부가세 포함", price: 13800, desc: "송곡중 동아(윤) 8과 본문 암기·어법 변형·학교 기출 유형 연습용 CLS 자체 내신 워크북입니다." },
-      { id: "eng-sh-1", level: "중1 영어(월수금반)", title: "[신현중] 백발백중 천재(소) 기말고사", pub: "에듀원 · 시중교재", listPrice: 16000, price: 14400, img: "covers/baekbal_cheonjae.jpg", desc: "신현중 중1 천재(소영순) 기말고사 대비 기출문제집입니다. 영역별 확인 문제와 모의고사 3회로 실전을 대비합니다." },
-      { id: "eng-sh-2", level: "중1 영어(월수금반)", title: "[신현중] 내신영어 워크북 7과", pub: "CLS 자체교재 · 부가세 포함", price: 13800, desc: "신현중 천재(소) 7과 핵심 어휘·문법·본문 꼼꼼 분석을 위한 CLS 자체 내신 워크북입니다." },
-      { id: "eng-sh-3", level: "중1 영어(월수금반)", title: "[신현중] 내신영어 워크북 8과", pub: "CLS 자체교재 · 부가세 포함", price: 13800, desc: "신현중 천재(소) 8과 빈출 서술형·배열 영작 연습을 묶은 CLS 자체 내신 워크북입니다." },
-      { id: "eng-dw-1", level: "중1 영어(월수금반)", title: "[동원중] 백발백중 능률(김) 기말고사", pub: "에듀원 · 시중교재", listPrice: 15000, price: 13500, img: "covers/baekbal_neungyule.jpg", desc: "동원중 중1 능률(김성곤) 기말고사 대비 기출문제집입니다. 교과서 맞춤 예상 문제와 서술형 대비가 수록되어 있습니다." },
-      { id: "eng-dw-2", level: "중1 영어(월수금반)", title: "[동원중] 내신영어 워크북 7과", pub: "CLS 자체교재 · 부가세 포함", price: 13800, desc: "동원중 능률(김) 7과 본문·대화문·핵심 문법 훈련용 CLS 자체 내신 워크북입니다." },
-      { id: "eng-dw-3", level: "중1 영어(월수금반)", title: "[동원중] 내신영어 워크북 8과", pub: "CLS 자체교재 · 부가세 포함", price: 13800, desc: "동원중 능률(김) 8과 실전 어법·영작 마무리용 CLS 자체 내신 워크북입니다." },
-      { id: "m1-check", level: "수학반 중1", title: "체크체크 중학 수학 1-1", pub: "천재교육 · 시중교재", listPrice: 17500, price: 15750, img: "covers/check_11.jpg", desc: "2022 개정 교육과정 반영 중1-1 수학 기본서입니다. 진도 교재와 개념 드릴로 기초부터 학교 기출까지 반복 학습합니다." },
-      { id: "m1-gaenyeom", level: "수학반 중1", title: "개념원리 중학 수학 1-1", pub: "개념원리 · 시중교재", listPrice: 18000, price: 16200, img: "covers/gaenyeom_11.jpg", desc: "소인수분해, 정수와 유리수, 문자와 식, 좌표평면과 그래프의 원리를 단계별로 잡는 중1-1 대표 개념기본서입니다." },
-      { id: "m2-ssen", level: "수학반 중2", title: "쎈 중등 수학 1-1", pub: "좋은책신사고 · 시중교재", listPrice: 17000, price: 15300, img: "covers/ssen_11.jpg", desc: "A·B·C 3단계 수준별 문제와 155개 유형 분류로 학교 시험 출제 유형을 총망라한 수학 유형 기본서입니다." },
-      { id: "m2-gaenyeom", level: "수학반 중2", title: "개념원리 중학 수학 2-1", pub: "개념원리 · 시중교재", listPrice: 18000, price: 16200, img: "covers/gaenyeom_21.jpg", desc: "유리수와 순환소수, 식의 계산, 일차부등식, 연립일차방정식, 일차함수를 체계적으로 다지는 중2-1 개념기본서입니다." },
-      ...WORKBOOK_8_SERIES.map(b => ({ ...b, id: "cls-" + b.id })),
-      ...RECOMMENDED_BOOKS
-    ]
-  }
+const THEME = {
+  lang: ["#0E2A4F", "#1D4E89"],
+  math: ["#0F4C5C", "#0E7490"],
+  science: ["#166534", "#15803D"],
+  school: ["#312E81", "#4338CA"],
+  voca: ["#701A75", "#A21CAF"],
+  ko: ["#0E2A4F", "#173B6D"]
 };
 
-let currentAcademy = "cls";
-let currentLevel = "전체";
+const BOOKS = [];
+function mk(o) {
+  const depts = o.depts || [o.dept];
+  const b = Object.assign({ subject: "영어", kind: "시중교재", theme: "lang", aliases: [] }, o);
+  b.depts = depts;
+  delete b.dept;
+  if (b.listPrice && !b.price) b.price = d10(b.listPrice);
+  return b;
+}
+
+function schoolBooks(dept, subject, level, schools, volsByGrade, prefix) {
+  schools.forEach((school, si) => {
+    Object.keys(volsByGrade).forEach(grade => {
+      volsByGrade[grade].forEach(vol => {
+        BOOKS.push(mk({
+          id: `${prefix}-${si + 1}-${grade.charAt(0)}-${vol}`,
+          dept, subject, kind: "내신교재", level, theme: "school",
+          school, grade, vol,
+          title: `${school} ${grade} 내신교재 ${vol}권`,
+          pub: "CLS 자체교재 · 부가세 포함",
+          price: 13800,
+          desc: `${school} ${grade} ${subject} 내신 대비 CLS 자체 내신교재 ${vol}권입니다. 학교 시험 범위에 맞춘 핵심 정리·기출 유형·서술형 훈련으로 내신을 마무리합니다.`,
+          aliases: ["내신교재", "내신", `${school} 내신`, `${grade} 내신`, `${vol}권`],
+          coverTag: dept === "중등부" ? "중등 내신" : "고등 내신",
+          coverTitle: school,
+          coverNum: `${grade.charAt(0)}·${vol}권`
+        }));
+      });
+    });
+  });
+}
+
+/* ═══ 1. 초·중등 공통 — 주니어 리딩튜터 1~4 (2024 개정 《리딩튜터 주니어》) ═══ */
+["1", "2", "3", "4"].forEach(n => {
+  BOOKS.push(mk({
+    id: "rtj-" + n, depts: ["초등부", "중등부"], subject: "영어", level: "초·중등 영어",
+    title: `주니어 리딩튜터 ${n} (리딩튜터 주니어)`,
+    pub: "NE능률", listPrice: 15000,
+    desc: `리딩튜터 주니어 ${n} (2024 개정판). 중학 영어 독해 기본기를 다지는 주니어 리딩튜터 시리즈입니다.`,
+    aliases: ["리딩튜터 주니어", "Junior Reading Tutor", "NE능률"],
+    coverTag: "초·중등", coverTitle: `리딩튜터|주니어 ${n}`, coverNum: "JR " + n
+  }));
+});
+
+/* ═══ 2. 초등부 · 영어 ═══ */
+["1", "2"].forEach(n => {
+  BOOKS.push(mk({
+    id: "whats-g-" + n, dept: "초등부", subject: "영어", level: "초등영어",
+    title: `왓츠그래머 스타트 ${n} (What's Grammar Start ${n})`,
+    pub: "쎄듀", listPrice: 14000,
+    desc: `초등 저학년을 위한 첫 영문법, What's Grammar 왓츠 그래머 스타트 ${n}입니다. 기초 문법 개념을 그림과 함께 익힙니다.`,
+    aliases: ["What's Grammar Start", "와츠그래머"],
+    coverTag: "초등영어", coverTitle: `왓츠|스타트${n}`, coverNum: "START " + n
+  }));
+});
+["1", "2", "3"].forEach(n => {
+  BOOKS.push(mk({
+    id: "bricks-g-" + n, dept: "초등부", subject: "영어", level: "초등영어",
+    title: `브릭스그래머 ${n} (Bricks Grammar ${n})`,
+    pub: "사회평론", listPrice: 13000,
+    desc: `초등·중학 기초 영문법을 체계적으로 다지는 Bricks Grammar 브릭스그래머 ${n}입니다.`,
+    aliases: ["Bricks Grammar", "브릭스 그래머"],
+    coverTag: "초등영어", coverTitle: `브릭스|그래머${n}`, coverNum: "GRAMMAR " + n
+  }));
+});
+[["100", 15000], ["150", 16000]].forEach(([lvl, price]) => {
+  ["1", "2", "3"].forEach(n => {
+    BOOKS.push(mk({
+      id: `bricks-r-${lvl}-${n}`, dept: "초등부", subject: "영어", level: "초등영어",
+      title: `브릭스리딩 ${lvl}\u2011${n} (Bricks Reading ${lvl}-${n})`,
+      pub: "사회평론", listPrice: price,
+      desc: `Bricks Reading 브릭스리딩 ${lvl}-${n}입니다. 단계별 지문 독해와 어휘 학습으로 독해력을 쌓습니다.`,
+      aliases: ["Bricks Reading", "브릭스 리딩"],
+      coverTag: "초등영어", coverTitle: "브릭스|리딩", coverNum: lvl + "-" + n
+    }));
+  });
+});
+["초급", "중급", "고급"].forEach((lv, i) => {
+  BOOKS.push(mk({
+    id: "daily-voca-" + (i + 1), depts: ["초등부", "중등부"], subject: "영어", level: "초·중등 영어", theme: "voca",
+    title: `중등 매일단어 ${lv}`,
+    pub: "어휘 교재", listPrice: 15000,
+    desc: `중등 필수 어휘를 매일 정해진 분량으로 반복 학습하는 ${lv} 단계 어휘 교재입니다.`,
+    aliases: ["매일단어", "daily word", "단어"],
+    coverTag: "어휘", coverTitle: "중등|매일단어", coverNum: lv
+  }));
+});
+BOOKS.push(mk({
+  id: "phonics-upper", dept: "초등부", subject: "영어", level: "초등영어",
+  title: "한 권으로 끝내는 고학년 파닉스",
+  pub: "도서출판 피플", listPrice: 13000, img: "covers/phonics_upper.jpg",
+  desc: "6파트 24유닛 126쪽. 중등 필수 단어 수준의 단어로 파닉스 규칙을 한 권에 끝내는 고학년 파닉스입니다.",
+  aliases: ["고학년 파닉스", "파닉스"]
+}));
+["1", "2", "3", "4"].forEach(n => {
+  BOOKS.push(mk({
+    id: "wow-phonics-" + n, dept: "초등부", subject: "영어", level: "초등영어",
+    title: `와우파닉스 ${n} (Wow! Phonics ${n})`,
+    pub: "마음토닥 · 김은영", listPrice: 16000,
+    desc: `소리로 듣고, 읽고, 쓰는 Wow! Phonics 와우파닉스 ${n}권입니다. 8개 Unit·72개 단어·스토리 4편과 원어민 음원 QR 코드를 수록했습니다.`,
+    aliases: ["Wow Phonics", "와우 파닉스", "파닉스"],
+    coverTag: "초등영어", coverTitle: `와우|파닉스${n}`, coverNum: "WOW " + n
+  }));
+});
+
+/* ═══ 3. 초등부 · 수학 (디딤돌 원리·기본·응용 4·5·6학년) ═══ */
+[
+  ["원리", 14000, "개념을 눈높이로 풀어 상위권을 향한 첫걸음을 내딛는"],
+  ["기본", 16500, "교과서 개념과 기본 문제를 반복해 기본기를 다지는"],
+  ["응용", 16500, "심화 유형과 서술형 문제로 상위권 도약을 돕는"]
+].forEach(([kind, price, intro]) => {
+  ["4", "5", "6"].forEach(g => {
+    BOOKS.push(mk({
+      id: `didimdol-${kind}-${g}`, dept: "초등부", subject: "수학", level: "초등수학", theme: "math",
+      title: `디딤돌 초등수학 ${kind} ${g}학년`,
+      pub: "디딤돌", listPrice: price,
+      desc: `${g}학년 ${intro} 디딤돌 초등수학 ${kind}입니다.`,
+      aliases: ["디딤돌", `디딤돌 ${kind}`],
+      coverTag: "초등수학", coverTitle: `디딤돌|${kind}`, coverNum: g + "학년"
+    }));
+  });
+});
+
+/* ═══ 4. 추천도서 (앞 순서 2권) ═══ */
+BOOKS.push(mk({
+  id: "rec-aimath1", depts: ["추천도서"], subject: "추천", kind: "추천도서", level: "✨ 추천도서",
+  title: "AI를 지휘하는 수학 1 · 계산을 넘어 개념으로",
+  pub: "도서출판 피플 · 수학 개념 교양서", listPrice: 17000, img: "covers/rec_aimath1.jpg",
+  desc: "계산은 AI가 하더라도 문제를 정의하고 답을 검증하는 일은 개념을 아는 사람의 몫. 수·분수·비율·도형의 뿌리를 이야기로 짚는 《AI를 지휘하는 수학》 전 3권의 입문편입니다. (209쪽)",
+  aliases: ["AI를 지휘하는 수학", "추천도서"]
+}));
+BOOKS.push(mk({
+  id: "rec-eng1", depts: ["추천도서"], subject: "추천", kind: "추천도서", level: "✨ 추천도서",
+  title: "이야기로 먼저 만나는 중1 영문법 1편",
+  pub: "도서출판 피플 · 김연준(Josh쌤)", listPrice: 13000, img: "covers/rec_eng1.jpg",
+  desc: "교실 이야기로 문법 원리를 먼저 만나고 A·B·C단계로 굳히는 겨울방학 8주 완성 워크북입니다. be동사·일반동사 현재형·명사와 관사·현재진행형·조동사까지 중1 1학기 문법을 다룹니다. (88쪽)",
+  aliases: ["중1 영문법", "추천도서"]
+}));
+
+/* ═══ 5. 중등부 · 영어 신규 ═══ */
+[
+  ["cs", "천재(소)", 16000, "천재교육(소영순)"],
+  ["ng", "능률(김)", 15000, "능률(김성곤)"],
+  ["dy", "동아(윤)", 16000, "동아출판(윤정미)"]
+].forEach(([code, label, price, full]) => {
+  BOOKS.push(mk({
+    id: "bbaek-mid-" + code, dept: "중등부", subject: "영어", level: "중등영어",
+    title: `백발백중 1학기 중간 영어 ${label}`,
+    pub: "에듀원", listPrice: price,
+    desc: `중학 영어 1학기 중간고사 대비 ${full} 교과서 맞춤 기출문제집입니다. 어휘·대화·문법·독해·서술형을 실전 기출로 정리합니다.`,
+    aliases: ["백발백중", "1학기 중간", full],
+    coverTag: "중등영어", coverTitle: "백발백중|중간", coverNum: label
+  }));
+});
+["1", "2", "3"].forEach(n => {
+  BOOKS.push(mk({
+    id: "gwise-" + n, dept: "중등부", subject: "영어", level: "중등영어",
+    title: `그래머와이즈 ${n} (Grammar Wise ${n})`,
+    pub: "좋은책신사고", listPrice: 14000, img: `covers/grammar_wise_${n}.jpg`,
+    desc: `문제 중심 수준별 중학 영문법 Grammar Wise 그래머 와이즈 Level ${n}입니다.`,
+    aliases: ["Grammar Wise", "그래머 와이즈"]
+  }));
+});
+["1", "2", "3"].forEach(n => {
+  BOOKS.push(mk({
+    id: "ginside-" + n, dept: "중등부", subject: "영어", level: "중등영어",
+    title: `그래머 인사이드 ${n} (Grammar Inside ${n})`,
+    pub: "NE능률", listPrice: 18000,
+    desc: `중학 영문법 Grammar Inside 그래머 인사이드 Level ${n} (2026 개정)입니다.`,
+    aliases: ["Grammar Inside", "그래머 인사이드", "인싸이드"],
+    coverTag: "중등영어", coverTitle: "그래머|인사이드", coverNum: "LEVEL " + n
+  }));
+});
+
+/* ═══ 6. 중등부 · 영어 학교별 내신교재 (4개교 × 1·2·3학년 × 1·2권 = 24권) ═══ */
+schoolBooks(
+  "중등부", "영어", "중등영어 내신",
+  ["신현중", "상봉중", "장안중", "봉화중"],
+  { "1학년": [1, 2], "2학년": [1, 2], "3학년": [1, 2] },
+  "mid-in"
+);
+
+/* ═══ 7. 중등부 · 수학 (기존 등록 교재 유지) ═══ */
+[
+  { id: "m1-check", level: "수학반 중1", title: "체크체크 중학 수학 1-1", pub: "천재교육 · 시중교재", listPrice: 17500, img: "covers/check_11.jpg", desc: "2022 개정 교육과정 반영 중1-1 수학 기본서입니다. 진도 교재와 개념 드릴로 기초부터 학교 기출까지 반복 학습합니다." },
+  { id: "m1-gaenyeom", level: "수학반 중1", title: "개념원리 중학 수학 1-1", pub: "개념원리 · 시중교재", listPrice: 18000, img: "covers/gaenyeom_11.jpg", desc: "소인수분해, 정수와 유리수, 문자와 식, 좌표평면과 그래프의 원리를 단계별로 잡는 중1-1 대표 개념기본서입니다." },
+  { id: "m2-ssen", level: "수학반 중2", title: "쎈 중등 수학 1-1", pub: "좋은책신사고 · 시중교재", listPrice: 17000, img: "covers/ssen_11.jpg", desc: "A·B·C 3단계 수준별 문제와 155개 유형 분류로 학교 시험 출제 유형을 총망라한 수학 유형 기본서입니다." },
+  { id: "m2-gaenyeom", level: "수학반 중2", title: "개념원리 중학 수학 2-1", pub: "개념원리 · 시중교재", listPrice: 18000, img: "covers/gaenyeom_21.jpg", desc: "유리수와 순환소수, 식의 계산, 일차부등식, 연립일차방정식, 일차함수를 체계적으로 다지는 중2-1 개념기본서입니다." }
+].forEach(x => BOOKS.push(mk(Object.assign({ dept: "중등부", subject: "수학", theme: "math", kind: "시중교재", aliases: [] }, x))));
+
+/* ═══ 8. 중등부 · 과학 ═══ */
+BOOKS.push(mk({
+  id: "rec-science1", depts: ["중등부", "추천도서"], subject: "과학", kind: "추천도서", level: "중등과학", theme: "science",
+  title: "미리보는 8주방학특강 1학년 · 중1 과학",
+  pub: "도서출판 피플", listPrice: 13000, img: "covers/rec_science1.jpg",
+  desc: "《겨울방학 8주 완성! 이야기로 먼저 만나는 중1 과학》(50쪽)입니다. 2022 개정 교육과정 중1 과학 1~7단원을 이야기로 먼저 만나고 빈칸으로 굳히는 예비중 개념 워크북입니다.",
+  aliases: ["미리보는 8주방학특강", "중1 과학 예습서", "겨울방학 8주 완성", "이야기로 먼저 만나는 중1 과학", "추천도서"]
+}));
+BOOKS.push(mk({
+  id: "sci-8w-2", dept: "중등부", subject: "과학", kind: "도서출판", level: "중등과학", theme: "science",
+  title: "미리보는 8주방학특강 2학년 · 중2 과학",
+  pub: "도서출판 피플", listPrice: 13000, img: "covers/sci_m2.jpg",
+  desc: "《겨울방학 8주 완성! 이야기로 먼저 만나는 중2 과학》(52쪽)입니다. 중2 과학 핵심 단원을 이야기로 먼저 만나고 개념 확인 워크북으로 정리하는 예비중 개념 교재입니다.",
+  aliases: ["미리보는 8주방학특강", "중2 과학 예습서", "겨울방학 8주 완성", "이야기로 먼저 만나는 중2 과학"]
+}));
+BOOKS.push(mk({
+  id: "sci-8w-3", dept: "중등부", subject: "과학", kind: "도서출판", level: "중등과학", theme: "science",
+  title: "미리보는 8주방학특강 3학년 · 중3 과학",
+  pub: "도서출판 피플", listPrice: 13000, img: "covers/sci_m3.jpg",
+  desc: "《겨울방학 8주 완성! 이야기로 먼저 만나는 중3 과학》(52쪽)입니다. 중3 과학 핵심 단원을 이야기로 먼저 만나고 개념 확인 워크북으로 정리하는 예비중 개념 교재입니다.",
+  aliases: ["미리보는 8주방학특강", "중3 과학 예습서", "겨울방학 8주 완성", "이야기로 먼저 만나는 중3 과학"]
+}));
+[
+  ["1-1", 19000], ["1-2", 18000],
+  ["2-1", 19500], ["2-2", 19500],
+  ["3-1", 19500], ["3-2", 18000]
+].forEach(([sem, price]) => {
+  BOOKS.push(mk({
+    id: "o2-" + sem, dept: "중등부", subject: "과학", level: "중등과학", theme: "science",
+    title: `오투 중학 과학 ${sem.replace("-", "\u2011")}`, 
+    pub: "비상교육", listPrice: price,
+    desc: `개념+탐구+문제 시스템으로 내신을 대비하는 오투 중학 과학 ${sem} (2026년)입니다.`,
+    aliases: ["오투", "오투 과학", "비상교육", `오투 ${sem}`],
+    coverTag: "중등과학", coverTitle: `오투 중학 과학`, coverNum: sem
+  }));
+});
+
+/* ═══ 9. 중등부 · 국어(미리보는 중1 국어, 추천도서 공유) + 추천도서(순서 유지) ═══ */
+BOOKS.push(mk({
+  id: "rec-gugeo", depts: ["중등부", "추천도서"], subject: "국어", kind: "도서출판", level: "중등국어", theme: "ko",
+  title: "미리보는 중1 국어",
+  pub: "도서출판 피플", listPrice: 13000, img: "covers/rec_gugeo.jpg",
+  desc: "《예비중을 위한 중등국어 길라잡이》(64쪽)입니다. 중등 국어 3년의 뼈대를 겨울방학 12주에 미리 세우는 워크북입니다. 개념·핵심 용어·따라 쓰기·실전 지문으로 주 3회 학습합니다.",
+  aliases: ["미리보는 중1 국어", "중등국어", "예비중을 위한 중등국어 길라잡이", "중등국어 길라잡이", "중1 국어", "추천도서"]
+}));
+BOOKS.push(mk({
+  id: "rec-shooter", depts: ["추천도서"], subject: "추천", kind: "추천도서", level: "✨ 추천도서",
+  title: "사격이 가르쳐준 멈춤의 기술",
+  pub: "도서출판 피플 · 김연재 에세이", listPrice: 17000, img: "covers/rec_shooter.jpg",
+  desc: "‘과녁은 늘 제자리에 있었다, 흔들리는 것은 언제나 나였다.’ 사격선수 김연재가 사선 위에서 길어 올린 멈춤과 몰입의 기록입니다. (208쪽)",
+  aliases: ["사격", "추천도서"]
+}));
+BOOKS.push(mk({
+  id: "rec-nogachi", depts: ["추천도서"], subject: "추천", kind: "추천도서", level: "✨ 추천도서",
+  title: "AI 시대, 무가치함과 싸우는 법",
+  pub: "도서출판 피플 · 한사람 에세이", listPrice: 15000, img: "covers/rec_nogachi.jpg",
+  desc: "완벽한 대답 앞에서 자꾸만 작아지는 당신에게. AI 시대에 ‘기계가 흉내 낼 수 없는 나만의 가치’를 다시 찾아가는 자기 성찰 에세이입니다. (64쪽 · 전자책 9,900원 별도)",
+  aliases: ["무가치함", "추천도서"]
+}));
+
+/* ═══ 10. 중등부 · 영어 (기존 중1 영어 월수금반 교재 유지) ═══ */
+[
+  { id: "eng-sg-1", level: "중1 영어(월수금반)", title: "[송곡중] 백발백중 동아(윤) 기말고사", pub: "에듀원 · 시중교재", listPrice: 16000, img: "covers/baekbal_donga.jpg", desc: "송곡중 중1 동아(윤정미) 기말고사 대비 기출문제집입니다. 어휘·대화·문법·독해·서술형까지 실전 기출로 마무리합니다." },
+  { id: "eng-sg-2", level: "중1 영어(월수금반)", title: "[송곡중] 내신영어 워크북 7과", pub: "CLS 자체교재 · 부가세 포함", price: 13800, kind: "자체교재", theme: "school", desc: "송곡중 동아(윤) 7과 본문 빈칸·핵심 문법·서술형 영작을 집중 훈련하는 CLS 자체 내신 워크북입니다.", coverTag: "CLS 내신", coverTitle: "송곡중|워크북", coverNum: "7과" },
+  { id: "eng-sg-3", level: "중1 영어(월수금반)", title: "[송곡중] 내신영어 워크북 8과", pub: "CLS 자체교재 · 부가세 포함", price: 13800, kind: "자체교재", theme: "school", desc: "송곡중 동아(윤) 8과 본문 암기·어법 변형·학교 기출 유형 연습용 CLS 자체 내신 워크북입니다.", coverTag: "CLS 내신", coverTitle: "송곡중|워크북", coverNum: "8과" },
+  { id: "eng-sh-1", level: "중1 영어(월수금반)", title: "[신현중] 백발백중 천재(소) 기말고사", pub: "에듀원 · 시중교재", listPrice: 16000, img: "covers/baekbal_cheonjae.jpg", desc: "신현중 중1 천재(소영순) 기말고사 대비 기출문제집입니다. 영역별 확인 문제와 모의고사 3회로 실전을 대비합니다." },
+  { id: "eng-sh-2", level: "중1 영어(월수금반)", title: "[신현중] 내신영어 워크북 7과", pub: "CLS 자체교재 · 부가세 포함", price: 13800, kind: "자체교재", theme: "school", desc: "신현중 천재(소) 7과 핵심 어휘·문법·본문 꼼꼼 분석을 위한 CLS 자체 내신 워크북입니다.", coverTag: "CLS 내신", coverTitle: "신현중|워크북", coverNum: "7과" },
+  { id: "eng-sh-3", level: "중1 영어(월수금반)", title: "[신현중] 내신영어 워크북 8과", pub: "CLS 자체교재 · 부가세 포함", price: 13800, kind: "자체교재", theme: "school", desc: "신현중 천재(소) 8과 빈출 서술형·배열 영작 연습을 묶은 CLS 자체 내신 워크북입니다.", coverTag: "CLS 내신", coverTitle: "신현중|워크북", coverNum: "8과" },
+  { id: "eng-dw-1", level: "중1 영어(월수금반)", title: "[동원중] 백발백중 능률(김) 기말고사", pub: "에듀원 · 시중교재", listPrice: 15000, img: "covers/baekbal_neungyule.jpg", desc: "동원중 중1 능률(김성곤) 기말고사 대비 기출문제집입니다. 교과서 맞춤 예상 문제와 서술형 대비가 수록되어 있습니다." },
+  { id: "eng-dw-2", level: "중1 영어(월수금반)", title: "[동원중] 내신영어 워크북 7과", pub: "CLS 자체교재 · 부가세 포함", price: 13800, kind: "자체교재", theme: "school", desc: "동원중 능률(김) 7과 본문·대화문·핵심 문법 훈련용 CLS 자체 내신 워크북입니다.", coverTag: "CLS 내신", coverTitle: "동원중|워크북", coverNum: "7과" },
+  { id: "eng-dw-3", level: "중1 영어(월수금반)", title: "[동원중] 내신영어 워크북 8과", pub: "CLS 자체교재 · 부가세 포함", price: 13800, kind: "자체교재", theme: "school", desc: "동원중 능률(김) 8과 실전 어법·영작 마무리용 CLS 자체 내신 워크북입니다.", coverTag: "CLS 내신", coverTitle: "동원중|워크북", coverNum: "8과" }
+].forEach(x => BOOKS.push(mk(Object.assign({ dept: "중등부", subject: "영어" }, x))));
+
+/* ═══ 11. 고등부 · 영어 ═══ */
+[
+  ["기본", "Basic", 19000, "1001 Sentences", "covers/cheonilmun_basic.jpg", "고1 대상 구문 기본서"],
+  ["핵심", "Essential", 18000, "500 Sentences", "", "고2 대상 구문 핵심서"],
+  ["완성", "Master", 19000, "500 Sentences", "", "고2~3 대상 구문 완성서"]
+].forEach(([ko, en, price, sent, img, target]) => {
+  BOOKS.push(mk({
+    id: "cheonilmun-" + en.toLowerCase(), dept: "고등부", subject: "영어", level: "고등영어",
+    title: `천일문 ${ko} (${en})`, pub: "쎄듀", listPrice: price, img,
+    desc: `천일문 ${ko} ${en} ${sent} — ${target}입니다. 수능·평가원 최신 기출 구문을 총망라했습니다.`,
+    aliases: ["천일문", "Basic", "Essential", "Master", "쎄듀"],
+    coverTag: "고등영어", coverTitle: `천일문|${ko}`, coverNum: en
+  }));
+});
+[
+  ["1학년", 20900, "2027 마더텅 전국연합 학력평가 기출문제집 고1 영어 독해"],
+  ["2학년", 20900, "2027 마더텅 전국연합 학력평가 기출문제집 고2 영어 독해"],
+  ["3학년", 22900, "2028 마더텅 수능기출문제집 영어 독해"]
+].forEach(([g, price, full], i) => {
+  BOOKS.push(mk({
+    id: "mothertong-" + (i + 1), dept: "고등부", subject: "영어", level: "고등영어",
+    title: `마더텅 모의고사 ${g} · 영어 독해`,
+    pub: "마더텅", listPrice: price,
+    desc: `${full}입니다. 최신 학력평가·수능 기출을 유형별로 정리한 영어 독해 기출문제집입니다.`,
+    aliases: ["마더텅", "모의고사", "전국연합", "학력평가", "기출"],
+    coverTag: "고등영어", coverTitle: "마더텅|모의고사", coverNum: `고${i + 1} 독해`
+  }));
+});
+["입문", "실력", "완성"].forEach((lv, i) => {
+  BOOKS.push(mk({
+    id: "hs-voca-" + (i + 1), dept: "고등부", subject: "영어", level: "고등영어", theme: "voca",
+    title: `고등필수단어 ${lv}`,
+    pub: "어휘 교재", listPrice: 15000,
+    desc: `고등 필수 어휘를 ${lv} 단계로 매일 학습하는 고등 어휘 교재입니다.`,
+    aliases: ["고등 필수 단어", "필수단어", "어휘"],
+    coverTag: "어휘", coverTitle: "고등|필수단어", coverNum: lv
+  }));
+});
+BOOKS.push(mk({
+  id: "suneung-voca-5000", dept: "고등부", subject: "영어", level: "고등영어", theme: "voca",
+  title: "수능필수단어 5000",
+  pub: "어휘 교재", listPrice: 15000,
+  desc: "수능·모의평가 빈출 필수 어휘 5000개를 정리한 수능 어휘 교재입니다.",
+  aliases: ["수능 필수 단어", "5000", "수능단어", "VOCA 5000"],
+  coverTag: "어휘", coverTitle: "수능|필수단어", coverNum: "5000"
+}));
+BOOKS.push(mk({
+  id: "first-button", dept: "고등부", subject: "영어", level: "고등영어",
+  title: "첫단추 독해유형편 (2025 개정)",
+  pub: "쎄듀", listPrice: 19000,
+  desc: "수능 영어 독해 유형 첫걸음, 첫단추 독해유형편(2025 개정)입니다. 독해 17개 유형의 해결 전략과 미니 모의고사를 담았습니다.",
+  aliases: ["첫단추", "첫단추 독해", "독해유형편"],
+  coverTag: "고등영어", coverTitle: "첫단추|독해", coverNum: "유형편"
+}));
+BOOKS.push(mk({
+  id: "ebs-tukang-eng", dept: "고등부", subject: "영어", level: "고등영어",
+  title: "EBS 수능특강 영어 (2027학년도)",
+  pub: "EBS 한국교육방송공사", listPrice: 13500,
+  desc: "2027학년도 수능 대비 EBS 수능특강 영어영역 영어입니다. 최신 수능 출제 경향을 반영한 수능 연계 기본서입니다.",
+  aliases: ["수능특강 영어", "EBS 수능특강", "수특 영어"],
+  coverTag: "고등영어", coverTitle: "EBS|수능특강", coverNum: "영어"
+}));
+BOOKS.push(mk({
+  id: "ebs-wansung-eng", dept: "고등부", subject: "영어", level: "고등영어",
+  title: "EBS 수능완성 영어 (2027학년도)",
+  pub: "EBS 한국교육방송공사", listPrice: 15600,
+  desc: "2027학년도 수능 대비 EBS 수능완성 영어영역 영어입니다. 수능특강에 이어 실전 감각을 완성하는 수능 연계 교재입니다.",
+  aliases: ["수능완성", "수능특강 완성", "EBS 수능완성", "수완 영어"],
+  coverTag: "고등영어", coverTitle: "EBS|수능완성", coverNum: "영어"
+}));
+
+/* ═══ 12. 고등부 · 영어 학교별 내신교재 (9개교 × 1·2·3학년 × 1·2·3권 = 81권) ═══ */
+schoolBooks(
+  "고등부", "영어", "고등영어 내신",
+  ["혜원여고", "신현고", "중화고", "송곡여고", "경희여고", "원묵고", "송곡고", "태릉고", "면목고"],
+  { "1학년": [1, 2, 3], "2학년": [1, 2, 3], "3학년": [1, 2, 3] },
+  "hi-in"
+);
+
+/* ═══ 13. 고등부 · 수학 (개념원리) ═══ */
+[["확률과 통계", "확통"], ["미적분", ""], ["기하", ""], ["수학Ⅰ", ""], ["수학Ⅱ", ""]].forEach(([name, short]) => {
+  BOOKS.push(mk({
+    id: "gaenyeom-hs-" + name, dept: "고등부", subject: "수학", level: "고등수학", theme: "math",
+    title: `개념원리 고등 ${name}`,
+    pub: "개념원리", listPrice: 19000,
+    desc: `고등 ${name} 개념기본서 개념원리입니다. 교과서 개념을 충실히 담고 단계별 문제로 원리를 익힙니다.`,
+    aliases: ["개념원리", short || name].filter(Boolean),
+    coverTag: "고등수학", coverTitle: `개념원리|${name === "확률과 통계" ? "확률통계" : name}`, coverNum: "고등"
+  }));
+});
+
+/* ═══ 14. 고등부 · 과학 ═══ */
+BOOKS.push(mk({
+  id: "sci-8w-bio", dept: "고등부", subject: "과학", level: "고등과학", theme: "science",
+  title: "미리보는 8주방학특강 생명과학",
+  pub: "도서출판 피플", listPrice: 13000, img: "covers/sci_bio.jpg",
+  desc: "《8주 완성 고등생명 길라잡이》(80쪽)입니다. 겨울방학 8주 동안 고등 생명과학 핵심 개념을 이야기와 도해로 먼저 만나는 방학 특강 교재입니다.",
+  aliases: ["미리보는 8주방학특강", "생명과학", "고등생명 길라잡이", "8주 완성 고등생명", "생명"]
+}));
+BOOKS.push(mk({
+  id: "sci-8w-chem", dept: "고등부", subject: "과학", level: "고등과학", theme: "science",
+  title: "미리보는 8주방학특강 화학",
+  pub: "도서출판 피플", listPrice: 13000, img: "covers/sci_chem.jpg",
+  desc: "《8주 완성 고등 화학 길라잡이》(96쪽)입니다. 겨울방학 8주 동안 고등 화학 핵심 개념을 이야기와 도해로 먼저 만나는 방학 특강 교재입니다.",
+  aliases: ["미리보는 8주방학특강", "화학", "고등화학 길라잡이", "8주 완성 고등 화학"]
+}));
+BOOKS.push(mk({
+  id: "wanja-bio", dept: "고등부", subject: "과학", level: "고등과학", theme: "science",
+  title: "완자 고등 생명과학 (22개정)",
+  pub: "비상교육", listPrice: 24000,
+  desc: "2022 개정 교육과정 완자 고등 생명과학입니다. 교과서 개념을 쉽고 체계적으로 정리한 내신·수능 대비 자율 학습서입니다.",
+  aliases: ["완자", "완자 생명", "생명과학"],
+  coverTag: "고등과학", coverTitle: "완자|생명과학", coverNum: "22개정"
+}));
+BOOKS.push(mk({
+  id: "wanja-chem", dept: "고등부", subject: "과학", level: "고등과학", theme: "science",
+  title: "완자 고등 화학 (22개정)",
+  pub: "비상교육", listPrice: 24000,
+  desc: "2022 개정 교육과정 완자 고등 화학입니다. 교과서 개념을 쉽고 체계적으로 정리한 내신·수능 대비 자율 학습서입니다.",
+  aliases: ["완자", "완자 화학", "화학"],
+  coverTag: "고등과학", coverTitle: "완자|화학", coverNum: "22개정"
+}));
+
+/* ═══ 15. 고등부 · 국어 (수능국어 워크북 8권 시리즈 유지) ═══ */
+const WORKBOOK_8_SERIES = [
+  { id: "cls-wb-1", title: "수능국어 워크북 1편 · 비문학 ① 인문·사회·법", price: 13000, img: "covers/wb1.jpg", desc: "철학·사회·법 15주제(유형 A 15단원 + 유형 A+ 15단원, 총 30단원)로 개념의 뼈대와 논리 구조를 잡는 워크북입니다." },
+  { id: "cls-wb-2", title: "수능국어 워크북 2편 · 비문학 ② 경제·금융", price: 13000, img: "covers/wb2.jpg", desc: "금리·환율·채권·세금 등 경제 지문을 인과 사슬로 읽어내는 30단원 집중 워크북입니다." },
+  { id: "cls-wb-3", title: "수능국어 워크북 3편 · 비문학 ③ 과학·기술·AI", price: 13000, img: "covers/wb3.jpg", desc: "항상성·엔트로피·반도체·AI 지문을 낯선 용어에 흔들리지 않고 독해하도록 훈련하는 30단원 워크북입니다." },
+  { id: "cls-wb-4", title: "수능국어 워크북 4편 · 비문학 ④ 예술·매체·주제통합", price: 13000, img: "covers/wb4.jpg", desc: "예술·매체 개념과 (가)+(나) 주제통합 5세트를 포함한 30단원 실전 워크북입니다." },
+  { id: "cls-wb-5", title: "수능국어 워크북 5편 · 문학 ① 고전시가·현대시", price: 13000, img: "covers/wb5.jpg", desc: "옛말 해독에서 시적 화자·표현법까지 시 두 갈래를 체계적으로 다지는 30단원 워크북입니다." },
+  { id: "cls-wb-6", title: "수능국어 워크북 6편 · 문학 ② 고전소설·현대소설", price: 13000, img: "covers/wb6.jpg", desc: "호칭·서사 구조에서 시점·서술자까지 소설 두 갈래를 완벽 정리하는 30단원 워크북입니다." },
+  { id: "cls-wb-7", title: "수능국어 워크북 7편 · 문법 기초편", price: 13000, img: "covers/wb7.jpg", desc: "음운 변동·품사·문장 성분·중세국어 등 내신과 언어와 매체를 대비하는 30단원 워크북입니다." },
+  { id: "cls-wb-8", title: "수능국어 워크북 8편 · 화법·작문 실전편", price: 10000, img: "covers/wb8.jpg", desc: "2028 통합수능 대비 유형 A+ 단일 12단원, 4주 완성 화법·작문 실전 워크북입니다." }
+];
+WORKBOOK_8_SERIES.forEach(b => {
+  BOOKS.push(mk({
+    id: b.id, dept: "고등부", subject: "국어", kind: "워크북", level: "고등국어 워크북", theme: "ko",
+    title: b.title, pub: "도서출판 피플 · 자체 워크북", price: b.price, img: b.img, desc: b.desc,
+    aliases: ["수능국어", "고등국어", "워크북"]
+  }));
+});
+
+/* ───────────────────────── 상태 · 로직 ───────────────────────── */
+const DEPTS = [
+  { key: "초등부", label: "🌱 초등부", subjects: ["전체", "영어", "수학"] },
+  { key: "중등부", label: "🎒 중등부", subjects: ["전체", "영어", "수학", "과학", "국어"] },
+  { key: "고등부", label: "🎓 고등부", subjects: ["전체", "영어", "수학", "과학", "국어"] },
+  { key: "추천도서", label: "✨ 추천도서", subjects: [] }
+];
+
+let currentDept = "초등부";
+let currentSubject = "전체";
+let searchQuery = "";
+const schoolSel = { 중등부: null, 고등부: null };
+const gradeSel = { 중등부: "전체", 고등부: "전체" };
 let selectedIds = new Set();
 let deliveryMethod = "학원 데스크 수령";
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function normalize(s) {
+  return String(s).toLowerCase().replace(/\u2011/g, "-").replace(/\s+/g, " ").trim();
+}
+function haystack(b) {
+  return normalize([
+    b.title, b.level, b.pub, b.subject, b.kind,
+    b.school || "", b.grade || "", b.vol ? b.vol + "권" : "",
+    b.depts.join(" "), (b.aliases || []).join(" ")
+  ].join(" "));
+}
+function searchBooks(q) {
+  const tokens = normalize(q).split(" ").filter(Boolean);
+  if (!tokens.length) return [];
+  return BOOKS.filter(b => {
+    const h = haystack(b);
+    return tokens.every(t => h.includes(t));
+  });
+}
+function deptBooks(dept) {
+  return BOOKS.filter(b => b.depts.includes(dept));
+}
+function metaText(book) {
+  return `${book.level} · ${book.pub}`;
+}
 
 function loadOrders() {
   try {
@@ -736,27 +1258,56 @@ function saveOrders(list) {
   localStorage.setItem("cls_bookstore_orders", JSON.stringify(list));
 }
 
-function renderTabs() {}
-
 function renderHeader() {
-  const ac = ACADEMIES[currentAcademy];
-  document.getElementById("academyTitle").textContent = ac.name + " 전용 전자서점";
-  document.getElementById("heroBadge").textContent = ac.name + " 공식 교재관";
-  document.getElementById("academyUrl").textContent = ac.slug;
+  document.getElementById("academyTitle").textContent = "CLS학원 전용 전자서점";
+  document.getElementById("heroBadge").textContent = "CLS 공식 교재관";
 }
 
-function renderLevels() {
-  const ac = ACADEMIES[currentAcademy];
-  const wrap = document.getElementById("levelChips");
+function renderDeptTabs() {
+  const wrap = document.getElementById("deptTabs");
   wrap.innerHTML = "";
-  ac.levels.forEach(lv => {
+  DEPTS.forEach(d => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "sub-chip" + (lv === currentLevel ? " active" : "");
-    btn.textContent = lv;
+    btn.className = "chip dept-chip" + (d.key === currentDept ? " active" : "");
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", d.key === currentDept ? "true" : "false");
+    btn.dataset.dept = d.key;
+    btn.textContent = d.label;
     btn.onclick = () => {
-      currentLevel = lv;
-      renderLevels();
+      if (currentDept === d.key) return;
+      currentDept = d.key;
+      currentSubject = "전체";
+      searchQuery = "";
+      const input = document.getElementById("bookSearch");
+      if (input.value) input.value = "";
+      renderDeptTabs();
+      renderSubjects();
+      renderBooks();
+    };
+    wrap.appendChild(btn);
+  });
+}
+
+function renderSubjects() {
+  const wrap = document.getElementById("subjectChips");
+  const dept = DEPTS.find(d => d.key === currentDept);
+  wrap.innerHTML = "";
+  if (searchQuery.trim() || !dept.subjects.length) {
+    wrap.style.display = "none";
+    return;
+  }
+  wrap.style.display = "flex";
+  dept.subjects.forEach(s => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sub-chip" + (s === currentSubject ? " active" : "");
+    btn.setAttribute("aria-pressed", s === currentSubject ? "true" : "false");
+    btn.dataset.subject = s;
+    btn.textContent = s;
+    btn.onclick = () => {
+      currentSubject = s;
+      renderSubjects();
       renderBooks();
     };
     wrap.appendChild(btn);
@@ -765,23 +1316,24 @@ function renderLevels() {
 
 function buildCoverHtml(book) {
   if (book.img) {
-    return `<img src="${book.img}" class="book-cover-img" alt="${book.title}">`;
+    return `<img src="${esc(book.img)}" class="book-cover-img" alt="${esc(book.title)}">`;
   }
-  if (book.id.includes("wb-")) {
+  if (book.kind === "워크북") {
     const idx = parseInt(book.id.split("wb-")[1], 10) || 1;
     const short = book.title.replace("고등국어 워크북 ", "").replace(/^\d+권\s*·\s*/, "");
     return `
       <div class="book-cover" style="background:linear-gradient(160deg,#0E2A4F,#173B6D)">
         <span class="cover-tag">피플원 워크북</span>
-        <span class="cover-title">${short}</span>
+        <span class="cover-title">${esc(short)}</span>
         <span class="cover-num">0${idx}권</span>
       </div>`;
   }
+  const t = THEME[book.theme] || THEME.lang;
   return `
-    <div class="book-cover" style="background:linear-gradient(160deg,#1F2937,#374151)">
-      <span class="cover-tag">${book.level}</span>
-      <span class="cover-title">${book.title}</span>
-      <span class="cover-num">자체교재</span>
+    <div class="book-cover" style="background:linear-gradient(160deg,${t[0]},${t[1]})">
+      <span class="cover-tag">${esc(book.coverTag || book.level)}</span>
+      <span class="cover-title">${esc(book.coverTitle || book.title).replace(/\|/g, "<br>")}</span>
+      <span class="cover-num">${esc(book.coverNum || "")}</span>
     </div>`;
 }
 
@@ -797,7 +1349,7 @@ function openBookModal(book) {
   modalBook = book;
   document.getElementById("modalCover").innerHTML = buildCoverHtml(book);
   document.getElementById("modalTitle").textContent = book.title;
-  document.getElementById("modalMeta").textContent = `${book.level} · ${book.pub}`;
+  document.getElementById("modalMeta").textContent = metaText(book);
   document.getElementById("modalPrice").innerHTML = book.listPrice
     ? `<span style="font-size:13px;color:var(--faint);text-decoration:line-through;margin-right:6px;">${book.listPrice.toLocaleString()}원</span><span class="discount-badge" style="font-size:13px;">10%</span>${book.price.toLocaleString()}원`
     : book.price.toLocaleString() + "원";
@@ -806,37 +1358,126 @@ function openBookModal(book) {
   document.getElementById("bookModal").classList.add("open");
 }
 
+function bookRow(book) {
+  const searching = !!searchQuery.trim();
+  const row = document.createElement("div");
+  row.className = "book-row" + (selectedIds.has(book.id) ? " selected" : "");
+  row.dataset.id = book.id;
+  row.dataset.title = book.title;
+  const meta = (searching ? book.depts.join("·") + " · " : "") + metaText(book);
+  row.innerHTML = `
+    <div class="check" data-role="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+    ${buildCoverHtml(book)}
+    <div class="book-info">
+      <div class="book-name">${esc(book.title)}</div>
+      <div class="book-meta">${esc(meta)}</div>
+      <div class="book-hint">눌러서 책 내용 보기</div>
+    </div>
+    <div class="book-price">${formatPriceHtml(book)}</div>
+  `;
+  row.querySelector('[data-role="check"]').onclick = (e) => {
+    e.stopPropagation();
+    if (selectedIds.has(book.id)) selectedIds.delete(book.id);
+    else selectedIds.add(book.id);
+    renderBooks();
+    renderSummary();
+  };
+  row.onclick = () => openBookModal(book);
+  return row;
+}
+
+function renderSchoolPanel(schoolBooks) {
+  const dept = currentDept;
+  const subject = currentSubject === "전체" ? schoolBooks[0].subject : currentSubject;
+  const schools = [...new Set(schoolBooks.map(b => b.school))];
+  if (!schoolSel[dept] || !schools.includes(schoolSel[dept])) schoolSel[dept] = schools[0];
+  const sel = schoolSel[dept];
+  const grade = gradeSel[dept] || "전체";
+
+  const panel = document.createElement("div");
+  panel.className = "school-panel";
+  panel.id = "schoolPanel";
+
+  const head = document.createElement("div");
+  head.className = "school-title";
+  head.innerHTML = `🏫 학교별 ${esc(subject)} 내신교재 <span class="school-sub">학교를 고르고 학년·권수를 담아보세요</span>`;
+  panel.appendChild(head);
+
+  const grid = document.createElement("div");
+  grid.className = "pick-grid " + (schools.length <= 4 ? "cols-2" : "cols-3");
+  schools.forEach(school => {
+    const cnt = schoolBooks.filter(b => b.school === school && selectedIds.has(b.id)).length;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pick-chip" + (school === sel ? " active" : "");
+    btn.setAttribute("aria-pressed", school === sel ? "true" : "false");
+    btn.dataset.school = school;
+    btn.innerHTML = `<span>${esc(school)}</span>` + (cnt ? `<span class="cnt">${cnt}</span>` : "");
+    btn.onclick = () => { schoolSel[dept] = school; renderBooks(); };
+    grid.appendChild(btn);
+  });
+  panel.appendChild(grid);
+
+  const gradeRow = document.createElement("div");
+  gradeRow.className = "grade-row";
+  ["전체", "1학년", "2학년", "3학년"].forEach(g => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pick-chip grade-chip" + (g === grade ? " active" : "");
+    btn.setAttribute("aria-pressed", g === grade ? "true" : "false");
+    btn.dataset.grade = g;
+    btn.textContent = g;
+    btn.onclick = () => { gradeSel[dept] = g; renderBooks(); };
+    gradeRow.appendChild(btn);
+  });
+  panel.appendChild(gradeRow);
+
+  const listWrap = document.createElement("div");
+  listWrap.className = "book-list";
+  const rows = schoolBooks.filter(b => b.school === sel && (grade === "전체" || b.grade === grade));
+  rows.forEach(b => listWrap.appendChild(bookRow(b)));
+  panel.appendChild(listWrap);
+  return panel;
+}
+
 function renderBooks() {
-  const ac = ACADEMIES[currentAcademy];
   const wrap = document.getElementById("bookList");
   const quickBar = document.getElementById("seriesQuickBar");
-  const hasWorkbook = ac.books.some(b => b.level === "고등국어 워크북");
-  quickBar.style.display = (hasWorkbook && (currentLevel === "전체" || currentLevel === "고등국어 워크북")) ? "block" : "none";
+  const countEl = document.getElementById("resultCount");
+  const q = searchQuery.trim();
   wrap.innerHTML = "";
-  const list = currentLevel === "전체" ? ac.books : ac.books.filter(b => b.level === currentLevel);
-  list.forEach(book => {
-    const row = document.createElement("div");
-    row.className = "book-row" + (selectedIds.has(book.id) ? " selected" : "");
-    row.innerHTML = `
-      <div class="check" data-role="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
-      ${buildCoverHtml(book)}
-      <div class="book-info">
-        <div class="book-name">${book.title}</div>
-        <div class="book-meta">${book.level} · ${book.pub}</div>
-        <div class="book-hint">눌러서 책 내용 보기</div>
-      </div>
-      <div class="book-price">${formatPriceHtml(book)}</div>
-    `;
-    row.querySelector('[data-role="check"]').onclick = (e) => {
-      e.stopPropagation();
-      if (selectedIds.has(book.id)) selectedIds.delete(book.id);
-      else selectedIds.add(book.id);
-      renderBooks();
-      renderSummary();
-    };
-    row.onclick = () => openBookModal(book);
-    wrap.appendChild(row);
-  });
+
+  if (q) {
+    quickBar.style.display = "none";
+    const list = searchBooks(q);
+    countEl.textContent = `'${q}' 전체 부서 검색 결과 ${list.length}권`;
+    if (!list.length) {
+      wrap.innerHTML = '<p class="empty-note">검색 결과가 없어요. 교재명이나 학교명을 짧게 입력해 보세요. (예: 리딩튜터, 오투, 혜원여고)</p>';
+      return;
+    }
+    list.forEach(b => wrap.appendChild(bookRow(b)));
+    return;
+  }
+
+  let list = deptBooks(currentDept);
+  if (currentDept !== "추천도서" && currentSubject !== "전체") {
+    list = list.filter(b => b.subject === currentSubject);
+  }
+  const schoolList = list.filter(b => b.kind === "내신교재");
+  const normalList = list.filter(b => b.kind !== "내신교재");
+
+  const hasWorkbook = list.some(b => b.kind === "워크북");
+  quickBar.style.display = hasWorkbook ? "block" : "none";
+
+  const subjLabel = currentDept === "추천도서" ? "" : ` · ${currentSubject}`;
+  countEl.textContent = `${currentDept}${subjLabel} · ${list.length}권`;
+
+  if (!list.length) {
+    wrap.innerHTML = '<p class="empty-note">이 과목에 등록된 교재가 아직 없어요.</p>';
+    return;
+  }
+  normalList.forEach(b => wrap.appendChild(bookRow(b)));
+  if (schoolList.length) wrap.appendChild(renderSchoolPanel(schoolList));
 }
 
 document.getElementById("modalCloseBtn").onclick = () => {
@@ -855,8 +1496,7 @@ document.getElementById("modalToggleBtn").onclick = () => {
 };
 
 function renderSummary() {
-  const ac = ACADEMIES[currentAcademy];
-  const picked = ac.books.filter(b => selectedIds.has(b.id));
+  const picked = BOOKS.filter(b => selectedIds.has(b.id));
   const total = picked.reduce((s, b) => s + b.price, 0);
   document.getElementById("selectedCount").textContent = picked.length + "권 선택";
   document.getElementById("selectedTotal").textContent = total.toLocaleString() + "원";
@@ -876,10 +1516,10 @@ function renderOrders() {
     div.className = "order-item";
     div.innerHTML = `
       <div class="order-top">
-        <span>[${o.academy}] ${o.student} (${o.cls})</span>
+        <span>[${esc(o.academy)}] ${esc(o.student)} (${esc(o.cls)})</span>
         <span class="status-badge">결제완료(테스트)</span>
       </div>
-      <div class="order-sub">${o.items} · ${o.total.toLocaleString()}원 · ${o.delivery}</div>
+      <div class="order-sub">${esc(o.items)} · ${o.total.toLocaleString()}원 · ${esc(o.delivery)}</div>
     `;
     wrap.appendChild(div);
   });
@@ -893,8 +1533,7 @@ document.querySelectorAll("[data-delivery]").forEach(btn => {
 });
 
 document.getElementById("selectAllWorkbookBtn").onclick = () => {
-  const ac = ACADEMIES[currentAcademy];
-  const wbBooks = ac.books.filter(b => b.level === "고등국어 워크북");
+  const wbBooks = BOOKS.filter(b => b.kind === "워크북");
   const allSelected = wbBooks.every(b => selectedIds.has(b.id));
   wbBooks.forEach(b => {
     if (allSelected) selectedIds.delete(b.id);
@@ -905,15 +1544,14 @@ document.getElementById("selectAllWorkbookBtn").onclick = () => {
 };
 
 document.getElementById("submitBtn").onclick = () => {
-  const ac = ACADEMIES[currentAcademy];
-  const picked = ac.books.filter(b => selectedIds.has(b.id));
+  const picked = BOOKS.filter(b => selectedIds.has(b.id));
   if (!picked.length) return;
   const student = document.getElementById("studentName").value.trim() || "홍길동";
   const cls = document.getElementById("studentClass").value.trim() || "미입력";
   const total = picked.reduce((s, b) => s + b.price, 0);
   const orders = loadOrders();
   orders.unshift({
-    academy: ac.name,
+    academy: "CLS학원",
     student,
     cls,
     items: picked.map(b => b.title).join(", "),
@@ -928,10 +1566,17 @@ document.getElementById("submitBtn").onclick = () => {
   renderOrders();
 };
 
+const searchEl = document.getElementById("bookSearch");
+searchEl.addEventListener("input", () => {
+  searchQuery = searchEl.value;
+  renderSubjects();
+  renderBooks();
+});
+
 function renderAll() {
-  renderTabs();
   renderHeader();
-  renderLevels();
+  renderDeptTabs();
+  renderSubjects();
   renderBooks();
   renderSummary();
   renderOrders();
