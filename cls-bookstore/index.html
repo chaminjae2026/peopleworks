@@ -1010,15 +1010,15 @@ BOOKS.push(mk({
   aliases: ["미리보는 8주방학특강", "중3 과학 예습서", "겨울방학 8주 완성", "이야기로 먼저 만나는 중3 과학"]
 }));
 [
-  ["1-1", 19000], ["1-2", 18000],
-  ["2-1", 19500], ["2-2", 19500],
-  ["3-1", 19500], ["3-2", 18000]
+  ["1-1", 19500], ["1-2", 19000],
+  ["2-1", 20500], ["2-2", 20500],
+  ["3-1", 21000], ["3-2", 18500]
 ].forEach(([sem, price]) => {
   BOOKS.push(mk({
     id: "o2-" + sem, dept: "중등부", subject: "과학", level: "중등과학", theme: "science",
     title: `오투 중학 과학 ${sem.replace("-", "\u2011")}`, 
     pub: "비상교육", listPrice: price, img: `covers/o2_${sem.replace("-", "_")}.jpg`,
-    desc: `개념+탐구+문제 시스템으로 내신을 대비하는 오투 중학 과학 ${sem} (2026년)입니다.`,
+    desc: `개념+탐구+문제 시스템으로 내신을 대비하는 오투 중학 과학 ${sem} (2027년판)입니다.`,
     aliases: ["오투", "오투 과학", "비상교육", `오투 ${sem}`],
     coverTag: "중등과학", coverTitle: `오투 중학 과학`, coverNum: sem
   }));
@@ -1140,15 +1140,22 @@ schoolBooks(
 );
 
 /* ═══ 13. 고등부 · 수학 (개념원리) ═══ */
-const GAEN_KEY = { "확률과 통계": "prob", "미적분": "calc", "기하": "geo", "수학Ⅰ": "math1", "수학Ⅱ": "math2" };
-[["확률과 통계", "확통"], ["미적분", ""], ["기하", ""], ["수학Ⅰ", ""], ["수학Ⅱ", ""]].forEach(([name, short]) => {
+/* 2022 개정 교육과정(22개정) 반영 — 구 교육과정 과목명도 검색되도록 aliases에 함께 유지 */
+const GAEN_HS = [
+  { key: "확률과 통계", file: "prob", name: "확률과 통계", label: "확률과 통계 (22개정)", old: "", aliases: ["확통", "확률과 통계", "확률통계"] },
+  { key: "기하", file: "geo", name: "기하", label: "기하 (22개정)", old: "", aliases: ["기하"] },
+  { key: "수학Ⅰ", file: "math1", name: "대수", label: "대수 (22개정 · 구 수학Ⅰ)", old: "수학Ⅰ", aliases: ["대수", "수학Ⅰ", "수학1", "수1", "구 수학Ⅰ"] },
+  { key: "수학Ⅱ", file: "math2", name: "미적분Ⅰ", label: "미적분Ⅰ (22개정 · 구 수학Ⅱ)", old: "수학Ⅱ", aliases: ["미적분Ⅰ", "미적분1", "수학Ⅱ", "수학2", "수2", "구 수학Ⅱ"] },
+  { key: "미적분", file: "calc", name: "미적분Ⅱ", label: "미적분Ⅱ (22개정 · 구 미적분)", old: "미적분", aliases: ["미적분Ⅱ", "미적분2", "미적분", "구 미적분"] }
+];
+GAEN_HS.forEach((g) => {
   BOOKS.push(mk({
-    id: "gaenyeom-hs-" + name, dept: "고등부", subject: "수학", level: "고등수학", theme: "math",
-    title: `개념원리 고등 ${name}`,
-    pub: "개념원리", listPrice: 19000, img: `covers/gaenyeom_hs_${GAEN_KEY[name]}.jpg`,
-    desc: `고등 ${name} 개념기본서 개념원리입니다. 교과서 개념을 충실히 담고 단계별 문제로 원리를 익힙니다.`,
-    aliases: ["개념원리", short || name].filter(Boolean),
-    coverTag: "고등수학", coverTitle: `개념원리|${name === "확률과 통계" ? "확률통계" : name}`, coverNum: "고등"
+    id: "gaenyeom-hs-" + g.key, dept: "고등부", subject: "수학", level: "고등수학", theme: "math",
+    title: `개념원리 ${g.label}`,
+    pub: "개념원리", listPrice: 19000, img: `covers/gaenyeom_hs_${g.file}.jpg`,
+    desc: `고등 ${g.name}${g.old ? `(구 ${g.old})` : ""} 개념기본서 개념원리 (2022 개정 교육과정 · 2027년용)입니다. 교과서 개념을 충실히 담고 단계별 문제로 원리를 익힙니다.`,
+    aliases: ["개념원리"].concat(g.aliases),
+    coverTag: "고등수학", coverTitle: `개념원리|${g.name}`, coverNum: "22개정"
   }));
 });
 
