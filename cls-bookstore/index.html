@@ -687,6 +687,82 @@
     transform: scale(0.97) !important;
     transition: transform .08s;
   }
+
+  /* ── 🎒 우리 아이 장바구니 찾기 · 👩‍🏫 선생님 담아두기 ─────────────── */
+  [hidden] { display: none !important; }
+  :root { --red: #B91C1C; --red-bg: rgb(185 28 28 / .10); --blue: #1D4ED8; --blue-bg: rgb(37 99 235 / .10); }
+  @media (prefers-color-scheme: dark) {
+    :root { --red: #FCA5A5; --red-bg: rgb(252 165 165 / .14); --blue: #93C5FD; --blue-bg: rgb(147 197 253 / .14); }
+  }
+  .cart-find-card { border: 1.5px solid rgb(21 128 61 / .22); }
+  .cart-find-sub { margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+  .cart-find-form { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px; margin-bottom: 10px; }
+  @media (max-width: 420px) { .cart-find-form { grid-template-columns: 1fr; } }
+  .cart-find-form label { font-size: 12px; }
+  .cart-find-btn { width: 100%; border-radius: 12px; }
+  .cart-msg { display: none; margin-top: 10px; font-size: 13px; line-height: 1.5; font-weight: 600; padding: 10px 12px; border-radius: 12px; }
+  .cart-msg.show { display: block; }
+  .cart-msg.ok { color: var(--green); background: var(--green-bg); }
+  .cart-msg.err { color: var(--red); background: var(--red-bg); }
+  .cart-msg.warn { color: var(--amber); background: var(--amber-bg); }
+  .cart-banner { margin-top: 12px; background: var(--green-bg); border-radius: 14px; padding: 13px 14px; }
+  .cart-banner-title { font-size: 15px; font-weight: 800; color: var(--green); line-height: 1.4; }
+  .cart-banner-memo { margin-top: 7px; font-size: 13px; font-weight: 600; color: var(--text); background: var(--card); border-radius: 10px; padding: 7px 10px; line-height: 1.45; }
+  .cart-banner-items { margin-top: 8px; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+  .cart-banner-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .cart-banner-actions .chip { flex: 1 1 140px; min-height: 40px; font-size: 13px; border-radius: 12px; background: var(--card); }
+  .cart-banner-actions .chip.active { background: var(--green); color: #FFFFFF; }
+  .cart-banner-tip { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--quiet); }
+  .cart-only-note { margin: 0 0 8px; font-size: 12.5px; font-weight: 600; color: var(--green); background: var(--green-bg); padding: 9px 12px; border-radius: 10px; line-height: 1.5; }
+
+  .teacher-card { border: 1.5px dashed #2563EB; background: linear-gradient(180deg, rgb(37 99 235 / .05), transparent 120px), var(--card); }
+  .teacher-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .teacher-head .section-title { flex: 1 1 auto; font-size: 15px; }
+  @media (max-width: 430px) { .teacher-head .section-title { flex: 1 1 100%; } }
+  .cloud-status { font-size: 11.5px; font-weight: 700; color: var(--quiet); background: var(--fill); padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+  .cloud-status[data-state="ok"] { color: var(--green); background: var(--green-bg); }
+  .cloud-status[data-state="err"] { color: var(--red); background: var(--red-bg); }
+  .cloud-status[data-state="saving"], .cloud-status[data-state="loading"] { color: var(--blue); background: var(--blue-bg); }
+  .mini-btn { appearance: none; border: 0; background: var(--fill); color: var(--quiet); font-family: inherit; font-size: 12px; font-weight: 700; padding: 7px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; min-height: 32px; }
+  .teacher-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 8px; }
+  @media (max-width: 460px) { .teacher-grid { grid-template-columns: 1fr; } }
+  .teacher-memo-label { display: block; margin-bottom: 10px; font-size: 12px; }
+  .teacher-memo-label .opt { color: var(--faint); font-weight: 500; }
+  .teacher-picked { font-size: 13px; font-weight: 700; color: var(--quiet); background: var(--fill); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; line-height: 1.45; }
+  .teacher-picked.has { color: var(--green); background: var(--green-bg); }
+  .teacher-actions { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; align-items: stretch; }
+  .teacher-actions .pay-btn { border-radius: 12px; white-space: nowrap; padding: 0 14px; }
+  .teacher-actions .chip { min-height: 44px; padding: 0 12px; font-size: 13px; }
+  @media (max-width: 430px) {
+    .teacher-actions { grid-template-columns: 1fr 1fr; }
+    .teacher-actions .pay-btn { grid-column: 1 / -1; }
+  }
+  .t-saved { margin-top: 12px; background: var(--fill); border-radius: 14px; padding: 12px; }
+  .t-saved-title { font-size: 13px; font-weight: 800; color: var(--green); margin-bottom: 8px; }
+  .t-saved-msg { margin: 0 0 10px; padding: 10px 12px; background: var(--card); border-radius: 10px; font-family: inherit; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; color: var(--text); }
+  .copy-btn { width: 100%; border-radius: 12px; min-height: 42px; font-size: 13.5px; background: #FEE500; color: #191919; }
+  .t-list-head { display: flex; align-items: center; gap: 6px; margin: 16px 0 8px; font-size: 13px; }
+  .t-list-count { color: var(--quiet); font-weight: 600; font-size: 12px; }
+  .t-list-head .mini-btn { margin-left: auto; }
+  .t-list { display: flex; flex-direction: column; gap: 6px; }
+  .t-item { display: flex; align-items: center; gap: 8px; background: var(--fill); border-radius: 12px; padding: 10px 11px; }
+  .t-item.editing { box-shadow: inset 0 0 0 1.5px #2563EB; }
+  .t-item-main { flex: 1; min-width: 0; }
+  .t-item-name { font-size: 13.5px; font-weight: 800; }
+  .t-item-cnt { font-size: 11.5px; font-weight: 700; color: var(--green); background: var(--green-bg); padding: 2px 7px; border-radius: 999px; margin-left: 4px; }
+  .t-item-memo { font-size: 12px; color: var(--text); margin-top: 3px; line-height: 1.4; }
+  .t-item-date { font-size: 11px; color: var(--faint); margin-top: 3px; }
+  .t-item-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .mini-chip { min-height: 34px; padding: 0 10px; font-size: 12px; border-radius: 10px; background: var(--card); }
+  .mini-chip.danger { color: var(--red); }
+  .teacher-entry-wrap { display: flex; justify-content: center; padding: 2px 0 6px; }
+  .teacher-entry-btn { appearance: none; border: 0; background: transparent; color: var(--faint); font-family: inherit; font-size: 12px; font-weight: 600; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+  .teacher-entry-btn:active { background: var(--fill); }
+  .pin-sheet { max-width: 340px; }
+  .pin-desc { margin: 6px 0 12px; font-size: 13px; line-height: 1.55; color: var(--quiet); }
+  .pin-hint { display: inline-block; margin-top: 5px; font-size: 12px; font-weight: 700; color: var(--amber); background: var(--amber-bg); padding: 3px 8px; border-radius: 999px; }
+  .pin-input { width: 100%; text-align: center; font-size: 22px; font-weight: 800; letter-spacing: 8px; margin-bottom: 10px; }
+  .pin-input::placeholder { font-size: 15px; font-weight: 600; letter-spacing: 2px; color: var(--faint); }
 </style>
 </head>
 <body>
@@ -708,6 +784,61 @@
     <h1 id="academyTitle">CLS학원 전용 전자서점</h1>
     <p class="welcome-msg" id="welcomeMsg"><strong>AI 시대, 꼭 필요한 교육기관이 되겠습니다.</strong><br>어머님, 우리 아이 반에서 쓰는 공식 교재만 모아두었어요. 결제하시면 수업 날 학원에서 바로 받아보실 수 있습니다.</p>
     <div class="url-pill" id="academyUrl">운영 · 결제 전담: 주식회사 피플원 (010-2255-5841)</div>
+  </div>
+
+  <!-- 👩‍🏫 선생님용 장바구니 관리 (선생님 모드에서만 보임) -->
+  <div class="card teacher-card" id="teacherCard" hidden>
+    <div class="teacher-head">
+      <h2 class="section-title" style="margin:0;">👩‍🏫 선생님 장바구니 관리</h2>
+      <span class="cloud-status" id="cloudStatus" data-state="idle">☁️ 연결 대기</span>
+      <button type="button" class="mini-btn" id="teacherLogoutBtn">나가기</button>
+    </div>
+    <p class="cart-find-sub">학생 이름과 학부모 휴대폰 뒷 4자리를 넣고, 아래 교재 목록에서 담을 교재를 체크한 뒤 <strong>📦 학생 장바구니 저장</strong>을 누르세요. 학부모가 서점에서 같은 이름·뒷 4자리를 넣으면 담아둔 교재가 자동으로 선택돼요.</p>
+    <div class="form-grid teacher-grid">
+      <label>학생 이름
+        <input id="tName" type="text" autocomplete="off" placeholder="예: 홍길동">
+      </label>
+      <label>휴대폰 뒷 4자리
+        <input id="tLast4" type="tel" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="4자리 숫자">
+      </label>
+    </div>
+    <label class="teacher-memo-label">선생님 메모 <span class="opt">(선택 · 학부모 화면에 함께 보여요)</span>
+      <input id="tMemo" type="text" autocomplete="off" placeholder="예: 1월 수학 정규반">
+    </label>
+    <div class="teacher-picked" id="tPicked">선택된 교재 0권 — 아래 교재 목록에서 체크해 주세요</div>
+    <div class="teacher-actions">
+      <button type="button" class="pay-btn" id="tSaveBtn">📦 학생 장바구니 저장</button>
+      <button type="button" class="chip" id="tClearBtn">선택 비우기</button>
+      <button type="button" class="chip" id="tResetBtn">입력 비우기</button>
+    </div>
+    <div class="cart-msg" id="tMsg" role="status" aria-live="polite"></div>
+    <div class="t-saved" id="tSavedBox" hidden>
+      <div class="t-saved-title">✅ 저장 완료 — 학부모에게 카톡으로 보내세요</div>
+      <pre class="t-saved-msg" id="tSavedMsg"></pre>
+      <button type="button" class="chip copy-btn" id="tCopyBtn">💬 학부모 안내 문구 복사</button>
+    </div>
+    <div class="t-list-head">
+      <strong>📋 저장된 학생 장바구니</strong> <span id="tListCount" class="t-list-count"></span>
+      <button type="button" class="mini-btn" id="tRefreshBtn">☁️ 새로고침</button>
+    </div>
+    <div id="tList" class="t-list"></div>
+  </div>
+
+  <!-- 🎒 학부모: 우리 아이 장바구니 찾기 -->
+  <div class="card cart-find-card" id="cartFindCard">
+    <h2 class="section-title" style="margin-bottom:4px;">🎒 우리 아이 장바구니 찾기</h2>
+    <p class="cart-find-sub">선생님이 담아둔 교재를 불러와요. 학생 이름과 학부모 휴대폰 뒷 4자리를 입력해 주세요.</p>
+    <div class="cart-find-form">
+      <label>학생 이름
+        <input id="cartFindName" type="text" autocomplete="off" placeholder="예: 홍길동">
+      </label>
+      <label>휴대폰 뒷 4자리
+        <input id="cartFindLast4" type="tel" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="4자리 숫자">
+      </label>
+    </div>
+    <button type="button" class="pay-btn cart-find-btn" id="cartFindBtn">조회하기</button>
+    <div class="cart-msg" id="cartFindMsg" role="status" aria-live="polite"></div>
+    <div class="cart-banner" id="cartBanner" hidden></div>
   </div>
 
   <div class="card">
@@ -774,6 +905,23 @@
       <span class="total-val" id="selectedTotal">0원</span>
     </div>
     <button type="button" class="pay-btn" id="submitBtn" disabled>주문 테스트</button>
+  </div>
+</div>
+
+<div class="teacher-entry-wrap">
+  <button type="button" class="teacher-entry-btn" id="teacherEntryBtn">👩‍🏫 선생님용</button>
+</div>
+
+<div class="modal-backdrop" id="pinModal">
+  <div class="modal-sheet pin-sheet">
+    <h3 class="modal-title" style="margin-bottom:6px;">👩‍🏫 선생님용 장바구니 관리</h3>
+    <p class="pin-desc">선생님 PIN 4자리를 입력해 주세요.<br><span class="pin-hint">안내용 기본 PIN: 2027</span></p>
+    <input id="pinInput" type="tel" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="PIN 4자리" class="pin-input" aria-label="선생님 PIN 4자리">
+    <div class="cart-msg" id="pinMsg" role="alert"></div>
+    <div class="modal-actions">
+      <button type="button" class="chip" id="pinCancelBtn">취소</button>
+      <button type="button" class="pay-btn" id="pinOkBtn">확인</button>
+    </div>
   </div>
 </div>
 
@@ -1218,6 +1366,8 @@ const DEPTS = [
   { key: "추천도서", label: "✨ 추천도서", subjects: [] }
 ];
 
+const BOOK_BY_ID = new Map(BOOKS.map(b => [b.id, b]));
+
 let currentDept = "초등부";
 let currentSubject = "전체";
 let searchQuery = "";
@@ -1285,6 +1435,7 @@ function renderDeptTabs() {
     btn.textContent = d.label;
     btn.onclick = () => {
       if (currentDept === d.key) return;
+      exitCartOnly();
       currentDept = d.key;
       currentSubject = "전체";
       searchQuery = "";
@@ -1315,6 +1466,7 @@ function renderSubjects() {
     btn.dataset.subject = s;
     btn.textContent = s;
     btn.onclick = () => {
+      exitCartOnly();
       currentSubject = s;
       renderSubjects();
       renderBooks();
@@ -1456,6 +1608,25 @@ function renderBooks() {
   const q = searchQuery.trim();
   wrap.innerHTML = "";
 
+  /* 🎒 학부모가 불러온 장바구니 교재만 모아 보기 */
+  if (cartOnlyMode) {
+    quickBar.style.display = "none";
+    const list = BOOKS.filter(b => cartViewIds.has(b.id));
+    countEl.textContent = `🎒 ${parentCart ? parentCart.name + " 학생 " : ""}장바구니 · ${list.length}권`;
+    const note = document.createElement("p");
+    note.className = "cart-only-note";
+    note.textContent = "🎒 선생님이 담아둔 교재만 모아서 보여드리고 있어요. 필요 없는 교재는 체크를 풀면 돼요.";
+    wrap.appendChild(note);
+    if (!list.length) {
+      const empty = document.createElement("p");
+      empty.className = "empty-note";
+      empty.textContent = "담아둔 교재를 찾을 수 없어요. 전체 교재에서 다시 선택해 주세요.";
+      wrap.appendChild(empty);
+    }
+    list.forEach(b => wrap.appendChild(bookRow(b)));
+    return;
+  }
+
   if (q) {
     quickBar.style.display = "none";
     const list = searchBooks(q);
@@ -1510,6 +1681,7 @@ function renderSummary() {
   document.getElementById("selectedCount").textContent = picked.length + "권 선택";
   document.getElementById("selectedTotal").textContent = total.toLocaleString() + "원";
   document.getElementById("submitBtn").disabled = picked.length === 0;
+  renderTeacherPicked();
 }
 
 function renderOrders() {
@@ -1577,10 +1749,580 @@ document.getElementById("submitBtn").onclick = () => {
 
 const searchEl = document.getElementById("bookSearch");
 searchEl.addEventListener("input", () => {
+  exitCartOnly();
   searchQuery = searchEl.value;
   renderSubjects();
   renderBooks();
 });
+
+/* ══════════════════════════════════════════════════════════════════
+   🎒 우리 아이 장바구니 찾기 · 👩‍🏫 선생님 담아두기
+   - 저장소: textdb.dev (체크리스트 앱과 같은 무인증 키-값 저장소)
+   - 키: SHA-256(정규화된 이름 + ":" + 뒷4자리) → 이름·전화번호가 키에 드러나지 않음
+   - 저장 문서에는 뒷4자리를 저장하지 않음 (마지막 자리는 항상 해시 입력값으로만 사용)
+   ══════════════════════════════════════════════════════════════════ */
+const CART_SYNC_BASE = "https://textdb.dev/api/data/";
+const CART_KEY_PREFIX = "cls_bookstore_cart_";
+const CART_INDEX_KEY = "cls_bookstore_cart_index_9f2c41a7e5d84b60";
+const CART_APP = "cls-bookstore-cart";
+const CART_INDEX_APP = "cls-bookstore-cart-index";
+const CART_TEACHER_PIN = "2027";
+const CART_SS_AUTH = "cls_bookstore_teacher_auth";
+const CART_LS_INDEX = "cls_bookstore_cart_index_cache_v1";
+const CART_LS_LAST4 = "cls_bookstore_teacher_last4_v1";
+const CART_PAGE_URL = location.origin + location.pathname;
+
+let parentCart = null;
+let cartOnlyMode = false;
+let cartViewIds = new Set();
+let teacherOn = false;
+let teacherEditingKey = null;
+let teacherEditingName = "";
+let teacherLastSaved = null;
+let teacherIndex = {};
+let cartBusy = false;
+
+async function sha256Hex(str) {
+  if (!(window.crypto && crypto.subtle && crypto.subtle.digest)) throw new Error("NO_SUBTLE");
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function normCartName(s) {
+  return String(s == null ? "" : s).normalize("NFC").replace(/\s+/g, "").toLowerCase();
+}
+async function cartKeyOf(name, last4) {
+  const h = await sha256Hex(normCartName(name) + ":" + String(last4));
+  return CART_KEY_PREFIX + h;
+}
+
+async function cloudGet(key) {
+  const res = await fetch(CART_SYNC_BASE + encodeURIComponent(key), { cache: "no-store" });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const text = await res.text();
+  if (!text || !text.trim()) return null;
+  let val;
+  try { val = JSON.parse(text); } catch { return null; }
+  for (let i = 0; i < 3 && typeof val === "string"; i++) {
+    try { val = JSON.parse(val); } catch { return null; }
+  }
+  return val && typeof val === "object" ? val : null;
+}
+async function cloudSet(key, doc) {
+  const res = await fetch(CART_SYNC_BASE + encodeURIComponent(key), {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(doc),
+    cache: "no-store"
+  });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return true;
+}
+async function cloudIndexGet() {
+  const doc = await cloudGet(CART_INDEX_KEY);
+  if (doc && doc.app === CART_INDEX_APP && doc.entries && typeof doc.entries === "object") return doc.entries;
+  return {};
+}
+async function cloudIndexSave(entries) {
+  await cloudSet(CART_INDEX_KEY, { app: CART_INDEX_APP, v: 1, entries, updated: Date.now() });
+}
+
+function setMsg(id, text, type) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = text || "";
+  el.className = "cart-msg" + (text ? " show" : "") + (type ? " " + type : "");
+}
+function setCloudStatus(state) {
+  const el = document.getElementById("cloudStatus");
+  if (!el) return;
+  el.dataset.state = state;
+  el.textContent = {
+    idle: "☁️ 연결 대기",
+    loading: "☁️ 목록 불러오는 중…",
+    saving: "☁️ 저장 중…",
+    ok: "☁️ 클라우드 연결됨",
+    err: "⚠️ 클라우드 연결 실패"
+  }[state] || "";
+}
+function fmtWhen(ts) {
+  if (!ts) return "";
+  const d = new Date(Number(ts));
+  if (isNaN(d.getTime())) return "";
+  const p = n => String(n).padStart(2, "0");
+  return `${d.getMonth() + 1}월 ${d.getDate()}일 ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+/* ── 🎒 학부모 조회 ───────────────────────────────────────────── */
+function hideCartBanner() {
+  const box = document.getElementById("cartBanner");
+  box.hidden = true;
+  box.innerHTML = "";
+}
+
+function renderCartBanner() {
+  const box = document.getElementById("cartBanner");
+  if (!parentCart) { hideCartBanner(); return; }
+  const list = parentCart.items.map(id => BOOK_BY_ID.get(id)).filter(Boolean);
+  const total = list.reduce((s, b) => s + b.price, 0);
+  box.hidden = false;
+  box.innerHTML = `
+    <div class="cart-banner-title">🎒 ${esc(parentCart.name)} 학생 장바구니 (${list.length}권)를 불러왔어요!</div>
+    ${parentCart.memo ? `<div class="cart-banner-memo">📝 선생님 메모: ${esc(parentCart.memo)}</div>` : ""}
+    <div class="cart-banner-items">${esc(list.map(b => b.title).join(" · "))}<br>합계 ${total.toLocaleString()}원 · 아래 교재 목록에서 자동으로 선택돼 있어요.</div>
+    <div class="cart-banner-actions">
+      <button type="button" class="chip${cartOnlyMode ? " active" : ""}" id="cartOnlyBtn">${cartOnlyMode ? "전체 교재 보러가기" : "담긴 교재만 모아보기"}</button>
+      <button type="button" class="chip" id="cartResetBtn">선택 모두 해제</button>
+    </div>
+    <p class="cart-banner-tip">필요 없는 교재는 체크를 풀고, 다른 교재를 더 담아도 됩니다. 다 고르셨으면 맨 아래 <strong>주문 테스트</strong> 버튼을 눌러 주세요.</p>
+  `;
+  box.querySelector("#cartOnlyBtn").onclick = toggleCartOnly;
+  box.querySelector("#cartResetBtn").onclick = () => {
+    selectedIds.clear();
+    renderBooks();
+    renderSummary();
+    setMsg("cartFindMsg", "선택을 모두 해제했어요. 다시 불러오려면 '조회하기'를 눌러 주세요.", "warn");
+  };
+}
+
+function toggleCartOnly() {
+  if (!parentCart) return;
+  if (cartOnlyMode) { exitCartOnly(); return; }
+  cartOnlyMode = true;
+  cartViewIds = new Set(parentCart.items);
+  setMsg("cartFindMsg", "", "");
+  renderCartBanner();
+  renderBooks();
+  const list = document.getElementById("bookList");
+  if (list) list.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function exitCartOnly() {
+  if (!cartOnlyMode) return false;
+  cartOnlyMode = false;
+  renderCartBanner();
+  renderBooks();
+  return true;
+}
+
+function applyParentCart(cart) {
+  parentCart = cart;
+  cartOnlyMode = false;
+  selectedIds = new Set(cart.items);
+  const sName = document.getElementById("studentName");
+  if (sName && !sName.value.trim()) sName.value = cart.name;
+  renderCartBanner();
+  renderBooks();
+  renderSummary();
+  const box = document.getElementById("cartBanner");
+  if (box && !box.hidden) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+async function lookupParentCart() {
+  if (cartBusy) return;
+  const nameEl = document.getElementById("cartFindName");
+  const l4El = document.getElementById("cartFindLast4");
+  const name = nameEl.value.trim();
+  const last4 = l4El.value.replace(/\D/g, "").slice(0, 4);
+  l4El.value = last4;
+  setMsg("cartFindMsg", "", "");
+  if (!name) { setMsg("cartFindMsg", "학생 이름을 입력해 주세요.", "err"); nameEl.focus(); return; }
+  if (!/^\d{4}$/.test(last4)) { setMsg("cartFindMsg", "휴대폰 뒷 4자리 숫자를 입력해 주세요.", "err"); l4El.focus(); return; }
+  const btn = document.getElementById("cartFindBtn");
+  const oldLabel = btn.textContent;
+  cartBusy = true; btn.disabled = true; btn.textContent = "찾는 중…";
+  try {
+    const key = await cartKeyOf(name, last4);
+    const doc = await cloudGet(key);
+    if (!doc || doc.deleted || doc.app !== CART_APP || !Array.isArray(doc.items)) {
+      parentCart = null; hideCartBanner();
+      setMsg("cartFindMsg", "일치하는 장바구니가 없어요. 이름과 휴대폰 뒷 4자리를 다시 확인해 주세요.", "err");
+      return;
+    }
+    const items = doc.items.filter(id => BOOK_BY_ID.has(id));
+    if (!items.length) {
+      parentCart = null; hideCartBanner();
+      setMsg("cartFindMsg", "장바구니는 있지만 담긴 교재를 찾을 수 없어요. 선생님께 다시 확인해 주세요.", "err");
+      return;
+    }
+    applyParentCart({ name: doc.name || name, memo: doc.memo || "", items, key });
+  } catch (e) {
+    setMsg("cartFindMsg", "지금은 장바구니 저장소에 연결할 수 없어요. 인터넷 연결을 확인하고 잠시 후 다시 시도해 주세요.", "err");
+  } finally {
+    cartBusy = false; btn.disabled = false; btn.textContent = oldLabel;
+  }
+}
+
+/* ── 👩‍🏫 선생님용 장바구니 관리 ────────────────────────────────── */
+function loadLast4Map() {
+  try { return JSON.parse(localStorage.getItem(CART_LS_LAST4) || "{}") || {}; } catch { return {}; }
+}
+function saveLast4Map(m) {
+  try { localStorage.setItem(CART_LS_LAST4, JSON.stringify(m)); } catch {}
+}
+function cachedLast4(key) { return key ? (loadLast4Map()[key] || "") : ""; }
+
+function renderTeacherPicked() {
+  const el = document.getElementById("tPicked");
+  if (!el) return;
+  const picked = BOOKS.filter(b => selectedIds.has(b.id));
+  const total = picked.reduce((s, b) => s + b.price, 0);
+  el.textContent = picked.length
+    ? `👉 지금 선택된 교재 ${picked.length}권 · ${total.toLocaleString()}원`
+    : "선택된 교재 0권 — 아래 교재 목록에서 체크해 주세요";
+  el.classList.toggle("has", picked.length > 0);
+}
+
+function renderTeacherList() {
+  const wrap = document.getElementById("tList");
+  if (!wrap) return;
+  const keys = Object.keys(teacherIndex).sort((a, b) => (Number(teacherIndex[b].updated) || 0) - (Number(teacherIndex[a].updated) || 0));
+  document.getElementById("tListCount").textContent = keys.length ? `(${keys.length}명)` : "";
+  if (!keys.length) {
+    wrap.innerHTML = '<p class="empty-note">아직 저장된 학생 장바구니가 없어요. 위에서 학생 정보를 넣고 첫 장바구니를 저장해 보세요.</p>';
+    return;
+  }
+  wrap.innerHTML = "";
+  keys.forEach(k => {
+    const e = teacherIndex[k] || {};
+    const row = document.createElement("div");
+    row.className = "t-item" + (teacherEditingKey === k ? " editing" : "");
+    row.dataset.key = k;
+    row.innerHTML = `
+      <div class="t-item-main">
+        <div class="t-item-name">${esc(e.name || "(이름 없음)")}<span class="t-item-cnt">${Number(e.count) || 0}권</span></div>
+        ${e.memo ? `<div class="t-item-memo">📝 ${esc(e.memo)}</div>` : ""}
+        <div class="t-item-date">${esc(fmtWhen(e.updated))}${teacherEditingKey === k ? " · 수정 중" : ""}</div>
+      </div>
+      <div class="t-item-actions">
+        <button type="button" class="chip mini-chip" data-act="load">불러오기</button>
+        <button type="button" class="chip mini-chip danger" data-act="del">삭제</button>
+      </div>`;
+    row.querySelector('[data-act="load"]').onclick = () => loadTeacherEntry(k);
+    row.querySelector('[data-act="del"]').onclick = () => deleteTeacherEntry(k);
+    wrap.appendChild(row);
+  });
+}
+
+async function loadTeacherEntry(k) {
+  const e = teacherIndex[k];
+  if (!e) return;
+  setMsg("tMsg", "장바구니를 불러오는 중…", "");
+  try {
+    const doc = await cloudGet(k);
+    if (!doc || doc.deleted || !Array.isArray(doc.items)) {
+      setMsg("tMsg", "이 장바구니를 클라우드에서 찾을 수 없어요. '새로고침'을 눌러 목록을 다시 불러와 주세요.", "err");
+      return;
+    }
+    teacherEditingKey = k;
+    teacherEditingName = e.name || doc.name || "";
+    document.getElementById("tName").value = teacherEditingName;
+    document.getElementById("tMemo").value = doc.memo || e.memo || "";
+    const tLast4 = document.getElementById("tLast4");
+    const l4 = cachedLast4(k);
+    tLast4.value = l4;
+    tLast4.placeholder = l4 ? "4자리 숫자" : "4자리 숫자(안내 문구용)";
+    selectedIds = new Set(doc.items.filter(id => BOOK_BY_ID.has(id)));
+    cartOnlyMode = false;
+    renderBooks();
+    renderSummary();
+    renderTeacherList();
+    setMsg("tMsg", `'${teacherEditingName}' 학생 장바구니를 불러왔어요. 교재를 고치고 '📦 학생 장바구니 저장'을 누르면 반영됩니다.`, "ok");
+    document.getElementById("teacherCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (err) {
+    setMsg("tMsg", "불러오지 못했어요. 인터넷 연결을 확인해 주세요.", "err");
+  }
+}
+
+async function deleteTeacherEntry(k) {
+  const e = teacherIndex[k];
+  if (!e) return;
+  if (!confirm(`'${e.name || ""}' 학생 장바구니를 삭제할까요?\n삭제하면 학부모가 조회할 수 없어요.`)) return;
+  setMsg("tMsg", "삭제하는 중…", "");
+  try {
+    await cloudSet(k, { app: CART_APP, v: 1, deleted: true, updated: Date.now() });
+    delete teacherIndex[k];
+    await cloudIndexSave(teacherIndex);
+    try { localStorage.setItem(CART_LS_INDEX, JSON.stringify(teacherIndex)); } catch {}
+    const m = loadLast4Map(); delete m[k]; saveLast4Map(m);
+    if (teacherEditingKey === k) { teacherEditingKey = null; teacherEditingName = ""; }
+    if (teacherLastSaved && teacherLastSaved.key === k) { teacherLastSaved = null; renderSavedBox(); }
+    renderTeacherList();
+    setCloudStatus("ok");
+    setMsg("tMsg", `'${e.name || ""}' 학생 장바구니를 삭제했어요.`, "ok");
+  } catch (err) {
+    setCloudStatus("err");
+    setMsg("tMsg", "삭제하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.", "err");
+  }
+}
+
+async function refreshTeacherIndex(announce) {
+  setCloudStatus("loading");
+  if (announce) setMsg("tMsg", "", "");
+  try {
+    const entries = await cloudIndexGet();
+    teacherIndex = entries;
+    try { localStorage.setItem(CART_LS_INDEX, JSON.stringify(entries)); } catch {}
+    setCloudStatus("ok");
+  } catch (e) {
+    setCloudStatus("err");
+    try { teacherIndex = JSON.parse(localStorage.getItem(CART_LS_INDEX) || "{}") || {}; } catch { teacherIndex = {}; }
+    if (announce) setMsg("tMsg", "클라우드에서 목록을 불러오지 못해 이 기기의 최근 목록을 보여드려요. 저장은 다시 시도해 주세요.", "warn");
+  }
+  renderTeacherList();
+}
+
+async function saveTeacherCart() {
+  if (cartBusy) return;
+  const nameEl = document.getElementById("tName");
+  const l4El = document.getElementById("tLast4");
+  const memoEl = document.getElementById("tMemo");
+  const name = nameEl.value.trim();
+  const last4raw = l4El.value.replace(/\D/g, "").slice(0, 4);
+  l4El.value = last4raw;
+  const memo = memoEl.value.trim();
+  const items = BOOKS.filter(b => selectedIds.has(b.id)).map(b => b.id);
+  if (!name) { setMsg("tMsg", "학생 이름을 입력해 주세요.", "err"); nameEl.focus(); return; }
+  if (!items.length) {
+    setMsg("tMsg", "아래 교재 목록에서 담을 교재를 먼저 체크해 주세요.", "err");
+    document.getElementById("bookList").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+
+  const samePerson = teacherEditingKey && name === teacherEditingName;
+  let last4 = last4raw;
+  let key;
+  if (samePerson && !last4raw) {
+    last4 = cachedLast4(teacherEditingKey);
+    if (!last4) {
+      setMsg("tMsg", "학부모 안내 문구에 필요해요. 휴대폰 뒷 4자리를 한 번 더 입력해 주세요.", "err");
+      l4El.focus(); return;
+    }
+    key = teacherEditingKey;
+  } else {
+    if (!/^\d{4}$/.test(last4raw)) {
+      setMsg("tMsg", "학부모 휴대폰 뒷 4자리 숫자 4개를 입력해 주세요.", "err");
+      l4El.focus(); return;
+    }
+    key = await cartKeyOf(name, last4raw);
+  }
+
+  const btn = document.getElementById("tSaveBtn");
+  const oldLabel = btn.textContent;
+  cartBusy = true; btn.disabled = true; btn.textContent = "☁️ 저장 중…";
+  setCloudStatus("saving");
+  setMsg("tMsg", "☁️ 클라우드에 저장하는 중…", "");
+  const now = Date.now();
+  const doc = { app: CART_APP, v: 1, name, memo, items, updated: now };
+  try {
+    await cloudSet(key, doc);
+  } catch (e) {
+    cartBusy = false; btn.disabled = false; btn.textContent = oldLabel;
+    setCloudStatus("err");
+    setMsg("tMsg", "클라우드에 저장하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.", "err");
+    return;
+  }
+  const movingFrom = teacherEditingKey && teacherEditingKey !== key ? teacherEditingKey : null;
+
+  let idxOk = true;
+  try {
+    const fresh = await cloudIndexGet();
+    if (movingFrom) delete fresh[movingFrom];
+    fresh[key] = { name, memo, count: items.length, updated: now };
+    await cloudIndexSave(fresh);
+    teacherIndex = fresh;
+  } catch (e) {
+    idxOk = false;
+    if (movingFrom) delete teacherIndex[movingFrom];
+    teacherIndex[key] = { name, memo, count: items.length, updated: now };
+  }
+  try { localStorage.setItem(CART_LS_INDEX, JSON.stringify(teacherIndex)); } catch {}
+  if (movingFrom) {
+    try { await cloudSet(movingFrom, { app: CART_APP, v: 1, deleted: true, updated: now }); } catch {}
+    const m = loadLast4Map(); delete m[movingFrom]; saveLast4Map(m);
+  }
+  const m2 = loadLast4Map(); m2[key] = last4; saveLast4Map(m2);
+
+  teacherEditingKey = key;
+  teacherEditingName = name;
+  l4El.value = last4;
+  const total = items.reduce((s, id) => s + (BOOK_BY_ID.get(id) ? BOOK_BY_ID.get(id).price : 0), 0);
+  teacherLastSaved = { key, name, last4, memo, items, total, updated: now };
+  renderTeacherList();
+  renderSavedBox();
+  cartBusy = false; btn.disabled = false; btn.textContent = oldLabel;
+  setCloudStatus(idxOk ? "ok" : "err");
+  setMsg("tMsg", idxOk
+    ? "☁️ 클라우드에 저장했어요! 학부모가 같은 이름·뒷 4자리로 조회하면 담아둔 교재가 자동 선택돼요. 아래 카톡 안내 문구를 복사해 보내세요."
+    : "장바구니는 저장했어요. 다만 저장된 학생 목록 갱신에는 실패했으니 '☁️ 새로고침'을 눌러 주세요.", idxOk ? "ok" : "warn");
+}
+
+function buildParentMessage(s) {
+  const titles = s.items.map(id => (BOOK_BY_ID.get(id) ? BOOK_BY_ID.get(id).title : "")).filter(Boolean);
+  const lines = [
+    `🎒 ${s.name} 학생 장바구니가 준비되었어요!`,
+    ``,
+    `CLS학원 전용 전자서점`,
+    CART_PAGE_URL,
+    ``,
+    `접속해서 '🎒 우리 아이 장바구니 찾기'에`,
+    `· 학생 이름: ${s.name}`,
+    `· 휴대폰 뒷 4자리: ${s.last4}`,
+    `를 입력하시면 담아둔 교재 ${s.items.length}권이 자동으로 선택돼요.`,
+    ``,
+    `· 교재: ${titles.join(", ")}`,
+    `· 합계: ${s.total.toLocaleString()}원`
+  ];
+  if (s.memo) lines.push(`· 선생님 메모: ${s.memo}`);
+  lines.push(``, `필요 없는 교재는 체크를 풀고, 다른 교재를 더 담아도 됩니다.`);
+  return lines.join("\n");
+}
+
+function renderSavedBox() {
+  const box = document.getElementById("tSavedBox");
+  if (!box) return;
+  if (!teacherLastSaved) { box.hidden = true; return; }
+  box.hidden = false;
+  document.getElementById("tSavedMsg").textContent = buildParentMessage(teacherLastSaved);
+}
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  } catch (e) { return false; }
+}
+
+async function copyParentMessage() {
+  if (!teacherLastSaved) return;
+  const ok = await copyText(buildParentMessage(teacherLastSaved));
+  setMsg("tMsg", ok ? "💬 복사되었어요! 카카오톡에 붙여넣어 학부모님께 보내세요." : "복사가 막혀 있어요. 위 안내 문구를 길게 눌러 직접 복사해 주세요.", ok ? "ok" : "warn");
+}
+
+function enterTeacherMode() {
+  teacherOn = true;
+  document.getElementById("teacherCard").hidden = false;
+  document.getElementById("teacherEntryBtn").hidden = true;
+  renderTeacherPicked();
+  renderTeacherList();
+  refreshTeacherIndex(false);
+}
+
+function exitTeacherMode() {
+  teacherOn = false;
+  try { sessionStorage.removeItem(CART_SS_AUTH); } catch {}
+  document.getElementById("teacherCard").hidden = true;
+  document.getElementById("teacherEntryBtn").hidden = false;
+  teacherEditingKey = null;
+  teacherEditingName = "";
+  teacherLastSaved = null;
+  setMsg("tMsg", "", "");
+}
+
+function openPinModal() {
+  document.getElementById("pinInput").value = "";
+  setMsg("pinMsg", "", "");
+  document.getElementById("pinModal").classList.add("open");
+  setTimeout(() => { try { document.getElementById("pinInput").focus(); } catch (e) {} }, 60);
+}
+function closePinModal() {
+  document.getElementById("pinModal").classList.remove("open");
+}
+function tryPin() {
+  const inp = document.getElementById("pinInput");
+  const v = inp.value.replace(/\D/g, "");
+  if (v === CART_TEACHER_PIN) {
+    try { sessionStorage.setItem(CART_SS_AUTH, "1"); } catch (e) {}
+    closePinModal();
+    enterTeacherMode();
+  } else {
+    setMsg("pinMsg", "PIN이 맞지 않아요. 다시 입력해 주세요.", "err");
+    inp.focus();
+    inp.select();
+  }
+}
+
+function initCartSystem() {
+  /* 학부모 조회 */
+  document.getElementById("cartFindBtn").onclick = lookupParentCart;
+  document.getElementById("cartFindName").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); document.getElementById("cartFindLast4").focus(); }
+  });
+  document.getElementById("cartFindLast4").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); lookupParentCart(); }
+  });
+  document.getElementById("cartFindLast4").addEventListener("input", (e) => {
+    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
+  });
+
+  /* 선생님 진입 */
+  document.getElementById("teacherEntryBtn").onclick = openPinModal;
+  document.getElementById("pinCancelBtn").onclick = closePinModal;
+  document.getElementById("pinOkBtn").onclick = tryPin;
+  document.getElementById("pinInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); tryPin(); }
+  });
+  document.getElementById("pinInput").addEventListener("input", (e) => {
+    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
+  });
+  document.getElementById("pinModal").addEventListener("click", (e) => {
+    if (e.target.id === "pinModal") closePinModal();
+  });
+
+  /* 선생님 관리 바 */
+  document.getElementById("teacherLogoutBtn").onclick = exitTeacherMode;
+  document.getElementById("tSaveBtn").onclick = saveTeacherCart;
+  document.getElementById("tRefreshBtn").onclick = () => refreshTeacherIndex(true);
+  document.getElementById("tCopyBtn").onclick = copyParentMessage;
+  document.getElementById("tLast4").addEventListener("input", (e) => {
+    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
+  });
+  document.getElementById("tLast4").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); saveTeacherCart(); }
+  });
+  document.getElementById("tMemo").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); saveTeacherCart(); }
+  });
+  document.getElementById("tClearBtn").onclick = () => {
+    selectedIds.clear();
+    renderBooks();
+    renderSummary();
+    setMsg("tMsg", "선택한 교재를 모두 비웠어요.", "");
+  };
+  document.getElementById("tResetBtn").onclick = () => {
+    document.getElementById("tName").value = "";
+    document.getElementById("tLast4").value = "";
+    document.getElementById("tLast4").placeholder = "4자리 숫자";
+    document.getElementById("tMemo").value = "";
+    teacherEditingKey = null;
+    teacherEditingName = "";
+    renderTeacherList();
+    setMsg("tMsg", "입력을 비웠어요. 새 학생 장바구니를 담아 주세요.", "");
+  };
+
+  /* ?teacher=1 이거나 이 탭에서 이미 인증한 세션이면 선생님 모드로 열기 */
+  let wantTeacher = false;
+  try { wantTeacher = new URLSearchParams(location.search).get("teacher") === "1"; } catch (e) {}
+  let authed = false;
+  try { authed = sessionStorage.getItem(CART_SS_AUTH) === "1"; } catch (e) {}
+  if (wantTeacher && !authed) openPinModal();
+  else if (wantTeacher || authed) enterTeacherMode();
+}
 
 function renderAll() {
   renderHeader();
@@ -1591,6 +2333,7 @@ function renderAll() {
   renderOrders();
 }
 renderAll();
+initCartSystem();
 </script>
 </body>
 </html>
