@@ -517,13 +517,13 @@
   }
   .doc-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
   .doc-card {
     display: flex;
     flex-direction: column;
-    min-height: 248px;
+    min-height: 0;
     padding: 22px;
     border: 1px solid var(--line);
     border-radius: 22px;
@@ -570,7 +570,7 @@
   .doc-pdfline b { color: var(--ink); font-weight: 750; }
   .doc-pdfline a { color: var(--blue); font-weight: 750; }
   .doc-pdfline a:hover { text-decoration: underline; }
-  .doc-audience { color: #7B88A1; font-size: 11px; font-weight: 700; }
+  .doc-audience { color: #7B88A1; font-size: 11px; font-weight: 700; white-space: nowrap; text-align: right; }
   .doc-card h3 { margin-top: 16px; font-size: 18px; font-weight: 800; line-height: 1.42; letter-spacing: -0.035em; }
   .doc-card p { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.7; }
   .doc-go {
@@ -586,6 +586,37 @@
   }
   .doc-go svg { width: 17px; height: 17px; transition: transform 0.2s; }
   .doc-card:hover .doc-go svg { transform: translateX(4px); }
+  .doc-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .doc-actions {
+    margin-top: auto;
+    padding-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .doc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 46px;
+    padding: 10px 8px;
+    border-radius: 12px;
+    border: 1.5px solid transparent;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .doc-btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
+  .doc-btn:active { transform: scale(0.97); }
+  .doc-btn-pdf { background: #EEF4FF; border-color: #C9D8FF; color: #1D4ED8; }
+  .doc-btn-pdf:hover { background: var(--blue); border-color: var(--blue); color: #FFFFFF; box-shadow: 0 10px 22px -12px rgba(37, 99, 235, 0.55); }
+  .doc-btn-web { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+  .doc-btn-web:hover { background: var(--navy-2); border-color: var(--navy-2); box-shadow: 0 10px 22px -12px rgba(14, 42, 79, 0.55); }
 
   /* ============================================================
      푸터 · 토스트
@@ -985,81 +1016,97 @@
           <span class="sec-num">02</span>
           <h2>제안서 · 매뉴얼 먼저 보기</h2>
         </div>
-        <p>신청 전에 <b>운영 구조와 절차</b>를 먼저 확인하실 수 있습니다. 스크롤로 읽는 <b>웹 제안서</b>와 내려받는 <b>PDF</b>를 함께 준비했습니다.</p>
+        <p>신청 전에 <b>운영 구조와 절차</b>를 먼저 확인하실 수 있습니다. 각 자료를 <b>PDF</b>로 바로 보거나, <b>웹 페이지</b>로 스크롤하며 볼 수 있게 함께 준비했습니다.</p>
       </div>
 
       <div class="doc-grid">
-        <a class="doc-card" href="../files/peopleone-academy-proposal.pdf" target="_blank" rel="noopener" type="application/pdf">
+        <article class="doc-card">
           <div class="doc-top">
-            <span class="pdf-pill"><i></i>PDF · 2쪽</span>
+            <div class="doc-badges">
+              <span class="pdf-pill"><i></i>PDF · 2쪽</span>
+              <span class="pdf-pill is-web"><i></i>WEB · 스크롤 모션</span>
+            </div>
             <span class="doc-audience">학원 원장님용</span>
           </div>
           <h3>학원 원장님용 제휴 제안서</h3>
-          <p>개설비·월 이용료 0원, 판매·결제·세무는 피플원이 전담하는 학원 전용 전자서점 제안</p>
-          <span class="doc-go">제안서 바로 보기
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
-          </span>
-        </a>
+          <p>'체계 있는 교육 브랜드' 슬로건 · 개설 조건(홈페이지·운영 툴 고객 또는 도서출판 피플 검증 교재 채택 학원) · 시중교재 제휴 리워드는 '피플원 크레딧' · 선생님 장바구니 → 학부모 조회·결제 → 총판 직배송·학원 일괄 배부</p>
+          <div class="doc-actions">
+            <a class="doc-btn doc-btn-pdf" href="../files/peopleone-academy-proposal.pdf" target="_blank" rel="noopener" type="application/pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+              PDF 보기
+            </a>
+            <a class="doc-btn doc-btn-web" href="../proposal-academy/" target="_blank" rel="noopener">
+              웹으로 보기
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
+            </a>
+          </div>
+        </article>
 
-        <a class="doc-card" href="../files/peopleone-academy-manual.pdf" target="_blank" rel="noopener" type="application/pdf">
+        <article class="doc-card">
           <div class="doc-top">
-            <span class="pdf-pill"><i></i>PDF · 2쪽</span>
+            <div class="doc-badges">
+              <span class="pdf-pill"><i></i>PDF · 2쪽</span>
+              <span class="pdf-pill is-web"><i></i>WEB · 체크리스트</span>
+            </div>
             <span class="doc-audience">대형학원 · 실장님용</span>
           </div>
           <h3>대형학원 도입 및 운영 매뉴얼</h3>
-          <p>도입 3단계 · 실장님 체크리스트 · 학부모 공지·리마인드 문구 · FAQ 수록</p>
-          <span class="doc-go">매뉴얼 바로 보기
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
-          </span>
-        </a>
+          <p>개설 조건 · 도입 3단계 · 실장님 체크리스트(D-7~D-DAY) · 학부모 공지·리마인드 문구 · 자주 묻는 질문 수록 · 홈페이지·운영 툴 + 교재몰 올인원</p>
+          <div class="doc-actions">
+            <a class="doc-btn doc-btn-pdf" href="../files/peopleone-academy-manual.pdf" target="_blank" rel="noopener" type="application/pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+              PDF 보기
+            </a>
+            <a class="doc-btn doc-btn-web" href="../proposal-academy/#kit" target="_blank" rel="noopener">
+              웹으로 보기
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
+            </a>
+          </div>
+        </article>
 
-        <a class="doc-card" href="../files/peopleone-distributor-proposal.pdf" target="_blank" rel="noopener" type="application/pdf">
+        <article class="doc-card">
           <div class="doc-top">
-            <span class="pdf-pill"><i></i>PDF · 2쪽</span>
+            <div class="doc-badges">
+              <span class="pdf-pill"><i></i>PDF · 2쪽</span>
+              <span class="pdf-pill is-web"><i></i>WEB · 스크롤 모션</span>
+            </div>
             <span class="doc-audience">총판 파트너용</span>
           </div>
           <h3>총판 파트너 제휴 제안서</h3>
-          <p>피플원 × 총판 상생 구조 · 온라인 이탈 물량 회수 · 미수금 ZERO · 기존 직배송 그대로</p>
-          <span class="doc-go">제안서 바로 보기
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
-          </span>
-        </a>
-
-        <a class="doc-card" href="../proposal-academy/" target="_blank" rel="noopener">
-          <div class="doc-top">
-            <span class="pdf-pill is-web"><i></i>WEB · 스크롤 모션</span>
-            <span class="doc-audience">학원 원장님·실장님용</span>
+          <p>피플원 × 총판 상생 구조 · 온라인 이탈 물량 회수 · 미수금 ZERO · 기존 직배송 그대로 · 기존 총판 직배송은 그대로(학원 일괄 수령), 외부 출판사·저자 신간은 총판 유통 계약 기준</p>
+          <div class="doc-actions">
+            <a class="doc-btn doc-btn-pdf" href="../files/peopleone-distributor-proposal.pdf" target="_blank" rel="noopener" type="application/pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+              PDF 보기
+            </a>
+            <a class="doc-btn doc-btn-web" href="../proposal-distributor/" target="_blank" rel="noopener">
+              웹으로 보기
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
+            </a>
           </div>
-          <h3>학원 원장님용 웹 제안서</h3>
-          <p>스크롤로 읽는 인터랙티브 제안서 · 개설 조건 · 홈페이지·운영 툴 + 교재몰 패키지 · 피플원 크레딧 리워드 · 자체교재 수익화 · 매출 분리 · Q&amp;A</p>
-          <span class="doc-go">웹 제안서 바로 보기
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
-          </span>
-        </a>
+        </article>
 
-        <a class="doc-card" href="../proposal-distributor/" target="_blank" rel="noopener">
+        <article class="doc-card">
           <div class="doc-top">
-            <span class="pdf-pill is-web"><i></i>WEB · 스크롤 모션</span>
-            <span class="doc-audience">총판 파트너용</span>
-          </div>
-          <h3>총판 파트너 웹 제안서</h3>
-          <p>총판의 고민 4가지 → 피플원 × 총판 상생 구조 · 4가지 핵심 혜택 · 제휴 절차 3단계 · Q&amp;A</p>
-          <span class="doc-go">웹 제안서 바로 보기
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
-          </span>
-        </a>
-
-        <a class="doc-card" href="../author-guide/" target="_blank" rel="noopener">
-          <div class="doc-top">
-            <span class="pdf-pill is-web"><i></i>WEB · 입점 안내</span>
+            <div class="doc-badges">
+              <span class="pdf-pill"><i></i>PDF · 1쪽</span>
+              <span class="pdf-pill is-web"><i></i>WEB · 입점 안내</span>
+            </div>
             <span class="doc-audience">외부 강사 · 저자용</span>
           </div>
-          <h3>외부 강사·저자 입점 및 정산 안내</h3>
-          <p>입점비 0원 · 월 관리비 0원 · 정산 시뮬레이터 · 매월 10일 자동 정산 · 실물 교재 / 원고(PDF) 두 가지 유형</p>
-          <span class="doc-go">입점 안내 바로 보기
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
-          </span>
-        </a>
+          <h3>외부 강사·저자 입점 및 정산 안내서</h3>
+          <p>도서 위탁·총판 유통 계약 — 저자·출판사 65% : 피플원 35% · 7영업일 이내 학원 직접 납품 · 비독점 · 매월 10일 정산 명세서 · 정산 시뮬레이터 · 원고(PDF)만 있으면 별도 제작 협의</p>
+          <div class="doc-actions">
+            <a class="doc-btn doc-btn-pdf" href="../files/peopleone-author-settlement-guide.pdf" target="_blank" rel="noopener" type="application/pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+              PDF 보기
+            </a>
+            <a class="doc-btn doc-btn-web" href="../author-guide/" target="_blank" rel="noopener">
+              웹으로 보기
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
+            </a>
+          </div>
+        </article>
       </div>
 
       <div class="doc-pdfline">
