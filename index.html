@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#FFFFFF" />
 <script>try{if(localStorage.getItem('pw.theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
 <title>주식회사 피플원 | PeopleOne — 콘텐츠 · 웹 · 교육 · 커머스</title>
-<meta name="description" content="출판 콘텐츠부터 맞춤형 웹 솔루션, 학원 전용 전자서점, 미래 인재 교육과 라이프스타일 커머스까지 — 피플원의 중심에는 언제나 사람이 있습니다." />
+<meta name="description" content="출판 콘텐츠부터 맞춤형 웹 솔루션, 홈페이지·운영 툴과 함께 구축하는 학원 전용 교재몰, 미래 인재 교육과 라이프스타일 커머스까지 — 피플원의 중심에는 언제나 사람이 있습니다." />
 <meta property="og:title" content="주식회사 피플원 | PeopleOne" />
 <meta property="og:description" content="사람이 으뜸(元)이고, 모든 가치가 하나로(One) 연결됩니다. (주)피플원 공식 홈페이지." />
 <meta property="og:type" content="website" />
@@ -934,7 +934,7 @@
     .hero-actions .btn { width: 100%; height: 44px; padding: 0 10px; font-size: 14px; }
     .hero-actions .btn:first-child { grid-column: 1 / -1; }
     .hero-bs { display: block; width: 100%; margin-top: 12px; padding: 9px; border-radius: 16px; }
-    .hero-bs-head { padding-left: 3px; font-size: 11.5px; }
+    .hero-bs-head { padding-left: 3px; font-size: 11.5px; white-space: normal; line-height: 1.45; }
     .hero-bs-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
     .hbs { height: 44px; padding: 0 8px; font-size: 11.5px; gap: 5px; }
     .hbs.is-main, .hbs.is-wide, .hero-bs-links .hbs:nth-child(4) { grid-column: 1 / -1; }
@@ -1206,8 +1206,8 @@
       <a href="#plans">제작 등급</a>
       <a href="#portfolio">아카이브</a>
       <a href="#contact">문의</a>
-      <a href="#sec-bookstore">학원 전자서점</a>
-      <a class="is-bs" href="./bookstore/">전자서점 신청</a>
+      <a href="#sec-bookstore">학원 교재몰</a>
+      <a class="is-bs" href="./bookstore/">교재몰 신청</a>
     </nav>
 
     <div class="hdr-tools">
@@ -1249,11 +1249,11 @@
     <a href="#plans">제작 등급</a>
     <a href="#portfolio">아카이브</a>
     <a href="#contact">문의</a>
-    <a href="#sec-bookstore">학원 전자서점</a>
+    <a href="#sec-bookstore">학원 교재몰</a>
     <a class="is-bs" href="./proposal-academy/">원장님 제안서 (웹으로 보기)</a>
     <a class="is-bs" href="./proposal-distributor/">총판 제안서 (웹으로 보기)</a>
     <a class="is-bs" href="./author-guide/">강사·저자 입점 안내</a>
-    <a class="is-bs" href="./bookstore/">전자서점 신청</a>
+    <a class="is-bs" href="./bookstore/">교재몰 신청</a>
     <a href="./order/">셀프 견적 · 신청서</a>
   </nav>
 </header>
@@ -1271,9 +1271,9 @@
 
     <p class="hero-lead">
       출판 콘텐츠부터 맞춤형 웹 솔루션,<br class="m-br" />
-      미래 인재 교육과 라이프스타일 커머스까지<br class="m-br" />
-      피플원의 중심에는 언제나<br class="m-br" />
-      <b>사람</b>이 있습니다.
+      <b>홈페이지·운영 툴과 함께 구축하는 학원 전용 교재몰</b>,<br class="m-br" />
+      도서출판 피플의 검증된 교재와 학원 자체 워크북까지 —<br class="m-br" />
+      피플원의 중심에는 언제나 <b>사람</b>이 있습니다.
     </p>
 
     <div class="hero-actions">
@@ -1285,11 +1285,11 @@
       <a class="btn btn-glass" href="./order/">셀프 견적 · 신청서</a>
     </div>
 
-    <div class="hero-bs" role="group" aria-label="학원 전용 전자서점 바로가기">
-      <p class="hero-bs-head">학원 전용 전자서점 바로가기</p>
+    <div class="hero-bs" role="group" aria-label="학원 전용 교재몰 · 홈페이지 올인원 패키지 바로가기">
+      <p class="hero-bs-head">학원 전용 교재몰 · 홈페이지 올인원 패키지</p>
       <div class="hero-bs-links">
         <a class="hbs is-main" href="./bookstore/">
-          전자서점 개설·총판 신청
+          교재몰·패키지 개설 신청
           <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <a class="hbs is-web" href="./proposal-academy/">원장님 제안서 <span class="hbs-web-tag">웹으로 보기</span></a>
@@ -1317,7 +1317,8 @@
       <li>학원 컨설팅 · 브랜딩</li>
       <li>교육 · 피플원 아카데미</li>
       <li>커머스 · 피플원 스토어</li>
-      <li>학원 전용 전자서점</li>
+      <li>학원 전용 교재몰</li>
+      <li>학생별 장바구니</li>
       <li>홈페이지 정찰제</li>
       <li>월 관리비 0원</li>
     </ul>
@@ -1397,6 +1398,8 @@
           <strong>「작가의 꿈」</strong> 프로그램으로 처음 책을 내는 분들의 원고를 책으로 만들어 드립니다.
           웹·솔루션 사업부 <strong>피플원 랩</strong>은 기업·협회·학원 맞춤형 홈페이지를 정찰제로 만들고,
           회사·학원 소개서 PPT 제작과 브랜딩·컨설팅, 학원 맞춤 탁상달력까지 함께 맡습니다.
+          홈페이지·운영 툴과 함께 <strong>학원 전용 교재몰</strong>을 구축·연동해,
+          도서출판 피플의 검증된 교재와 학원 자체 워크북을 바로 공급·판매할 수 있는 창구도 열어 드립니다.
           교육·연수 사업부 <strong>피플원 아카데미</strong>는 CLS에듀케이션과 참인재미래교육협회의 배움을 잇습니다.
         </p>
         <p>
@@ -1507,7 +1510,7 @@
       <li>
         <span class="fi">STEP 03</span>
         <b>운영 · 홍보 지원</b>
-        <p>블로그·숏츠·SNS 운영과 수정·업그레이드로 납품 뒤에도 계속 돕습니다</p>
+        <p>블로그·숏츠·SNS 운영, 학원 운영 툴(원생 관리·급여 정산·업무 체크리스트)과 교재몰로 납품 뒤에도 계속 돕습니다</p>
       </li>
     </ol>
 
@@ -1698,50 +1701,52 @@
         <div class="biz-media is-bookstore" aria-hidden="true">
           <div class="bs-mock">
             <div class="bs-head">
-              <b>학원 전용 전자서점</b>
-              <span>○○학원 전용관</span>
+              <b>○○학원 전용 교재몰</b>
+              <span>홈페이지 · 운영 툴 연동</span>
             </div>
             <div class="bs-books">
               <div class="bs-book">
                 <span class="bs-cover c1"></span>
-                <i>시중교재</i>
-                <em class="bs-em-wrap">도서정가제 범위 내 최대 10% 할인 적용</em>
+                <i>도서출판 피플</i>
+                <em class="bs-em-wrap">검증 교재 바로 탑재</em>
               </div>
               <div class="bs-book">
                 <span class="bs-cover c2"></span>
-                <i>학원 자체교재</i>
-                <em>인세 · 공급 대가 정산</em>
+                <i>학원 자체 워크북</i>
+                <em>인세·공급 대가 정산</em>
               </div>
               <div class="bs-book">
                 <span class="bs-cover c3"></span>
-                <i>전용관 · QR</i>
-                <em>3일 내 오픈</em>
+                <i>학생별 장바구니</i>
+                <em>이름·뒷4자리 조회</em>
               </div>
             </div>
             <div class="bs-flow">
-              <span>학부모 결제</span><i>→</i><span>현금영수증 · 세무</span><i>→</i><span>총판 일괄 직배송</span>
+              <span>선생님 장바구니</span><i>→</i><span>학부모 결제</span><i>→</i><span>학원 일괄 배부</span>
             </div>
           </div>
         </div>
         <div class="biz-body">
-          <p class="biz-meta"><i>08</i>Academy Bookstore</p>
-          <h3>학원 전용 전자서점 <small>교재 폐쇄몰 · 학원은 안내·배부만, 개설·결제·세무는 피플원이 전담</small></h3>
+          <p class="biz-meta"><i>08</i>Academy Textbook Mall · All-in-One</p>
+          <h3>학원 전용 교재몰 <small>홈페이지·운영 툴과 함께 구축하는 올인원 패키지 · 도서출판 피플 검증 교재와 학원 자체 워크북 공급</small></h3>
           <p class="biz-desc">
-            학원이 교재를 직접 팔고 수납하지 않아도 됩니다. 피플원이 학원 이름의 전용 전자서점을 열어
-            학부모 결제·현금영수증·세무 처리와 총판 일괄 발주·직배송까지 맡습니다.
-            학원은 전용 링크·QR 안내와 도착한 교재 배부만 하면 됩니다.
+            <b>홈페이지 제작(34만 원~)이나 학원 운영 툴(원생 관리·급여 정산·업무 체크리스트)을 맡기실 때,
+            학원 전용 교재몰을 함께 구축·연동해 드립니다.</b> 선생님이 학생별 장바구니에 교재를 담아 두면
+            학부모는 이름·휴대폰 뒷 4자리로 조회해 바로 결제하고, 학원은 안내·배부만 하면 됩니다.
+            도서출판 피플의 검증된 교재(수능국어·과학·영문법·워크북 등)와 학원 자체 교재를 바로 탑재하고,
+            지금 쓰는 시중교재도 함께 안내할 수 있습니다.
           </p>
           <ul class="biz-list">
-            <li>학원별 <b>전용관 3일 내 오픈</b> — 개설비·월 이용료 <b>0원</b></li>
-            <li><b>도서정가제 범위 내 최대 10% 할인 적용</b> · 시중교재 및 자체교재 통합 판매</li>
-            <li>학원 자체교재(워크북 등)는 <b>인세·콘텐츠 공급 대가</b>로 정식 정산</li>
-            <li>학원 재고·수납·세무 부담 <b>ZERO</b> — 총판 일괄 발주 · 학원 직배송</li>
-            <li>외부 강사·저자도 <b>입점비 0원</b>으로 입점 — 자체교재 판매 수량은 <b>매월 10일 자동 정산</b> <a class="biz-inline-link" href="./author-guide/">강사·저자 입점 안내 →</a></li>
+            <li><b>홈페이지·운영 툴 + 교재몰 올인원</b> — 홈페이지를 맡기시면 학생별 장바구니 교재몰을 함께 구축·연동</li>
+            <li><b>도서출판 피플 검증 교재</b>(수능국어·과학·영문법·워크북)와 <b>학원 자체 워크북</b>을 바로 공급·판매</li>
+            <li><b>학원 매출과 분리</b> — 교재비가 학원 매출로 잡히지 않아 세율구간 부담 없이 수납·세무 행정 <b>ZERO</b></li>
+            <li>학원별 <b>전용 교재몰 3일 내 오픈</b> — 개설비·월 이용료 <b>0원</b> · 시중교재는 도서정가제 범위 내 최대 10% 할인</li>
+            <li>학원 자체교재는 <b>인세·콘텐츠 공급 대가</b>로 정식 정산 · 외부 강사·저자도 <b>입점비 0원</b>으로 입점해 <b>매월 10일 자동 정산</b> <a class="biz-inline-link" href="./author-guide/">강사·저자 입점 안내 →</a></li>
           </ul>
           <div class="biz-weblinks" role="group" aria-label="웹 제안서 바로 보기">
             <a class="biz-weblink" href="./proposal-academy/">
               <span class="bwl-tag">WEB</span>
-              <span class="bwl-txt"><b>원장님 제안서 · 운영 매뉴얼 (웹으로 보기)</b><em>스크롤로 읽는 인터랙티브 제안서 · 복사 버튼 · Q&amp;A</em></span>
+              <span class="bwl-txt"><b>원장님 제안서 · 운영 매뉴얼 (웹으로 보기)</b><em>홈페이지·운영 툴 + 교재몰 패키지 · 자체교재 수익화 · 세율구간 방어 · 복사 버튼 · Q&amp;A</em></span>
               <span class="bwl-arrow" aria-hidden="true">→</span>
             </a>
             <a class="biz-weblink" href="./proposal-distributor/">
@@ -1795,10 +1800,10 @@
           </div>
           <div class="biz-cta">
             <a class="btn btn-primary btn-sm" href="./bookstore/">
-              학원 전자서점 개설·제휴 신청
+              교재몰·패키지 개설 신청
               <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="btn btn-line btn-sm" href="mailto:kimchitouch@gmail.com?subject=%ED%95%99%EC%9B%90%20%EC%A0%84%EC%9A%A9%20%EC%A0%84%EC%9E%90%EC%84%9C%EC%A0%90%20%EA%B0%9C%EC%84%A4%20%EB%AC%B8%EC%9D%98">메일 문의</a>
+            <a class="btn btn-line btn-sm" href="mailto:kimchitouch@gmail.com?subject=%ED%95%99%EC%9B%90%20%EC%A0%84%EC%9A%A9%20%EA%B5%90%EC%9E%AC%EB%AA%B0%C2%B7%ED%8C%A8%ED%82%A4%EC%A7%80%20%EA%B0%9C%EC%84%A4%20%EB%AC%B8%EC%9D%98">메일 문의</a>
             <a class="btn btn-line btn-sm" href="tel:+821022555841">010-2255-5841</a>
           </div>
         </div>
