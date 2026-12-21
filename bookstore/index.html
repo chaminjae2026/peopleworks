@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#0F172A" />
 <title>학원 전용 교재몰 · 홈페이지 패키지 신청 | 주식회사 피플원</title>
-<meta name="description" content="학원 전용 교재몰 무료 개설과 홈페이지·운영 툴 올인원 패키지 신청, 총판 파트너 제휴를 한 곳에서. 도서출판 피플 검증 교재·학원 자체 워크북 공급, 학생별 장바구니, 매출 분리·행정 제로." />
+<meta name="description" content="학원 전용 교재몰 개설 신청과 홈페이지·운영 툴 올인원 패키지, 총판 파트너 제휴를 한 곳에서. 홈페이지·운영 툴 고객 또는 도서출판 피플 검증 교재 채택 학원을 위한 올인원·제휴 혜택 · 시중교재 제휴 리워드는 피플원 크레딧 · 학생별 장바구니 · 매출 분리·행정 제로." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="학원 전용 교재몰 · 홈페이지 패키지 신청 | 피플원" />
-<meta property="og:description" content="홈페이지·운영 툴 + 학생별 장바구니 교재몰 · 도서출판 피플 검증 교재·자체 워크북 수익화 · 개설비 0원 · 매출 분리와 행정 ZERO." />
+<meta property="og:description" content="홈페이지·운영 툴 + 학생별 장바구니 교재몰 · 개설 조건(패키지 고객·검증 교재 채택 학원) · 시중교재 제휴 리워드는 피플원 크레딧 · 개설비 0원 · 매출 분리와 행정 ZERO." />
 <meta property="og:url" content="https://chaminjae.or.kr/peopleworks/bookstore/" />
 <meta property="og:image" content="https://chaminjae.or.kr/peopleworks/bookstore/og-bookstore.png" />
 <meta property="og:image:width" content="1200" />
@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="주식회사 피플원" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="학원 전용 교재몰 · 홈페이지 패키지 신청 | 피플원" />
-<meta name="twitter:description" content="홈페이지·운영 툴 + 학생별 장바구니 교재몰 · 도서출판 피플 검증 교재·자체 워크북 수익화 · 개설비 0원 · 매출 분리와 행정 ZERO." />
+<meta name="twitter:description" content="홈페이지·운영 툴 + 학생별 장바구니 교재몰 · 개설 조건(패키지 고객·검증 교재 채택 학원) · 시중교재 제휴 리워드는 피플원 크레딧 · 개설비 0원 · 매출 분리와 행정 ZERO." />
 <meta name="twitter:image" content="https://chaminjae.or.kr/peopleworks/bookstore/og-bookstore.png" />
 <link rel="canonical" href="https://chaminjae.or.kr/peopleworks/bookstore/" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -408,6 +408,25 @@
   }
   .panel-tip b { display: block; color: var(--blue-ink); font-size: 12.5px; font-weight: 800; margin-bottom: 2px; }
 
+  /* ---------- 개설 조건 · 피플원 크레딧 ---------- */
+  .cond-box {
+    margin-bottom: 18px;
+    padding: 22px 24px;
+    border: 1px solid #D9E5FF;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #F3F7FF 0%, #FFFFFF 65%);
+    box-shadow: 0 18px 40px -34px rgba(15, 23, 42, 0.35);
+  }
+  .cond-k { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; }
+  .cond-box h3 { margin-top: 10px; font-size: clamp(18px, 2.2vw, 23px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.35; }
+  .cond-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .cond-card { display: flex; gap: 11px; padding: 14px 15px; border-radius: 15px; background: #FFFFFF; border: 1px solid var(--line); }
+  .cond-card > i { flex: none; width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: var(--blue); color: #fff; font-style: normal; font-size: 12.5px; font-weight: 850; }
+  .cond-card b { display: block; font-size: 14px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.4; }
+  .cond-card span { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+  .cond-foot { margin-top: 12px; display: grid; gap: 5px; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+  .cond-foot b { color: var(--ink-2); font-weight: 750; }
+
   .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -648,6 +667,8 @@
     .panel { padding: 25px 10px 12px; }
     .panel-head { flex-direction: column; gap: 14px; margin-bottom: 22px; }
     .panel-tip { max-width: none; width: 100%; }
+    .cond-box { padding: 18px 16px; border-radius: 20px; }
+    .cond-grid { grid-template-columns: 1fr; }
     .form-grid { grid-template-columns: 1fr; gap: 16px; }
     .form-actions { grid-template-columns: 1fr; margin-top: 24px; }
     .form-actions .btn { min-height: 56px; font-size: 15px; }
@@ -711,12 +732,14 @@
       <div class="hero-copy">
         <span class="eyebrow"><i></i> Academy Textbook Mall · All-in-One Partner</span>
         <h1>학원 전용 교재몰,<br /><span>홈페이지와 함께</span> 엽니다.</h1>
-        <p>홈페이지 제작(34만 원~)·학원 운영 툴과 함께 <b>학생별 장바구니 교재몰</b>을 구축·연동해 드립니다. 도서출판 피플의 검증된 교재와 학원 자체 워크북을 바로 탑재하고, 교재비는 학원 매출과 분리해 세율구간을 지킵니다.</p>
+        <p>홈페이지 제작(34만 원~)·학원 운영 툴과 함께 <b>학생별 장바구니 교재몰</b>을 구축·연동해 드립니다. 도서출판 피플의 검증된 교재와 학원 자체 워크북을 바로 탑재하고, 교재비는 학원 매출과 분리해 세율구간을 지킵니다. 홈페이지·운영 툴 고객과 검증 교재 채택 학원을 위한 <b>올인원·제휴 혜택</b>입니다.</p>
         <div class="hero-pills">
+          <span>개설 조건 · 패키지 고객 또는 검증 교재 채택 학원</span>
           <span>홈페이지·운영 툴 + 교재몰 패키지</span>
           <span>학생별 장바구니</span>
           <span>도서출판 피플 검증 교재</span>
           <span>자체 워크북 수익화</span>
+          <span>제휴 리워드 · 피플원 크레딧</span>
           <span>매출 분리 · 세율구간 방어</span>
           <span>개설비·월 이용료 0원</span>
           <span>3일 내 오픈</span>
@@ -756,7 +779,7 @@
           </li>
           <li>
             <span class="step-num">04</span>
-            <div><b>학원 일괄 배부</b><em>도서출판 피플 교재와 시중교재 모두 학원으로 한 번에 배송 · 결제 명단대로 배부 · 재고 부담 없음</em></div>
+            <div><b>학원 일괄 배부</b><em>도서출판 피플 교재와 시중교재 모두 학원으로 한 번에 직배송 · 결제 명단대로 배부 · 재고·택배 부담 없음</em></div>
           </li>
         </ol>
       </aside>
@@ -775,7 +798,21 @@
           <span class="sec-num">01</span>
           <h2>어느 쪽으로 시작하실까요?</h2>
         </div>
-        <p>학원은 <b>전용 교재몰 무료 개설</b>(또는 <b>홈페이지·운영 툴 + 교재몰 패키지</b>), 총판은 <b>파트너 제휴</b>를 선택해 신청해 주세요. 아래 버튼으로 이메일 전송 또는 카톡 전달용 복사를 바로 하실 수 있습니다.</p>
+        <p>학원은 <b>개설 조건 확인 후 전용 교재몰 개설 신청</b>(홈페이지·운영 툴 패키지 또는 검증 교재 채택 제휴), 총판은 <b>파트너 제휴</b>를 선택해 신청해 주세요. 아래 버튼으로 이메일 전송 또는 카톡 전달용 복사를 바로 하실 수 있습니다.</p>
+      </div>
+
+      <div class="cond-box" aria-label="교재몰 개설 조건과 제휴 리워드 안내">
+        <span class="cond-k">OPEN CONDITION · 개설 조건</span>
+        <h3>시중교재만 파는 창구가 아닌, 올인원·제휴 혜택입니다 — 두 조건 중 하나에 해당하는 학원만 신청할 수 있습니다</h3>
+        <div class="cond-grid">
+          <div class="cond-card"><i>1</i><div><b>피플원 홈페이지·운영 툴 구축 고객</b><span>홈페이지 제작(34만 원~)이나 학원 운영 툴(원생 관리·급여 정산·업무 체크리스트)을 맡기신 학원</span></div></div>
+          <div class="cond-card"><i>2</i><div><b>도서출판 피플 검증 교재 채택 학원</b><span>방학특강·워크북 등 도서출판 피플 검증 교재를 함께 채택·운영하는 협력 학원</span></div></div>
+        </div>
+        <div class="cond-foot">
+          <p>※ <b>시중교재만 단독으로 요청하시는 경우에는 개설해 드리지 않습니다.</b> 교재몰은 피플원과 함께하는 학원에 드리는 올인원·제휴 혜택입니다.</p>
+          <p>※ 시중교재 제휴 리워드는 현금 대신 <b>학원 매출에 잡히지 않는 '피플원 크레딧'</b>으로 적립되어 <b>홈페이지 유지보수 · 홍보물/탁상달력 제작 · 도서출판 피플 교재 공급가</b>에서 차감됩니다.</p>
+          <p>※ 시중교재는 기존 총판이 학원으로 직배송(학원 일괄 수령)하므로 피플원·학원 모두 <b>재고·택배 부담이 0</b>입니다. 외부 출판사·저자 신간(실물 완성본) 위탁 입점은 총판 유통 계약(유통·결제·정산 피플원 담당) 기준입니다.</p>
+        </div>
       </div>
 
       <div class="tab-shell">
@@ -798,7 +835,7 @@
               <h3>학원 전용 교재몰 개설 · 패키지 신청</h3>
               <p>아래에서 원하시는 패키지를 고르고 간단한 학원 정보만 알려 주시면, 담당자가 교재몰 개설·학생별 장바구니 세팅부터 홈페이지 연동까지 함께합니다.</p>
             </div>
-            <div class="panel-tip"><b>홈페이지·운영 툴 + 교재몰 패키지</b>홈페이지(34만 원~)나 학원 운영 툴(원생 관리·급여 정산·업무 체크리스트)을 맡기시면 학생별 장바구니 교재몰을 함께 구축·연동합니다. 개설비·월 이용료 0원.</div>
+            <div class="panel-tip"><b>홈페이지·운영 툴 + 교재몰 패키지</b>홈페이지(34만 원~)나 학원 운영 툴(원생 관리·급여 정산·업무 체크리스트)을 맡기시면 학생별 장바구니 교재몰을 함께 구축·연동합니다. 개설 조건 충족 시 개설비·월 이용료 0원.</div>
           </div>
 
           <form class="apply-form" id="form-academy" data-type="academy" novalidate>
@@ -833,7 +870,7 @@
                   <option value="">선택해 주세요 (상담 후 결정 가능)</option>
                   <option value="홈페이지 + 교재몰 올인원 패키지">홈페이지(34만 원~) + 교재몰 올인원 패키지</option>
                   <option value="학원 운영 툴 + 교재몰 패키지">학원 운영 툴(원생 관리·급여 정산·체크리스트) + 교재몰</option>
-                  <option value="교재몰 단독 개설">교재몰 단독 개설 (개설비·월 이용료 0원)</option>
+                  <option value="도서출판 피플 검증 교재 채택 + 교재몰 제휴">도서출판 피플 검증 교재 채택 + 교재몰 제휴 (방학특강·워크북 등)</option>
                   <option value="도서출판 피플 검증 교재 공급 문의">도서출판 피플 검증 교재 공급 문의</option>
                 </select>
               </div>
@@ -844,7 +881,7 @@
                   <option value="도서출판 피플 검증 교재로 시작">도서출판 피플 검증 교재로 시작 (수능국어·과학·영문법·워크북)</option>
                   <option value="학원 자체 교재·워크북 입점">학원 자체 교재·워크북 입점 (인세·공급 대가 정산)</option>
                   <option value="도서출판 피플 교재 + 학원 자체 워크북">도서출판 피플 교재 + 학원 자체 워크북</option>
-                  <option value="기존 시중교재 유지">기존 시중교재 유지 (도서정가제 범위 내 최대 10% 할인)</option>
+                  <option value="기존 시중교재 함께 운영">기존 시중교재 함께 운영 (최대 10% 할인 · 제휴 리워드는 피플원 크레딧)</option>
                   <option value="상담 후 결정">상담 후 결정</option>
                 </select>
               </div>
@@ -873,7 +910,7 @@
                 <span data-label>신청 내용 복사하기 (카톡 전달용)</span>
               </button>
             </div>
-            <p class="form-note"><b>카톡으로 보낼 때</b> ‘신청 내용 복사하기’를 누른 뒤 카카오톡 대화방에 붙여넣어 주세요. 이메일 앱이 열리지 않을 때도 같은 방법으로 보내실 수 있습니다. <span class="req">*</span>는 필수 입력 항목입니다.</p>
+            <p class="form-note"><b>카톡으로 보낼 때</b> ‘신청 내용 복사하기’를 누른 뒤 카카오톡 대화방에 붙여넣어 주세요. 이메일 앱이 열리지 않을 때도 같은 방법으로 보내실 수 있습니다. <span class="req">*</span>는 필수 입력 항목입니다. <br /><b>신청 자격</b> 위 ‘개설 조건’ 중 하나에 해당하는 학원만 개설해 드립니다 — 시중교재만 단독 개설은 하지 않습니다.</p>
           </form>
         </div>
 
@@ -994,7 +1031,7 @@
             <span class="doc-audience">학원 원장님·실장님용</span>
           </div>
           <h3>학원 원장님용 웹 제안서</h3>
-          <p>스크롤로 읽는 인터랙티브 제안서 · 홈페이지·운영 툴 + 교재몰 패키지 · 자체교재 수익화 · 매출 분리 · 체크리스트 · Q&amp;A</p>
+          <p>스크롤로 읽는 인터랙티브 제안서 · 개설 조건 · 홈페이지·운영 툴 + 교재몰 패키지 · 피플원 크레딧 리워드 · 자체교재 수익화 · 매출 분리 · Q&amp;A</p>
           <span class="doc-go">웹 제안서 바로 보기
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
           </span>
