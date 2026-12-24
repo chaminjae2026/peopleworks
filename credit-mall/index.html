@@ -1,0 +1,2160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#FFFFFF" />
+<title>피플원 크레딧 전용몰 · 내 크레딧 잔액 조회 | 주식회사 피플원</title>
+<meta name="description" content="학원 전용서점에서 쌓은 크레딧으로 자체 교재·배너·현수막·달력·홈페이지까지! 1 크레딧 = 1원. 디지털·디자인은 크레딧 100%, 실물·인쇄·거치대는 최대 50% 크레딧 차감. 학원명과 PIN 4자리로 내 크레딧 잔액·사용 내역을 바로 조회하세요." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="피플원 크레딧 전용몰 | 주식회사 피플원" />
+<meta property="og:description" content="학원 전용서점에서 쌓은 크레딧으로 자체 교재·배너·현수막·달력·홈페이지까지! 1 크레딧 = 1원 · 디지털·디자인 100% / 실물·인쇄 최대 50% 크레딧 차감." />
+<meta property="og:url" content="https://chaminjae.or.kr/peopleworks/credit-mall/" />
+<meta property="og:image" content="https://chaminjae.or.kr/peopleworks/files/peopleone-credit-mall-og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="피플원 크레딧 전용몰 — 학원 전용서점에서 쌓은 크레딧으로 자체 교재·배너·현수막·달력·홈페이지까지!" />
+<meta property="og:site_name" content="주식회사 피플원" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="피플원 크레딧 전용몰 | 주식회사 피플원" />
+<meta name="twitter:description" content="학원 전용서점에서 쌓은 크레딧으로 자체 교재·배너·현수막·달력·홈페이지까지! 1 크레딧 = 1원" />
+<meta name="twitter:image" content="https://chaminjae.or.kr/peopleworks/files/peopleone-credit-mall-og.jpg" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root {
+    --navy: #0f172a; --navy2: #1e293b; --ink: #0f172a; --body: #334155; --muted: #5b6b82;
+    --royal: #1d4ed8; --blue: #2563eb; --blue-soft: #eff5ff; --blue-line: #c9dbff;
+    --mint: #059669; --mint-ink: #047857; --mint-soft: #ecfdf5; --mint-line: #a7f3d0;
+    --amber: #b45309; --amber-soft: #fff7ea; --amber-line: #f1d29a;
+    --bg: #f4f7fc; --card: #ffffff; --line: #dbe4f0; --soft: #f7fafe; --ice: #eef5ff;
+    --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+    --radius: 20px;
+    --shadow: 0 22px 44px -34px rgba(15, 23, 42, .42);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 74px; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+  body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--body); line-height: 1.65; letter-spacing: -0.02em; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  h1, h2, h3, h4, p { margin: 0; }
+  b, strong { font-weight: 800; }
+  svg { display: block; }
+  :where(a, button, input, select, summary):focus-visible { outline: 3px solid rgba(29, 78, 216, .4); outline-offset: 2px; border-radius: 8px; }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  [hidden] { display: none !important; }
+
+  /* ---------- topbar ---------- */
+  .topbar { position: sticky; top: 0; z-index: 100; background: rgba(15, 23, 42, .95); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, .1); }
+  .tb-in { display: flex; align-items: center; gap: 14px; height: 60px; }
+  .tb-brand { display: flex; align-items: center; gap: 10px; color: #fff; min-width: 0; }
+  .tb-logo { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(145deg, #3b82f6, #1d4ed8); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .tb-logo svg { width: 20px; height: 20px; }
+  .tb-brand b { display: block; font-size: 16.5px; font-weight: 800; line-height: 1.1; }
+  .tb-brand i { display: block; font-style: normal; font-size: 11.5px; font-weight: 600; color: #a9c4ea; line-height: 1.35; }
+  .tb-nav { margin-left: auto; display: flex; align-items: center; gap: 2px; }
+  .tb-nav a { font-size: 13.5px; font-weight: 700; color: #c9dbf5; padding: 8px 10px; border-radius: 10px; white-space: nowrap; }
+  .tb-nav a:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+  .tb-btn { flex: 0 0 auto; font-size: 13px; font-weight: 800; color: #052e2b; background: #5eead4; border-radius: 10px; padding: 8px 13px; white-space: nowrap; border: 0; }
+  .tb-cart { flex: 0 0 auto; font-size: 13px; font-weight: 800; color: #fff; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .3); border-radius: 10px; padding: 7px 12px; white-space: nowrap; }
+  .tb-cart b { display: inline-block; min-width: 18px; text-align: center; margin-left: 5px; background: #5eead4; color: #052e2b; border-radius: 99px; padding: 0 5px; font-size: 12px; }
+  @media (max-width: 980px) { .tb-nav { display: none; } .tb-cart { margin-left: auto; } }
+
+  /* ---------- buttons ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 14px; font-size: 14.5px; font-weight: 800; border: 1px solid transparent; transition: transform .16s ease, background .16s ease; white-space: nowrap; }
+  .btn:active { transform: scale(.985); }
+  .btn-blue { background: var(--royal); color: #fff; }
+  .btn-blue:hover { background: #1a44bd; }
+  .btn-mint { background: var(--mint); color: #fff; }
+  .btn-mint:hover { background: #047857; }
+  .btn-line { background: #fff; color: var(--royal); border-color: var(--blue-line); }
+  .btn-line:hover { background: var(--blue-soft); }
+  .btn.big { width: 100%; min-height: 52px; font-size: 15.5px; }
+  .chipbtn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; color: var(--royal); background: #fff; border: 1.5px solid var(--blue-line); border-radius: 99px; padding: 7px 14px; white-space: nowrap; }
+  .chipbtn:hover { background: var(--blue-soft); }
+  .chipbtn.ghost { color: var(--body); border-color: var(--line); }
+  .addbtn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 38px; padding: 0 13px; border-radius: 11px; font-size: 13px; font-weight: 800; color: #fff; background: var(--royal); border: 0; white-space: nowrap; transition: background .15s ease; }
+  .addbtn:hover { background: #1a44bd; }
+  .addbtn.half { background: #1e40af; }
+  .addbtn.ghost { background: #fff; color: var(--royal); border: 1.5px solid var(--blue-line); }
+  .addbtn.ghost:hover { background: var(--blue-soft); }
+  .addbtn.sm { min-height: 33px; padding: 0 10px; font-size: 12px; border-radius: 9px; }
+
+  /* ---------- badges ---------- */
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; border-radius: 99px; padding: 3px 9px; white-space: nowrap; line-height: 1.4; }
+  .badge.b100 { background: var(--mint-soft); color: var(--mint-ink); border: 1px solid var(--mint-line); }
+  .badge.b50 { background: var(--blue-soft); color: var(--royal); border: 1px solid var(--blue-line); }
+  .badge.rec { background: #fff7ea; color: var(--amber); border: 1px solid var(--amber-line); }
+  .badge.demo { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; padding: 42px 0 30px;
+    background:
+      radial-gradient(680px 680px at 96% -10%, rgba(37, 99, 235, .13) 0%, rgba(37, 99, 235, 0) 64%),
+      radial-gradient(560px 560px at -6% 110%, rgba(5, 150, 105, .12) 0%, rgba(5, 150, 105, 0) 66%),
+      linear-gradient(135deg, #ffffff 0%, #f7faff 50%, #eaf3ff 100%); }
+  .hero::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(29, 78, 216, .10) 1.2px, transparent 1.2px); background-size: 32px 32px; -webkit-mask-image: linear-gradient(120deg, rgba(0,0,0,0) 34%, rgba(0,0,0,.85) 100%); mask-image: linear-gradient(120deg, rgba(0,0,0,0) 34%, rgba(0,0,0,.85) 100%); pointer-events: none; }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); gap: 30px; align-items: center; }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hp { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 99px; border: 1px solid var(--blue-line); background: #fff; color: var(--royal); }
+  .hp.solid { background: var(--royal); border-color: transparent; color: #fff; }
+  .hero h1 { margin-top: 14px; font-size: clamp(32px, 5.2vw, 54px); font-weight: 800; letter-spacing: -0.05em; line-height: 1.12; color: var(--navy); }
+  .hero h1 em { font-style: normal; color: var(--royal); }
+  .hero-sub { margin-top: 14px; font-size: clamp(15px, 2vw, 19px); font-weight: 600; color: #3b4a61; line-height: 1.55; }
+  .hero-sub b { color: var(--mint-ink); font-weight: 800; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .hero-badges .hb { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; color: #1e3a8a; background: var(--ice); border: 1.5px solid var(--blue-line); border-radius: 12px; padding: 7px 12px; }
+  .hero-badges .hb::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); flex: 0 0 auto; }
+  .hero-badges .hb.no { color: var(--amber); background: var(--amber-soft); border-color: var(--amber-line); }
+  .hero-badges .hb.no::before { background: #d97706; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+  .hero-art { position: relative; }
+  .ha-card { background: #fff; border: 1.5px solid var(--blue-line); border-radius: 24px; padding: 20px 20px 18px; box-shadow: 0 30px 60px -40px rgba(29, 78, 216, .55); }
+  .ha-top { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 800; color: var(--navy); }
+  .ha-dot { width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(145deg, #3b82f6, #1d4ed8); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .ha-dot svg { width: 16px; height: 16px; }
+  .ha-bal { margin-top: 12px; font-size: 36px; font-weight: 800; color: var(--royal); letter-spacing: -0.045em; line-height: 1.05; }
+  .ha-bal small { font-size: 15px; font-weight: 700; color: var(--muted); letter-spacing: -0.02em; display: block; margin-bottom: 2px; }
+  .ha-rows { margin-top: 12px; border-top: 1px solid #edf3fd; padding-top: 8px; display: grid; gap: 4px; }
+  .ha-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 700; color: #475569; }
+  .ha-row b.plus { color: var(--mint); }
+  .ha-row b.minus { color: var(--royal); }
+  .ha-note { margin-top: 10px; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; gap: 20px; } .hero-art { max-width: 420px; } }
+
+  /* ---------- credit rule box ---------- */
+  .rulebox { margin-top: 24px; background: #fff; border: 2px solid var(--royal); border-radius: 22px; padding: 18px 20px 16px; box-shadow: 0 24px 48px -36px rgba(29, 78, 216, .65); }
+  .rb-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .rb-tag { font-size: 12px; font-weight: 800; color: #fff; background: var(--royal); border-radius: 99px; padding: 3px 11px; white-space: nowrap; }
+  .rb-head h2 { font-size: 18px; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; }
+  .rb-main { flex-basis: 100%; margin-top: 4px; font-size: clamp(16px, 2.3vw, 21px); font-weight: 800; color: var(--navy); letter-spacing: -0.035em; line-height: 1.35; }
+  .rb-main .m100 { color: var(--mint-ink); }
+  .rb-main .m50 { color: var(--royal); }
+  .rb-main i { font-style: normal; color: #94a3b8; margin: 0 4px; }
+  .rb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  .rb-card { border-radius: 15px; padding: 12px 14px; border: 1.5px solid var(--line); }
+  .rb-card.ok100 { background: var(--mint-soft); border-color: var(--mint-line); }
+  .rb-card.ok50 { background: var(--blue-soft); border-color: var(--blue-line); }
+  .rb-card h3 { font-size: 14.5px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.4; }
+  .rb-card.ok100 h3 { color: var(--mint-ink); }
+  .rb-card.ok50 h3 { color: var(--royal); }
+  .rb-card ul { margin: 5px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+  .rb-card li { position: relative; padding-left: 12px; font-size: 13px; color: #334155; line-height: 1.55; }
+  .rb-card li::before { content: ''; position: absolute; left: 0; top: .58em; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .55; }
+  .rb-card li b { color: var(--navy); }
+  .rb-ex { margin-top: 10px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .rb-ex b { color: var(--navy); }
+  @media (max-width: 720px) { .rb-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- chip nav ---------- */
+  .chipnav { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .chipnav-in { display: flex; gap: 8px; overflow-x: auto; padding-top: 11px; padding-bottom: 11px; scrollbar-width: none; }
+  .chipnav-in::-webkit-scrollbar { display: none; }
+  .chipnav a { flex: 0 0 auto; font-size: 13px; font-weight: 700; color: #334155; background: var(--soft); border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px; white-space: nowrap; }
+  .chipnav a:hover { background: var(--blue-soft); border-color: var(--blue-line); color: var(--royal); }
+  @media (min-width: 981px) { .chipnav-in { flex-wrap: wrap; overflow-x: visible; justify-content: center; } }
+
+  /* ---------- sections ---------- */
+  .sec { padding: 46px 0 6px; }
+  .sec:last-of-type { padding-bottom: 30px; }
+  .sec-head { margin-bottom: 18px; }
+  .sec-pill { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 800; color: #fff; background: var(--royal); border-radius: 99px; padding: 4px 13px; letter-spacing: .01em; }
+  .sec-pill.teal { background: var(--mint); }
+  .sec-pill.amber { background: #b45309; }
+  .sec-pill.navy { background: var(--navy); }
+  .sec-head h2 { margin-top: 9px; font-size: clamp(22px, 3.3vw, 32px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.22; color: var(--navy); }
+  .sec-head p.desc { margin-top: 7px; font-size: 14.5px; color: var(--muted); line-height: 1.62; }
+  .sec-head p.desc b { color: var(--navy); }
+
+  /* ---------- balance card ---------- */
+  .balance-card { background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+  .lookup-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  .lf-field { flex: 1 1 220px; display: grid; gap: 5px; min-width: 0; }
+  .lf-field.narrow { flex: 0 0 130px; }
+  .lf-field label { font-size: 12.5px; font-weight: 800; color: #475569; padding-left: 2px; }
+  .lf-field input, .of-grid input, .adm-field input, .adm-field select, .calc-row input, .calc-row select, .search {
+    width: 100%; min-height: 46px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; font: inherit; font-size: 15px; font-weight: 600; color: var(--navy); }
+  .lf-field input:focus, .of-grid input:focus, .adm-field input:focus, .adm-field select:focus, .calc-row input:focus, .calc-row select:focus, .search:focus { border-color: var(--royal); outline: none; box-shadow: 0 0 0 3px rgba(29, 78, 216, .14); }
+  #pinInput { text-align: center; letter-spacing: .3em; font-size: 17px; font-weight: 800; }
+  .lookup-aux { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+  .cloud-status { font-size: 12px; font-weight: 700; color: var(--muted); margin-left: auto; }
+  .cloud-status[data-state="ok"] { color: var(--mint-ink); }
+  .cloud-status[data-state="err"] { color: #b45309; }
+  .msg { margin-top: 10px; font-size: 13.5px; font-weight: 700; line-height: 1.55; border-radius: 12px; padding: 0; }
+  .msg.show { padding: 10px 13px; }
+  .msg.ok { background: var(--mint-soft); color: var(--mint-ink); border: 1px solid var(--mint-line); }
+  .msg.err { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+  .msg.warn { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-line); }
+  .msg.info { background: var(--blue-soft); color: var(--royal); border: 1px solid var(--blue-line); }
+
+  .bres { margin-top: 16px; border: 1.5px solid var(--blue-line); border-radius: 18px; overflow: hidden; background: #fff; }
+  .bres-top { background: linear-gradient(135deg, #eef5ff 0%, #f7fbff 70%, #ecfdf5 100%); padding: 18px 18px 16px; border-bottom: 1px solid var(--line); }
+  .bres-name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .bres-name { font-size: 19px; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; }
+  .bres-code { font-size: 12px; font-weight: 800; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 2px 9px; }
+  .bres-bal-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 8px; }
+  .bres-bal { font-size: clamp(32px, 6vw, 46px); font-weight: 800; color: var(--royal); letter-spacing: -0.045em; line-height: 1.05; }
+  .bres-bal small { font-size: 16px; font-weight: 800; margin-left: 3px; }
+  .bres-eq { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .bres-tot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .bres-tot span { font-size: 12.5px; font-weight: 800; border-radius: 10px; padding: 5px 11px; background: #fff; border: 1px solid var(--line); color: #334155; }
+  .bres-tot span.in { color: var(--mint-ink); border-color: var(--mint-line); }
+  .bres-tot span.out { color: var(--royal); border-color: var(--blue-line); }
+  .bres-rule { margin-top: 10px; font-size: 12.5px; color: #475569; line-height: 1.6; }
+  .bres-rule b { color: var(--navy); }
+  .bres-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+  .ledger { padding: 14px 16px 16px; min-width: 0; }
+  .ledger + .ledger { border-left: 1px solid var(--line); }
+  .ledger h4 { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+  .ledger h4 .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .ledger.in h4 .dot { background: var(--mint); }
+  .ledger.out h4 .dot { background: var(--royal); }
+  .ledger h4 small { margin-left: auto; font-size: 12px; font-weight: 800; color: var(--muted); }
+  .lrow { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 9px 0; border-top: 1px dashed #e3ebf6; }
+  .lrow:first-of-type { border-top: 0; }
+  .l-date { font-size: 12px; font-weight: 700; color: var(--muted); padding-top: 1px; white-space: nowrap; }
+  .l-label { font-size: 13px; font-weight: 700; color: #1e293b; line-height: 1.5; min-width: 0; }
+  .l-label .badge { margin-top: 3px; }
+  .l-amt { font-size: 14px; font-weight: 800; white-space: nowrap; letter-spacing: -0.02em; }
+  .l-amt.plus { color: var(--mint-ink); }
+  .l-amt.minus { color: var(--royal); }
+  .ledger .empty { font-size: 13px; color: var(--muted); padding: 8px 0; }
+  @media (max-width: 760px) { .bres-cols { grid-template-columns: 1fr; } .ledger + .ledger { border-left: 0; border-top: 1px solid var(--line); } }
+
+  /* ---------- admin ---------- */
+  .admin-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 18px; padding: 18px; box-shadow: var(--shadow); }
+  .admin-card + .admin-card { margin-top: 14px; }
+  .admin-card h3 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 10px; letter-spacing: -0.03em; }
+  .admin-card h3 small { font-size: 12px; font-weight: 700; color: var(--muted); margin-left: 6px; }
+  .adm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .adm-grid .admin-card + .admin-card { margin-top: 0; }
+  .adm-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .adm-field { display: grid; gap: 4px; min-width: 0; }
+  .adm-field.wide { grid-column: 1 / -1; }
+  .adm-field label { font-size: 12px; font-weight: 800; color: #475569; }
+  .adm-field select, .adm-field input { min-height: 42px; font-size: 14px; }
+  .adm-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; align-items: center; }
+  .adm-table-wrap { overflow-x: auto; }
+  .adm-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .adm-table th { text-align: left; font-size: 12px; font-weight: 800; color: var(--muted); padding: 7px 8px; border-bottom: 1.5px solid var(--line); white-space: nowrap; }
+  .adm-table td { padding: 8px 8px; border-bottom: 1px solid #edf2f8; font-weight: 700; color: #1e293b; vertical-align: middle; }
+  .adm-table td .addbtn.sm { margin-right: 4px; }
+  .adm-table td.num { font-weight: 800; color: var(--royal); white-space: nowrap; }
+  .adm-empty { font-size: 13px; color: var(--muted); padding: 6px 0; }
+  .ord-list { display: grid; gap: 10px; }
+  .ord { border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--soft); }
+  .ord-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .ord-head b { font-size: 14px; font-weight: 800; color: var(--navy); }
+  .ord-head small { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .ord-items { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+  .ord-items li { font-size: 12.5px; color: #334155; font-weight: 600; line-height: 1.5; }
+  .ord-sum { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; font-size: 12.5px; font-weight: 800; color: #334155; }
+  .ord-sum .c { color: var(--royal); }
+  .ord-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .ord-meta { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-top: 6px; line-height: 1.55; }
+  @media (max-width: 760px) { .adm-grid { grid-template-columns: 1fr; } .adm-fields { grid-template-columns: 1fr; } }
+
+  /* ---------- tabs ---------- */
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; margin: 0 -2px 14px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; color: #334155; background: #fff; border: 1.5px solid var(--line); border-radius: 99px; padding: 9px 16px; white-space: nowrap; transition: all .15s ease; }
+  .tab em { font-style: normal; font-size: 11.5px; font-weight: 800; color: var(--muted); }
+  .tab:hover { border-color: var(--blue-line); color: var(--royal); }
+  .tab.active { background: var(--royal); border-color: var(--royal); color: #fff; box-shadow: 0 12px 24px -16px rgba(29, 78, 216, .8); }
+  .tab.active em { color: #c7dbff; }
+  @media (min-width: 981px) { .tabs { flex-wrap: wrap; overflow-x: visible; } }
+
+  .cat-note { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--blue-soft); border: 1.5px solid var(--blue-line); border-radius: 16px; padding: 12px 15px; font-size: 13px; font-weight: 700; color: #1e3a8a; line-height: 1.6; margin-bottom: 14px; }
+  .cat-note .grow { flex: 1 1 260px; min-width: 0; }
+  .cat-note b { color: var(--navy); }
+
+  .block { margin-top: 20px; }
+  .block-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 10px; }
+  .block-head h3 { font-size: clamp(18px, 2.5vw, 22px); font-weight: 800; color: var(--navy); letter-spacing: -0.035em; }
+  .block-head p { flex-basis: 100%; font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* 20+α calculator */
+  .calc { background: #fff; border: 2px solid var(--royal); border-radius: 20px; padding: 16px 18px 18px; box-shadow: var(--shadow); }
+  .calc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .calc-head h3 { font-size: 18px; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; }
+  .calc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-top: 12px; }
+  .calc-row .cf { flex: 1 1 240px; display: grid; gap: 4px; min-width: 0; }
+  .calc-row .cf.qty { flex: 0 1 160px; }
+  .calc-row label { font-size: 12px; font-weight: 800; color: #475569; }
+  .qbtns { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .qbtn { font-size: 12px; font-weight: 800; color: #334155; background: var(--soft); border: 1px solid var(--line); border-radius: 99px; padding: 5px 10px; white-space: nowrap; }
+  .qbtn:hover { border-color: var(--blue-line); color: var(--royal); background: var(--blue-soft); }
+  .qbtn.on { background: var(--royal); color: #fff; border-color: var(--royal); }
+  .calc-out { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; background: linear-gradient(135deg, #eef5ff, #f7fbff 60%, #ecfdf5); border: 1.5px solid var(--blue-line); border-radius: 15px; padding: 13px 15px; }
+  .calc-main { flex: 1 1 240px; min-width: 0; }
+  .calc-line1 { font-size: 13px; font-weight: 800; color: #475569; }
+  .calc-big { font-size: clamp(24px, 4.4vw, 32px); font-weight: 800; color: var(--navy); letter-spacing: -0.04em; line-height: 1.15; }
+  .calc-big em { font-style: normal; color: var(--royal); }
+  .calc-split { margin-top: 4px; font-size: 13px; font-weight: 800; color: #334155; }
+  .calc-split .c { color: var(--royal); }
+  .calc-split .h { color: var(--mint-ink); }
+  .calc-tier { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tchip { font-size: 12px; font-weight: 800; color: #475569; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 5px 10px; white-space: nowrap; }
+  .tchip.on { color: #fff; background: var(--royal); border-color: var(--royal); }
+  .calc-warn { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--amber); background: var(--amber-soft); border: 1px solid var(--amber-line); border-radius: 12px; padding: 9px 12px; line-height: 1.55; }
+
+  .pdfbox { margin-top: 14px; background: #fff; border: 1.5px solid var(--mint-line); border-radius: 18px; padding: 14px 16px; }
+  .pdfbox h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 15px; font-weight: 800; color: var(--navy); }
+  .pdfbox .pgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .pdfbox .pcell { border: 1.5px solid var(--line); border-radius: 13px; padding: 10px 12px; background: var(--soft); }
+  .pdfbox .pcell b { display: block; font-size: 13px; font-weight: 800; color: var(--navy); line-height: 1.4; }
+  .pdfbox .pcell span { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .pdfbox .pcell strong { display: block; margin-top: 4px; font-size: 14.5px; font-weight: 800; color: var(--mint-ink); letter-spacing: -0.02em; }
+  .pdfbox p.note { margin-top: 9px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  @media (max-width: 860px) { .pdfbox .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 440px) { .pdfbox .pgrid { grid-template-columns: 1fr; } }
+
+  .cat-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0 10px; }
+  .search { flex: 1 1 220px; min-height: 44px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fchip { font-size: 12.5px; font-weight: 800; color: #334155; background: #fff; border: 1.5px solid var(--line); border-radius: 99px; padding: 7px 12px; white-space: nowrap; }
+  .fchip.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .book-count { font-size: 12.5px; font-weight: 800; color: var(--muted); margin-left: auto; }
+
+  .books { display: grid; grid-template-columns: repeat(auto-fill, minmax(248px, 1fr)); gap: 11px; }
+  .book { background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 13px 14px; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .book:hover { border-color: var(--blue-line); box-shadow: 0 16px 30px -26px rgba(29, 78, 216, .55); }
+  .book-top { display: flex; align-items: flex-start; gap: 8px; }
+  .bno { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px; background: var(--ice); color: var(--royal); font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+  .book-title { font-size: 14px; font-weight: 800; color: var(--navy); letter-spacing: -0.025em; line-height: 1.4; }
+  .book-meta { font-size: 12px; color: var(--muted); font-weight: 600; line-height: 1.5; }
+  .book-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .bp-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding-top: 7px; border-top: 1px dashed #e3ebf6; }
+  .bp-row .bl { font-size: 11.5px; font-weight: 800; color: var(--muted); min-width: 38px; }
+  .bp-row .bv { font-size: 13.5px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+  .bp-row .bv.c { color: var(--royal); }
+  .bp-row .bv.m { color: var(--mint-ink); }
+  .bp-row .bv small { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .book-btns { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 3px; }
+  .book-none { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .books-empty { grid-column: 1 / -1; font-size: 13.5px; color: var(--muted); padding: 18px; text-align: center; border: 1.5px dashed var(--line); border-radius: 14px; background: #fff; }
+
+  /* price cards */
+  .tipbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; background: var(--amber-soft); border: 1.5px solid var(--amber-line); border-radius: 14px; padding: 10px 14px; font-size: 13.5px; font-weight: 800; color: var(--amber); line-height: 1.55; margin-bottom: 12px; }
+  .tipbar b { color: #78350f; }
+  .pcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 11px; }
+  .pcard { position: relative; background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 13px 14px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .pcard.rec { border: 2px solid var(--amber); box-shadow: 0 18px 34px -28px rgba(180, 83, 9, .6); }
+  .pcard-h { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; }
+  .pcard-t { font-size: 14.5px; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; line-height: 1.35; }
+  .pcard-s { font-size: 12px; color: var(--muted); font-weight: 600; line-height: 1.5; }
+  .pcard-p { margin-top: 2px; font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: -0.04em; line-height: 1.15; }
+  .pcard-p small { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-left: 3px; }
+  .pcard-c { font-size: 12.5px; font-weight: 800; border-radius: 10px; padding: 6px 9px; line-height: 1.5; }
+  .pcard-c.c100 { background: var(--mint-soft); color: var(--mint-ink); }
+  .pcard-c.c50 { background: var(--blue-soft); color: #1e3a8a; }
+  .pcard-c span { display: block; font-weight: 700; color: #475569; font-size: 11.5px; }
+  .pcard .addbtn { margin-top: auto; align-self: flex-start; }
+  .pcard-group + .pcard-group { margin-top: 18px; }
+  .pcard-group h4 { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 8px; letter-spacing: -0.025em; }
+  .pcard-group h4 small { font-size: 12px; font-weight: 700; color: var(--muted); margin-left: 6px; }
+
+  /* ---------- cart ---------- */
+  .cart-grid { display: grid; grid-template-columns: minmax(0, 1fr) 344px; gap: 14px; align-items: start; }
+  .cart-card { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 16px 16px 18px; box-shadow: var(--shadow); }
+  .cart-card + .cart-card { margin-top: 12px; }
+  .cart-card > h3 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 10px; letter-spacing: -0.03em; }
+  .cart-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .cart-card-head h3 { font-size: 16px; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; }
+  .ci { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; padding: 11px 0; border-top: 1px dashed #e3ebf6; }
+  .ci:first-child { border-top: 0; padding-top: 2px; }
+  .ci-name { font-size: 13.5px; font-weight: 800; color: var(--navy); line-height: 1.45; }
+  .ci-sub { margin-top: 3px; font-size: 12px; color: var(--muted); font-weight: 600; line-height: 1.5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .ci-ctrl { display: flex; align-items: center; gap: 4px; margin-top: 7px; flex-wrap: wrap; }
+  .qbtn.sq { width: 30px; height: 30px; min-height: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; font-size: 16px; line-height: 1; }
+  .qinput { width: 58px; height: 30px; min-height: 0; padding: 0 4px; text-align: center; border: 1.5px solid var(--line); border-radius: 9px; font: inherit; font-size: 13.5px; font-weight: 800; color: var(--navy); }
+  .ci-unit { font-size: 12px; color: var(--muted); font-weight: 700; margin-left: 4px; }
+  .ci-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+  .ci-amt { font-size: 15.5px; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; white-space: nowrap; }
+  .ci-max { font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+  .ci-max.c100 { color: var(--mint-ink); }
+  .ci-max.c50 { color: var(--royal); }
+  .rmbtn { font-size: 11.5px; font-weight: 800; color: #94a3b8; background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; }
+  .rmbtn:hover { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+  .cart-empty { font-size: 13.5px; color: var(--muted); padding: 12px 0 4px; line-height: 1.6; }
+  .of-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-bottom: 12px; }
+  .of-grid label { display: grid; gap: 4px; font-size: 12px; font-weight: 800; color: #475569; min-width: 0; }
+  .of-grid label.wide { grid-column: 1 / -1; }
+  .of-grid input { min-height: 43px; font-size: 14px; }
+  @media (max-width: 560px) { .of-grid { grid-template-columns: 1fr; } }
+
+  .sum-card { background: #fff; border: 2px solid var(--royal); border-radius: 18px; padding: 16px 16px 16px; box-shadow: 0 24px 48px -36px rgba(29, 78, 216, .6); position: sticky; top: 74px; }
+  .sum-card h3 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 8px; letter-spacing: -0.03em; }
+  .srow { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 8px; padding: 9px 0; border-top: 1px solid #edf2f8; font-size: 13.5px; font-weight: 800; color: #334155; }
+  .srow:first-of-type { border-top: 0; }
+  .srow b { font-size: 18px; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; white-space: nowrap; }
+  .srow small { flex-basis: 100%; font-size: 11.5px; font-weight: 700; color: var(--muted); line-height: 1.5; }
+  .srow.credit { background: var(--blue-soft); border: 1.5px solid var(--blue-line); border-radius: 13px; padding: 10px 11px; margin-top: 8px; color: #1e3a8a; }
+  .srow.credit b { color: var(--royal); font-size: 21px; }
+  .srow.cash b { color: var(--navy); font-size: 21px; }
+  .sline { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; font-size: 12.5px; font-weight: 700; color: var(--muted); padding: 3px 0 3px 2px; }
+  .sline span:last-child { color: #334155; font-weight: 800; white-space: nowrap; }
+  .sum-bal { margin-top: 10px; font-size: 12.5px; font-weight: 800; border-radius: 11px; padding: 8px 10px; line-height: 1.55; background: var(--soft); border: 1px solid var(--line); color: #334155; }
+  .sum-bal.on { background: var(--mint-soft); border-color: var(--mint-line); color: var(--mint-ink); }
+  .sum-note { margin-top: 8px; font-size: 11.5px; color: var(--muted); font-weight: 600; line-height: 1.55; }
+  .cart-note { margin-top: 14px; font-size: 12.5px; color: var(--muted); line-height: 1.65; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px; }
+  .cart-note b { color: #1e293b; }
+  @media (max-width: 900px) { .cart-grid { grid-template-columns: 1fr; } .sum-card { position: static; } }
+
+  /* ---------- footer ---------- */
+  .foot { background: var(--navy); color: #cbd5e1; padding: 26px 0 30px; margin-top: 20px; }
+  .foot-in { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 600; line-height: 1.7; }
+  .foot b { color: #fff; font-weight: 800; }
+  .foot a { color: #93c5fd; font-weight: 700; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .foot-links a { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); border-radius: 99px; padding: 5px 12px; color: #e2e8f0; }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 0 16px; }
+    .lookup-form .btn { width: 100%; }
+    .lf-field.narrow { flex: 1 1 100px; }
+    .hero { padding-top: 30px; }
+    .balance-card { padding: 15px; }
+  }
+  @media (max-width: 480px) {
+    .tb-in { gap: 8px; }
+    .tb-brand i { display: none; }
+    .tb-brand b { font-size: 15.5px; }
+    .tb-cart { padding: 7px 10px; font-size: 12.5px; }
+    .tb-btn { padding: 8px 10px; font-size: 12.5px; }
+    .tb-logo { width: 30px; height: 30px; }
+  }
+  /* ---------- toast ---------- */
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 18px); z-index: 200; max-width: min(92vw, 460px); background: #0f172a; color: #fff; font-size: 13.5px; font-weight: 700; line-height: 1.5; border-radius: 14px; padding: 11px 16px; box-shadow: 0 20px 44px -18px rgba(15, 23, 42, .7); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; text-align: center; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .inline-link { color: var(--royal); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .toast { transition: none; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap tb-in">
+    <a class="tb-brand" href="./" aria-label="피플원 크레딧 전용몰">
+      <span class="tb-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" fill="#fff" opacity=".22"/><path d="M12 6.6v10.8M9.2 9.3c0-1.2 1.2-2 2.8-2s2.8.8 2.8 2-1 1.8-2.8 2.2-2.8 1-2.8 2.3 1.2 2 2.8 2 2.8-.8 2.8-2" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+      <span><b>피플원</b><i>크레딧 전용몰 · 잔액 조회</i></span>
+    </a>
+    <nav class="tb-nav" aria-label="주요 메뉴">
+      <a href="#balance">잔액·내역</a>
+      <a href="#catalog">도서 33종</a>
+      <a href="#catalog" data-goto-tab="calendar">탁상달력</a>
+      <a href="#catalog" data-goto-tab="banner">배너·현수막</a>
+      <a href="#catalog" data-goto-tab="web">홈페이지·PPT</a>
+    </nav>
+    <button type="button" class="tb-cart" id="tbCart" aria-label="장바구니로 이동">🛒 장바구니<b id="tbCount">0</b></button>
+    <a class="tb-btn" href="#balance">내 크레딧 조회</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-pills"><span class="hp solid">주식회사 피플원</span><span class="hp">학원 전용 크레딧몰</span></p>
+        <h1>피플원 <em>크레딧 전용몰</em></h1>
+        <p class="hero-sub">학원 전용서점에서 쌓은 크레딧으로<br><b>자체 교재 · 배너 · 현수막 · 달력 · 홈페이지</b>까지!</p>
+        <div class="hero-badges">
+          <span class="hb"><b>1 크레딧 = 1원</b></span>
+          <span class="hb">전 품목 직배송 / 디지털 전달</span>
+          <span class="hb no">현금 · 외부 문구류 제외</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-blue" href="#balance">내 크레딧 조회</a>
+          <a class="btn btn-line" href="#cart">🛒 장바구니 / 신청서</a>
+          <a class="btn btn-line" href="../manual/">전용서점 매뉴얼</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="ha-card">
+          <div class="ha-top"><span class="ha-dot"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5h16M6 7.5V19h12V7.5M9 4.5h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>내 크레딧 잔액</div>
+          <div class="ha-bal"><small>해빛수학 · 체험 예시</small>185,000 C</div>
+          <div class="ha-rows">
+            <div class="ha-row"><span>12월 전용서점 정산</span><b class="plus">+95,000 C</b></div>
+            <div class="ha-row"><span>사거리 현수막 세트(45,000원) 크레딧 50%</span><b class="minus">−22,500 C</b></div>
+            <div class="ha-row"><span>PDF 워크북 (학원·수업용)</span><b class="minus">−13,900 C</b></div>
+          </div>
+          <p class="ha-note">학원명 + PIN 4자리만 입력하면 바로 조회됩니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rulebox" role="note" aria-label="크레딧 사용 한도">
+      <div class="rb-head">
+        <span class="rb-tag">꼭 확인하세요</span>
+        <h2>크레딧 사용 한도</h2>
+        <p class="rb-main"><span class="m100">디지털·디자인 100%</span><i>/</i><span class="m50">실물·인쇄·거치대 최대 50%</span> 크레딧 차감</p>
+      </div>
+      <div class="rb-grid">
+        <div class="rb-card ok100">
+          <h3>✅ 크레딧 100% 차감 가능 <span style="font-weight:700;color:#334155;">(현금 0원 품목)</span></h3>
+          <ul>
+            <li><b>디자인·편집비 단품</b> — 현수막·X배너·포스터·전단지·카드뉴스·숏폼 등</li>
+            <li><b>출력용 PDF 워크북</b></li>
+            <li><b>홈페이지 제작</b> — 베이직·스탠다드·프리미엄·토핑·수정</li>
+            <li><b>PPT 제작 · 브랜딩</b></li>
+          </ul>
+        </div>
+        <div class="rb-card ok50">
+          <h3>🔵 크레딧 최대 50% 차감 가능 <span style="font-weight:700;color:#334155;">(나머지 50% 실비 결제)</span></h3>
+          <ul>
+            <li><b>탁상달력</b> — 인쇄+디자인 패키지 및 인쇄만</li>
+            <li><b>현수막 · X배너(거치대 포함) · 포스터 인쇄 · 전단지 인쇄</b></li>
+            <li><b>도서출판 피플 실물 책</b> — 20권+α 인쇄소 직배송</li>
+          </ul>
+        </div>
+      </div>
+      <p class="rb-ex">예) <b>현수막 세트 45,000원</b> → 크레딧 최대 <b>22,500 C</b> + 실비 <b>22,500원</b> · <b>PDF 워크북 9,900원</b> → 크레딧 <b>9,900 C</b> (현금 0원) · 보유 잔액을 넘겨 사용할 수 없습니다.</p>
+    </div>
+  </div>
+</section>
+
+<nav class="chipnav" aria-label="페이지 목차">
+  <div class="wrap chipnav-in">
+    <a href="#balance">내 크레딧 잔액·내역</a>
+    <a href="#catalog">① 도서출판 피플 자체 도서 33종</a>
+    <a href="#catalog" data-goto-tab="calendar">② 탁상달력</a>
+    <a href="#catalog" data-goto-tab="banner">③ 현수막·X배너·포스터·전단지</a>
+    <a href="#catalog" data-goto-tab="web">④ 홈페이지·PPT·디자인</a>
+    <a href="#cart">🛒 장바구니·주문서</a>
+  </div>
+</nav>
+
+<!-- ================= 내 크레딧 잔액 & 사용 내역 ================= -->
+<section class="sec" id="balance">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill">내 크레딧</span>
+      <h2>내 크레딧 잔액 &amp; 사용 내역</h2>
+      <p class="desc">복잡한 회원가입 없이 <b>학원명(또는 학원코드) + PIN 4자리</b>만 입력하세요. PIN은 저장하지 않습니다.</p>
+    </div>
+    <div class="balance-card">
+      <form id="lookupForm" class="lookup-form" autocomplete="off">
+        <div class="lf-field">
+          <label for="academyInput">학원명 또는 학원코드</label>
+          <input id="academyInput" type="text" autocomplete="off" placeholder="예: 해빛수학" enterkeyhint="next" />
+        </div>
+        <div class="lf-field narrow">
+          <label for="pinInput">PIN 4자리</label>
+          <input id="pinInput" type="tel" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000" aria-label="PIN 4자리" />
+        </div>
+        <button class="btn btn-blue" id="lookupBtn" type="submit">조회하기</button>
+      </form>
+      <div class="lookup-aux">
+        <button type="button" id="demoBtn" class="chipbtn">🎁 체험용 데모 보기 (해빛수학 / 0000)</button>
+        <span id="cloudStatus" class="cloud-status" data-state="idle">☁️ 연결 대기</span>
+      </div>
+      <div id="lookupMsg" class="msg" role="status"></div>
+      <div id="balanceResult" class="bres" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 관리자 모드 (?admin=1) ================= -->
+<section class="sec" id="admin" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill navy">관리자 모드</span>
+      <h2>크레딧 관리자</h2>
+      <p class="desc">학원 등록, 크레딧 <b>+ 적립 / − 차감</b> 입력, 주문 신청 내역 확인 및 <b>승인 반영</b>을 처리합니다.</p>
+    </div>
+    <div id="adminGate" class="admin-card">
+      <h3>관리자 비밀번호</h3>
+      <div class="lookup-form">
+        <div class="lf-field"><label for="adminPw">비밀번호</label><input type="password" id="adminPw" autocomplete="off" placeholder="관리자 비밀번호" /></div>
+        <button type="button" class="btn btn-blue" id="adminLoginBtn">들어가기</button>
+      </div>
+      <p id="adminGateMsg" class="msg"></p>
+    </div>
+    <div id="adminPanel" hidden>
+      <div class="adm-grid">
+        <div class="admin-card">
+          <h3>학원 등록 <small>PIN은 저장하지 않습니다</small></h3>
+          <div class="adm-fields">
+            <div class="adm-field"><label for="regName">학원명 *</label><input id="regName" type="text" autocomplete="off" placeholder="예: 해빛수학" /></div>
+            <div class="adm-field"><label for="regCode">학원코드 (선택)</label><input id="regCode" type="text" autocomplete="off" placeholder="예: HB01 (비우면 자동)" /></div>
+            <div class="adm-field"><label for="regPin">PIN 4자리 *</label><input id="regPin" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" /></div>
+            <div class="adm-field"><label for="regStart">시작 크레딧 (선택)</label><input id="regStart" type="number" min="0" step="100" placeholder="0" /></div>
+          </div>
+          <div class="adm-actions">
+            <button type="button" class="btn btn-mint" id="regBtn">＋ 학원 등록</button>
+            <button type="button" class="chipbtn ghost" id="adminReloadBtn">🔄 새로고침</button>
+          </div>
+          <p id="regMsg" class="msg"></p>
+        </div>
+        <div class="admin-card">
+          <h3>크레딧 ＋ 적립 / − 차감</h3>
+          <div class="adm-fields">
+            <div class="adm-field wide"><label for="adjAcademy">학원</label><select id="adjAcademy"></select></div>
+            <div class="adm-field"><label for="adjKind">구분</label><select id="adjKind"><option value="in">＋ 적립</option><option value="out">− 차감</option></select></div>
+            <div class="adm-field"><label for="adjAmount">금액 (C)</label><input id="adjAmount" type="number" min="1" step="100" placeholder="예: 95000" /></div>
+            <div class="adm-field"><label for="adjDate">날짜</label><input id="adjDate" type="date" /></div>
+            <div class="adm-field"><label for="adjRule">차감 규칙 (차감 시)</label><select id="adjRule"><option value="">해당 없음 / 직접 입력</option><option value="100">크레딧 100% 품목</option><option value="50">크레딧 최대 50% 품목</option></select></div>
+            <div class="adm-field wide"><label for="adjLabel">사유 *</label><input id="adjLabel" type="text" autocomplete="off" placeholder="예: 12월 전용서점 정산 / 사거리 현수막 세트(45,000원) 중 크레딧 50% 사용" /></div>
+          </div>
+          <div class="adm-actions">
+            <button type="button" class="btn btn-blue" id="adjBtn">반영하기</button>
+          </div>
+          <p id="adjMsg" class="msg"></p>
+        </div>
+      </div>
+      <div class="admin-card">
+        <h3>등록된 학원 목록 <small id="admCount"></small></h3>
+        <div class="adm-table-wrap"><table class="adm-table" id="admTable"></table></div>
+        <p id="admListMsg" class="msg"></p>
+      </div>
+      <div class="admin-card">
+        <h3>주문 신청 내역 <small>승인 시 크레딧 규칙(100% / 최대 50% · 보유 잔액 한도)대로 자동 차감</small></h3>
+        <div id="admOrders" class="ord-list"><p class="adm-empty">불러오는 중…</p></div>
+        <p id="admOrderMsg" class="msg"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4개 카테고리 탭 ================= -->
+<section class="sec" id="catalog">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill teal">카테고리</span>
+      <h2>무엇을 크레딧으로 바꿀까요?</h2>
+      <p class="desc">모든 상품 카드의 <b>크레딧 100%</b>(에메랄드) · <b>크레딧 최대 50%</b>(로열 블루) 배지를 확인하고 담아 주세요.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="상품 카테고리">
+      <button type="button" class="tab active" data-tab="books" role="tab" aria-selected="true">① 도서출판 피플 자체 도서 <em>33종</em></button>
+      <button type="button" class="tab" data-tab="calendar" role="tab" aria-selected="false">② 탁상달력</button>
+      <button type="button" class="tab" data-tab="banner" role="tab" aria-selected="false">③ 현수막·X배너·포스터·전단지</button>
+      <button type="button" class="tab" data-tab="web" role="tab" aria-selected="false">④ 홈페이지·PPT·디자인</button>
+    </div>
+
+    <!-- ① 도서 -->
+    <div class="tabpanel" id="tab-books" role="tabpanel">
+      <div class="cat-note">
+        <span class="badge b100">PDF 워크북 = 크레딧 100%</span>
+        <span class="badge b50">실물 책 = 크레딧 최대 50%</span>
+        <span class="grow"><b>실물 책은 20권 기본 + 1권 단위(20+α)</b>로 인쇄소에서 학원 주소로 직배송됩니다. 20권 미만 소량은 <b>PDF 워크북</b> 또는 <b>교보문고 퍼플 POD 직배송</b>으로 안내해 드립니다.</span>
+      </div>
+
+      <div class="calc" id="calc">
+        <div class="calc-head">
+          <h3>실물 책 20권 + α 수량 계산기</h3>
+          <span class="badge b50">크레딧 최대 50% 차감</span>
+        </div>
+        <div class="calc-row">
+          <div class="cf">
+            <label for="calcBook">도서 구분</label>
+            <select id="calcBook">
+              <option value="A">46배판 흑백 학습 교재 (정가 13,000원) — 22종</option>
+              <option value="A8">《수능국어 워크북 ⑧ 화법·작문 실전》 (정가 10,000원)</option>
+            </select>
+          </div>
+          <div class="cf qty">
+            <label for="calcQty">주문 수량 (권)</label>
+            <input id="calcQty" type="number" inputmode="numeric" min="1" max="9999" value="23" />
+          </div>
+        </div>
+        <div class="qbtns" id="qbtns">
+          <button type="button" class="qbtn" data-q="20">20권</button>
+          <button type="button" class="qbtn on" data-q="23">23권</button>
+          <button type="button" class="qbtn" data-q="27">27권</button>
+          <button type="button" class="qbtn" data-q="30">30권</button>
+          <button type="button" class="qbtn" data-q="50">50권</button>
+          <button type="button" class="qbtn" data-q="100">100권</button>
+          <button type="button" class="qbtn" data-q="200">200권</button>
+        </div>
+        <div class="calc-out" id="calcOut"></div>
+        <div class="calc-tier" id="calcTier"></div>
+      </div>
+
+      <div class="pdfbox">
+        <h4>출력용 PDF 워크북 <span class="badge b100">크레딧 100% 차감 가능</span> <span style="font-weight:700;font-size:12.5px;color:#5b6b82;">주문 확인 후 담당자가 이메일로 보내 드립니다 · 무단배포 금지 경고 포함</span></h4>
+        <div class="pgrid">
+          <div class="pcell"><b>학습 교재 PDF (22종)</b><span>정가 5,900 / 11,800원</span><strong>4,900 C / 9,900 C</strong><span style="color:#047857;font-weight:800;">가정용 / 학원·수업용</span></div>
+          <div class="pcell"><b>《마음 씨앗》 1·2권 PDF</b><span>정가 4,900 / 9,800원</span><strong>4,500 C / 8,900 C</strong><span style="color:#047857;font-weight:800;">가정용 / 학원·수업용</span></div>
+          <div class="pcell"><b>《엄마와 함께 읽는 마음 씨앗》 PDF</b><span>정가 6,900 / 13,800원</span><strong>6,400 C / 12,900 C</strong><span style="color:#047857;font-weight:800;">가정용 / 학원·수업용</span></div>
+          <div class="pcell"><b>《사격이 가르쳐준 멈춤의 기술》 PDF</b><span>정가 7,900 / 15,800원</span><strong>6,900 C / 13,900 C</strong><span style="color:#047857;font-weight:800;">가정용 / 학원·수업용</span></div>
+        </div>
+        <p class="note">PDF가 없는 도서(종이책·EPUB만): 《1932 경성》 《AI를 지휘하는 수학》 1·2·3 《AI 시대, 무가치함과 싸우는 법》 《마음 씨앗》 3권 세트 — 아래 목록에서 각 도서의 판매 형태를 확인하세요.</p>
+      </div>
+
+      <div class="cat-tools">
+        <input id="bookSearch" class="search" type="search" placeholder="도서명·지은이 검색 (예: 수능국어, 영문법, 마음 씨앗)" aria-label="도서 검색" />
+        <div class="filters" id="bookFilters" role="group" aria-label="도서 필터">
+          <button type="button" class="fchip on" data-f="all">전체 33종</button>
+          <button type="button" class="fchip" data-f="print">실물(20+α)</button>
+          <button type="button" class="fchip" data-f="pdf">PDF 워크북</button>
+          <button type="button" class="fchip" data-f="lib">교양·컬러</button>
+        </div>
+        <span class="book-count" id="bookCount"></span>
+      </div>
+      <div class="books" id="bookGrid"></div>
+    </div>
+
+    <!-- ② 탁상달력 -->
+    <div class="tabpanel" id="tab-calendar" role="tabpanel" hidden>
+      <div class="cat-note">
+        <span class="badge b50">크레딧 최대 50% 차감</span>
+        <span class="grow"><b>2027 학원 맞춤 탁상달력</b> — 230×165mm · 26쪽 · 삼각대·트윈링 · 1종 디자인 + 시안 2회 수정 포함. 모든 가격은 배송비 별도입니다.</span>
+      </div>
+      <div class="tipbar">💡 <b>30부보다 50부가 인쇄비 더 저렴!</b> 50부 390,000원 &lt; 30부 420,000원 — 같은 디자인으로 20부를 더 받고 30,000원을 아낍니다.</div>
+
+      <div class="pcard-group">
+        <h4>탁상달력 · 디자인 포함 패키지 <small>1종 디자인 + 시안 2회 수정 · 크레딧 최대 50%</small></h4>
+        <div class="pcards">
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">30부</span></div>
+            <div class="pcard-s">부당 14,000원 · 배송비 별도</div>
+            <div class="pcard-p">420,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 210,000 C<span>실비 210,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="cal30">담기</button>
+          </div>
+          <div class="pcard rec">
+            <div class="pcard-h"><span class="pcard-t">50부</span><span class="badge rec">⭐ 가성비 추천</span></div>
+            <div class="pcard-s">부당 7,800원 · 배송비 별도 · 30부보다 30,000원 저렴</div>
+            <div class="pcard-p">390,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 195,000 C<span>실비 195,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="cal50">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">100부</span></div>
+            <div class="pcard-s">부당 5,600원 · 배송비 별도</div>
+            <div class="pcard-p">560,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 280,000 C<span>실비 280,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="cal100">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">200부</span></div>
+            <div class="pcard-s">부당 4,450원 · 배송비 별도</div>
+            <div class="pcard-p">890,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 445,000 C<span>실비 445,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="cal200">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">300부</span></div>
+            <div class="pcard-s">부당 4,300원 · 배송비 별도</div>
+            <div class="pcard-p">1,290,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 645,000 C<span>실비 645,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="cal300">담기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard-group">
+        <h4>탁상달력 인쇄만 <small>원고 제공 · 프파 실시간 견적 기준 · 배송비 별도 · 크레딧 최대 50%</small></h4>
+        <div class="pcards">
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">인쇄만 50부</span></div>
+            <div class="pcard-s">원고 제공 · 배송비 별도</div>
+            <div class="pcard-p">207,130<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 103,565 C<span>실비 103,565원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="calp50">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">인쇄만 100부</span></div>
+            <div class="pcard-s">원고 제공 · 배송비 별도</div>
+            <div class="pcard-p">391,050<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 195,525 C<span>실비 195,525원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="calp100">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">인쇄만 200부</span></div>
+            <div class="pcard-s">원고 제공 · 배송비 별도</div>
+            <div class="pcard-p">736,780<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 368,390 C<span>실비 368,390원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="calp200">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">인쇄만 300부</span></div>
+            <div class="pcard-s">원고 제공 · 배송비 별도</div>
+            <div class="pcard-p">1,082,510<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 541,255 C<span>실비 541,255원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="calp300">담기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard-group">
+        <h4>탁상달력 디자인 단품 <small>원장님이 인쇄만 하실 때 · 1종·시안 2회 수정 · 크레딧 100%</small></h4>
+        <div class="pcards">
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">디자인만 (13면)</span><span class="badge b100">크레딧 100%</span></div>
+            <div class="pcard-s">1종 디자인 + 시안 2회 수정 · 인쇄 별도</div>
+            <div class="pcard-p">150,000<small>C</small></div>
+            <div class="pcard-c c100">크레딧 100% 사용 가능<span>현금 결제 0원</span></div>
+            <button type="button" class="addbtn" data-add="caldesign">담기</button>
+          </div>
+        </div>
+      </div>
+      <p class="cart-note">옵션: 검정 체크 스탠드·특수 스탠드, 무지 봉투(중봉투 260×190·120g) 별도. 배송비: 50~100부 택배 약 3,000~5,000원, 300부 화물 약 5,000원 별도.</p>
+    </div>
+
+    <!-- ③ 현수막·X배너·포스터·전단지 -->
+    <div class="tabpanel" id="tab-banner" role="tabpanel" hidden>
+      <div class="cat-note">
+        <span class="badge b100">디자인 단품 = 크레딧 100%</span>
+        <span class="badge b50">인쇄·거치대 포함 = 크레딧 최대 50%</span>
+        <span class="grow"><b>디자인·편집비 단품은 크레딧 100%</b> 사용 가능하고, <b>인쇄·거치대가 포함된 품목은 최대 50%</b>까지 크레딧 차감(나머지 50%는 실비)입니다. 모든 실물은 인쇄소에서 학원 주소로 직배송됩니다.</span>
+      </div>
+
+      <div class="pcard-group">
+        <h4>현수막 <small>현수막천 150denier · 단면 풀컬러 · 실내 아일렛+끈 포함</small></h4>
+        <div class="pcards">
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">현수막 500×90 · 디자인 포함</span><span class="badge b50">크레딧 최대 50%</span></div>
+            <div class="pcard-s">인쇄 15,000 + 디자인 30,000 (아일렛+끈·배송 포함)</div>
+            <div class="pcard-p">45,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 22,500 C<span>실비 22,500원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="ban500">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">현수막 600×90 · 디자인 포함</span><span class="badge b50">크레딧 최대 50%</span></div>
+            <div class="pcard-s">인쇄 22,000 + 디자인 30,000 (배송 포함)</div>
+            <div class="pcard-p">52,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 26,000 C<span>실비 26,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="ban600">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">현수막 500×90 · 인쇄만</span><span class="badge b50">크레딧 최대 50%</span></div>
+            <div class="pcard-s">원고 제공 · 배송 3,000원 별도 · 실외 각목+끈은 +3,000</div>
+            <div class="pcard-p">16,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 8,000 C<span>실비 8,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="banp500">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">현수막 600×90 · 인쇄만</span><span class="badge b50">크레딧 최대 50%</span></div>
+            <div class="pcard-s">원고 제공 · 배송 3,000원 별도</div>
+            <div class="pcard-p">22,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 11,000 C<span>실비 11,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="banp600">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">현수막 디자인만 (1종)</span><span class="badge b100">크레딧 100%</span></div>
+            <div class="pcard-s">수정 2회 포함 · 인쇄 별도</div>
+            <div class="pcard-p">30,000<small>C</small></div>
+            <div class="pcard-c c100">크레딧 100% 사용 가능<span>현금 결제 0원</span></div>
+            <button type="button" class="addbtn" data-add="bandesign">담기</button>
+          </div>
+        </div>
+        <p class="cart-note">마감: 실내 아일렛+끈 포함 / 실내 아일렛+흡착고무 동일 / 실외 각목+끈 +3,000~4,000원. 옥외 게시대 설치·철거는 별도 서비스(이 가격표에서 제외)입니다.</p>
+      </div>
+
+      <div class="pcard-group">
+        <h4>X배너 · 물통배너 <small>60×180cm · PET 무광 열코팅 · 사방 아일렛 · 디자인 포함·배송 포함</small></h4>
+        <div class="pcards">
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">X배너 60×180 · 실내 거치대 세트</span><span class="badge b50">크레딧 최대 50%</span></div>
+            <div class="pcard-s">출력 14,000 + 거치대 15,000 + 배송 3,000 + 디자인 30,000</div>
+            <div class="pcard-p">52,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 26,000 C<span>실비 26,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="xb_in">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">X배너 60×180 · 실외 물통 거치대(단면)</span><span class="badge b50">크레딧 최대 50%</span></div>
+            <div class="pcard-s">출력 14,000 + 물통 거치대 20,000 + 배송 3,000 + 디자인 30,000</div>
+            <div class="pcard-p">58,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 29,000 C<span>실비 29,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="xb_out">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">X배너 60×180 · 실외 물통 양면(출력 2장)</span><span class="badge b50">크레딧 최대 50%</span></div>
+            <div class="pcard-s">출력 2장 28,000 + 양면 거치대 25,000 + 배송 + 디자인 30,000</div>
+            <div class="pcard-p">80,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 40,000 C<span>실비 40,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="xb_double">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">X배너 출력물만</span><span class="badge b50">크레딧 최대 50%</span></div>
+            <div class="pcard-s">거치대 재사용 · 출력 14,000 + 배송 3,000</div>
+            <div class="pcard-p">20,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 10,000 C<span>실비 10,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="xb_only">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">X배너 디자인만 (1종)</span><span class="badge b100">크레딧 100%</span></div>
+            <div class="pcard-s">수정 2회 포함 · 인쇄 별도</div>
+            <div class="pcard-p">30,000<small>C</small></div>
+            <div class="pcard-c c100">크레딧 100% 사용 가능<span>현금 결제 0원</span></div>
+            <button type="button" class="addbtn" data-add="xb_design">담기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard-group">
+        <h4>포스터 <small>아트지 150g · 단면 풀컬러 · 인쇄만 · 배송 포함 · 크레딧 최대 50%</small></h4>
+        <div class="pcards">
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">A2 포스터 10장</span><span class="badge b50">크레딧 최대 50%</span></div>
+            <div class="pcard-s">인쇄만 · 배송 포함</div>
+            <div class="pcard-p">20,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 10,000 C<span>실비 10,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="po_a2_10">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">A2 포스터 50장</span><span class="badge b50">크레딧 최대 50%</span></div>
+            <div class="pcard-s">인쇄만 · 배송 포함</div>
+            <div class="pcard-p">45,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 22,500 C<span>실비 22,500원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="po_a2_50">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">A2 포스터 100장</span><span class="badge b50">크레딧 최대 50%</span></div>
+            <div class="pcard-s">인쇄만 · 배송 포함</div>
+            <div class="pcard-p">70,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 35,000 C<span>실비 35,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="po_a2_100">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">A3 포스터 10장</span><span class="badge b50">크레딧 최대 50%</span></div>
+            <div class="pcard-s">인쇄만 · 배송 포함</div>
+            <div class="pcard-p">8,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 4,000 C<span>실비 4,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="po_a3_10">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">A3 포스터 50장</span><span class="badge b50">크레딧 최대 50%</span></div>
+            <div class="pcard-s">인쇄만 · 배송 포함</div>
+            <div class="pcard-p">18,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 9,000 C<span>실비 9,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="po_a3_50">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">A3 포스터 100장</span><span class="badge b50">크레딧 최대 50%</span></div>
+            <div class="pcard-s">인쇄만 · 배송 포함</div>
+            <div class="pcard-p">29,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 14,500 C<span>실비 14,500원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="po_a3_100">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">포스터 디자인 1종 (A2/A3)</span><span class="badge b100">크레딧 100%</span></div>
+            <div class="pcard-s">수정 2회 포함 · 인쇄 별도</div>
+            <div class="pcard-p">60,000<small>C</small></div>
+            <div class="pcard-c c100">크레딧 100% 사용 가능<span>현금 결제 0원</span></div>
+            <button type="button" class="addbtn" data-add="po_design">담기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard-group">
+        <h4>전단지 <small>A4 · 아트지 150g · 양면 풀컬러 · 배송 포함</small></h4>
+        <div class="pcards">
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">A4 양면 1,000장 · 인쇄만</span><span class="badge b50">크레딧 최대 50%</span></div>
+            <div class="pcard-s">원고 제공 · 배송 포함</div>
+            <div class="pcard-p">48,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 24,000 C<span>실비 24,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="fl_1000_p">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">A4 양면 1,000장 · 디자인 포함</span><span class="badge b50">크레딧 최대 50%</span></div>
+            <div class="pcard-s">인쇄+디자인 패키지 · 배송 포함</div>
+            <div class="pcard-p">98,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 49,000 C<span>실비 49,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="fl_1000_d">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">A4 양면 2,000장 · 인쇄만</span><span class="badge b50">크레딧 최대 50%</span></div>
+            <div class="pcard-s">원고 제공 · 배송 포함</div>
+            <div class="pcard-p">60,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 30,000 C<span>실비 30,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="fl_2000_p">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">A4 양면 2,000장 · 디자인 포함</span><span class="badge b50">크레딧 최대 50%</span></div>
+            <div class="pcard-s">인쇄+디자인 패키지 · 배송 포함</div>
+            <div class="pcard-p">110,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 55,000 C<span>실비 55,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="fl_2000_d">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">A4 양면 4,000장 · 인쇄만</span><span class="badge b50">크레딧 최대 50%</span></div>
+            <div class="pcard-s">원고 제공 · 배송 포함</div>
+            <div class="pcard-p">90,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 45,000 C<span>실비 45,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="fl_4000_p">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">A4 양면 4,000장 · 디자인 포함</span><span class="badge b50">크레딧 최대 50%</span></div>
+            <div class="pcard-s">인쇄+디자인 패키지 · 배송 포함</div>
+            <div class="pcard-p">140,000<small>원</small></div>
+            <div class="pcard-c c50">크레딧 최대 70,000 C<span>실비 70,000원 별도 결제</span></div>
+            <button type="button" class="addbtn half" data-add="fl_4000_d">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">전단지 디자인 1종 (양면)</span><span class="badge b100">크레딧 100%</span></div>
+            <div class="pcard-s">수정 2회 포함 · 인쇄 별도</div>
+            <div class="pcard-p">50,000<small>C</small></div>
+            <div class="pcard-c c100">크레딧 100% 사용 가능<span>현금 결제 0원</span></div>
+            <button type="button" class="addbtn" data-add="fl_design">담기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard-group">
+        <h4>디자인·마케팅 단품 <small>크레딧 100% 차감 가능</small></h4>
+        <div class="pcards">
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">카드뉴스 1세트 (5~8장)</span><span class="badge b100">크레딧 100%</span></div>
+            <div class="pcard-s">학원 소식·모집 카드뉴스 세트</div>
+            <div class="pcard-p">60,000<small>C</small></div>
+            <div class="pcard-c c100">크레딧 100% 사용 가능<span>현금 결제 0원</span></div>
+            <button type="button" class="addbtn" data-add="m_cardnews">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">숏폼 1편 (30초)</span><span class="badge b100">크레딧 100%</span></div>
+            <div class="pcard-s">보유 사진·영상으로 제작 · 촬영 없음</div>
+            <div class="pcard-p">49,000<small>C</small></div>
+            <div class="pcard-c c100">크레딧 100% 사용 가능<span>현금 결제 0원</span></div>
+            <button type="button" class="addbtn" data-add="m_shortform">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">블로그 월 관리 (월 4편 + 인스타 8건)</span><span class="badge b100">크레딧 100%</span></div>
+            <div class="pcard-s">원고·이미지·해시태그 포함 / 월</div>
+            <div class="pcard-p">190,000<small>C / 월</small></div>
+            <div class="pcard-c c100">크레딧 100% 사용 가능<span>현금 결제 0원</span></div>
+            <button type="button" class="addbtn" data-add="m_blog">담기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ④ 홈페이지·PPT·디자인 서비스 -->
+    <div class="tabpanel" id="tab-web" role="tabpanel" hidden>
+      <div class="cat-note">
+        <span class="badge b100">크레딧 100% 차감 가능</span>
+        <span class="grow"><b>홈페이지·PPT·브랜딩은 크레딧 100% 차감 가능</b>합니다. 부족분은 현금으로 보완할 수 있고, 부가세는 별도입니다.</span>
+      </div>
+
+      <div class="pcard-group">
+        <h4>반응형 홈페이지 제작 <small>부가세 별도 · 도메인 1년 포함 · 월 관리비 0원 · 크레딧 100%</small></h4>
+        <div class="pcards">
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">홈페이지 베이직</span><span class="badge b100">크레딧 100%</span></div>
+            <div class="pcard-s">학원 소개·상담·오시는 길 기본 구성 · 도메인 1년 포함</div>
+            <div class="pcard-p">340,000<small>C</small></div>
+            <div class="pcard-c c100">크레딧 100% 사용 가능<span>현금 결제 0원 · 부가세 별도</span></div>
+            <button type="button" class="addbtn" data-add="web_basic">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">홈페이지 스탠다드</span><span class="badge b100">크레딧 100%</span></div>
+            <div class="pcard-s">메뉴·게시판·상담 폼 확장 구성</div>
+            <div class="pcard-p">800,000<small>C</small></div>
+            <div class="pcard-c c100">크레딧 100% 사용 가능<span>현금 결제 0원 · 부가세 별도</span></div>
+            <button type="button" class="addbtn" data-add="web_std">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">홈페이지 프리미엄</span><span class="badge b100">크레딧 100%</span></div>
+            <div class="pcard-s">브랜딩·콘텐츠·운영 툴 연동 구성</div>
+            <div class="pcard-p">1,500,000<small>C</small></div>
+            <div class="pcard-c c100">크레딧 100% 사용 가능<span>현금 결제 0원 · 부가세 별도</span></div>
+            <button type="button" class="addbtn" data-add="web_prem">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">토핑 (추가 기능) — 런칭 7,000 C 균일</span><span class="badge b100">크레딧 100%</span></div>
+            <div class="pcard-s">정가 10,000~20,000원 → 런칭 7,000 C · 선착순 10개 업체 · 토핑 하나당 수정 2회 (전체 토핑 10,000~300,000 C)</div>
+            <div class="pcard-p">7,000<small>C / 1개</small></div>
+            <div class="pcard-c c100">크레딧 100% 사용 가능<span>현금 결제 0원</span></div>
+            <button type="button" class="addbtn" data-add="web_topping">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">납품 후 수정·업그레이드</span><span class="badge b100">크레딧 100%</span></div>
+            <div class="pcard-s">1건 기준 · 월 관리비 0원</div>
+            <div class="pcard-p">20,000<small>C / 건</small></div>
+            <div class="pcard-c c100">크레딧 100% 사용 가능<span>현금 결제 0원</span></div>
+            <button type="button" class="addbtn" data-add="web_fix">담기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard-group">
+        <h4>PPT 제작 대행 <small>제안가 · 크레딧 100%</small></h4>
+        <div class="pcards">
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">PPT 10장</span><span class="badge b100">크레딧 100%</span></div>
+            <div class="pcard-s">학원 설명회·상담용 PPT 제작</div>
+            <div class="pcard-p">150,000<small>C</small></div>
+            <div class="pcard-c c100">크레딧 100% 사용 가능<span>현금 결제 0원</span></div>
+            <button type="button" class="addbtn" data-add="ppt10">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">PPT 20장</span><span class="badge b100">크레딧 100%</span></div>
+            <div class="pcard-s">학원 설명회·상담용 PPT 제작</div>
+            <div class="pcard-p">250,000<small>C</small></div>
+            <div class="pcard-c c100">크레딧 100% 사용 가능<span>현금 결제 0원</span></div>
+            <button type="button" class="addbtn" data-add="ppt20">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">PPT 30장</span><span class="badge b100">크레딧 100%</span></div>
+            <div class="pcard-s">학원 설명회·상담용 PPT 제작</div>
+            <div class="pcard-p">390,000<small>C</small></div>
+            <div class="pcard-c c100">크레딧 100% 사용 가능<span>현금 결제 0원</span></div>
+            <button type="button" class="addbtn" data-add="ppt30">담기</button>
+          </div>
+          <div class="pcard">
+            <div class="pcard-h"><span class="pcard-t">학원 컨설팅·브랜딩 컨셉 기획</span></div>
+            <div class="pcard-s">상담 후 확정 · 수정 횟수 제외</div>
+            <div class="pcard-p">0<small>원 + 상담 후 확정</small></div>
+            <div class="pcard-c c100" style="background:#f1f5f9;color:#475569;">크레딧 사용 안 함<span>먼저 무료 상담으로 방향을 잡아 드립니다.</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="cart-note">홈페이지·PPT·디자인 용역은 부가세 별도입니다. 크레딧이 부족하면 차액을 현금으로 보완해 결제하실 수 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 장바구니 & 주문서 ================= -->
+<section class="sec" id="cart">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill amber">장바구니</span>
+      <h2>크레딧 차감 신청 장바구니 &amp; 카톡 주문서</h2>
+      <p class="desc">원하는 항목을 담으면 <b>총 주문 금액 · 이번 주문 최대 크레딧 사용 가능액 · 실비 결제(차액) 예정액</b>을 규칙대로 자동 계산합니다. 신청서를 복사해 카톡으로 보내 주세요.</p>
+    </div>
+    <div class="cart-grid">
+      <div class="cart-main">
+        <div class="cart-card">
+          <div class="cart-card-head"><h3>담은 품목</h3><button type="button" id="clearCartBtn" class="chipbtn ghost">모두 비우기</button></div>
+          <div id="cartList"></div>
+        </div>
+        <div class="cart-card">
+          <h3>주문 신청 정보</h3>
+          <div class="of-grid">
+            <label>학원명 <input id="ofAcademy" type="text" autocomplete="off" placeholder="예: 해빛수학" /></label>
+            <label>담당자 연락처 <input id="ofContact" type="tel" inputmode="tel" autocomplete="off" placeholder="010-0000-0000" /></label>
+            <label class="wide">수령 주소 (실물 품목 직배송) <input id="ofAddress" type="text" autocomplete="off" placeholder="예: 서울시 ○○구 ○○로 12, 3층" /></label>
+            <label class="wide">요청 메모 (선택) <input id="ofMemo" type="text" autocomplete="off" placeholder="예: 1월 개강 전 도착 희망" /></label>
+          </div>
+          <button type="button" class="btn btn-blue big" id="copyOrderBtn">📋 주문 신청서 복사 (카톡 전송)</button>
+          <div id="orderMsg" class="msg" role="status"></div>
+        </div>
+      </div>
+      <aside class="cart-side">
+        <div class="sum-card" id="sumCard"></div>
+      </aside>
+    </div>
+    <p class="cart-note"><b>모든 실물 품목은 인쇄소·총판에서 학원 주소로 직배송됩니다.</b> (피플원 직접 포장·택배 0건) / 인쇄·디자인 용역 부가세 별도, 종이책 면세, 배송비 별도. · <b>디지털·디자인은 크레딧 100%</b>, <b>실물·인쇄·거치대는 크레딧 최대 50%</b>까지 차감되며 나머지는 실비로 결제합니다.</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><b>주식회사 피플원</b> · 피플원 크레딧 전용몰<br>https://chaminjae.or.kr/peopleworks/credit-mall/ · 010-2255-5841 · kimchitouch@gmail.com</div>
+    <div class="foot-links">
+      <a href="../">피플원 홈</a>
+      <a href="../manual/">전용서점 매뉴얼</a>
+      <a href="../bookstore/">학원 교재몰</a>
+      <a href="#top">맨 위로 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   피플원 크레딧 전용몰 — 설정 · 데이터 · 저장소
+   ══════════════════════════════════════════════════════════════ */
+const CFG = {
+  DB_BASE: 'https://textdb.dev/api/data/',
+  KEY_PREFIX: 'pw_credit_mall_',
+  INDEX_KEY: 'pw_credit_mall_index_7d3b9e21c4a6',
+  APP: 'pw-credit-mall',
+  INDEX_APP: 'pw-credit-mall-index',
+  ADMIN_PW: 'people2027',
+  LOCAL_PREFIX: 'pw_credit_mall_local_v1:',
+  LS_CART: 'pw_credit_mall_cart_v1',
+  LS_ORDER_INFO: 'pw_credit_mall_order_info_v1',
+  LS_ADMIN: 'pw_credit_mall_admin_auth_v1'
+};
+
+/* 체험용 데모 — 해빛수학 / PIN 0000 · 잔액 185,000 C
+   적립 66,400 + 90,000 + 95,000 = 251,400 C
+   차감 22,500(현수막 50%) + 30,000(디자인 100%) + 13,900(PDF 100%) = 66,400 C */
+const DEMO_CODE = 'HB01';
+const DEMO_LEDGER = {
+  app: CFG.APP, v: 1, name: '해빛수학', code: DEMO_CODE, demo: true,
+  tx: [
+    { id: 'd1', at: '2026-10-10', kind: 'in', amount: 66400, label: '전용서점 10월 정산' },
+    { id: 'd2', at: '2026-11-10', kind: 'in', amount: 90000, label: '전용서점 11월 정산' },
+    { id: 'd3', at: '2026-12-10', kind: 'in', amount: 95000, label: '전용서점 12월 정산' },
+    { id: 'd4', at: '2026-12-11', kind: 'out', amount: 22500, rule: '50', label: '사거리 현수막 세트(45,000원) 중 크레딧 50% 사용' },
+    { id: 'd5', at: '2026-12-12', kind: 'out', amount: 30000, rule: '100', label: 'X배너 60×180 디자인 1종 (현금 0원)' },
+    { id: 'd6', at: '2026-12-16', kind: 'out', amount: 13900, rule: '100', label: '출력용 PDF 워크북 《사격이 가르쳐준 멈춤의 기술》 학원·수업용' }
+  ],
+  orders: []
+};
+
+/* ── 도서출판 피플 자체 도서 33종 ── */
+const PDF_STD = { g: 4900, s: 9900, listG: 5900, listS: 11800 };
+const A_TIER = { type: 'A', minQty: 20 };
+const A8_TIER = { type: 'A8', minQty: 20 };
+const FLAT20 = (unit) => ({ type: 'flat', unit: unit, minQty: 20 });
+const BOOKS = [
+  { id: 1, title: '마음 씨앗 ① 나를 사랑하는 첫걸음', author: '한사람', pages: '120쪽(컬러)', price: 11000, tags: ['lib','print','pdf'], print: FLAT20(11000), pdf: { g: 4500, s: 8900, listG: 4900, listS: 9800 } },
+  { id: 2, title: '마음 씨앗 ② 너와 함께 웃는 하루', author: '한사람', pages: '120쪽(컬러)', price: 11000, tags: ['lib','print','pdf'], print: FLAT20(11000), pdf: { g: 4500, s: 8900, listG: 4900, listS: 9800 } },
+  { id: 3, title: '엄마와 함께 읽는 마음 씨앗', author: '한사람', pages: '116쪽(컬러)', price: 21000, tags: ['lib','print','pdf'], print: FLAT20(21000), pdf: { g: 6400, s: 12900, listG: 6900, listS: 13800 } },
+  { id: 4, title: '마음 씨앗 3권 세트', author: '한사람', pages: '3권 세트', price: 37000, tags: ['lib','print'], print: { type: 'flat', unit: 37000, minQty: 1 }, pdf: null },
+  { id: 5, title: '한 권으로 끝내는 고학년 파닉스', author: '도서출판 피플 교육개발원', pages: '126쪽', price: 13000, tags: ['lib','print','pdf'], print: FLAT20(12000), pdf: Object.assign({}, PDF_STD) },
+  { id: 6, title: '1932 경성, 이름 없는 밀정들의 기록', author: '한사람', pages: '46쪽', price: 12000, tags: ['lib','print'], print: FLAT20(12000), pdf: null },
+  { id: 7, title: 'AI를 지휘하는 수학 1 (입문편)', author: '도서출판 피플 교육개발원', pages: '209쪽', price: 17000, tags: ['lib','print'], print: FLAT20(12900), pdf: null },
+  { id: 8, title: 'AI를 지휘하는 수학 2 (기본편)', author: '도서출판 피플 교육개발원', pages: '202쪽', price: 17000, tags: ['lib','print'], print: FLAT20(12900), pdf: null },
+  { id: 9, title: 'AI를 지휘하는 수학 3 (심화편)', author: '도서출판 피플 교육개발원', pages: '200쪽', price: 17000, tags: ['lib','print'], print: FLAT20(12900), pdf: null },
+  { id: 10, title: 'AI 시대, 무가치함과 싸우는 법', author: '한사람', pages: '64쪽', price: 15000, tags: ['lib','print'], print: FLAT20(11900), pdf: null },
+  { id: 11, title: '사격이 가르쳐준 멈춤의 기술', author: '김연재', pages: '208쪽', price: 17000, tags: ['lib','print','pdf'], print: FLAT20(12900), pdf: { g: 6900, s: 13900, listG: 7900, listS: 15800 } },
+  { id: 12, title: '수능국어 워크북 : 비문학편(통합) — 유형 A', author: '도서출판 피플 교육개발원', pages: '70쪽', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 13, title: '수능국어 워크북 : 비문학편(통합) — 유형 A+', author: '도서출판 피플 교육개발원', pages: '70쪽', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 14, title: '수능국어 워크북 ① 비문학 — 인문·사회·법', author: '도서출판 피플 교육개발원', pages: '40쪽', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 15, title: '수능국어 워크북 ② 비문학 — 경제·금융', author: '도서출판 피플 교육개발원', pages: '40쪽', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 16, title: '수능국어 워크북 ③ 비문학 — 과학·기술·AI', author: '도서출판 피플 교육개발원', pages: '40쪽', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 17, title: '수능국어 워크북 ④ 비문학 — 예술·매체·주제통합', author: '도서출판 피플 교육개발원', pages: '40쪽', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 18, title: '수능국어 워크북 ⑤ 문학 — 고전시가·현대시', author: '도서출판 피플 교육개발원', pages: '40쪽', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 19, title: '수능국어 워크북 ⑥ 문학 — 고전소설·현대소설', author: '도서출판 피플 교육개발원', pages: '40쪽', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 20, title: '수능국어 워크북 ⑦ 문법 기초', author: '도서출판 피플 교육개발원', pages: '40쪽', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 21, title: '수능국어 워크북 ⑧ 화법·작문 실전', author: '도서출판 피플 교육개발원', pages: '24쪽', price: 10000, tags: ['study','print','pdf'], print: A8_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 22, title: '예비중을 위한 중등국어 길라잡이', author: '도서출판 피플 교육개발원', pages: '64쪽', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 23, title: '겨울방학 8주 완성! 중1 과학', author: '도서출판 피플 교육개발원', pages: '50쪽(컬러)', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 24, title: '겨울방학 8주 완성! 중2 과학', author: '도서출판 피플 교육개발원', pages: '52쪽', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 25, title: '겨울방학 8주 완성! 중3 과학', author: '도서출판 피플 교육개발원', pages: '52쪽', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 26, title: '8주 완성 고등 화학 길라잡이', author: '도서출판 피플 교육개발원', pages: '96쪽', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 27, title: '8주 완성 고등생명 길라잡이', author: '도서출판 피플 교육개발원', pages: '80쪽', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 28, title: '이야기로 먼저 만나는 중1 영문법 1편', author: '김연준 (Josh쌤)', pages: '88쪽', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 29, title: '이야기로 먼저 만나는 중1 영문법 2편', author: '김연준 (Josh쌤)', pages: '90쪽', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 30, title: '이야기로 먼저 만나는 중2 영문법 1편', author: '김연준 (Josh쌤)', pages: '90쪽', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 31, title: '이야기로 먼저 만나는 중2 영문법 2편', author: '김연준 (Josh쌤)', pages: '90쪽', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 32, title: '이야기로 먼저 만나는 중3 영문법 1편', author: '김연준 (Josh쌤)', pages: '90쪽', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) },
+  { id: 33, title: '이야기로 먼저 만나는 중3 영문법 2편', author: '김연준 (Josh쌤)', pages: '90쪽', price: 13000, tags: ['study','print','pdf'], print: A_TIER, pdf: Object.assign({}, PDF_STD) }
+];
+const BOOK_BY_ID = new Map(BOOKS.map(b => [b.id, b]));
+
+/* ── 실물 책 20+α 단가 (A: 정가 13,000 / A8: 정가 10,000) ── */
+const TIERS = {
+  A: [
+    { min: 20, max: 29, unit: 9900, label: '20~29권' },
+    { min: 30, max: 99, unit: 9400, label: '30~99권' },
+    { min: 100, max: 199, unit: 8900, label: '100~199권' },
+    { min: 200, max: Infinity, unit: 8400, label: '200권 이상' }
+  ],
+  A8: [
+    { min: 20, max: 29, unit: 7900, label: '20~29권' },
+    { min: 30, max: 99, unit: 7500, label: '30~99권' },
+    { min: 100, max: Infinity, unit: 7100, label: '100권 이상' }
+  ]
+};
+function tierOf(book, qty) {
+  const p = book.print;
+  if (!p) return null;
+  if (p.type === 'A' || p.type === 'A8') {
+    const arr = TIERS[p.type];
+    for (const t of arr) if (qty >= t.min && qty <= t.max) return t;
+    return null;
+  }
+  return { min: p.minQty, max: Infinity, unit: p.unit, label: p.minQty > 1 ? p.minQty + '권 이상' : '정가' };
+}
+function unitOfBookPrint(book, qty) { const t = tierOf(book, qty); return t ? t.unit : book.print.unit; }
+
+/* ── 도서 외 상품 (ITEMS) · rule: 'full' = 크레딧 100% / 'half' = 크레딧 최대 50% ── */
+const ITEMS = {
+ cal30: { name: '탁상달력 30부 (230×165·26쪽·디자인 포함)', price: 420000, rule: 'half', cat: '탁상달력' },
+ cal50: { name: '탁상달력 50부 (230×165·26쪽·디자인 포함)', price: 390000, rule: 'half', cat: '탁상달력' },
+ cal100: { name: '탁상달력 100부 (230×165·26쪽·디자인 포함)', price: 560000, rule: 'half', cat: '탁상달력' },
+ cal200: { name: '탁상달력 200부 (230×165·26쪽·디자인 포함)', price: 890000, rule: 'half', cat: '탁상달력' },
+ cal300: { name: '탁상달력 300부 (230×165·26쪽·디자인 포함)', price: 1290000, rule: 'half', cat: '탁상달력' },
+ calp50: { name: '탁상달력 인쇄만 50부 (원고 제공)', price: 207130, rule: 'half', cat: '탁상달력' },
+ calp100: { name: '탁상달력 인쇄만 100부 (원고 제공)', price: 391050, rule: 'half', cat: '탁상달력' },
+ calp200: { name: '탁상달력 인쇄만 200부 (원고 제공)', price: 736780, rule: 'half', cat: '탁상달력' },
+ calp300: { name: '탁상달력 인쇄만 300부 (원고 제공)', price: 1082510, rule: 'half', cat: '탁상달력' },
+ caldesign: { name: '탁상달력 디자인 단품 (1종·시안 2회 수정)', price: 150000, rule: 'full', cat: '탁상달력' },
+ ban500: { name: '현수막 500×90 · 디자인 포함 (아일렛+끈·배송 포함)', price: 45000, rule: 'half', cat: '현수막' },
+ ban600: { name: '현수막 600×90 · 디자인 포함 (배송 포함)', price: 52000, rule: 'half', cat: '현수막' },
+ banp500: { name: '현수막 500×90 · 인쇄만 (원고 제공·배송 3,000원 별도)', price: 16000, rule: 'half', cat: '현수막' },
+ banp600: { name: '현수막 600×90 · 인쇄만 (원고 제공·배송 3,000원 별도)', price: 22000, rule: 'half', cat: '현수막' },
+ bandesign: { name: '현수막 디자인만 (1종·수정 2회)', price: 30000, rule: 'full', cat: '디자인' },
+ xb_in: { name: 'X배너 60×180 · 실내 거치대 세트 (디자인 포함)', price: 52000, rule: 'half', cat: 'X배너' },
+ xb_out: { name: 'X배너 60×180 · 실외 물통 거치대(단면) 세트 (디자인 포함)', price: 58000, rule: 'half', cat: 'X배너' },
+ xb_double: { name: 'X배너 60×180 · 실외 물통 양면(출력 2장) 세트 (디자인 포함)', price: 80000, rule: 'half', cat: 'X배너' },
+ xb_only: { name: 'X배너 출력물만 (거치대 재사용)', price: 20000, rule: 'half', cat: 'X배너' },
+ xb_design: { name: 'X배너 디자인만 (1종·수정 2회)', price: 30000, rule: 'full', cat: '디자인' },
+ po_a2_10: { name: 'A2 포스터 10장 (인쇄만·배송 포함)', price: 20000, rule: 'half', cat: '포스터' },
+ po_a2_50: { name: 'A2 포스터 50장 (인쇄만·배송 포함)', price: 45000, rule: 'half', cat: '포스터' },
+ po_a2_100: { name: 'A2 포스터 100장 (인쇄만·배송 포함)', price: 70000, rule: 'half', cat: '포스터' },
+ po_a3_10: { name: 'A3 포스터 10장 (인쇄만·배송 포함)', price: 8000, rule: 'half', cat: '포스터' },
+ po_a3_50: { name: 'A3 포스터 50장 (인쇄만·배송 포함)', price: 18000, rule: 'half', cat: '포스터' },
+ po_a3_100: { name: 'A3 포스터 100장 (인쇄만·배송 포함)', price: 29000, rule: 'half', cat: '포스터' },
+ po_design: { name: '포스터 디자인 1종 (A2/A3·수정 2회)', price: 60000, rule: 'full', cat: '디자인' },
+ fl_1000_p: { name: 'A4 양면 1,000장 · 인쇄만 (배송 포함)', price: 48000, rule: 'half', cat: '전단지' },
+ fl_1000_d: { name: 'A4 양면 1,000장 · 디자인 포함 (배송 포함)', price: 98000, rule: 'half', cat: '전단지' },
+ fl_2000_p: { name: 'A4 양면 2,000장 · 인쇄만 (배송 포함)', price: 60000, rule: 'half', cat: '전단지' },
+ fl_2000_d: { name: 'A4 양면 2,000장 · 디자인 포함 (배송 포함)', price: 110000, rule: 'half', cat: '전단지' },
+ fl_4000_p: { name: 'A4 양면 4,000장 · 인쇄만 (배송 포함)', price: 90000, rule: 'half', cat: '전단지' },
+ fl_4000_d: { name: 'A4 양면 4,000장 · 디자인 포함 (배송 포함)', price: 140000, rule: 'half', cat: '전단지' },
+ fl_design: { name: '전단지 디자인 1종 (양면·수정 2회)', price: 50000, rule: 'full', cat: '디자인' },
+ m_cardnews: { name: '카드뉴스 1세트 (5~8장)', price: 60000, rule: 'full', cat: '디자인' },
+ m_shortform: { name: '숏폼 1편 (30초·보유 사진·영상)', price: 49000, rule: 'full', cat: '디자인' },
+ m_blog: { name: '블로그 월 관리 (월 4편 + 인스타 8건)', price: 190000, rule: 'full', cat: '디자인' },
+ web_basic: { name: '반응형 홈페이지 베이직 (도메인 1년 포함)', price: 340000, rule: 'full', cat: '홈페이지' },
+ web_std: { name: '반응형 홈페이지 스탠다드 (도메인 1년 포함)', price: 800000, rule: 'full', cat: '홈페이지' },
+ web_prem: { name: '반응형 홈페이지 프리미엄 (도메인 1년 포함)', price: 1500000, rule: 'full', cat: '홈페이지' },
+ web_topping: { name: '홈페이지 토핑 1개 (런칭 7,000 C 균일)', price: 7000, rule: 'full', cat: '홈페이지' },
+ web_fix: { name: '홈페이지 납품 후 수정·업그레이드 (1건)', price: 20000, rule: 'full', cat: '홈페이지' },
+ ppt10: { name: 'PPT 제작 대행 10장', price: 150000, rule: 'full', cat: 'PPT' },
+ ppt20: { name: 'PPT 제작 대행 20장', price: 250000, rule: 'full', cat: 'PPT' },
+ ppt30: { name: 'PPT 제작 대행 30장', price: 390000, rule: 'full', cat: 'PPT' }
+};
+
+/* ══════════════════════════════════════════════════════════════
+   유틸리티
+   ══════════════════════════════════════════════════════════════ */
+const $ = (id) => document.getElementById(id);
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function fmt(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+function todayISO() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; }
+function fmtDate(at) { const m = String(at || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[2]}.${m[3]}` : String(at || ''); }
+function fmtWhen(ts) { const d = new Date(Number(ts)); if (isNaN(d.getTime())) return ''; const p = n => String(n).padStart(2, '0'); return `${d.getMonth() + 1}월 ${d.getDate()}일 ${p(d.getHours())}:${p(d.getMinutes())}`; }
+function setMsg(id, text, type) { const el = $(id); if (!el) return; el.textContent = text || ''; el.className = 'msg' + (text ? ' show' : '') + (type ? ' ' + type : ''); }
+function setCloudStatus(st) {
+  const el = $('cloudStatus'); if (!el) return;
+  el.dataset.state = st;
+  el.textContent = { idle: '☁️ 연결 대기', loading: '☁️ 불러오는 중…', ok: '☁️ 저장소 연결됨', err: '⚠️ 저장소 연결 실패' }[st] || '';
+}
+let toastTimer = null;
+function toast(text) {
+  const el = $('toast'); if (!el) return;
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+async function copyText(text) {
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove(); return ok;
+  } catch (e) { return false; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   저장소 — textdb.dev + 로컬 fallback
+   키: SHA-256(정규화학원명:PIN) → 학원명·PIN이 키에 드러나지 않음 (PIN은 저장 안 함)
+   ══════════════════════════════════════════════════════════════ */
+async function sha256Hex(str) {
+  if (!(window.crypto && crypto.subtle && crypto.subtle.digest)) throw new Error('NO_SUBTLE');
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function normName(s) { return String(s == null ? '' : s).normalize('NFC').replace(/\s+/g, '').toLowerCase(); }
+async function ledgerKeyOf(name, pin) { return CFG.KEY_PREFIX + await sha256Hex(normName(name) + ':' + String(pin)); }
+
+async function fetchWithTimeout(url, opts, ms) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), ms || 7000);
+  try { return await fetch(url, Object.assign({}, opts || {}, { signal: ctrl.signal })); } finally { clearTimeout(t); }
+}
+async function cloudGet(key) {
+  const res = await fetchWithTimeout(CFG.DB_BASE + encodeURIComponent(key), { cache: 'no-store' });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const text = await res.text();
+  if (!text || !text.trim()) return null;
+  let val; try { val = JSON.parse(text); } catch (e) { return null; }
+  for (let i = 0; i < 3 && typeof val === 'string'; i++) { try { val = JSON.parse(val); } catch (e) { return null; } }
+  return val && typeof val === 'object' ? val : null;
+}
+async function cloudSet(key, doc) {
+  const res = await fetchWithTimeout(CFG.DB_BASE + encodeURIComponent(key), {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(doc), cache: 'no-store'
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return true;
+}
+function localGet(key) { try { const s = localStorage.getItem(CFG.LOCAL_PREFIX + key); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+function localSet(key, doc) { try { localStorage.setItem(CFG.LOCAL_PREFIX + key, JSON.stringify(doc)); return true; } catch (e) { return false; } }
+function balanceOf(doc) { return (doc && Array.isArray(doc.tx) ? doc.tx : []).reduce((s, t) => s + (t.kind === 'in' ? Number(t.amount) || 0 : -(Number(t.amount) || 0)), 0); }
+
+/* ══════════════════════════════════════════════════════════════
+   상태
+   ══════════════════════════════════════════════════════════════ */
+let state = { academy: null, balance: null, demo: false, tx: [] };
+let cart = [];
+let ui = { filter: 'all', search: '' };
+/* ══════════════════════════════════════════════════════════════
+   내 크레딧 잔액 조회
+   ══════════════════════════════════════════════════════════════ */
+function hideResult() { const el = $('balanceResult'); el.hidden = true; el.innerHTML = ''; }
+function txSortDesc(a, b) { return String(b.at || '').localeCompare(String(a.at || '')); }
+
+function renderLrow(t) {
+  const ruleBadge = t.rule === '50' ? '<span class="badge b50">크레딧 50%</span>' : (t.rule === '100' ? '<span class="badge b100">크레딧 100%</span>' : '');
+  return `<div class="lrow">
+    <span class="l-date">${esc(fmtDate(t.at))}</span>
+    <span class="l-label">${esc(t.label || '')} ${ruleBadge}${t.note ? `<br><small style="color:#5b6b82;font-weight:600;">${esc(t.note)}</small>` : ''}</span>
+    <span class="l-amt ${t.kind === 'in' ? 'plus' : 'minus'}">${t.kind === 'in' ? '+' : '−'}${fmt(t.amount)} C</span>
+  </div>`;
+}
+
+function showBalance(doc, opts) {
+  opts = opts || {};
+  const tx = Array.isArray(doc.tx) ? doc.tx.slice() : [];
+  const ins = tx.filter(t => t.kind === 'in').sort(txSortDesc);
+  const outs = tx.filter(t => t.kind === 'out').sort(txSortDesc);
+  const sumIn = ins.reduce((s, t) => s + (Number(t.amount) || 0), 0);
+  const sumOut = outs.reduce((s, t) => s + (Number(t.amount) || 0), 0);
+  const bal = sumIn - sumOut;
+  state.academy = { name: doc.name || '', code: doc.code || '', key: opts.key || null };
+  state.balance = bal; state.demo = !!opts.demo; state.tx = tx;
+  const el = $('balanceResult');
+  el.innerHTML = `
+    <div class="bres-top">
+      <div class="bres-name-row">
+        <span class="bres-name">${esc(doc.name || '')}</span>
+        ${doc.code ? `<span class="bres-code">학원코드 ${esc(doc.code)}</span>` : ''}
+        ${opts.demo ? '<span class="badge demo">체험용 예시 데이터</span>' : ''}
+        ${opts.fromLocal ? '<span class="badge rec">로컬 저장본</span>' : ''}
+      </div>
+      <div class="bres-bal-row">
+        <span class="bres-bal">${fmt(bal)}<small>C</small></span>
+        <span class="bres-eq">= ${fmt(bal)}원 상당 · 1 크레딧 = 1원</span>
+      </div>
+      <div class="bres-tot">
+        <span class="in">누적 적립 +${fmt(sumIn)} C</span>
+        <span class="out">누적 사용 −${fmt(sumOut)} C</span>
+        <span>거래 내역 ${tx.length}건</span>
+      </div>
+      <p class="bres-rule"><b>사용 한도:</b> 디지털·디자인은 크레딧 100%, 실물·인쇄·거치대는 최대 50%까지 차감됩니다. 현금 지급·외부 문구류 구매에는 쓸 수 없습니다.</p>
+    </div>
+    <div class="bres-cols">
+      <div class="ledger in"><h4><span class="dot"></span>적립 내역<small>+${fmt(sumIn)} C</small></h4>
+        ${ins.length ? ins.map(renderLrow).join('') : '<p class="empty">아직 적립 내역이 없어요.</p>'}
+      </div>
+      <div class="ledger out"><h4><span class="dot"></span>차감 내역<small>−${fmt(sumOut)} C</small></h4>
+        ${outs.length ? outs.map(renderLrow).join('') : '<p class="empty">아직 차감 내역이 없어요.</p>'}
+      </div>
+    </div>`;
+  el.hidden = false;
+  const ofA = $('ofAcademy');
+  if (ofA && !ofA.value.trim()) ofA.value = doc.name || '';
+  renderCart();
+  renderAdminAcademySelect();
+}
+
+async function doLookup(rawName, pin) {
+  const nameIn = String(rawName || '').trim();
+  pin = String(pin || '').replace(/\D/g, '').slice(0, 4);
+  setMsg('lookupMsg', '', '');
+  if (!nameIn) { setMsg('lookupMsg', '학원명(또는 학원코드)을 입력해 주세요. 체험용 데모는 해빛수학 / 0000 입니다.', 'err'); $('academyInput').focus(); return; }
+  if (!/^\d{4}$/.test(pin)) { setMsg('lookupMsg', 'PIN 4자리 숫자를 입력해 주세요. (체험용 데모 PIN: 0000)', 'err'); $('pinInput').focus(); return; }
+  const dn = normName(nameIn);
+  if ((dn === normName('해빛수학') || dn === normName(DEMO_CODE)) && pin === '0000') {
+    setCloudStatus('ok');
+    showBalance(DEMO_LEDGER, { demo: true, key: null });
+    setMsg('lookupMsg', '체험용 예시 데이터입니다. (해빛수학 / 0000 · 실제 학원 기록이 아닙니다)', 'info');
+    $('balanceResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return;
+  }
+  const btn = $('lookupBtn'); const oldLabel = btn.textContent;
+  btn.disabled = true; btn.textContent = '조회 중…';
+  setCloudStatus('loading');
+  try {
+    let index = null;
+    try { index = await cloudGet(CFG.INDEX_KEY); } catch (e) { index = null; }
+    if (!index) index = localGet(CFG.INDEX_KEY);
+    let targetName = nameIn;
+    if (index && index.entries && typeof index.entries === 'object') {
+      for (const hk of Object.keys(index.entries)) {
+        const en = index.entries[hk] || {};
+        if (en.code && normName(en.code) === dn) { targetName = en.name || nameIn; break; }
+      }
+    }
+    let key;
+    try { key = await ledgerKeyOf(targetName, pin); }
+    catch (e) { setMsg('lookupMsg', '이 브라우저에서는 보안 해시 기능을 사용할 수 없어요. 최신 크롬·사파리·카카오톡 내부 브라우저에서 다시 시도해 주세요.', 'err'); hideResult(); return; }
+    let doc = null, fromLocal = false, cloudError = false;
+    try { doc = await cloudGet(key); setCloudStatus('ok'); }
+    catch (e) { cloudError = true; setCloudStatus('err'); doc = localGet(key); if (doc) fromLocal = true; }
+    if (doc && (doc.app !== CFG.APP || doc.deleted)) doc = null;
+    if (!doc) {
+      if (!state.academy) hideResult();
+      if (cloudError) setMsg('lookupMsg', '지금은 크레딧 저장소에 연결할 수 없어요. 인터넷 연결을 확인한 뒤 다시 시도하거나, 아래 「체험용 데모 보기 (해빛수학 / 0000)」로 화면을 먼저 확인해 보세요.', 'warn');
+      else setMsg('lookupMsg', '일치하는 학원 정보를 찾지 못했어요. 학원명(또는 학원코드)과 PIN 4자리를 다시 확인해 주세요. 체험용 데모: 해빛수학 / 0000', 'err');
+      return;
+    }
+    showBalance(doc, { demo: false, key: key, fromLocal: fromLocal });
+    setMsg('lookupMsg', fromLocal ? '클라우드 연결이 원활하지 않아 이 기기에 저장된 최신 기록으로 보여 드립니다.' : `조회 완료 — ${doc.name}의 크레딧 잔액은 ${fmt(balanceOf(doc))} C 입니다.`, fromLocal ? 'warn' : 'ok');
+  } finally {
+    btn.disabled = false; btn.textContent = oldLabel;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ① 도서 — 20+α 계산기 · 33종 목록
+   ══════════════════════════════════════════════════════════════ */
+function buildCalcOptions() {
+  const sel = $('calcBook');
+  const aList = BOOKS.filter(b => b.print && b.print.type === 'A');
+  const a8List = BOOKS.filter(b => b.print && b.print.type === 'A8');
+  sel.innerHTML =
+    `<optgroup label="46배판 흑백 학습 교재 (정가 13,000원) — ${aList.length}종">` +
+    aList.map(b => `<option value="${b.id}">${esc(b.title)} — 정가 ${fmt(b.price)}원</option>`).join('') +
+    '</optgroup><optgroup label="《수능국어 워크북 ⑧ 화법·작문 실전》 (정가 10,000원)">' +
+    a8List.map(b => `<option value="${b.id}">${esc(b.title)} — 정가 ${fmt(b.price)}원</option>`).join('') +
+    '</optgroup>';
+  sel.value = '14';
+}
+function currentCalc() {
+  const b = BOOK_BY_ID.get(Number($('calcBook').value)) || BOOKS[13];
+  let qty = parseInt(String($('calcQty').value).replace(/[^\d]/g, ''), 10);
+  if (!qty || qty < 1) qty = 1;
+  return { book: b, qty: qty };
+}
+function renderCalc() {
+  const cur = currentCalc(); const book = cur.book; const qty = cur.qty;
+  const out = $('calcOut'), tierEl = $('calcTier');
+  document.querySelectorAll('#qbtns .qbtn').forEach(b => b.classList.toggle('on', Number(b.dataset.q) === qty));
+  let w = $('calcWarn');
+  if (!w) { w = document.createElement('div'); w.id = 'calcWarn'; w.className = 'calc-warn'; $('calc').appendChild(w); }
+  const t = tierOf(book, qty);
+  if (!t) {
+    const pdfTxt = book.pdf ? `PDF 워크북 ${fmt(book.pdf.g)} C(가정용) / ${fmt(book.pdf.s)} C(학원·수업용)` : 'PDF 워크북';
+    out.innerHTML = `<div class="calc-main"><div class="calc-line1">${qty}권 — 20권 미만 소량 주문</div><div class="calc-big">20권 이상부터 <em>20+α 직배송</em></div></div>`;
+    tierEl.innerHTML = '';
+    w.textContent = `20권 미만 소량: 「${book.title}」을 ${pdfTxt} (크레딧 100%)로 바로 받거나, 교보문고 퍼플 POD 종이책(정가 ${fmt(book.price)}원 · 교보 배송)으로 주문하실 수 있어요. 20권 이상부터 20+α로 인쇄소에서 학원으로 직배송됩니다.`;
+    w.hidden = false;
+    return;
+  }
+  w.hidden = true;
+  const total = t.unit * qty;
+  const half = Math.floor(total / 2);
+  const disc = Math.round((1 - t.unit / book.price) * 100);
+  out.innerHTML = `<div class="calc-main">
+      <div class="calc-line1">${qty}권 · 권당 ${fmt(t.unit)} C (${esc(t.label)} 단가) · 정가 ${fmt(book.price)}원 대비 ${disc}% 할인 · 종이책 면세</div>
+      <div class="calc-big">합계 <em>${fmt(total)} C</em></div>
+      <div class="calc-split">실물 책은 <b>크레딧 최대 50%</b> 차감 → <span class="c">크레딧 최대 ${fmt(half)} C</span> + <span class="h">실비 결제 ${fmt(total - half)}원</span></div>
+      <div class="calc-line1" style="margin-top:4px;font-weight:700;">인쇄소 → 학원 주소로 직배송 · 배송비 실비 별도</div>
+    </div>
+    <button type="button" class="addbtn half" data-add="calcadd">🛒 이 금액 장바구니에 담기</button>`;
+  const arr = TIERS[book.print.type];
+  tierEl.innerHTML = arr.map(x => `<span class="tchip${x.unit === t.unit ? ' on' : ''}">${esc(x.label)} · ${fmt(x.unit)} C/권</span>`).join('');
+}
+
+function bookCardHtml(b) {
+  const p = b.print;
+  let printRow = '';
+  if (p) {
+    let txt;
+    if (p.type === 'A') txt = `<span class="bv c">9,900 C~/권</span> <small>20~29권 9,900 · 30~99권 9,400 · 100~199권 8,900 · 200권+ 8,400</small>`;
+    else if (p.type === 'A8') txt = `<span class="bv c">7,900 C~/권</span> <small>20~29권 7,900 · 30~99권 7,500 · 100권+ 7,100</small>`;
+    else txt = `<span class="bv c">${fmt(p.unit)} C${p.minQty > 1 ? '~/권' : ''}</span> <small>${p.minQty > 1 ? p.minQty + '권 이상 공급가' : '정가'} · 크레딧 최대 50%</small>`;
+    printRow = `<div class="bp-row"><span class="bl">실물</span><span>${txt}</span></div>`;
+  }
+  const pdfRow = b.pdf
+    ? `<div class="bp-row"><span class="bl">PDF</span><span><span class="bv m">${fmt(b.pdf.g)} / ${fmt(b.pdf.s)} C</span> <small>가정용 / 학원·수업용 · 정가 ${fmt(b.pdf.listG)}/${fmt(b.pdf.listS)}원</small></span></div>`
+    : `<div class="bp-row"><span class="bl">PDF</span><span class="book-none">PDF 없음 (종이책·EPUB만)</span></div>`;
+  const btns = [];
+  if (p) btns.push(`<button type="button" class="addbtn half sm" data-add="bookprint:${b.id}">실물 ${p.minQty > 1 ? p.minQty + '권 담기' : '담기'}</button>`);
+  if (b.pdf) btns.push(`<button type="button" class="addbtn ghost sm" data-add="pdfg:${b.id}">PDF 가정용 ${fmt(b.pdf.g)} C</button>`, `<button type="button" class="addbtn ghost sm" data-add="pdfs:${b.id}">PDF 학원용 ${fmt(b.pdf.s)} C</button>`);
+  return `<article class="book">
+    <div class="book-top"><span class="bno">${String(b.id).padStart(2, '0')}</span><div class="book-title">${esc(b.title)}</div></div>
+    <div class="book-meta">${esc(b.author)} · ${esc(b.pages)} · 정가 ${fmt(b.price)}원</div>
+    <div class="book-tags">
+      ${p ? '<span class="badge b50">실물 크레딧 최대 50%</span>' : ''}
+      ${b.pdf ? '<span class="badge b100">PDF 크레딧 100%</span>' : ''}
+    </div>
+    ${printRow}${pdfRow}
+    <div class="book-btns">${btns.join('')}</div>
+  </article>`;
+}
+
+function filteredBooks() {
+  const q = normName(ui.search);
+  const tokens = q ? q.split(/\s+/) : [];
+  return BOOKS.filter(b => {
+    if (ui.filter !== 'all' && !b.tags.includes(ui.filter)) return false;
+    if (!tokens.length) return true;
+    const hay = normName(b.title + ' ' + b.author);
+    return tokens.every(t => hay.includes(t));
+  });
+}
+function renderBooks() {
+  const list = filteredBooks();
+  $('bookGrid').innerHTML = list.length ? list.map(bookCardHtml).join('') : '<p class="books-empty">검색·필터 조건에 맞는 도서가 없어요. 다른 검색어나 필터를 눌러 보세요.</p>';
+  $('bookCount').textContent = `${list.length}종 표시 / 전체 33종`;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   탭
+   ══════════════════════════════════════════════════════════════ */
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => {
+    const on = t.dataset.tab === name;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  ['books', 'calendar', 'banner', 'web'].forEach(k => { const el = $('tab-' + k); if (el) el.hidden = (k !== name); });
+}
+
+/* ══════════════════════════════════════════════════════════════
+   장바구니 & 주문 신청서
+   ══════════════════════════════════════════════════════════════ */
+function loadCart() {
+  try { const raw = JSON.parse(localStorage.getItem(CFG.LS_CART) || '[]'); if (Array.isArray(raw)) cart = raw.filter(it => it && it.key && it.type); } catch (e) { cart = []; }
+}
+function saveCart() { try { localStorage.setItem(CFG.LS_CART, JSON.stringify(cart)); } catch (e) {} }
+
+function cartItemInfo(it) {
+  if (it.type === 'item') {
+    const x = ITEMS[it.id]; if (!x) return null;
+    return { name: x.name, unit: x.price, rule: x.rule, min: 1, unitLabel: '개', sub: x.cat };
+  }
+  if (it.type === 'book-print') {
+    const b = BOOK_BY_ID.get(it.bookId); if (!b || !b.print) return null;
+    const p = b.print;
+    const isTier = p.type === 'A' || p.type === 'A8';
+    const flat1 = p.type === 'flat' && p.minQty === 1;
+    const t = tierOf(b, it.qty);
+    const name = isTier ? `《${b.title}》 실물 ${it.qty}권 (20+α 인쇄소 직배송)` : (flat1 ? `《${b.title}》 실물 세트 (정가)` : `《${b.title}》 실물 ${it.qty}권 (20권 이상 인쇄소 직배송)`);
+    const sub = isTier ? `${t ? t.label + ' 단가' : ''} · 정가 ${fmt(b.price)}원` : `정가 ${fmt(b.price)}원 · 20권 이상 공급가`;
+    return { name: name, unit: unitOfBookPrint(b, it.qty), rule: 'half', min: p.minQty, unitLabel: '권', sub: sub };
+  }
+  if (it.type === 'book-pdf') {
+    const b = BOOK_BY_ID.get(it.bookId); if (!b || !b.pdf) return null;
+    const isG = it.mode === 'g';
+    return { name: `출력용 PDF 워크북 《${b.title}》 ${isG ? '가정용' : '학원·수업용'}`, unit: isG ? b.pdf.g : b.pdf.s, rule: 'full', min: 1, unitLabel: '개', sub: `정가 ${fmt(isG ? b.pdf.listG : b.pdf.listS)}원 · 주문 확인 후 이메일 발송` };
+  }
+  return null;
+}
+
+function addToCart(key) {
+  if (key.startsWith('bookprint:')) {
+    const id = Number(key.split(':')[1]); const b = BOOK_BY_ID.get(id); if (!b || !b.print) return;
+    const min = b.print.minQty;
+    const ex = cart.find(c => c.key === 'bp:' + id);
+    if (ex) ex.qty += min; else cart.push({ key: 'bp:' + id, type: 'book-print', bookId: id, qty: min });
+    toast(`《${b.title}》 실물 ${min}권을 담았어요. 수량은 장바구니에서 조절할 수 있어요.`);
+  } else if (key.startsWith('pdfg:') || key.startsWith('pdfs:')) {
+    const mode = key.startsWith('pdfg:') ? 'g' : 's';
+    const id = Number(key.split(':')[1]); const b = BOOK_BY_ID.get(id); if (!b || !b.pdf) return;
+    const k = 'pdf:' + mode + ':' + id;
+    const ex = cart.find(c => c.key === k);
+    if (ex) ex.qty += 1; else cart.push({ key: k, type: 'book-pdf', bookId: id, mode: mode, qty: 1 });
+    toast(`출력용 PDF 워크북 《${b.title}》 ${mode === 'g' ? '가정용' : '학원·수업용'}을 담았어요. (크레딧 100%)`);
+  } else {
+    const x = ITEMS[key]; if (!x) return;
+    const k = 'item:' + key;
+    const ex = cart.find(c => c.key === k);
+    if (ex) ex.qty += 1; else cart.push({ key: k, type: 'item', id: key, qty: 1 });
+    toast(`「${x.name}」을 담았어요. (${x.rule === 'full' ? '크레딧 100%' : '크레딧 최대 50%'})`);
+  }
+  saveCart(); renderCart();
+}
+
+function setQty(key, qty) {
+  const it = cart.find(c => c.key === key); if (!it) return;
+  const info = cartItemInfo(it); if (!info) return;
+  const v = parseInt(qty, 10);
+  it.qty = Math.max(info.min, Math.min(9999, isNaN(v) ? info.min : v));
+  saveCart(); renderCart();
+}
+
+function orderSnapshot() {
+  const items = cart.map(it => {
+    const info = cartItemInfo(it); if (!info) return null;
+    const line = info.unit * it.qty;
+    return { name: info.name, qty: it.qty, unit: info.unit, line: line, rule: info.rule, qtyLabel: '× ' + it.qty + (it.type === 'book-print' ? '권' : '개') };
+  }).filter(Boolean);
+  const total = items.reduce((s, x) => s + x.line, 0);
+  const fullTotal = items.filter(x => x.rule === 'full').reduce((s, x) => s + x.line, 0);
+  const halfTotal = items.filter(x => x.rule === 'half').reduce((s, x) => s + x.line, 0);
+  const eligible = fullTotal + Math.floor(halfTotal / 2);
+  const balKnown = state.balance != null;
+  const maxCredit = balKnown ? Math.min(eligible, Math.max(0, state.balance)) : eligible;
+  const cashDue = total - maxCredit;
+  return { items: items, total: total, fullTotal: fullTotal, halfTotal: halfTotal, eligible: eligible, maxCredit: maxCredit, cashDue: cashDue, balKnown: balKnown, balance: state.balance };
+}
+
+function renderCart() {
+  const listEl = $('cartList');
+  cart = cart.filter(it => cartItemInfo(it));
+  let fullTotal = 0, halfTotal = 0;
+  if (!cart.length) {
+    listEl.innerHTML = '<p class="cart-empty">아직 담은 품목이 없어요. 위 카테고리에서 원하는 상품을 <b>담기</b>해 보세요.</p>';
+  } else {
+    listEl.innerHTML = cart.map(it => {
+      const info = cartItemInfo(it);
+      const line = info.unit * it.qty;
+      if (info.rule === 'full') fullTotal += line; else halfTotal += line;
+      const ruleBadge = info.rule === 'full' ? '<span class="badge b100">크레딧 100%</span>' : '<span class="badge b50">크레딧 최대 50%</span>';
+      const maxC = info.rule === 'full' ? line : Math.floor(line / 2);
+      return `<div class="ci" data-key="${esc(it.key)}">
+        <div>
+          <div class="ci-name">${esc(info.name)}</div>
+          <div class="ci-sub">${ruleBadge}<span>${esc(info.sub)}</span></div>
+          <div class="ci-ctrl">
+            <button type="button" class="qbtn sq" data-act="dec" data-key="${esc(it.key)}" aria-label="수량 줄이기">−</button>
+            <input class="qinput" type="number" inputmode="numeric" value="${it.qty}" min="${info.min}" data-qty="${esc(it.key)}" aria-label="수량" />
+            <button type="button" class="qbtn sq" data-act="inc" data-key="${esc(it.key)}" aria-label="수량 늘리기">+</button>
+            <span class="ci-unit">× ${fmt(info.unit)} C / ${info.unitLabel}${info.min > 1 ? ` (최소 ${info.min}${info.unitLabel})` : ''}</span>
+          </div>
+        </div>
+        <div class="ci-right">
+          <span class="ci-amt">${fmt(line)}원</span>
+          <span class="ci-max ${info.rule === 'full' ? 'c100' : 'c50'}">${info.rule === 'full' ? `크레딧 ${fmt(maxC)} C` : `크레딧 최대 ${fmt(maxC)} C`}</span>
+          <button type="button" class="rmbtn" data-act="rm" data-key="${esc(it.key)}">삭제</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  const total = fullTotal + halfTotal;
+  const eligible = fullTotal + Math.floor(halfTotal / 2);
+  const balKnown = state.balance != null;
+  const maxCredit = balKnown ? Math.min(eligible, Math.max(0, state.balance)) : eligible;
+  const cashDue = total - maxCredit;
+  let eligNote;
+  if (!cart.length) eligNote = '품목을 담으면 규칙대로 자동 계산됩니다.';
+  else if (balKnown) {
+    eligNote = `100% 품목 ${fmt(fullTotal)} C + 50% 품목의 절반 ${fmt(Math.floor(halfTotal / 2))} C = 최대 ${fmt(eligible)} C → ` + (eligible > state.balance ? `보유 잔액 ${fmt(state.balance)} C 한도까지만 차감됩니다.` : `보유 잔액 ${fmt(state.balance)} C 범위 안입니다.`);
+  } else {
+    eligNote = `100% 품목 ${fmt(fullTotal)} C + 50% 품목의 절반 ${fmt(Math.floor(halfTotal / 2))} C = 최대 ${fmt(eligible)} C · 보유 잔액을 조회하면 잔액 한도까지 반영됩니다.`;
+  }
+  const balLine = balKnown
+    ? `✅ 보유 잔액 ${fmt(state.balance)} C${state.demo ? ' (체험용 예시)' : ''}${state.academy && state.academy.name ? ' — ' + esc(state.academy.name) : ''}`
+    : `ℹ️ 아직 내 크레딧을 조회하지 않았어요. <a class="inline-link" href="#balance">내 크레딧 조회</a>를 하면 보유 잔액 한도까지 반영됩니다.`;
+  $('sumCard').innerHTML = `<h3>결제 요약</h3>
+    <div class="srow"><span>총 주문 금액</span><b>${fmt(total)}원</b></div>
+    <div class="sline"><span>ㄴ 크레딧 100% 품목 (디자인·디지털)</span><span>${fmt(fullTotal)}원</span></div>
+    <div class="sline"><span>ㄴ 크레딧 최대 50% 품목 (실물·인쇄)</span><span>${fmt(halfTotal)}원 → 최대 ${fmt(Math.floor(halfTotal / 2))} C</span></div>
+    <div class="srow credit"><span>이번 주문 최대 크레딧 사용 가능액</span><b>${fmt(maxCredit)} C</b><small>${esc(eligNote)}</small></div>
+    <div class="srow cash"><span>실비 결제(차액) 예정액</span><b>${fmt(cashDue)}원</b><small>총 주문 금액 − 최대 크레딧 사용액 (${fmt(maxCredit)} C = ${fmt(maxCredit)}원)</small></div>
+    <div class="sum-bal ${balKnown ? 'on' : ''}">${balLine}</div>
+    <p class="sum-note">· 실물·인쇄·거치대는 크레딧 최대 50%, 디지털·디자인은 100%까지 차감되며 나머지는 실비로 결제합니다.<br>· 모든 실물 품목은 인쇄소·총판에서 학원 주소로 직배송됩니다.</p>`;
+  $('tbCount').textContent = String(cart.length);
+}
+
+function buildOrderText(snap, info) {
+  const lines = [];
+  lines.push('[피플원 크레딧 전용몰 주문 신청서]');
+  lines.push('■ 학원명: ' + (info.academy || '(미입력)'));
+  lines.push('■ 수령 주소: ' + (info.address || '(미입력)'));
+  lines.push('■ 담당자 연락처: ' + (info.contact || '(미입력)'));
+  if (info.memo) lines.push('■ 요청 메모: ' + info.memo);
+  lines.push('');
+  lines.push(`▶ 주문 품목 (${snap.items.length}건)`);
+  snap.items.forEach((x, i) => {
+    lines.push(`${i + 1}. ${x.name} — ${fmt(x.unit)} C ${x.qtyLabel} = ${fmt(x.line)} C [${x.rule === 'full' ? '크레딧 100%' : '크레딧 최대 50%'}]`);
+  });
+  lines.push('');
+  lines.push(`■ 총 주문 금액: ${fmt(snap.total)}원`);
+  lines.push(`- 크레딧 100% 품목: ${fmt(snap.fullTotal)}원`);
+  lines.push(`- 크레딧 최대 50% 품목: ${fmt(snap.halfTotal)}원 (크레딧 최대 ${fmt(Math.floor(snap.halfTotal / 2))} C)`);
+  lines.push(`■ 이번 주문 최대 크레딧 사용 가능액: ${fmt(snap.maxCredit)} C` + (snap.balKnown ? ` (보유 잔액 ${fmt(snap.balance)} C 반영)` : ' (보유 잔액 확인 후 확정)'));
+  lines.push(`■ 실비 결제(차액) 예정액: ${fmt(snap.cashDue)}원`);
+  lines.push('');
+  lines.push('※ 디지털·디자인은 크레딧 100%, 실물·인쇄·거치대는 최대 50%까지 크레딧 차감되며 나머지는 실비로 결제합니다.');
+  lines.push('※ 모든 실물 품목은 인쇄소·총판에서 학원 주소로 직배송됩니다. (피플원 직접 포장·택배 0건)');
+  lines.push('※ 인쇄·디자인 용역 부가세 별도, 종이책 면세, 배송비 별도.');
+  return lines.join('\n');
+}
+
+function makeOrderId() {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  return `ORD-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}-${Math.floor(Math.random() * 90 + 10)}`;
+}
+
+async function updateIndexEntry(key, doc) {
+  try {
+    let idx = await cloudGet(CFG.INDEX_KEY);
+    if (!idx || !idx.entries) idx = { app: CFG.INDEX_APP, v: 1, entries: {} };
+    idx.entries[key] = { name: doc.name, code: doc.code || '', balance: balanceOf(doc), updated: Date.now() };
+    idx.app = CFG.INDEX_APP; idx.v = 1; idx.updated = Date.now();
+    await cloudSet(CFG.INDEX_KEY, idx);
+    return true;
+  } catch (e) { return false; }
+}
+
+async function saveOrderToCloud(key, order) {
+  try {
+    const doc = await cloudGet(key);
+    if (!doc || doc.app !== CFG.APP) return { saved: false };
+    doc.orders = Array.isArray(doc.orders) ? doc.orders : [];
+    doc.orders.unshift(order);
+    doc.updated = Date.now();
+    await cloudSet(key, doc);
+    await updateIndexEntry(key, doc);
+    return { saved: true };
+  } catch (e) {
+    const doc = localGet(key);
+    if (doc && doc.app === CFG.APP) {
+      doc.orders = Array.isArray(doc.orders) ? doc.orders : [];
+      doc.orders.unshift(order);
+      localSet(key, doc);
+      return { saved: true, local: true };
+    }
+    return { saved: false };
+  }
+}
+
+function saveOrderInfo() {
+  try { localStorage.setItem(CFG.LS_ORDER_INFO, JSON.stringify({ academy: $('ofAcademy').value, contact: $('ofContact').value, address: $('ofAddress').value, memo: $('ofMemo').value })); } catch (e) {}
+}
+function loadOrderInfo() {
+  try {
+    const o = JSON.parse(localStorage.getItem(CFG.LS_ORDER_INFO) || 'null');
+    if (o) { if (o.academy) $('ofAcademy').value = o.academy; if (o.contact) $('ofContact').value = o.contact; if (o.address) $('ofAddress').value = o.address; if (o.memo) $('ofMemo').value = o.memo; }
+  } catch (e) {}
+}
+
+function showOrderFallback(text) {
+  const el = $('orderMsg');
+  el.className = 'msg show warn';
+  el.innerHTML = '복사가 자동으로 되지 않았어요. 아래 주문서를 길게 눌러 복사해 주세요.<textarea readonly style="width:100%;margin-top:8px;min-height:170px;border:1px solid #f1d29a;border-radius:10px;padding:8px;font:inherit;font-size:12.5px;">' + esc(text) + '</textarea>';
+}
+
+async function handleCopyOrder() {
+  const snap = orderSnapshot();
+  if (!snap.items.length) { setMsg('orderMsg', '담은 품목이 없어요. 위 카테고리에서 상품을 먼저 담아 주세요.', 'err'); return; }
+  const info = { academy: $('ofAcademy').value.trim(), address: $('ofAddress').value.trim(), contact: $('ofContact').value.trim(), memo: $('ofMemo').value.trim() };
+  if (!info.academy) { setMsg('orderMsg', '학원명을 입력해 주세요.', 'err'); $('ofAcademy').focus(); return; }
+  const text = buildOrderText(snap, info);
+  const ok = await copyText(text);
+  let savedNote = '';
+  if (state.academy && state.academy.key && !state.demo) {
+    const order = { id: makeOrderId(), createdAt: Date.now(), academy: info.academy, contact: info.contact, address: info.address, memo: info.memo, items: snap.items, total: snap.total, fullTotal: snap.fullTotal, halfTotal: snap.halfTotal, eligible: snap.eligible, maxCredit: snap.maxCredit, cashDue: snap.cashDue, status: '신청' };
+    const r = await saveOrderToCloud(state.academy.key, order);
+    if (r.saved) savedNote = r.local ? ' (저장소 연결이 원활하지 않아 이 기기에 임시 저장됐어요)' : ' 신청 내역이 피플원에 접수되었습니다.';
+  } else if (state.demo) savedNote = ' (체험용 데모에서는 실제 신청이 접수되지 않습니다)';
+  else savedNote = ' (내 크레딧 조회 후 신청하시면 신청 내역이 자동 접수됩니다)';
+  if (ok) setMsg('orderMsg', '주문 신청서를 복사했어요! 카톡으로 피플원에 붙여넣어 보내 주세요.' + savedNote, 'ok');
+  else showOrderFallback(text);
+  saveOrderInfo();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   관리자 모드 (?admin=1 · 비밀번호 people2027)
+   ══════════════════════════════════════════════════════════════ */
+const ADMIN = { index: null, local: false, orders: [], open: false };
+
+async function adminFetchIndex() {
+  try {
+    const idx = await cloudGet(CFG.INDEX_KEY);
+    ADMIN.local = false; setCloudStatus('ok');
+    if (idx && idx.entries && typeof idx.entries === 'object') return idx;
+    return { app: CFG.INDEX_APP, v: 1, entries: {} };
+  } catch (e) {
+    ADMIN.local = true; setCloudStatus('err');
+    const idx = localGet(CFG.INDEX_KEY);
+    return idx && idx.entries ? idx : { app: CFG.INDEX_APP, v: 1, entries: {} };
+  }
+}
+async function adminSaveIndex(idx) {
+  idx.app = CFG.INDEX_APP; idx.v = 1; idx.updated = Date.now();
+  if (!ADMIN.local) {
+    try { await cloudSet(CFG.INDEX_KEY, idx); localSet(CFG.INDEX_KEY, idx); return true; }
+    catch (e) { ADMIN.local = true; setCloudStatus('err'); }
+  }
+  localSet(CFG.INDEX_KEY, idx); return false;
+}
+async function adminGetLedger(key) {
+  if (!ADMIN.local) {
+    try { const d = await cloudGet(key); if (d) { localSet(key, d); return d; } return null; }
+    catch (e) { ADMIN.local = true; setCloudStatus('err'); }
+  }
+  return localGet(key);
+}
+async function adminSaveLedger(key, doc) {
+  doc.updated = Date.now();
+  if (!ADMIN.local) {
+    try { await cloudSet(key, doc); localSet(key, doc); return true; }
+    catch (e) { ADMIN.local = true; setCloudStatus('err'); }
+  }
+  localSet(key, doc); return false;
+}
+
+function renderAdminAcademySelect() {
+  const sel = $('adjAcademy'); if (!sel) return;
+  if (!ADMIN.index) return;
+  const entries = ADMIN.index.entries || {};
+  const keys = Object.keys(entries);
+  const cur = sel.value;
+  if (!keys.length) { sel.innerHTML = '<option value="">(먼저 학원을 등록해 주세요)</option>'; return; }
+  sel.innerHTML = keys.map(k => { const e = entries[k] || {}; return `<option value="${esc(k)}">${esc(e.name || '')}${e.code ? ' (' + esc(e.code) + ')' : ''} · ${fmt(e.balance || 0)} C</option>`; }).join('');
+  if (cur && keys.includes(cur)) sel.value = cur;
+}
+
+async function loadAdminOrders() {
+  const wrap = $('admOrders'); if (!wrap) return;
+  if (!ADMIN.index) return;
+  wrap.innerHTML = '<p class="adm-empty">불러오는 중…</p>';
+  const entries = ADMIN.index.entries || {};
+  const keys = Object.keys(entries);
+  const all = [];
+  for (const k of keys) {
+    const doc = await adminGetLedger(k);
+    if (!doc || doc.deleted || !Array.isArray(doc.orders)) continue;
+    doc.orders.forEach(o => all.push({ key: k, order: o, academy: doc.name || (entries[k] && entries[k].name) || '' }));
+  }
+  all.sort((a, b) => (b.order.createdAt || 0) - (a.order.createdAt || 0));
+  ADMIN.orders = all;
+  if (!all.length) { wrap.innerHTML = '<p class="adm-empty">접수된 주문 신청이 없어요. 학원에서 「주문 신청서 복사」를 누르면 여기에 자동으로 나타납니다.</p>'; return; }
+  wrap.innerHTML = all.map(x => {
+    const o = x.order; const st = o.status || '신청';
+    const stCls = st === '승인완료' ? 'b100' : (st === '반려' ? 'rec' : 'b50');
+    return `<div class="ord">
+      <div class="ord-head"><b>${esc(x.academy || o.academy || '')}</b><span class="badge ${stCls}">${esc(st)}</span><small>${esc(fmtWhen(o.createdAt))} · ${esc(o.id || '')}</small></div>
+      <ul class="ord-items">${(o.items || []).map(it => `<li>· ${esc(it.name)} — ${fmt(it.line)}원 (${esc(it.qtyLabel || '')}) [${it.rule === 'full' ? '크레딧 100%' : '크레딧 최대 50%'}]</li>`).join('')}</ul>
+      <div class="ord-sum"><span>총 주문 ${fmt(o.total)}원</span><span class="c">최대 크레딧 ${fmt(o.eligible)} C</span><span>신청 시 실비 ${fmt(o.cashDue)}원</span></div>
+      <div class="ord-meta">신청 정보: ${esc(o.academy || '')} · ${esc(o.contact || '연락처 미입력')} · ${esc(o.address || '주소 미입력')}${o.memo ? ' · 메모: ' + esc(o.memo) : ''}</div>
+      ${st === '승인완료' ? `<div class="ord-meta">✅ 승인 완료 — 크레딧 <b>${fmt(o.creditUsed || 0)} C</b> 차감 · 실비 ${fmt((o.total || 0) - (o.creditUsed || 0))}원</div>` : ''}
+      ${st === '신청' ? `<div class="ord-acts"><button type="button" class="addbtn sm" data-ord-approve="${esc(x.key)}" data-ord-id="${esc(o.id)}">승인 반영 (크레딧 차감)</button><button type="button" class="addbtn ghost sm" data-ord-reject="${esc(x.key)}" data-ord-id="${esc(o.id)}">반려</button></div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+async function adminRefresh() {
+  ADMIN.index = await adminFetchIndex();
+  const entries = ADMIN.index.entries || {};
+  const keys = Object.keys(entries).sort((a, b) => (entries[b].updated || 0) - (entries[a].updated || 0));
+  $('admCount').textContent = keys.length ? `(${keys.length}개 학원)` : '';
+  const tbl = $('admTable');
+  if (!keys.length) tbl.innerHTML = '<tbody><tr><td class="adm-empty">아직 등록된 학원이 없어요. 위에서 첫 학원을 등록해 보세요.</td></tr></tbody>';
+  else tbl.innerHTML = '<thead><tr><th>학원명</th><th>학원코드</th><th>잔액</th><th>최근 수정</th><th>관리</th></tr></thead><tbody>' + keys.map(k => {
+    const e = entries[k] || {};
+    return `<tr><td>${esc(e.name || '')}</td><td>${esc(e.code || '—')}</td><td class="num">${fmt(e.balance || 0)} C</td><td>${esc(fmtWhen(e.updated))}</td><td><button type="button" class="addbtn ghost sm" data-adm-load="${esc(k)}">불러오기</button><button type="button" class="addbtn ghost sm" data-adm-del="${esc(k)}" style="color:#b91c1c;border-color:#fecaca;">삭제</button></td></tr>`;
+  }).join('') + '</tbody>';
+  if (ADMIN.local) setMsg('admListMsg', '⚠️ 지금은 저장소 연결이 원활하지 않아 이 기기에 저장된 목록을 보여 드립니다. 연결이 돌아온 뒤 「🔄 새로고침」을 눌러 주세요.', 'warn');
+  else setMsg('admListMsg', '', '');
+  renderAdminAcademySelect();
+  await loadAdminOrders();
+}
+
+async function registerAcademy() {
+  const name = $('regName').value.trim();
+  const codeIn = $('regCode').value.trim().toUpperCase();
+  const pin = $('regPin').value.replace(/\D/g, '').slice(0, 4);
+  const start = Math.max(0, parseInt($('regStart').value, 10) || 0);
+  setMsg('regMsg', '', '');
+  if (!name) { setMsg('regMsg', '학원명을 입력해 주세요.', 'err'); $('regName').focus(); return; }
+  if (!/^\d{4}$/.test(pin)) { setMsg('regMsg', 'PIN 4자리 숫자를 입력해 주세요.', 'err'); $('regPin').focus(); return; }
+  let key;
+  try { key = await ledgerKeyOf(name, pin); } catch (e) { setMsg('regMsg', '보안 해시 기능을 사용할 수 없어 등록할 수 없어요.', 'err'); return; }
+  const entries = (ADMIN.index && ADMIN.index.entries) || {};
+  const existing = await adminGetLedger(key);
+  if (existing && existing.app === CFG.APP && !existing.deleted) { setMsg('regMsg', `이미 등록된 학원이에요 — 「${existing.name}」. (같은 학원명에 다른 PIN이면 별도 학원으로 등록됩니다)`, 'err'); return; }
+  let code = codeIn;
+  if (code) {
+    const dup = Object.keys(entries).find(k => String(entries[k].code || '').toUpperCase() === code);
+    if (dup) { setMsg('regMsg', `학원코드 「${code}」는 이미 사용 중이에요.`, 'err'); return; }
+  } else {
+    let n = Object.keys(entries).length + 1;
+    do { code = 'PW' + String(n).padStart(3, '0'); n++; } while (Object.keys(entries).some(k => String(entries[k].code || '').toUpperCase() === code));
+  }
+  const doc = { app: CFG.APP, v: 1, name: name, code: code, tx: start > 0 ? [{ id: 't' + Date.now(), at: todayISO(), kind: 'in', amount: start, label: '시작 크레딧' }] : [], orders: [], created: Date.now(), updated: Date.now() };
+  const cloudOk = await adminSaveLedger(key, doc);
+  if (!ADMIN.index.entries) ADMIN.index.entries = {};
+  ADMIN.index.entries[key] = { name: name, code: code, balance: balanceOf(doc), updated: Date.now() };
+  await adminSaveIndex(ADMIN.index);
+  $('regPin').value = ''; $('regStart').value = ''; $('regCode').value = ''; $('regName').value = '';
+  await adminRefresh();
+  setMsg('regMsg', `등록 완료 — ${name} (학원코드 ${code}) · 잔액 ${fmt(balanceOf(doc))} C. 학원에는 「학원명(또는 코드) + PIN 4자리」를 안내하세요.` + (cloudOk ? '' : ' (저장소 연결 불가로 이 기기에만 저장됨)'), cloudOk ? 'ok' : 'warn');
+}
+
+async function applyAdjustment() {
+  const key = $('adjAcademy').value;
+  const kind = $('adjKind').value;
+  const amount = parseInt($('adjAmount').value, 10);
+  const date = $('adjDate').value || todayISO();
+  const rule = $('adjRule').value;
+  const label = $('adjLabel').value.trim();
+  setMsg('adjMsg', '', '');
+  if (!key) { setMsg('adjMsg', '먼저 학원을 등록해 주세요.', 'err'); return; }
+  if (!amount || amount < 1) { setMsg('adjMsg', '금액을 입력해 주세요.', 'err'); $('adjAmount').focus(); return; }
+  if (!label) { setMsg('adjMsg', '사유를 입력해 주세요. (예: 12월 전용서점 정산)', 'err'); $('adjLabel').focus(); return; }
+  const doc = await adminGetLedger(key);
+  if (!doc || doc.app !== CFG.APP) { setMsg('adjMsg', '학원 기록을 불러오지 못했어요.', 'err'); return; }
+  const bal = balanceOf(doc);
+  if (kind === 'out' && amount > bal) { setMsg('adjMsg', `잔액이 부족해요. 보유 잔액 ${fmt(bal)} C보다 많이 차감할 수 없습니다.`, 'err'); return; }
+  doc.tx = Array.isArray(doc.tx) ? doc.tx : [];
+  doc.tx.push({ id: 't' + Date.now(), at: date, kind: kind, amount: amount, label: label, rule: kind === 'out' && rule ? rule : '' });
+  const cloudOk = await adminSaveLedger(key, doc);
+  if (ADMIN.index.entries && ADMIN.index.entries[key]) ADMIN.index.entries[key] = Object.assign({}, ADMIN.index.entries[key], { name: doc.name, code: doc.code || '', balance: balanceOf(doc), updated: Date.now() });
+  await adminSaveIndex(ADMIN.index);
+  $('adjAmount').value = ''; $('adjLabel').value = '';
+  if (state.academy && state.academy.key === key) showBalance(doc, { demo: false, key: key });
+  await adminRefresh();
+  setMsg('adjMsg', `반영 완료 — ${doc.name} ${kind === 'in' ? '+' : '−'}${fmt(amount)} C · 남은 잔액 ${fmt(balanceOf(doc))} C` + (cloudOk ? '' : ' (저장소 연결 불가로 이 기기에만 저장됨)'), cloudOk ? 'ok' : 'warn');
+}
+
+async function approveAdminOrder(key, orderId) {
+  const doc = await adminGetLedger(key);
+  if (!doc || !Array.isArray(doc.orders)) { setMsg('admOrderMsg', '학원 기록을 불러오지 못했어요.', 'err'); return; }
+  const o = doc.orders.find(x => x.id === orderId);
+  if (!o || o.status !== '신청') { setMsg('admOrderMsg', '이미 처리된 주문이에요. 새로고침 후 확인해 주세요.', 'warn'); return; }
+  const bal = Math.max(0, balanceOf(doc));
+  const creditUse = Math.min(Number(o.eligible) || 0, bal);
+  const list = o.items || [];
+  const summary = list.map(it => it.name).slice(0, 2).join(', ') + (list.length > 2 ? ` 외 ${list.length - 2}건` : '');
+  doc.tx = Array.isArray(doc.tx) ? doc.tx : [];
+  doc.tx.push({ id: 't' + Date.now(), at: todayISO(), kind: 'out', amount: creditUse, rule: '', label: `주문 승인 — ${summary}`, note: `총 ${fmt(o.total)}원 · 크레딧 ${fmt(creditUse)} C · 실비 ${fmt((o.total || 0) - creditUse)}원 (100% 품목 ${fmt(o.fullTotal || 0)} C + 50% 품목 ${fmt(o.halfTotal || 0)}원의 절반 ${fmt(Math.floor((o.halfTotal || 0) / 2))} C, 보유 잔액 ${fmt(bal)} C 한도)` });
+  o.status = '승인완료'; o.creditUsed = creditUse; o.approvedAt = Date.now();
+  const cloudOk = await adminSaveLedger(key, doc);
+  if (ADMIN.index && ADMIN.index.entries && ADMIN.index.entries[key]) {
+    ADMIN.index.entries[key].balance = balanceOf(doc); ADMIN.index.entries[key].updated = Date.now();
+    await adminSaveIndex(ADMIN.index);
+  } else { await updateIndexEntry(key, doc); }
+  if (state.academy && state.academy.key === key) showBalance(doc, { demo: false, key: key });
+  await adminRefresh();
+  setMsg('admOrderMsg', `승인 반영 완료 — ${doc.name || ''} 크레딧 −${fmt(creditUse)} C 차감 · 남은 잔액 ${fmt(balanceOf(doc))} C · 실비 ${fmt((o.total || 0) - creditUse)}원` + (cloudOk ? '' : ' (저장소 연결 불가로 이 기기에만 저장됨)'), cloudOk ? 'ok' : 'warn');
+}
+
+async function rejectAdminOrder(key, orderId) {
+  const doc = await adminGetLedger(key);
+  if (!doc || !Array.isArray(doc.orders)) { setMsg('admOrderMsg', '학원 기록을 불러오지 못했어요.', 'err'); return; }
+  const o = doc.orders.find(x => x.id === orderId);
+  if (!o || o.status !== '신청') { setMsg('admOrderMsg', '이미 처리된 주문이에요.', 'warn'); return; }
+  o.status = '반려'; o.rejectedAt = Date.now();
+  await adminSaveLedger(key, doc);
+  await adminRefresh();
+  setMsg('admOrderMsg', '주문 신청을 반려 처리했어요.', 'info');
+}
+
+function adminLogin() {
+  const pw = $('adminPw').value;
+  if (pw === CFG.ADMIN_PW) {
+    try { sessionStorage.setItem(CFG.LS_ADMIN, '1'); } catch (e) {}
+    setMsg('adminGateMsg', '', '');
+    adminShowPanel();
+  } else {
+    setMsg('adminGateMsg', '비밀번호가 맞지 않아요. 다시 확인해 주세요.', 'err');
+  }
+}
+function adminShowPanel() {
+  $('adminGate').hidden = true;
+  $('adminPanel').hidden = false;
+  if (!$('adjDate').value) $('adjDate').value = todayISO();
+  adminRefresh();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   이벤트 · 초기화
+   ══════════════════════════════════════════════════════════════ */
+document.addEventListener('click', async (e) => {
+  const addEl = e.target.closest('[data-add]');
+  if (addEl) {
+    const key = addEl.getAttribute('data-add');
+    if (key === 'calcadd') {
+      const cur = currentCalc();
+      const t = tierOf(cur.book, cur.qty);
+      if (!t) { toast('20권 이상부터 장바구니에 담을 수 있어요. 20권 미만은 PDF 워크북 또는 교보 퍼플 POD로 안내해 드립니다.'); return; }
+      const ex = cart.find(c => c.key === 'bp:' + cur.book.id);
+      if (ex) ex.qty = cur.qty; else cart.push({ key: 'bp:' + cur.book.id, type: 'book-print', bookId: cur.book.id, qty: cur.qty });
+      saveCart(); renderCart();
+      toast(`《${cur.book.title}》 실물 ${cur.qty}권 (${fmt(t.unit * cur.qty)} C)을 장바구니에 담았어요.`);
+    } else {
+      addToCart(key);
+    }
+    return;
+  }
+  const act = e.target.closest('[data-act]');
+  if (act) {
+    const key = act.getAttribute('data-key');
+    const it = cart.find(c => c.key === key);
+    if (!it) return;
+    const info = cartItemInfo(it); if (!info) return;
+    const a = act.getAttribute('data-act');
+    if (a === 'dec') setQty(key, it.qty - 1);
+    else if (a === 'inc') setQty(key, it.qty + 1);
+    else if (a === 'rm') { cart = cart.filter(c => c.key !== key); saveCart(); renderCart(); toast('품목을 삭제했어요.'); }
+    return;
+  }
+  const admLoad = e.target.closest('[data-adm-load]');
+  if (admLoad) {
+    const key = admLoad.getAttribute('data-adm-load');
+    const doc = await adminGetLedger(key);
+    if (doc && doc.app === CFG.APP && !doc.deleted) {
+      showBalance(doc, { demo: false, key: key });
+      setMsg('lookupMsg', `관리자 모드로 「${doc.name}」 잔액·내역을 불러왔어요.`, 'info');
+      $('balance').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else setMsg('admListMsg', '학원 기록을 불러오지 못했어요.', 'err');
+    return;
+  }
+  const admDel = e.target.closest('[data-adm-del]');
+  if (admDel) {
+    const key = admDel.getAttribute('data-adm-del');
+    const entry = (ADMIN.index && ADMIN.index.entries && ADMIN.index.entries[key]) || {};
+    if (!confirm(`「${entry.name || '이 학원'}」을(를) 목록에서 삭제할까요? (기록은 삭제 표시만 남아 복구할 수 있습니다)`)) return;
+    const doc = await adminGetLedger(key);
+    if (doc) { doc.deleted = true; await adminSaveLedger(key, doc); }
+    if (ADMIN.index && ADMIN.index.entries) { delete ADMIN.index.entries[key]; await adminSaveIndex(ADMIN.index); }
+    if (state.academy && state.academy.key === key) { state.academy = null; state.balance = null; state.demo = false; hideResult(); renderCart(); }
+    await adminRefresh();
+    setMsg('admListMsg', '학원을 삭제했어요. (기록은 삭제 표시만 남아 복구할 수 있습니다)', 'info');
+    return;
+  }
+  const approve = e.target.closest('[data-ord-approve]');
+  if (approve) { await approveAdminOrder(approve.getAttribute('data-ord-approve'), approve.getAttribute('data-ord-id')); return; }
+  const reject = e.target.closest('[data-ord-reject]');
+  if (reject) { await rejectAdminOrder(reject.getAttribute('data-ord-reject'), reject.getAttribute('data-ord-id')); return; }
+});
+
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t && t.matches && t.matches('[data-qty]')) setQty(t.getAttribute('data-qty'), t.value);
+});
+
+function init() {
+  loadOrderInfo();
+  ['ofAcademy', 'ofContact', 'ofAddress', 'ofMemo'].forEach(id => $(id).addEventListener('input', saveOrderInfo));
+  $('pinInput').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); });
+  $('academyInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('pinInput').focus(); } });
+  $('pinInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doLookup($('academyInput').value, $('pinInput').value); } });
+  $('lookupForm').addEventListener('submit', e => { e.preventDefault(); doLookup($('academyInput').value, $('pinInput').value); });
+  $('demoBtn').addEventListener('click', () => { $('academyInput').value = '해빛수학'; $('pinInput').value = '0000'; doLookup('해빛수학', '0000'); });
+
+  buildCalcOptions();
+  $('calcBook').addEventListener('change', renderCalc);
+  $('calcQty').addEventListener('input', renderCalc);
+  $('qbtns').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; $('calcQty').value = b.dataset.q; renderCalc(); });
+  renderCalc();
+
+  $('bookSearch').addEventListener('input', e => { ui.search = e.target.value; renderBooks(); });
+  $('bookFilters').addEventListener('click', e => {
+    const b = e.target.closest('[data-f]'); if (!b) return;
+    ui.filter = b.dataset.f;
+    document.querySelectorAll('#bookFilters .fchip').forEach(x => x.classList.toggle('on', x === b));
+    renderBooks();
+  });
+  renderBooks();
+
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+  document.querySelectorAll('[data-goto-tab]').forEach(a => a.addEventListener('click', () => switchTab(a.getAttribute('data-goto-tab'))));
+
+  loadCart();
+  renderCart();
+  $('tbCart').addEventListener('click', () => $('cart').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  $('clearCartBtn').addEventListener('click', () => { if (!cart.length) return; if (!confirm('장바구니를 모두 비울까요?')) return; cart = []; saveCart(); renderCart(); toast('장바구니를 비웠어요.'); });
+  $('copyOrderBtn').addEventListener('click', handleCopyOrder);
+
+  $('regBtn').addEventListener('click', registerAcademy);
+  $('adjBtn').addEventListener('click', applyAdjustment);
+  $('adminReloadBtn').addEventListener('click', async () => { ADMIN.local = false; await adminRefresh(); toast('관리자 목록을 새로 불러왔어요.'); });
+  $('adminLoginBtn').addEventListener('click', adminLogin);
+  $('adminPw').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); adminLogin(); } });
+
+  let isAdmin = false;
+  try { isAdmin = new URLSearchParams(location.search).get('admin') === '1'; } catch (e) {}
+  if (isAdmin) {
+    $('admin').hidden = false;
+    let authed = false;
+    try { authed = sessionStorage.getItem(CFG.LS_ADMIN) === '1'; } catch (e) {}
+    if (authed) adminShowPanel();
+  }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+</script>
+</body>
+</html>
