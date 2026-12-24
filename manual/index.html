@@ -264,6 +264,21 @@
   .fact p b { color: var(--ink); }
   .fact p small { display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
   @media (max-width: 700px) { .fact { grid-template-columns: 1fr; gap: 4px; padding: 14px 16px; } }
+  /* 피플원 크레딧 확정 기준 */
+  .creditbox { margin-top: 14px; background: var(--blue-soft); border: 1.5px solid var(--blue-line); border-left: 8px solid var(--blue); border-radius: 18px; padding: 18px 20px; }
+  .creditbox .cbh { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .creditbox .cbt { font-size: 12.5px; font-weight: 800; color: #fff; background: var(--blue); border-radius: 99px; padding: 3px 11px; white-space: nowrap; }
+  .creditbox h3 { font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; line-height: 1.4; }
+  .creditbox .cbd { margin-top: 6px; font-size: 14px; color: #33455C; line-height: 1.62; }
+  .creditbox .cbd b { color: var(--ink); }
+  .creditgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  .creditgrid > div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .creditgrid b { display: block; font-size: 14px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1.45; }
+  .creditgrid span { display: block; margin-top: 3px; font-size: 13.5px; color: #47586F; line-height: 1.55; }
+  .creditgrid .ok { border-top: 4px solid var(--teal); }
+  .creditgrid .no { border-top: 4px solid var(--amber); background: var(--amber-soft); }
+  .creditgrid .no b { color: var(--amber-ink); }
+  @media (max-width: 700px) { .creditgrid { grid-template-columns: 1fr; } }
   .examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
   .ex { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 16px 18px; }
   .exl { font-size: 12.5px; font-weight: 800; color: var(--blue-ink); }
@@ -396,7 +411,7 @@
       <a href="#notice">안내문</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="tb-btn" href="../files/peopleone-academy-manual.pdf?v=20261224b" download type="application/pdf">PDF</a>
+    <a class="tb-btn" href="../files/peopleone-academy-manual.pdf?v=20261224c" download type="application/pdf">PDF</a>
   </div>
 </header>
 
@@ -414,7 +429,7 @@
     </div>
     <div class="hero-cta">
       <a class="btn btn-mint" href="#video">동영상 매뉴얼 보기</a>
-      <a class="btn btn-glass" href="../files/peopleone-academy-manual.pdf?v=20261224b" download type="application/pdf">매뉴얼 PDF 내려받기</a>
+      <a class="btn btn-glass" href="../files/peopleone-academy-manual.pdf?v=20261224c" download type="application/pdf">매뉴얼 PDF 내려받기</a>
       <a class="btn btn-line" href="../bookstore/">교재몰 개설 신청</a>
     </div>
   </div>
@@ -456,7 +471,7 @@
     <p class="video-meta">
       <span>핵심 동영상 매뉴얼 · 60초 · 1280×720 MP4</span>
       <a href="../files/peopleone-academy-manual.mp4?v=20261224b" download>동영상 내려받기</a>
-      <a href="../files/peopleone-academy-manual.pdf?v=20261224b" download type="application/pdf">매뉴얼 PDF (6쪽) 내려받기</a>
+      <a href="../files/peopleone-academy-manual.pdf?v=20261224c" download type="application/pdf">매뉴얼 PDF (6쪽) 내려받기</a>
     </p>
   </div>
 </section>
@@ -683,15 +698,24 @@
       <div class="fact"><h4>결제 · 현금영수증 · 세무</h4><p>학부모 결제는 <b>피플원 법인 명의</b>로 처리되고, <b>현금영수증 자동 발급</b>·세무 신고까지 피플원이 담당합니다. 교재비는 학원 매출에 합산되지 않습니다.</p></div>
       <div class="fact"><h4>시중교재 할인</h4><p><b>도서정가제 범위 내 최대 10% 할인</b>이 전용 교재몰에서 자동 반영됩니다.</p></div>
       <div class="fact"><h4>학원 자체교재 정산</h4><p>학원 자체 워크북·교재는 <b>저작권료(인세)·콘텐츠 공급 대가</b>로 정식 정산해 드리고, <b>선생님용 증정본</b>도 지원합니다. 도서출판 피플 검증 교재(수능국어·과학·영문법·워크북·방학특강)도 바로 탑재합니다.</p></div>
-      <div class="fact"><h4>시중교재 제휴 리워드</h4><p>통장으로 드리는 현금이 아니라 <b>학원 매출에 잡히지 않는 '피플원 크레딧'</b>으로 적립됩니다.<small>쓰임: ① 홈페이지 유지보수 비용 차감 ② 홍보물·탁상달력 제작비 차감 ③ 도서출판 피플 교재 공급가 차감</small></p></div>
+      <div class="fact"><h4>시중교재 제휴 리워드</h4><p>현금 지급·외부 문구류 대신 <b>학원 매출에 잡히지 않는 『피플원 크레딧』</b> 적립으로 통일합니다.<small>사용 가능: ① 도서출판 피플 자체 도서(출력용 PDF 워크북 · 실물 책 구매) ② 마케팅·제작비 차감(배너 · 현수막 · 포스터 · 탁상달력 · 홈페이지 · PPT 등) · 제외: 현금 지급 · 외부 문구류 구매</small></p></div>
       <div class="fact"><h4>외부 강사·저자 입점</h4><p>입점비·월 관리비 <b>0원</b>. 완성된 실물 도서 위탁·총판 유통은 <b>저자·출판사 65% : 피플원 35%</b>(판매가 기준·PG·운영비 포함), 납품은 <b>7영업일 이내 학원 직접 납품</b>, 정산은 <b>매월 10일 정산 명세서</b>(개인 저자 3.3% 원천징수 · 사업자·출판사 세금계산서).</p></div>
       <div class="fact"><h4>결제 오픈 일정</h4><p><b>2027년 1월 법인통장·카드결제(간편결제) 오픈 예정</b>입니다. 시범 운영 기간에는 안내된 임시 계좌로 입금받고, 오픈 후 계좌를 교체해 안내합니다.</p></div>
+    </div>
+    <div class="creditbox" role="note" aria-label="『피플원 크레딧』 사용처 확정 기준">
+      <div class="cbh"><span class="cbt">확정 기준</span><h3>시중교재 제휴 리워드 = 『피플원 크레딧』 적립</h3></div>
+      <p class="cbd">현금 지급·외부 문구류 대신 <b>학원 매출에 잡히지 않는 『피플원 크레딧』</b> 적립으로 통일합니다. 아래 두 곳에 쓸 수 있고, 현금 지급과 외부 문구류 구매는 제외됩니다.</p>
+      <div class="creditgrid">
+        <div class="ok"><b>① 도서출판 피플 자체 도서</b><span>출력용 PDF 워크북 · 실물 책 구매</span></div>
+        <div class="ok"><b>② 마케팅·제작비 차감</b><span>배너 · 현수막 · 포스터 · 탁상달력 · 홈페이지 · PPT 등</span></div>
+        <div class="no"><b>제외</b><span>현금 지급 · 외부 문구류 구매</span></div>
+      </div>
     </div>
     <div class="examples">
       <div class="ex">
         <span class="exl">예시 ① 시중교재 · 학부모 결제</span>
         <div class="exrow"><span>정가</span><b>16,000원</b><span class="ar2">→</span><span>도서정가제 최대 10% 할인</span><b>14,400원</b></div>
-        <p>학부모 부담 1,600원 절감. 결제·현금영수증은 피플원이 처리하고, 제휴 리워드는 '피플원 크레딧'으로 적립됩니다.</p>
+        <p>학부모 부담 1,600원 절감. 결제·현금영수증은 피플원이 처리하고, 제휴 리워드는 현금 지급·외부 문구류 대신 『피플원 크레딧』으로 적립됩니다.</p>
       </div>
       <div class="ex">
         <span class="exl">예시 ② 외부 강사·저자 위탁 교재 (판매가 기준)</span>
@@ -771,7 +795,7 @@
         <tbody>
           <tr><th scope="row">도서출판 피플<br />검증 교재</th><td>수능국어·과학·영문법·워크북·방학특강 등 바로 탑재</td><td>피플원이 판매·결제·영수증 처리 · 운영 지원(선생님용 증정본)</td><td>학원으로 일괄 직배송</td></tr>
           <tr><th scope="row">학원 자체교재<br />· 워크북</th><td>학원 자체 워크북·교재를 전용 교재몰에 탑재</td><td><b>저작권료(인세)·콘텐츠 공급 대가</b>로 정식 정산</td><td>학원으로 일괄 직배송</td></tr>
-          <tr><th scope="row">시중교재</th><td>지금 쓰는 시중교재 그대로 · <b>도서정가제 범위 내 최대 10% 할인</b></td><td>제휴 리워드는 현금 대신 <b>피플원 크레딧</b> 적립(학원 매출에 안 잡힘)</td><td>기존 총판이 학원으로 직배송</td></tr>
+          <tr><th scope="row">시중교재</th><td>지금 쓰는 시중교재 그대로 · <b>도서정가제 범위 내 최대 10% 할인</b></td><td>제휴 리워드는 현금 지급·외부 문구류 대신 <b>『피플원 크레딧』</b> 적립(학원 매출에 안 잡힘)</td><td>기존 총판이 학원으로 직배송</td></tr>
           <tr><th scope="row">외부 강사·저자<br />위탁 교재</th><td>완성된 실물 도서 위탁·총판 유통 · 입점비·월 관리비 0원</td><td><b>저자·출판사 65% : 피플원 35%</b> · 매월 10일 정산 명세서</td><td>7영업일 이내 학원 직접 납품</td></tr>
         </tbody>
       </table>
@@ -827,7 +851,7 @@
       <div class="srow"><span class="n">2</span><p><b>자체 교재 수익화</b> — 도서출판 피플 검증 교재·학원 자체 워크북을 바로 공급·판매하고 인세·공급 대가로 정식 정산</p></div>
       <div class="srow"><span class="n">3</span><p><b>매출 분리·세율구간 방어</b> — 교재비가 학원 매출로 합산되지 않고 수납·현금영수증·세무는 피플원이 처리</p></div>
       <div class="srow"><span class="n">4</span><p><b>행정 0건·재고 0</b> — 시중교재는 기존 총판이 학원으로 직배송(학원 일괄 수령), 피플원·학원 재고·택배 부담 0</p></div>
-      <div class="srow"><span class="n">5</span><p><b>비용 0원 · 피플원 크레딧</b> — 개설비·월 이용료 0원, 시중교재 제휴 리워드는 학원 매출에 잡히지 않는 '피플원 크레딧'으로 적립 (홈페이지 유지보수·홍보물/달력 제작·도서출판 피플 교재 공급가 차감)</p></div>
+      <div class="srow"><span class="n">5</span><p><b>비용 0원 · 『피플원 크레딧』</b> — 개설비·월 이용료 0원, 시중교재 제휴 리워드는 현금 지급·외부 문구류 대신 학원 매출에 잡히지 않는 『피플원 크레딧』으로 적립 — ① 도서출판 피플 자체 도서(출력용 PDF 워크북 · 실물 책 구매) ② 마케팅·제작비 차감(배너 · 현수막 · 포스터 · 탁상달력 · 홈페이지 · PPT 등) / 제외: 현금 지급 · 외부 문구류 구매</p></div>
     </div>
   </div>
 </section>
@@ -864,7 +888,7 @@
       <details class="qa"><summary><span class="qi">Q</span>학부모 할인은 어떻게 적용되나요?<span class="ar" aria-hidden="true">▾</span></summary><div class="a">전용 교재몰에서 시중교재 결제 시 도서정가제 범위 내 최대 10% 할인 적용.</div></details>
       <details class="qa"><summary><span class="qi">Q</span>개설 비용이나 월 이용료가 있나요?<span class="ar" aria-hidden="true">▾</span></summary><div class="a">개설 조건 충족 시 개설비 0원, 월 이용료 0원입니다. 교재 목록만 주시면 3일 내 오픈합니다.</div></details>
       <details class="qa"><summary><span class="qi">Q</span>홈페이지가 없는 학원도 가능한가요?<span class="ar" aria-hidden="true">▾</span></summary><div class="a">네. 전용 링크·QR만 있으면 됩니다. 홈페이지가 있으면 메뉴에 교재몰을 연결해 드립니다.</div></details>
-      <details class="qa"><summary><span class="qi">Q</span>제휴 리워드는 어떻게 받나요?<span class="ar" aria-hidden="true">▾</span></summary><div class="a">시중교재 판매 리워드는 현금 대신 '피플원 크레딧'으로 적립되어 홈페이지 유지보수·홍보물/탁상달력 제작·도서출판 피플 교재 공급가에서 차감됩니다.</div></details>
+      <details class="qa"><summary><span class="qi">Q</span>제휴 리워드는 어떻게 받나요?<span class="ar" aria-hidden="true">▾</span></summary><div class="a">시중교재 판매 리워드는 현금 지급·외부 문구류 대신 『피플원 크레딧』으로 적립됩니다. 사용처는 ① 도서출판 피플 자체 도서(출력용 PDF 워크북 · 실물 책 구매) ② 마케팅·제작비 차감(배너 · 현수막 · 포스터 · 탁상달력 · 홈페이지 · PPT 등)이며, 현금 지급 · 외부 문구류 구매는 제외입니다.</div></details>
       <details class="qa"><summary><span class="qi">Q</span>결제는 언제부터 되나요?<span class="ar" aria-hidden="true">▾</span></summary><div class="a">2027년 1월 법인통장·카드결제(간편결제) 오픈 예정입니다. 그 전 시범 운영은 안내된 임시 계좌로 입금받습니다.</div></details>
       <details class="qa"><summary><span class="qi">Q</span>학생별 장바구니는 어떻게 쓰나요?<span class="ar" aria-hidden="true">▾</span></summary><div class="a">선생님이 학생 이름으로 교재를 담아 두면, 학부모가 '학생 이름 + 휴대폰 뒷 4자리'로 조회해 결제합니다. (위 <a href="#cart" style="color:#1D4ED8;font-weight:700;text-decoration:underline;">학생별 장바구니</a> 참고)</div></details>
     </div>
@@ -882,7 +906,7 @@
       <div class="gl"><b>도서정가제</b><span>도서 정가의 10% 안에서만 할인할 수 있는 제도입니다. 전용 교재몰의 '최대 10% 할인'도 이 범위 안에서 적용됩니다.</span></div>
       <div class="gl"><b>총판</b><span>출판사 책을 여러 서점·학원에 공급하는 도매상입니다. 기존 총판이 지금처럼 학원으로 일괄 직배송합니다.</span></div>
       <div class="gl"><b>현금영수증</b><span>학부모가 결제한 교재비를 소득공제 증빙으로 남길 수 있도록 자동 발급되는 영수증입니다.</span></div>
-      <div class="gl"><b>피플원 크레딧</b><span>시중교재 제휴 리워드를 현금 대신 적립해 드리는 학원 전용 사용권입니다. 홈페이지 유지보수·홍보물/탁상달력 제작·도서출판 피플 교재 공급가에서 차감됩니다.</span></div>
+      <div class="gl"><b>피플원 크레딧</b><span>시중교재 제휴 리워드를 현금 지급·외부 문구류 대신 적립해 드리는 학원 전용 사용권입니다. ① 도서출판 피플 자체 도서(출력용 PDF 워크북 · 실물 책 구매) ② 마케팅·제작비 차감(배너 · 현수막 · 포스터 · 탁상달력 · 홈페이지 · PPT 등)에 쓸 수 있고, 현금 지급 · 외부 문구류 구매는 제외입니다.</span></div>
       <div class="gl"><b>학생별 장바구니</b><span>선생님이 학생 이름으로 담아 둔 교재 목록입니다. 학부모는 '학생 이름 + 휴대폰 뒷 4자리'로 조회해 결제합니다.</span></div>
       <div class="gl"><b>학원법 시행령 별표1 '기타경비'</b><span>학원이 교습비 외에 받을 수 있는 경비 항목(6종)입니다. 여기에 교재비가 없어 학원 데스크에서 직접 교재를 팔 수 없고, 피플원이 별도 법인으로 판매를 맡습니다.</span></div>
     </div>
