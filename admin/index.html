@@ -687,6 +687,8 @@
     gap: 10px;
     margin-top: 18px;
   }
+  .doc-actions.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 700px) { .doc-actions.four .btn:first-child { grid-column: auto; } }
 
   /* ============================================================
      03 · 홍보 · Q&A 카드뉴스
@@ -1699,13 +1701,20 @@
                 <code class="doc-file">files/peopleone-academy-manual.pdf</code>
               </div>
             </div>
-            <div class="doc-actions">
+            <div class="doc-actions four">
               <a class="btn btn-primary" href="../files/peopleone-academy-manual.pdf?v=20261224" target="_blank" rel="noopener" type="application/pdf">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/>
                   <circle cx="12" cy="12" r="2.7"/>
                 </svg>
                 PDF 보기
+              </a>
+              <a class="btn btn-line" href="../manual/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2.5" y="4" width="19" height="14" rx="2.5"/>
+                  <path d="m10 8.6 4.4 2.4L10 13.4V8.6Z"/>
+                </svg>
+                웹 매뉴얼·동영상 보기
               </a>
               <a class="btn btn-soft" href="../files/peopleone-academy-manual.pdf?v=20261224" download="피플원_학원전용서점_운영매뉴얼_쉬운판.pdf">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

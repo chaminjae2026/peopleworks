@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#071730" />
+<title>학원 전용 교재몰 운영 매뉴얼 (쉬운판) · 동영상 매뉴얼 | 주식회사 피플원</title>
+<meta name="description" content="피플원 학원 전용 교재몰 운영 매뉴얼(쉬운판)을 내려가며 읽는 웹 매뉴얼. 60초 핵심 동영상, 쉬운 3단계, 역할 비교, 개설 조건, 학생별 장바구니, 결제·할인·정산, 발주·배송·CS, 학부모 안내문(복사), FAQ 10, 용어 풀이, PDF 다운로드." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="학원 전용 교재몰 운영 매뉴얼 (쉬운판) · 웹 매뉴얼 + 동영상 | 피플원" />
+<meta property="og:description" content="학원은 '링크·QR 안내'와 '교재 배부'만 하면 끝! 개설비·월 이용료 0원, 결제·영수증·발주·세무·정산은 피플원이 전담합니다." />
+<meta property="og:url" content="https://chaminjae.or.kr/peopleworks/manual/" />
+<meta property="og:image" content="https://chaminjae.or.kr/peopleworks/files/peopleone-academy-manual-poster.jpg" />
+<meta property="og:site_name" content="주식회사 피플원" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root {
+    --navy: #071730; --navy2: #0E2A4F; --navy3: #1A4A85;
+    --ink: #0B1A33; --body: #33455C; --muted: #5A6A80;
+    --blue: #2563EB; --blue-ink: #1D4ED8; --blue-soft: #EFF5FF; --blue-line: #C9DBFF;
+    --teal: #0E9F8E; --teal-ink: #0A7C6F; --teal-soft: #ECFAF7; --teal-line: #B4E5DC;
+    --mint: #5EEAD4;
+    --amber: #D98A1C; --amber-ink: #8A5A10; --amber-soft: #FFF7EA; --amber-line: #F1D29A;
+    --bg: #F4F7FC; --card: #FFFFFF; --line: #D9E2EF; --soft: #F7FAFE;
+    --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+    --radius: 22px;
+    --shadow: 0 22px 44px -34px rgba(15, 23, 42, .42);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--body); line-height: 1.7; letter-spacing: -0.02em; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  h1, h2, h3, h4, p { margin: 0; }
+  b, strong { font-weight: 800; }
+  svg { display: block; }
+  :where(a, button, summary):focus-visible { outline: 3px solid rgba(44, 91, 255, .4); outline-offset: 3px; border-radius: 8px; }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- topbar ---------- */
+  .topbar { position: sticky; top: 0; z-index: 100; background: rgba(7, 23, 48, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, .1); }
+  .tb-in { display: flex; align-items: center; gap: 16px; height: 62px; }
+  .tb-brand { display: flex; align-items: center; gap: 10px; color: #fff; min-width: 0; }
+  .tb-logo { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(145deg, #3B82F6, #2563EB); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .tb-logo svg { width: 19px; height: 19px; }
+  .tb-brand b { display: block; font-size: 17px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+  .tb-brand i { display: block; font-style: normal; font-size: 11.5px; font-weight: 600; color: #A9C4EA; line-height: 1.35; }
+  .tb-nav { margin-left: auto; display: flex; align-items: center; gap: 2px; }
+  .tb-nav a { font-size: 13.5px; font-weight: 700; color: #C9DBF5; padding: 8px 11px; border-radius: 10px; white-space: nowrap; }
+  .tb-nav a:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+  .tb-btn { flex: 0 0 auto; font-size: 13px; font-weight: 800; color: #071730; background: var(--mint); border-radius: 10px; padding: 8px 13px; white-space: nowrap; }
+  @media (max-width: 900px) { .tb-nav { display: none; } .tb-btn { margin-left: auto; } }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; background: linear-gradient(150deg, #071730 0%, #0E2A4F 52%, #1A4A85 100%); color: #fff; padding: 62px 0 58px; }
+  .hero::before { content: ''; position: absolute; width: 620px; height: 620px; right: -180px; top: -280px; border-radius: 50%; background: radial-gradient(circle, rgba(59, 130, 246, .55) 0%, rgba(59, 130, 246, 0) 66%); }
+  .hero::after { content: ''; position: absolute; width: 520px; height: 520px; left: -220px; bottom: -320px; border-radius: 50%; background: radial-gradient(circle, rgba(20, 184, 166, .45) 0%, rgba(20, 184, 166, 0) 66%); }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .hp { display: inline-flex; align-items: center; font-size: 13px; font-weight: 800; padding: 5px 13px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, .32); background: rgba(255, 255, 255, .09); color: #E3EDFB; }
+  .hp.mint { background: var(--mint); border-color: transparent; color: #06231E; }
+  .hero h1 { margin-top: 18px; font-size: clamp(30px, 5.4vw, 54px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.18; color: #fff; }
+  .hero h1 em { font-style: normal; color: var(--mint); }
+  .hero-sub { margin-top: 18px; font-size: clamp(15px, 2.1vw, 20px); font-weight: 500; color: #DCE8F8; line-height: 1.55; }
+  .hero-sub b { color: #fff; font-weight: 800; }
+  .hero-slogan { margin-top: 6px; font-size: clamp(13px, 1.7vw, 15.5px); font-weight: 600; color: #9FC3FF; }
+  .hero-slogan b { color: #fff; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .hero-chips span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #fff; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .22); padding: 6px 13px; border-radius: 99px; }
+  .hero-chips span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); flex: 0 0 auto; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 14px; font-size: 14.5px; font-weight: 800; border: 1px solid transparent; transition: transform .16s ease, background .16s ease; white-space: nowrap; }
+  .btn:active { transform: scale(.985); }
+  .btn-mint { background: var(--mint); color: #05231D; }
+  .btn-mint:hover { background: #7df0dd; }
+  .btn-glass { background: rgba(255, 255, 255, .12); color: #fff; border-color: rgba(255, 255, 255, .34); }
+  .btn-glass:hover { background: rgba(255, 255, 255, .2); }
+  .btn-line { background: #fff; color: var(--blue-ink); border-color: #D5E1FA; }
+  .btn-line:hover { background: var(--blue-soft); }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-blue:hover { background: #1d4ed8; }
+
+  /* ---------- chip nav ---------- */
+  .chipnav { background: #fff; border-bottom: 1px solid var(--line); }
+  .chipnav-in { display: flex; gap: 8px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; scrollbar-width: none; }
+  .chipnav-in::-webkit-scrollbar { display: none; }
+  .chipnav a { flex: 0 0 auto; font-size: 13px; font-weight: 700; color: #33455C; background: var(--soft); border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px; white-space: nowrap; }
+  .chipnav a:hover { background: var(--blue-soft); border-color: var(--blue-line); color: var(--blue-ink); }
+  @media (min-width: 901px) { .chipnav-in { flex-wrap: wrap; overflow-x: visible; justify-content: center; } }
+
+  /* ---------- sections ---------- */
+  .sec { padding: 54px 0 8px; }
+  .sec:last-of-type { padding-bottom: 40px; }
+  .sec-head { margin-bottom: 22px; }
+  .sec-pill { display: inline-flex; align-items: center; font-size: 13px; font-weight: 800; color: #fff; background: var(--blue); border-radius: 99px; padding: 5px 14px; letter-spacing: 0.01em; }
+  .sec-pill.teal { background: var(--teal); }
+  .sec-pill.amber { background: var(--amber); }
+  .sec-pill.navy { background: #1E3A6E; }
+  .sec-head h2 { margin-top: 11px; font-size: clamp(23px, 3.5vw, 34px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.22; color: var(--ink); }
+  .sec-head p.desc { margin-top: 8px; font-size: 15px; color: var(--muted); line-height: 1.6; }
+  .sec-head p.desc b { color: var(--ink); }
+  .sec-num { display: inline-block; font-size: clamp(22px, 3vw, 30px); font-weight: 800; color: var(--blue); letter-spacing: -0.03em; margin-right: 8px; line-height: 1; }
+
+  /* ---------- video ---------- */
+  .video-sec { padding-top: 40px; }
+  .video-wrap { border-radius: 24px; overflow: hidden; background: #06122A; box-shadow: 0 30px 60px -34px rgba(7, 23, 48, .7); border: 1px solid rgba(7, 23, 48, .18); }
+  .video-wrap video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #06122A; }
+  .video-meta { margin-top: 12px; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .video-meta a { color: var(--blue-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- flow3 ---------- */
+  .flow3 { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr; align-items: stretch; gap: 0; }
+  .fcard { border: 1.5px solid var(--line); border-radius: var(--radius); padding: 22px 22px 24px; background: var(--soft); display: flex; flex-direction: column; box-shadow: var(--shadow); }
+  .fcard.f1 { background: var(--blue-soft); border-color: var(--blue-line); border-top: 8px solid var(--blue); }
+  .fcard.f2 { background: var(--teal-soft); border-color: var(--teal-line); border-top: 8px solid var(--teal); }
+  .fcard.f3 { background: var(--amber-soft); border-color: var(--amber-line); border-top: 8px solid var(--amber); }
+  .ftop { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+  .fstep { font-size: 14px; font-weight: 800; letter-spacing: 0.02em; color: var(--blue-ink); }
+  .fcard.f2 .fstep { color: var(--teal-ink); }
+  .fcard.f3 .fstep { color: #B36F0B; }
+  .fwho { font-size: 12.5px; font-weight: 800; color: #fff; background: var(--blue); border-radius: 99px; padding: 3px 12px; }
+  .fcard.f2 .fwho { background: var(--teal); }
+  .fcard.f3 .fwho { background: var(--amber); }
+  .fcard h3 { font-size: clamp(19px, 2.4vw, 23px); font-weight: 800; color: var(--ink); letter-spacing: -0.035em; line-height: 1.3; }
+  .fcard p { margin-top: 10px; font-size: 14.5px; color: #47586F; line-height: 1.6; }
+  .fcard p b { color: #1B2F4D; }
+  .farrow { display: flex; align-items: center; justify-content: center; color: #9DB8E0; font-size: 22px; font-weight: 800; }
+  @media (max-width: 860px) {
+    .flow3 { grid-template-columns: 1fr; gap: 10px; }
+    .farrow { transform: rotate(90deg); height: 22px; font-size: 18px; }
+  }
+
+  /* ---------- roles ---------- */
+  .roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .rcol { border: 1.5px solid var(--line); border-radius: var(--radius); background: #fff; overflow: hidden; box-shadow: var(--shadow); }
+  .rhead { padding: 16px 18px; color: #fff; }
+  .rcol.ra .rhead { background: linear-gradient(135deg, #1B46B8, #3B82F6); }
+  .rcol.rb .rhead { background: linear-gradient(135deg, #0A7C6F, #14B8A6); }
+  .rcol.rc .rhead { background: linear-gradient(135deg, #334B6E, #4A6690); }
+  .rno { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; opacity: .85; }
+  .rhead b { display: block; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; margin-top: 2px; }
+  .rcol ol, .rcol ul { margin: 0; padding: 16px 18px 20px; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .rcol li { position: relative; padding-left: 24px; font-size: 14.5px; color: #33455C; line-height: 1.55; }
+  .rcol li b { display: block; color: var(--ink); font-weight: 800; }
+  .rcol li span { display: block; font-size: 13.5px; color: var(--muted); }
+  .rcol.num li { counter-increment: c; padding-left: 30px; }
+  .rcol.num { counter-reset: c; }
+  .rcol.num li::before { content: counter(c); position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .rcol.dots li::before { content: ''; position: absolute; left: 4px; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+  .rcol.x li::before { content: ''; position: absolute; left: 3px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: #5A76A0; }
+  @media (max-width: 860px) { .roles { grid-template-columns: 1fr; } }
+
+  /* ---------- q3 / quick ---------- */
+  .q3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .qa-item { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow); }
+  .qq { font-size: 16px; font-weight: 800; color: var(--blue-ink); letter-spacing: -0.03em; }
+  .qa-item .aa { margin-top: 6px; font-size: 14.5px; color: #33455C; line-height: 1.6; }
+  .aa b { color: var(--ink); }
+  @media (max-width: 860px) { .q3 { grid-template-columns: 1fr; } }
+
+  /* ---------- why ---------- */
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .why { border: 1.5px solid var(--line); border-radius: 18px; padding: 18px 18px 20px; background: var(--soft); border-top: 7px solid var(--blue); }
+  .why.t2 { background: var(--teal-soft); border-color: var(--teal-line); border-top-color: var(--teal); }
+  .why.t3 { background: var(--amber-soft); border-color: var(--amber-line); border-top-color: var(--amber); }
+  .why .wh { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; }
+  .why .wn { width: 26px; height: 26px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .why.t2 .wn { background: var(--teal); }
+  .why.t3 .wn { background: var(--amber); }
+  .why h4 { font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; line-height: 1.3; }
+  .why p { font-size: 14.5px; color: #4B5B71; line-height: 1.62; }
+  @media (max-width: 860px) { .grid3 { grid-template-columns: 1fr; } }
+
+  .lawnote { margin-top: 14px; display: flex; gap: 14px; align-items: flex-start; background: var(--amber-soft); border: 1.5px solid var(--amber-line); border-radius: 18px; padding: 18px 20px; }
+  .lawnote .ic { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; background: var(--amber); color: #fff; font-size: 19px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .lawnote h4 { font-size: 16.5px; font-weight: 800; color: var(--amber-ink); letter-spacing: -0.03em; line-height: 1.4; }
+  .lawnote p { margin-top: 6px; font-size: 14.5px; color: #6B4E1C; line-height: 1.65; }
+  .lawnote p b { color: #8A4B08; }
+
+  .struct { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .stt { border: 1.5px solid var(--line); border-radius: 18px; background: #fff; padding: 18px 18px 20px; }
+  .stt .rh { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .stt b { font-size: 18px; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; }
+  .stt .tag { font-size: 12px; font-weight: 800; color: var(--blue-ink); background: var(--blue-soft); border: 1px solid var(--blue-line); border-radius: 99px; padding: 3px 10px; white-space: nowrap; }
+  .stt.b .tag { color: var(--teal-ink); background: var(--teal-soft); border-color: var(--teal-line); }
+  .stt.c .tag { color: #4A5F80; background: #F1F5FB; border-color: #D7E0EE; }
+  .stt p { font-size: 14.5px; color: #47586F; line-height: 1.62; }
+  @media (max-width: 860px) { .struct { grid-template-columns: 1fr; } }
+
+  .cond { display: flex; gap: 14px; align-items: flex-start; background: var(--teal-soft); border: 1.5px solid var(--teal-line); border-radius: 18px; padding: 18px 20px; }
+  .cond .cnum { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .cond h4 { font-size: 16.5px; font-weight: 800; color: var(--teal-ink); letter-spacing: -0.03em; line-height: 1.4; }
+  .cond p { margin-top: 6px; font-size: 14.5px; color: #3E5560; line-height: 1.65; }
+  .cond p b { color: #0A5E55; }
+  .steps3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  .step { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 18px 18px 20px; }
+  .st { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .sn { width: 26px; height: 26px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+  .sl { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: var(--blue-ink); }
+  .step:nth-child(2) .sn { background: var(--teal); } .step:nth-child(2) .sl { color: var(--teal-ink); }
+  .step:nth-child(3) .sn { background: var(--amber); } .step:nth-child(3) .sl { color: #B36F0B; }
+  .step h4 { font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; line-height: 1.34; }
+  .step p { margin-top: 8px; font-size: 14px; color: #47586F; line-height: 1.6; }
+  @media (max-width: 860px) { .steps3 { grid-template-columns: 1fr; } }
+
+  /* checklist */
+  .chklist { display: flex; flex-direction: column; gap: 10px; }
+  .chk { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+  .chk .box { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #9DB8E0; margin-top: 2px; background: #fff; }
+  .chk .tag { flex: 0 0 auto; min-width: 56px; text-align: center; font-size: 12.5px; font-weight: 800; color: #fff; background: var(--blue); border-radius: 8px; padding: 4px 8px; letter-spacing: 0; }
+  .chk.d3 .tag { background: var(--teal); }
+  .chk.d2 .tag { background: var(--amber); }
+  .chk.dday .tag { background: #1E3A6E; }
+  .chk b { display: block; font-size: 15.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; line-height: 1.45; }
+  .chk span.d { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.55; margin-top: 2px; }
+  .note { margin-top: 12px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* two panel */
+  .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .panel { border: 1.5px solid var(--line); border-radius: var(--radius); background: #fff; overflow: hidden; box-shadow: var(--shadow); }
+  .pt { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 14px 18px; color: #fff; }
+  .panel.teacher .pt { background: linear-gradient(135deg, #1B46B8, #3B82F6); }
+  .panel.parent .pt { background: linear-gradient(135deg, #0A7C6F, #14B8A6); }
+  .pt b { font-size: 17px; font-weight: 800; letter-spacing: -0.03em; }
+  .pt span { font-size: 12.5px; font-weight: 700; background: rgba(255, 255, 255, .2); border: 1px solid rgba(255, 255, 255, .35); border-radius: 99px; padding: 3px 11px; }
+  .panel ol { margin: 0; padding: 16px 18px 18px; list-style: none; display: flex; flex-direction: column; gap: 12px; counter-reset: p; }
+  .panel ol li { position: relative; padding-left: 30px; font-size: 14px; color: #33455C; line-height: 1.6; counter-increment: p; }
+  .panel ol li::before { content: counter(p); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .panel.parent ol li::before { background: var(--teal); }
+  .panel ol li b { color: var(--ink); font-weight: 800; }
+  .panel ol li small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .pfoot { margin: 0 18px 16px; font-size: 12.5px; color: var(--muted); background: var(--soft); border: 1px dashed #CFDCEC; border-radius: 12px; padding: 10px 12px; line-height: 1.55; }
+  .pfoot b { color: var(--ink); }
+  @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* quote + copy */
+  .quote { position: relative; background: var(--soft); border: 1.5px solid #CFE0FF; border-radius: 18px; padding: 18px 20px 18px; margin-top: 14px; }
+  .quote.teal { background: var(--teal-soft); border-color: var(--teal-line); }
+  .quote.nolabel { padding-top: 50px; }
+  .quote .qt { display: block; font-size: 12.5px; font-weight: 800; color: var(--blue-ink); margin-bottom: 8px; padding-right: 96px; }
+  .quote.teal .qt { color: var(--teal-ink); }
+  .quote-body { font-size: 14.5px; color: #2B3D57; line-height: 1.72; white-space: pre-line; }
+  .quote-body b { color: var(--ink); }
+  .quote-body .dim { color: var(--muted); font-size: 13px; }
+  .copybtn { position: absolute; right: 14px; top: 12px; display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; color: #fff; background: var(--blue); border: 0; border-radius: 10px; padding: 7px 12px; transition: background .15s ease; }
+  .copybtn:hover { background: #1d4ed8; }
+  .copybtn.done { background: var(--teal); }
+  .quote.teal .copybtn { background: var(--teal); }
+  .quote.teal .copybtn:hover { background: #0b887a; }
+
+  /* facts (결제·할인·정산) */
+  .facts { background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .fact { display: grid; grid-template-columns: 210px 1fr; gap: 16px; padding: 16px 20px; border-bottom: 1px solid #E6EDF6; }
+  .fact:last-child { border-bottom: 0; }
+  .fact h4 { font-size: 14.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1.45; }
+  .fact p { font-size: 14px; color: #33455C; line-height: 1.65; }
+  .fact p b { color: var(--ink); }
+  .fact p small { display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  @media (max-width: 700px) { .fact { grid-template-columns: 1fr; gap: 4px; padding: 14px 16px; } }
+  .examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  .ex { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+  .exl { font-size: 12.5px; font-weight: 800; color: var(--blue-ink); }
+  .exrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; font-size: 14px; font-weight: 700; color: #33455C; }
+  .exrow b { font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; }
+  .exrow .ar2 { color: #9DB8E0; font-weight: 800; }
+  .ex p { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  @media (max-width: 700px) { .examples { grid-template-columns: 1fr; } }
+
+  /* flow4 */
+  .flow4 { display: grid; grid-template-columns: 1fr 30px 1fr 30px 1fr 30px 1fr; gap: 0; align-items: stretch; }
+  .fs { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 16px 16px 18px; }
+  .fs .tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: #fff; background: var(--blue); border-radius: 99px; padding: 3px 10px; margin-bottom: 8px; }
+  .fs:nth-child(3) .tag { background: var(--teal); }
+  .fs:nth-child(5) .tag { background: #1E3A6E; }
+  .fs:nth-child(7) .tag { background: var(--amber); }
+  .fn { display: flex; align-items: center; gap: 8px; }
+  .fn i { flex: 0 0 auto; font-style: normal; width: 24px; height: 24px; border-radius: 50%; background: #EFF5FF; color: var(--blue-ink); font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+  .fn h4 { font-size: 15.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; line-height: 1.3; }
+  .fs p { margin-top: 8px; font-size: 13.5px; color: #47586F; line-height: 1.58; }
+  .far { display: flex; align-items: center; justify-content: center; color: #9DB8E0; font-size: 20px; font-weight: 800; }
+  @media (max-width: 900px) {
+    .flow4 { grid-template-columns: 1fr; gap: 10px; }
+    .far { transform: rotate(90deg); height: 20px; font-size: 17px; }
+  }
+  .step5 { display: flex; flex-direction: column; gap: 10px; counter-reset: s5; }
+  .s15 { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 18px; }
+  .s15 .sn2 { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .s15 h4 { font-size: 15.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; line-height: 1.4; }
+  .s15 p { margin-top: 3px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
+  /* cs */
+  .csgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .cs { border: 1.5px solid var(--line); border-radius: 18px; padding: 18px; background: #fff; }
+  .cs.cs1 { background: var(--amber-soft); border-color: var(--amber-line); }
+  .cs.cs2 { background: var(--soft); }
+  .cs.cs3 { background: var(--teal-soft); border-color: var(--teal-line); }
+  .ch { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .ci { width: 28px; height: 28px; border-radius: 50%; background: var(--amber); color: #fff; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font-size: 15px; }
+  .cs.cs2 .ci { background: #5A76A0; }
+  .cs.cs3 .ci { background: var(--teal); }
+  .cs h4 { font-size: 16px; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; line-height: 1.35; }
+  .cs p { font-size: 14px; color: #4B5B71; line-height: 1.62; }
+  .cs p b { color: var(--ink); }
+  @media (max-width: 860px) { .csgrid { grid-template-columns: 1fr; } }
+
+  /* tables */
+  .tblwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 18px; border: 1.5px solid var(--line); background: #fff; box-shadow: var(--shadow); }
+  table.tbl { width: 100%; min-width: 700px; border-collapse: collapse; font-size: 14px; }
+  table.tbl th, table.tbl td { padding: 13px 14px; text-align: left; vertical-align: middle; border-bottom: 1px solid #E6EDF6; line-height: 1.55; }
+  table.tbl tr:last-child th, table.tbl tr:last-child td { border-bottom: 0; }
+  table.tbl thead th { background: #EEF3FA; color: #44556B; font-size: 13px; font-weight: 800; white-space: nowrap; }
+  table.tbl tbody th { font-weight: 800; color: var(--ink); background: var(--soft); width: 148px; }
+  table.tbl td b { color: var(--ink); }
+  .tblhint { display: none; margin-top: 6px; font-size: 12px; color: var(--muted); }
+  @media (max-width: 760px) { .tblhint { display: block; } }
+
+  /* summary 5 */
+  .sum { display: flex; flex-direction: column; gap: 10px; }
+  .srow { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+  .srow .n { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 12.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .srow p { font-size: 14.5px; color: #33455C; line-height: 1.62; }
+  .srow p b { color: var(--ink); }
+
+  /* quick4 */
+  .quick4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .qk { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+  .qkq { font-size: 15.5px; font-weight: 800; color: var(--blue-ink); }
+  .qka { margin-top: 6px; font-size: 14px; color: #33455C; line-height: 1.62; }
+  @media (max-width: 700px) { .quick4 { grid-template-columns: 1fr; } }
+
+  /* faq */
+  .faq { display: flex; flex-direction: column; gap: 10px; }
+  details.qa { background: #fff; border: 1.5px solid var(--line); border-radius: 16px; overflow: hidden; }
+  details.qa[open] { border-color: var(--blue-line); box-shadow: var(--shadow); }
+  details.qa summary { list-style: none; display: flex; gap: 10px; align-items: flex-start; padding: 15px 18px; cursor: pointer; font-size: 15.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; line-height: 1.45; }
+  details.qa summary::-webkit-details-marker { display: none; }
+  details.qa summary .qi { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+  details.qa summary .ar { margin-left: auto; flex: 0 0 auto; color: #9DB8E0; font-size: 16px; font-weight: 800; transition: transform .18s ease; }
+  details.qa[open] summary .ar { transform: rotate(180deg); }
+  details.qa .a { padding: 0 18px 16px 52px; font-size: 14.5px; color: #47586F; line-height: 1.68; }
+  details.qa .a b { color: var(--ink); }
+  @media (max-width: 520px) { details.qa .a { padding-left: 18px; } }
+
+  /* glossary */
+  .gloss { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .gl { background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+  .gl b { display: block; font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; }
+  .gl span { display: block; margin-top: 4px; font-size: 13.5px; color: var(--muted); line-height: 1.62; }
+  @media (max-width: 700px) { .gloss { grid-template-columns: 1fr; } }
+
+  /* resources */
+  .res { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .ritem { display: block; background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px; transition: border-color .15s ease, background .15s ease; }
+  .ritem:hover { border-color: var(--blue-line); background: var(--blue-soft); }
+  .ritem b { display: block; font-size: 14.5px; font-weight: 800; color: var(--ink); }
+  .ritem span { display: block; margin-top: 3px; font-size: 12.5px; color: var(--blue-ink); line-height: 1.5; word-break: break-all; }
+  .ritem span small { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 860px) { .res { grid-template-columns: 1fr; } }
+
+  .contact2 { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; background: linear-gradient(140deg, #0B2346 0%, #17407E 100%); color: #fff; border-radius: var(--radius); padding: 22px 24px; }
+  .contact2 b { display: block; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; }
+  .contact2 small { display: block; margin-top: 3px; font-size: 13px; color: #C7DAF5; }
+  .crow { display: flex; flex-wrap: wrap; gap: 10px; }
+  .crow a { display: inline-flex; align-items: center; font-size: 14px; font-weight: 800; border-radius: 12px; padding: 10px 16px; }
+  .crow a.tel { background: var(--mint); color: #05231D; }
+  .crow a.mail { background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .34); color: #fff; }
+
+  .foot { background: #06122A; color: #8FA5C8; padding: 26px 0; font-size: 12.5px; line-height: 1.7; }
+  .foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+  .foot b { color: #DCE8F8; }
+  .foot a { color: #A9C4EA; }
+  .foot a:hover { color: #fff; }
+  .toplink { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap tb-in">
+    <a class="tb-brand" href="./" aria-label="피플원 학원 전용 교재몰 매뉴얼">
+      <span class="tb-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 6.4C10.4 5 8.2 4.4 4.8 4.4v13.2c3.4 0 5.6.6 7.2 2 1.6-1.4 3.8-2 7.2-2V4.4c-3.4 0-5.6.6-7.2 2Z" fill="#fff"/><path d="M12 6.4v13.2" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      <span><b>피플원</b><i>학원 전용 교재몰 · 운영 매뉴얼(쉬운판)</i></span>
+    </a>
+    <nav class="tb-nav" aria-label="주요 목차">
+      <a href="#video">동영상</a>
+      <a href="#steps">3단계</a>
+      <a href="#cart">장바구니</a>
+      <a href="#pay">결제·정산</a>
+      <a href="#notice">안내문</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="tb-btn" href="../files/peopleone-academy-manual.pdf?v=20261224" download type="application/pdf">PDF</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-pills"><span class="hp mint">3초 요약</span><span class="hp">원장님 · 실장님용</span><span class="hp">웹 매뉴얼 + 동영상</span></p>
+    <h1>학원은 <em>'링크·QR 안내'</em>와<br /><em>'교재 배부'</em>만 하면 끝납니다!</h1>
+    <p class="hero-sub">개설비·월 이용료 <b>0원</b> · 학부모 결제·현금영수증·발주·세무·정산은 <b>피플원이 전부</b> 맡습니다.</p>
+    <p class="hero-slogan">피플원과 함께하면, 동네 학원이 아니라 <b>'체계 있는 교육 브랜드'</b>가 됩니다.</p>
+    <div class="hero-chips">
+      <span>개설비·월 이용료 0원</span>
+      <span>시중교재 최대 10% 할인</span>
+      <span>학원 매출 합산 X</span>
+      <span>교재 목록만 주시면 3일 내 오픈</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-mint" href="#video">동영상 매뉴얼 보기</a>
+      <a class="btn btn-glass" href="../files/peopleone-academy-manual.pdf?v=20261224" download type="application/pdf">매뉴얼 PDF 내려받기</a>
+      <a class="btn btn-line" href="../bookstore/">교재몰 개설 신청</a>
+    </div>
+  </div>
+</section>
+
+<nav class="chipnav" aria-label="매뉴얼 목차">
+  <div class="wrap chipnav-in">
+    <a href="#video">동영상 매뉴얼</a>
+    <a href="#steps">쉬운 3단계</a>
+    <a href="#roles">역할 한눈 비교</a>
+    <a href="#why">왜 피플원인가</a>
+    <a href="#open">개설 조건</a>
+    <a href="#check">실장님 체크리스트</a>
+    <a href="#cart">학생별 장바구니</a>
+    <a href="#pay">결제·할인·정산</a>
+    <a href="#flow">발주·배송·CS</a>
+    <a href="#notice">학부모 안내문</a>
+    <a href="#summary">핵심 5줄 요약</a>
+    <a href="#faq">FAQ</a>
+    <a href="#glossary">용어 풀이</a>
+    <a href="#contact">자료실·문의처</a>
+  </div>
+</nav>
+
+<!-- ================= 동영상 매뉴얼 ================= -->
+<section class="sec video-sec" id="video">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill">동영상 매뉴얼</span>
+      <h2>60초로 보는 핵심 — 학원은 '안내'와 '배부'만</h2>
+      <p class="desc">핵심만 6장면으로 담았습니다. 내레이션과 자막이 함께 들어 있어 <b>소리를 끄고 보셔도 100% 이해</b>됩니다.</p>
+    </div>
+    <div class="video-wrap">
+      <video id="manualVideo" controls playsinline preload="metadata" poster="../files/peopleone-academy-manual-poster.jpg" width="1280" height="720" aria-label="피플원 학원 전용 교재몰 핵심 동영상 매뉴얼 (60초)">
+        <source src="../files/peopleone-academy-manual.mp4" type="video/mp4" />
+        동영상을 재생할 수 없으면 <a href="../files/peopleone-academy-manual.mp4">MP4 파일</a>을 내려받아 주세요.
+      </video>
+    </div>
+    <p class="video-meta">
+      <span>핵심 동영상 매뉴얼 · 60초 · 1280×720 MP4</span>
+      <a href="../files/peopleone-academy-manual.mp4" download>동영상 내려받기</a>
+      <a href="../files/peopleone-academy-manual.pdf?v=20261224" download type="application/pdf">매뉴얼 PDF (6쪽) 내려받기</a>
+    </p>
+  </div>
+</section>
+
+<!-- ================= 쉬운 3단계 ================= -->
+<section class="sec" id="steps">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill">한눈에 보기</span>
+      <h2>쉬운 3단계 — 이렇게만 흐릅니다</h2>
+      <p class="desc">한눈에 보는 진행 순서. 학원은 안내와 배부, 나머지는 피플원이 합니다.</p>
+    </div>
+    <div class="flow3">
+      <article class="fcard f1">
+        <div class="ftop"><span class="fstep">STEP 1 · 학원</span><span class="fwho">안내</span></div>
+        <h3>전용 링크·QR을 학부모께 안내</h3>
+        <p>또는 선생님이 <b>학생별 장바구니</b>에 교재를 담아 둡니다.</p>
+      </article>
+      <div class="farrow" aria-hidden="true">→</div>
+      <article class="fcard f2">
+        <div class="ftop"><span class="fstep">STEP 2 · 피플원</span><span class="fwho">전담</span></div>
+        <h3>결제·현금영수증·총판 일괄 발주·세무·정산</h3>
+        <p>학부모 결제부터 세무·정산까지 피플원이 <b>자동 처리</b>합니다.</p>
+      </article>
+      <div class="farrow" aria-hidden="true">→</div>
+      <article class="fcard f3">
+        <div class="ftop"><span class="fstep">STEP 3 · 배송·배부</span><span class="fwho">전달</span></div>
+        <h3>총판이 학원으로 일괄 직배송</h3>
+        <p>학원은 받아서 <b>학생에게 전달</b>만 하면 끝!</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 역할 한눈 비교 ================= -->
+<section class="sec" id="roles">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill navy">역할 한눈 비교</span>
+      <h2>누가 무엇을 하나요?</h2>
+      <p class="desc">학원은 딱 2가지, 나머지는 피플원이 합니다.</p>
+    </div>
+    <div class="roles">
+      <div class="rcol ra num">
+        <div class="rhead"><span class="rno">ACADEMY</span><b>학원이 하는 일 · 딱 2가지</b></div>
+        <ol>
+          <li><b>전용 링크·QR 안내</b><span>또는 선생님이 학생별 장바구니에 교재를 담아 둡니다.</span></li>
+          <li><b>도착한 교재 배부</b><span>결제 완료 명단대로 학생에게 전달하면 끝!</span></li>
+        </ol>
+      </div>
+      <div class="rcol rb dots">
+        <div class="rhead"><span class="rno">PEOPLEONE</span><b>피플원이 대신 하는 일</b></div>
+        <ul>
+          <li><b>결제</b><span>학부모 카드·간편결제</span></li>
+          <li><b>증빙</b><span>현금영수증 자동 발급</span></li>
+          <li><b>발주</b><span>총판 일괄 발주</span></li>
+          <li><b>정산</b><span>세무·자체교재 정산</span></li>
+          <li><b>CS</b><span>교환·반품·문의 응대</span></li>
+        </ul>
+      </div>
+      <div class="rcol rc x">
+        <div class="rhead"><span class="rno">WORRY 0</span><b>학원이 걱정 안 해도 되는 것</b></div>
+        <ul>
+          <li><b>학원 매출 합산 X</b><span>교재비는 피플원 법인 매출로 분리됩니다.</span></li>
+          <li><b>교재 수납·카드 단말기 추가 X</b><span>학원은 결제·수납을 하지 않습니다.</span></li>
+          <li><b>학원법 과태료 위험 X</b><span>학원 데스크 직접 판매 제한을 피합니다.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 한 줄 Q&A ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill">자주 묻는 한 줄 Q&amp;A</span>
+      <h2>딱 세 가지만 먼저 보세요</h2>
+    </div>
+    <div class="q3">
+      <div class="qa-item">
+        <p class="qq">Q. 비용이 드나요?</p>
+        <p class="aa">개설 조건을 충족하면 <b>개설비·월 이용료 0원</b>입니다.</p>
+      </div>
+      <div class="qa-item">
+        <p class="qq">Q. 학부모님 할인되나요?</p>
+        <p class="aa">시중교재는 <b>도서정가제 범위 내 최대 10% 할인</b>됩니다.</p>
+      </div>
+      <div class="qa-item">
+        <p class="qq">Q. 교재는 어디로 오나요?</p>
+        <p class="aa"><b>총판이 학원으로 일괄 직배송</b>합니다. 학원은 명단대로 배부만!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 왜 피플원인가 ================= -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill">01</span>
+      <h2>왜 피플원인가 — 대형학원이 먼저 도입하는 이유</h2>
+      <p class="desc">교재비 매출이 학원에 잡히던 구조를 피플원이 분리해 드립니다.</p>
+    </div>
+    <div class="grid3">
+      <div class="why"><div class="wh"><span class="wn">01</span><h4>매출·세무·감사 분리</h4></div><p>교재비가 학원 매출로 합산되지 않도록 판매·수납·현금영수증·세무를 피플원 법인이 전담합니다. 세율구간 부담과 교육청 감사·세무 리스크를 덜어드립니다.</p></div>
+      <div class="why t2"><div class="wh"><span class="wn">02</span><h4>행정 업무 0건</h4></div><p>입금 확인, 미수금 독촉, 현금영수증 발급, 반별 교재 취합을 피플원이 처리합니다. 학원은 안내와 배부만 하시면 됩니다.</p></div>
+      <div class="why t3"><div class="wh"><span class="wn">03</span><h4>학부모 혜택 + 자체교재</h4></div><p>시중교재는 도서정가제 범위 내 최대 10% 할인. 도서출판 피플 검증 교재·워크북은 바로 탑재하고, 학원 자체교재는 저작권료·콘텐츠 공급 대가로 정식 정산받습니다.</p></div>
+    </div>
+    <div class="lawnote">
+      <span class="ic" aria-hidden="true">!</span>
+      <div>
+        <h4>학원 데스크에서 교재를 직접 팔 수 없는 이유 — 학원법상 제한을 피하는 구조입니다</h4>
+        <p>학원법 시행령 별표1의 '기타경비' 6종에 교재비가 없어 <b>출입구·벽으로 분리된 독립 공간, 별도 서점 사업자, 별도 카드 단말기</b> 없이 학원 데스크에서 직접 팔면 불법(<b>300만 원 이하 과태료</b>)입니다. 서적 도소매업을 추가해도 같습니다. 피플원은 <b>별도 법인 전자서점</b>이라 이 한계를 피하고, 교재비가 학원 매출에 합산되지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 한눈에 보는 구조 ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill">02</span>
+      <h2>한눈에 보는 구조 — 세 당사자가 모두 깔끔해지는 구조</h2>
+      <p class="desc">학원은 안내·배부만, 피플원은 개설·운영·결제·세무, 총판은 기존처럼 학원으로 직배송합니다.</p>
+    </div>
+    <div class="struct">
+      <div class="stt"><div class="rh"><b>학원</b><span class="tag">안내 · 배부</span></div><p>전용 링크·QR 또는 학원 홈페이지 교재몰 메뉴로 안내하고, 입고된 책을 결제 명단대로 배부합니다. 결제·세금·법적 부담이 없습니다.</p></div>
+      <div class="stt b"><div class="rh"><b>피플원</b><span class="tag">개설 · 운영 · 결제 · 세무</span></div><p>학원 전용 교재몰 개설·운영, 학생별 장바구니, 학부모 결제·현금영수증·세무 처리, 도서출판 피플 검증 교재·자체 워크북 공급 및 총판 일괄 발주를 맡습니다.</p></div>
+      <div class="stt c"><div class="rh"><b>총판</b><span class="tag">공급 · 직배송</span></div><p>기존처럼 공급하고 학원으로 일괄 직배송(학원 일괄 수령)합니다. 온라인 서점으로 빠지던 학원 물량을 유지·확대합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 개설 조건 & 도입 3단계 ================= -->
+<section class="sec" id="open">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill">03</span>
+      <h2>개설 조건 &amp; 도입 3단계 — 교재 목록만 주시면 3일 내 전용 교재몰 오픈</h2>
+      <p class="desc">교재 목록 전달부터 학부모 공지·배부까지, 담당자가 함께합니다.</p>
+    </div>
+    <div class="cond">
+      <span class="cnum" aria-hidden="true">✓</span>
+      <div>
+        <h4>개설 조건 — 아래 두 조건 중 하나를 충족하는 학원에게만 열어 드립니다</h4>
+        <p>① <b>피플원 홈페이지·운영 툴 구축 고객</b>(홈페이지 34만 원~ · 운영 툴: 원생 관리·급여 정산·업무 체크리스트) 또는 ② <b>도서출판 피플 검증 교재 채택 학원</b>. 시중교재만 단독으로 요청하시는 경우에는 개설해 드리지 않습니다. 교재몰은 피플원과 함께하는 학원을 위한 올인원·제휴 혜택입니다.</p>
+      </div>
+    </div>
+    <div class="steps3">
+      <div class="step"><div class="st"><span class="sn">1</span><span class="sl">STEP 1</span></div><h4>교재 목록 전달</h4><p>쓸 교재(도서출판 피플 검증 교재·학원 자체교재·시중교재)를 카톡이나 이메일로 알려 주세요.</p></div>
+      <div class="step"><div class="st"><span class="sn">2</span><span class="sl">STEP 2</span></div><h4>전용 교재몰 개설 · 학생별 장바구니 세팅</h4><p>피플원이 학원별 전용 교재몰을 열고 학생별 장바구니를 세팅합니다. 홈페이지·운영 툴을 함께 맡기시면 메뉴 연동까지 3일 내 오픈합니다.</p></div>
+      <div class="step"><div class="st"><span class="sn">3</span><span class="sl">STEP 3</span></div><h4>학부모 주문 → 일괄 수령 · 배부</h4><p>공지문을 학부모께 발송 → 결제 완료 명단 확인 → 도착한 교재를 명단대로 배부합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 실장님 체크리스트 ================= -->
+<section class="sec" id="check">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill teal">04</span>
+      <h2>실장님 체크리스트 — 개강 준비 한눈에</h2>
+      <p class="desc">개강 1주 전 링크 발송 → 마감일 명단 확인 → 도착 교재 배부.</p>
+    </div>
+    <div class="chklist">
+      <div class="chk"><span class="box" aria-hidden="true"></span><span class="tag">D-7</span><div><b>개강 1주 전 — 학부모 전체 공지문에 전용 링크·QR 첨부해 발송</b><span class="d">아래 학부모 안내문(11번)을 학원명·기간만 바꿔 카카오톡·알림장에 그대로 올려주세요. 홈페이지·운영 툴 고객은 홈페이지 교재몰 메뉴를 안내해도 됩니다.</span></div></div>
+      <div class="chk d3"><span class="box" aria-hidden="true"></span><span class="tag">D-3</span><div><b>개강 3일 전 — 미구매 학부모께 리마인드 문자</b><span class="d">아래 리마인드 문자(12번)를 그대로 사용해 전용 링크와 함께 발송합니다.</span></div></div>
+      <div class="chk d2"><span class="box" aria-hidden="true"></span><span class="tag">D-2</span><div><b>주문 마감일 — 결제 완료 학생 명단 확인</b><span class="d">피플원이 전달하는 결제 완료 명단으로 누락·오구매 학생을 점검합니다.</span></div></div>
+      <div class="chk dday"><span class="box" aria-hidden="true"></span><span class="tag">D-DAY</span><div><b>배송 도착 — 인수 확인 후 명단대로 교재 배부</b><span class="d">결제 완료 명단을 출력해 반별로 나눠 주시면 끝입니다.</span></div></div>
+    </div>
+    <p class="note">※ 권장 일정: 개강 1주 전 공지 → 3일 전 리마인드 → 2일 전 주문 마감 → 배송 도착 후 배부. 주문은 선주문 일괄배송이라 학원 재고 부담이 없습니다.</p>
+  </div>
+</section>
+
+<!-- ================= 05 학생별 장바구니 ================= -->
+<section class="sec" id="cart">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill">05</span>
+      <h2>학생별 장바구니 — 선생님이 담아 두고, 학부모는 조회해서 결제합니다</h2>
+      <p class="desc">학생 이름 + 학부모 휴대폰 뒷 4자리로 간편하게 확인합니다. 동명이인과 개인정보를 안전하게 지킵니다.</p>
+    </div>
+    <div class="two-col">
+      <div class="panel teacher">
+        <div class="pt"><b>선생님 — 장바구니 담기</b><span>선생님 모드 · 기본 PIN 2027</span></div>
+        <ol>
+          <li><b>선생님 모드로 들어가기</b> — 전용 교재몰 주소 끝에 <b>?teacher=1</b>을 붙이거나 '선생님용' 버튼을 누릅니다. 선생님 PIN 4자리를 입력합니다. (기본 PIN 2027)</li>
+          <li><b>학생 정보 입력</b> — 학생 이름과 <b>학부모 휴대폰 뒷 4자리</b>를 넣고, 선생님 메모(선택·학부모 화면에 함께 보임)를 적습니다.</li>
+          <li><b>교재 체크 → '학생 장바구니 저장'</b> — 아래 교재 목록에서 담을 교재를 체크하고 저장을 누릅니다.</li>
+          <li><b>'학부모 안내 문구 복사'</b> — 복사한 문구를 카카오톡으로 학부모께 보냅니다.</li>
+        </ol>
+        <div class="pfoot">저장된 학생 장바구니는 <b>새로고침</b>으로 다시 확인할 수 있고, 여러 학생을 같은 화면에서 관리합니다.</div>
+      </div>
+      <div class="panel parent">
+        <div class="pt"><b>학부모 — 조회·결제</b><span>이름 + 휴대폰 뒷 4자리</span></div>
+        <ol>
+          <li><b>전용 링크·QR 접속</b> — 교재몰에서 <b>'우리 아이 장바구니 찾기'</b>를 엽니다.</li>
+          <li><b>학생 이름 + 학부모 휴대폰 뒷 4자리</b> 입력 → <b>조회하기</b></li>
+          <li><b>담아 둔 교재 확인</b> — 선생님이 담아 둔 교재가 자동으로 선택됩니다. 학생 정보와 수령 방법(학원 데스크 수령 / 택배 배송)을 확인합니다.</li>
+          <li><b>결제</b> — 카드·간편결제로 결제하면 현금영수증이 자동 발급됩니다.<small>※ 2027년 1월 결제 오픈 전까지는 안내된 임시 계좌로 입금합니다.</small></li>
+        </ol>
+        <div class="pfoot">체험용 데모: 학생 이름 <b>테스트</b> / 휴대폰 뒷 4자리 <b>0000</b> · 전화번호 전체는 저장하지 않고 <b>이름 + 뒷 4자리 조합</b>으로만 구분합니다.</div>
+      </div>
+    </div>
+    <div class="quote teal">
+      <button class="copybtn" type="button" data-copy="#cartMsg"><span data-label>복사하기</span></button>
+      <span class="qt">선생님이 장바구니 저장 후 카톡으로 보내는 문구 예시 (교재몰의 '학부모 안내 문구 복사' 버튼으로도 복사됩니다)</span>
+      <div class="quote-body" id="cartMsg">[○○학원] ○○ 어머님, 이번 학기 교재 안내입니다. '우리 아이 장바구니 찾기'에서 <b>학생 이름과 휴대폰 뒷 4자리</b>를 입력하시면 선생님이 담아 둔 교재를 확인하고 바로 결제하실 수 있습니다. ▶ [○○학원 전용 교재몰 주소]</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 결제·할인·정산 기준 ================= -->
+<section class="sec" id="pay">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill">06</span>
+      <h2>결제 · 할인 · 정산 기준</h2>
+      <p class="desc">학부모 결제·현금영수증·세무는 피플원 법인 명의로 처리됩니다. 학원은 수납·정산 업무를 하지 않습니다.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><h4>결제 · 현금영수증 · 세무</h4><p>학부모 결제는 <b>피플원 법인 명의</b>로 처리되고, <b>현금영수증 자동 발급</b>·세무 신고까지 피플원이 담당합니다. 교재비는 학원 매출에 합산되지 않습니다.</p></div>
+      <div class="fact"><h4>시중교재 할인</h4><p><b>도서정가제 범위 내 최대 10% 할인</b>이 전용 교재몰에서 자동 반영됩니다.</p></div>
+      <div class="fact"><h4>학원 자체교재 정산</h4><p>학원 자체 워크북·교재는 <b>저작권료(인세)·콘텐츠 공급 대가</b>로 정식 정산해 드리고, <b>선생님용 증정본</b>도 지원합니다. 도서출판 피플 검증 교재(수능국어·과학·영문법·워크북·방학특강)도 바로 탑재합니다.</p></div>
+      <div class="fact"><h4>시중교재 제휴 리워드</h4><p>통장으로 드리는 현금이 아니라 <b>학원 매출에 잡히지 않는 '피플원 크레딧'</b>으로 적립됩니다.<small>쓰임: ① 홈페이지 유지보수 비용 차감 ② 홍보물·탁상달력 제작비 차감 ③ 도서출판 피플 교재 공급가 차감</small></p></div>
+      <div class="fact"><h4>외부 강사·저자 입점</h4><p>입점비·월 관리비 <b>0원</b>. 완성된 실물 도서 위탁·총판 유통은 <b>저자·출판사 65% : 피플원 35%</b>(판매가 기준·PG·운영비 포함), 납품은 <b>7영업일 이내 학원 직접 납품</b>, 정산은 <b>매월 10일 정산 명세서</b>(개인 저자 3.3% 원천징수 · 사업자·출판사 세금계산서).</p></div>
+      <div class="fact"><h4>결제 오픈 일정</h4><p><b>2027년 1월 법인통장·카드결제(간편결제) 오픈 예정</b>입니다. 시범 운영 기간에는 안내된 임시 계좌로 입금받고, 오픈 후 계좌를 교체해 안내합니다.</p></div>
+    </div>
+    <div class="examples">
+      <div class="ex">
+        <span class="exl">예시 ① 시중교재 · 학부모 결제</span>
+        <div class="exrow"><span>정가</span><b>16,000원</b><span class="ar2">→</span><span>도서정가제 최대 10% 할인</span><b>14,400원</b></div>
+        <p>학부모 부담 1,600원 절감. 결제·현금영수증은 피플원이 처리하고, 제휴 리워드는 '피플원 크레딧'으로 적립됩니다.</p>
+      </div>
+      <div class="ex">
+        <span class="exl">예시 ② 외부 강사·저자 위탁 교재 (판매가 기준)</span>
+        <div class="exrow"><span>판매가</span><b>14,400원</b><span class="ar2">→</span><span>저자·출판사 65%</span><b>9,360원</b></div>
+        <p>피플원 총판 수수료 35%(5,040원)에 PG·운영비가 포함되어 별도 수수료가 없습니다. 매월 10일 정산 명세서를 드립니다.</p>
+      </div>
+    </div>
+    <p class="note">TIP · 교재 목록은 계속 늘어납니다. <b>1호 시범관(CLS학원)</b>은 초·중·고 영어·수학·과학·국어 등 200종 넘는 교재로 먼저 운영 중입니다 — <a href="../cls-bookstore/" style="color:#1D4ED8;font-weight:700;text-decoration:underline;">chaminjae.or.kr/peopleworks/cls-bookstore/</a></p>
+  </div>
+</section>
+
+<!-- ================= 07 주문에서 배부까지 ================= -->
+<section class="sec" id="flow">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill">07</span>
+      <h2>주문에서 배부까지 — 한 번에 흐르는 순서</h2>
+      <p class="desc">학원 → 피플원 → 총판 순서로 한 번에 흐릅니다. 피플원·학원 모두 재고·택배 부담이 0입니다.</p>
+    </div>
+    <div class="flow4">
+      <div class="fs"><span class="tag">선생님</span><div class="fn"><i>1</i><h4>선생님 장바구니</h4></div><p>학생 이름으로 교재를 담아 두면 교재몰에 자동으로 세팅됩니다.</p></div>
+      <div class="far" aria-hidden="true">→</div>
+      <div class="fs"><span class="tag">학부모</span><div class="fn"><i>2</i><h4>학부모 조회·결제</h4></div><p>이름·휴대폰 뒷 4자리로 조회해 각자 결제 · 현금영수증 자동 발급.</p></div>
+      <div class="far" aria-hidden="true">→</div>
+      <div class="fs"><span class="tag">피플원</span><div class="fn"><i>3</i><h4>피플원 공급·발주</h4></div><p>도서출판 피플 교재·자체 워크북은 직접 공급, 시중교재는 총판에 일괄 발주.</p></div>
+      <div class="far" aria-hidden="true">→</div>
+      <div class="fs"><span class="tag">총판 · 학원</span><div class="fn"><i>4</i><h4>학원 일괄 배부</h4></div><p>총판이 학원으로 직배송 → 결제 명단대로 학생에게 배부하면 끝.</p></div>
+    </div>
+    <p class="note">※ 시중교재는 기존 총판이 학원으로 직배송(학원 일괄 수령)하므로 피플원·학원 모두 재고·택배 부담이 0입니다. 외부 출판사·저자 신간(실물 완성본) 위탁 입점은 총판 유통 계약 기준(유통·결제·정산 피플원 담당)입니다.</p>
+  </div>
+</section>
+
+<!-- ================= 08 발주·배송·인수·배부 ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill">08</span>
+      <h2>발주 · 배송 · 인수 · 배부 — 실무 흐름</h2>
+    </div>
+    <div class="step5">
+      <div class="s15"><span class="sn2">1</span><div><h4>주문 마감 (D-2) — 결제 완료 명단 전달</h4><p>피플원이 결제 완료 학생 명단을 학원에 전달합니다. 누락·오구매 학생을 점검합니다.</p></div></div>
+      <div class="s15"><span class="sn2">2</span><div><h4>일괄 발주 — 결제된 주문만 모아서</h4><p>도서출판 피플 검증 교재·학원 자체 교재는 피플원이 직접 공급하고, 시중교재는 총판에 일괄 발주합니다. 선주문 일괄배송이라 학원 재고 부담이 없습니다.</p></div></div>
+      <div class="s15"><span class="sn2">3</span><div><h4>직배송 — 총판이 학원으로 일괄 직배송 (학원 일괄 수령)</h4><p>학생 개별 주소가 아니라 학원으로 한 번에 옵니다. 외부 강사·저자 위탁 교재는 발주일부터 7영업일 이내 학원에 직접 납품합니다.</p></div></div>
+      <div class="s15"><span class="sn2">4</span><div><h4>인수·검수 — 도착한 교재의 수량·파손 확인</h4><p>도착 즉시 주문 수량과 파손·오배송 여부를 확인합니다. 이상이 있으면 7일 이내 피플원에 알려 주세요.</p></div></div>
+      <div class="s15"><span class="sn2">5</span><div><h4>배부 — 결제 완료 명단을 출력해 반별로 나눠 주기</h4><p>명단대로 학생에게 배부하면 끝. 미구매 학생은 다음 차수 주문으로 안내합니다.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 09 교환·반품·CS ================= -->
+<section class="sec" id="cs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill">09</span>
+      <h2>교환 · 반품 · CS — 문제가 생기면 피플원이 처리합니다</h2>
+    </div>
+    <div class="csgrid">
+      <div class="cs cs1"><div class="ch"><span class="ci" aria-hidden="true">!</span><h4>공급 하자 — 교환·재공급</h4></div><p>인쇄 불량·파손·오배송·수량 부족 등 공급 하자는 <b>수령일부터 7일 이내</b> 피플원에 알려 주시면 <b>추가 비용 없이 교환·재공급</b>해 드립니다.</p></div>
+      <div class="cs cs2"><div class="ch"><span class="ci" aria-hidden="true">↺</span><h4>단순 변심 — 반품·환불</h4></div><p>구매자의 단순 변심에 따른 반품·환불은 <b>관련 법령과 판매 채널의 정책</b>에 따라 처리합니다. 학부모 문의는 피플원이 응대합니다.</p></div>
+      <div class="cs cs3"><div class="ch"><span class="ci" aria-hidden="true">☎</span><h4>CS 창구 — 학원 행정실 → 피플원</h4></div><p>학원은 행정실에서 1차 안내만 하고, 결제·환불·교환·영수증·세무 문의는 <b>피플원(010-2255-5841 · kimchitouch@gmail.com)</b>으로 연결해 주세요.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10 교재별 운영 ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill">10</span>
+      <h2>교재별 운영 — 어느 쪽이든 학원은 배부만</h2>
+    </div>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">공급 · 판매</th><th scope="col">정산 · 혜택</th><th scope="col">배송</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">도서출판 피플<br />검증 교재</th><td>수능국어·과학·영문법·워크북·방학특강 등 바로 탑재</td><td>피플원이 판매·결제·영수증 처리 · 운영 지원(선생님용 증정본)</td><td>학원으로 일괄 직배송</td></tr>
+          <tr><th scope="row">학원 자체교재<br />· 워크북</th><td>학원 자체 워크북·교재를 전용 교재몰에 탑재</td><td><b>저작권료(인세)·콘텐츠 공급 대가</b>로 정식 정산</td><td>학원으로 일괄 직배송</td></tr>
+          <tr><th scope="row">시중교재</th><td>지금 쓰는 시중교재 그대로 · <b>도서정가제 범위 내 최대 10% 할인</b></td><td>제휴 리워드는 현금 대신 <b>피플원 크레딧</b> 적립(학원 매출에 안 잡힘)</td><td>기존 총판이 학원으로 직배송</td></tr>
+          <tr><th scope="row">외부 강사·저자<br />위탁 교재</th><td>완성된 실물 도서 위탁·총판 유통 · 입점비·월 관리비 0원</td><td><b>저자·출판사 65% : 피플원 35%</b> · 매월 10일 정산 명세서</td><td>7영업일 이내 학원 직접 납품</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tblhint">← 표를 좌우로 밀어서 전체 내용을 볼 수 있습니다.</p>
+  </div>
+</section>
+
+<!-- ================= 11~12 학부모 안내문 ================= -->
+<section class="sec" id="notice">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill">11</span>
+      <h2>바로 복사해 쓰는 학부모 안내문</h2>
+      <p class="desc">카카오톡 학부모방 · 알림장 · 가정통신문에 그대로 붙여넣어 발송하세요. <b>○○ 부분만 학원명·기간으로 바꾸시면 됩니다.</b></p>
+    </div>
+
+    <h3 style="font-size:18px;font-weight:800;color:#0B1A33;letter-spacing:-0.03em;margin-bottom:8px;">11 · 학부모 전체 공지용 안내문 <span style="font-size:12.5px;font-weight:700;color:#1D4ED8;background:#EFF5FF;border:1px solid #C9DBFF;border-radius:99px;padding:3px 10px;margin-left:6px;">카카오톡 · 알림장용</span></h3>
+    <div class="quote nolabel">
+      <button class="copybtn" type="button" data-copy="#notice1"><span data-label>복사하기</span></button>
+      <div class="quote-body" id="notice1"><b>[○○학원] 새 학기 교재, ○○학원 전용 교재몰에서 간편하게 구매하세요!</b>
+안녕하세요, ○○학원입니다. 이번 학기 교재는 피플원 '○○학원 전용 교재몰'에서 편리하게 구매하실 수 있습니다.
+• 전용 링크 : 피플원 홈페이지(chaminjae.or.kr/peopleworks) 내 ○○학원 전용 교재몰 (QR 첨부)
+• 구매 기간 : ○월 ○일(○) ~ ○월 ○일(○)
+• 구매 방법 : 링크·QR 접속 → '우리 아이 장바구니 찾기'에 학생 이름·학부모 휴대폰 뒷 4자리 입력 → 담아 둔 교재 확인 → 카드·간편결제
+• 결제 안내 : 카드·간편결제는 2027년 1월 오픈 예정이며, 그 전에는 안내된 계좌로 입금해 주세요.
+• 학부모 혜택 : 시중교재 도서정가제 범위 내 최대 10% 할인 적용 · 현금영수증 자동 발급
+• 교재 수령 : 학원으로 일괄 배송 → 개강일 학원에서 직접 배부
+<span class="dim">※ 선생님이 학생별로 담아 둔 교재가 자동으로 선택됩니다. 교재비 결제는 학원이 아닌 피플원에서 처리됩니다. 문의는 학원 행정실로 연락 주세요.</span></div>
+    </div>
+
+    <h3 style="font-size:18px;font-weight:800;color:#0B1A33;letter-spacing:-0.03em;margin:22px 0 8px;">12 · 개강 3일 전 — 미구매 학부모 리마인드 문자 <span style="font-size:12.5px;font-weight:700;color:#0A7C6F;background:#ECFAF7;border:1px solid #B4E5DC;border-radius:99px;padding:3px 10px;margin-left:6px;">문자 · 카톡 단문</span></h3>
+    <div class="quote teal nolabel">
+      <button class="copybtn" type="button" data-copy="#notice2"><span data-label>복사하기</span></button>
+      <div class="quote-body" id="notice2"><b>[○○학원] 아직 교재를 구매하지 않으셨나요?</b>
+○○학원 전용 교재몰 : 피플원 홈페이지(chaminjae.or.kr/peopleworks) 내 전용 교재몰
+개강일 학원에서 한 번에 배부하니, ○월 ○일까지 구매해 주세요.</div>
+    </div>
+    <p class="note">TIP · ○○에는 학원명을, ○월 ○일에는 실제 기간을 넣고, <b>학원별 전용 링크와 QR 이미지</b>를 함께 첨부하세요. 안내문은 학부모 카톡방·알림장·가정통신문 어디에나 그대로 붙여넣어 쓰실 수 있습니다.</p>
+  </div>
+</section>
+
+<!-- ================= 13 핵심 장점 5줄 요약 ================= -->
+<section class="sec" id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill">13</span>
+      <h2>원장님·실장님용 핵심 장점 5줄 요약</h2>
+      <p class="desc">제안 · 설명용. 학원에 설명하실 때 이 다섯 줄만 말씀하시면 됩니다.</p>
+    </div>
+    <div class="sum">
+      <div class="srow"><span class="n">1</span><p><b>홈페이지·운영 툴 + 교재몰 올인원</b> — 홈페이지(34만 원~)·운영 툴 고객, 또는 도서출판 피플 검증 교재 채택 학원에게 개설 (시중교재만 단독 개설 불가)</p></div>
+      <div class="srow"><span class="n">2</span><p><b>자체 교재 수익화</b> — 도서출판 피플 검증 교재·학원 자체 워크북을 바로 공급·판매하고 인세·공급 대가로 정식 정산</p></div>
+      <div class="srow"><span class="n">3</span><p><b>매출 분리·세율구간 방어</b> — 교재비가 학원 매출로 합산되지 않고 수납·현금영수증·세무는 피플원이 처리</p></div>
+      <div class="srow"><span class="n">4</span><p><b>행정 0건·재고 0</b> — 시중교재는 기존 총판이 학원으로 직배송(학원 일괄 수령), 피플원·학원 재고·택배 부담 0</p></div>
+      <div class="srow"><span class="n">5</span><p><b>비용 0원 · 피플원 크레딧</b> — 개설비·월 이용료 0원, 시중교재 제휴 리워드는 학원 매출에 잡히지 않는 '피플원 크레딧'으로 적립 (홈페이지 유지보수·홍보물/달력 제작·도서출판 피플 교재 공급가 차감)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 14 학부모가 자주 묻는 4가지 ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill">14</span>
+      <h2>학부모가 자주 묻는 4가지 — 바로 답하는 한 줄</h2>
+    </div>
+    <div class="quick4">
+      <div class="qk"><p class="qkq">Q. 결제가 안 된다고 해요.</p><p class="qka">2027년 1월 카드결제 오픈 전까지는 안내된 계좌로 입금받습니다. '우리 아이 장바구니 찾기'에서 학생 이름·휴대폰 뒷 4자리로 조회해 담긴 교재를 확인해 주세요.</p></div>
+      <div class="qk"><p class="qkq">Q. 할인은 얼마나 되나요?</p><p class="qka">시중교재는 도서정가제 범위 내 최대 10% 할인입니다. 전용 교재몰에서 자동 반영되고, 현금영수증도 자동 발급됩니다.</p></div>
+      <div class="qk"><p class="qkq">Q. 교재는 언제 받나요?</p><p class="qka">총판이 학원으로 일괄 직배송합니다. 개강일 학원에서 직접 배부합니다.</p></div>
+      <div class="qk"><p class="qkq">Q. 교환·환불은 어떻게 하나요?</p><p class="qka">인쇄 불량·파손·오배송은 수령일부터 7일 이내 알려 주시면 추가 비용 없이 교환해 드립니다. 단순 변심은 관련 법령과 판매 채널 정책에 따릅니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 15 FAQ ================= -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill">15</span>
+      <h2>자주 묻는 질문</h2>
+      <p class="desc">원장님과 실장님이 가장 많이 묻는 것들만 모았습니다. 질문을 누르면 답이 열립니다.</p>
+    </div>
+    <div class="faq">
+      <details class="qa" open><summary><span class="qi">Q</span>학원이 직접 결제받지 않아도 되나요?<span class="ar" aria-hidden="true">▾</span></summary><div class="a">네. 결제·현금영수증·세무는 피플원 법인 명의로 처리됩니다.</div></details>
+      <details class="qa"><summary><span class="qi">Q</span>자체교재(워크북)도 판매할 수 있나요?<span class="ar" aria-hidden="true">▾</span></summary><div class="a">네. 저작권료·콘텐츠 공급 대가로 정식 정산해 드립니다.</div></details>
+      <details class="qa"><summary><span class="qi">Q</span>학원법·교육청 지도에 문제없을까요?<span class="ar" aria-hidden="true">▾</span></summary><div class="a">학원은 안내·수령·배부만, 판매·수납은 별도 법인 피플원이 맡습니다. 학원 데스크에서 직접 팔지 않아 학원법상 직접 판매 제한(300만 원 이하 과태료)을 피할 수 있습니다.</div></details>
+      <details class="qa"><summary><span class="qi">Q</span>교재몰은 아무 학원이나 개설할 수 있나요?<span class="ar" aria-hidden="true">▾</span></summary><div class="a">아니요. ① 홈페이지·운영 툴 구축 고객 또는 ② 도서출판 피플 검증 교재 채택 학원 전용입니다.</div></details>
+      <details class="qa"><summary><span class="qi">Q</span>학부모 할인은 어떻게 적용되나요?<span class="ar" aria-hidden="true">▾</span></summary><div class="a">전용 교재몰에서 시중교재 결제 시 도서정가제 범위 내 최대 10% 할인 적용.</div></details>
+      <details class="qa"><summary><span class="qi">Q</span>개설 비용이나 월 이용료가 있나요?<span class="ar" aria-hidden="true">▾</span></summary><div class="a">개설 조건 충족 시 개설비 0원, 월 이용료 0원입니다. 교재 목록만 주시면 3일 내 오픈합니다.</div></details>
+      <details class="qa"><summary><span class="qi">Q</span>홈페이지가 없는 학원도 가능한가요?<span class="ar" aria-hidden="true">▾</span></summary><div class="a">네. 전용 링크·QR만 있으면 됩니다. 홈페이지가 있으면 메뉴에 교재몰을 연결해 드립니다.</div></details>
+      <details class="qa"><summary><span class="qi">Q</span>제휴 리워드는 어떻게 받나요?<span class="ar" aria-hidden="true">▾</span></summary><div class="a">시중교재 판매 리워드는 현금 대신 '피플원 크레딧'으로 적립되어 홈페이지 유지보수·홍보물/탁상달력 제작·도서출판 피플 교재 공급가에서 차감됩니다.</div></details>
+      <details class="qa"><summary><span class="qi">Q</span>결제는 언제부터 되나요?<span class="ar" aria-hidden="true">▾</span></summary><div class="a">2027년 1월 법인통장·카드결제(간편결제) 오픈 예정입니다. 그 전 시범 운영은 안내된 임시 계좌로 입금받습니다.</div></details>
+      <details class="qa"><summary><span class="qi">Q</span>학생별 장바구니는 어떻게 쓰나요?<span class="ar" aria-hidden="true">▾</span></summary><div class="a">선생님이 학생 이름으로 교재를 담아 두면, 학부모가 '학생 이름 + 휴대폰 뒷 4자리'로 조회해 결제합니다. (위 <a href="#cart" style="color:#1D4ED8;font-weight:700;text-decoration:underline;">학생별 장바구니</a> 참고)</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 16 용어 풀이 ================= -->
+<section class="sec" id="glossary">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill">16</span>
+      <h2>알기 쉬운 용어 풀이</h2>
+    </div>
+    <div class="gloss">
+      <div class="gl"><b>도서정가제</b><span>도서 정가의 10% 안에서만 할인할 수 있는 제도입니다. 전용 교재몰의 '최대 10% 할인'도 이 범위 안에서 적용됩니다.</span></div>
+      <div class="gl"><b>총판</b><span>출판사 책을 여러 서점·학원에 공급하는 도매상입니다. 기존 총판이 지금처럼 학원으로 일괄 직배송합니다.</span></div>
+      <div class="gl"><b>현금영수증</b><span>학부모가 결제한 교재비를 소득공제 증빙으로 남길 수 있도록 자동 발급되는 영수증입니다.</span></div>
+      <div class="gl"><b>피플원 크레딧</b><span>시중교재 제휴 리워드를 현금 대신 적립해 드리는 학원 전용 사용권입니다. 홈페이지 유지보수·홍보물/탁상달력 제작·도서출판 피플 교재 공급가에서 차감됩니다.</span></div>
+      <div class="gl"><b>학생별 장바구니</b><span>선생님이 학생 이름으로 담아 둔 교재 목록입니다. 학부모는 '학생 이름 + 휴대폰 뒷 4자리'로 조회해 결제합니다.</span></div>
+      <div class="gl"><b>학원법 시행령 별표1 '기타경비'</b><span>학원이 교습비 외에 받을 수 있는 경비 항목(6종)입니다. 여기에 교재비가 없어 학원 데스크에서 직접 교재를 팔 수 없고, 피플원이 별도 법인으로 판매를 맡습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 17 자료실 · 문의처 ================= -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-pill">17</span>
+      <h2>자료실 · 문의처</h2>
+    </div>
+    <div class="res">
+      <a class="ritem" href="../"><b>피플원 홈페이지</b><span>https://chaminjae.or.kr/peopleworks/</span></a>
+      <a class="ritem" href="../bookstore/"><b>교재몰 개설 신청</b><span>https://chaminjae.or.kr/peopleworks/bookstore/</span></a>
+      <a class="ritem" href="../cls-bookstore/"><b>1호 시범관 (CLS)</b><span>https://chaminjae.or.kr/peopleworks/cls-bookstore/</span></a>
+      <a class="ritem" href="../proposal-academy/"><b>웹 제안서 (원장님용)</b><span>https://chaminjae.or.kr/peopleworks/proposal-academy/</span></a>
+      <a class="ritem" href="../admin/"><b>관리자 자료실</b><span>https://chaminjae.or.kr/peopleworks/admin/<small>영업·운영 담당자용 · 입장 비밀번호 <b>people2027</b></small></span></a>
+      <a class="ritem" href="../author-guide/"><b>외부 강사·저자 입점</b><span>https://chaminjae.or.kr/peopleworks/author-guide/</span></a>
+    </div>
+    <div class="contact2">
+      <div>
+        <b>주식회사 피플원 · 학원 전용 교재몰</b>
+        <small>교재 목록 정리부터 학생별 장바구니 세팅·오픈까지 담당자가 함께합니다.</small>
+      </div>
+      <div class="crow">
+        <a class="tel" href="tel:+821022555841">전화 010-2255-5841</a>
+        <a class="mail" href="mailto:kimchitouch@gmail.com">이메일 kimchitouch@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <span><b>주식회사 피플원 (PeopleOne Co., Ltd.)</b> · 학원 전용 교재몰 운영 매뉴얼 (쉬운판)</span>
+    <span>https://chaminjae.or.kr/peopleworks/ · 010-2255-5841 · kimchitouch@gmail.com · <a class="toplink" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">맨 위로 ↑</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll('.copybtn');
+  Array.prototype.forEach.call(btns, function (btn) {
+    btn.addEventListener('click', function () {
+      var sel = btn.getAttribute('data-copy');
+      var el = sel ? document.querySelector(sel) : null;
+      if (!el) return;
+      var text = el.innerText.replace(/\n{3,}/g, '\n\n').trim();
+      var label = btn.querySelector('[data-label]') || btn;
+      var old = label.textContent;
+      function ok() {
+        label.textContent = '복사됨';
+        btn.classList.add('done');
+        setTimeout(function () { label.textContent = old; btn.classList.remove('done'); }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok, function () { fallback(text, ok); });
+      } else {
+        fallback(text, ok);
+      }
+    });
+  });
+  function fallback(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    done();
+  }
+})();
+</script>
+</body>
+</html>
