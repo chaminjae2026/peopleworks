@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#070D18" />
+<title>운수 좋은 날 · 고전문학 독서 게임</title>
+<meta property="og:type" content="website" />
+<meta property="og:title" content="운수 좋은 날 : 그날의 선택" />
+<meta property="og:description" content="읽으라면 안 읽는 고전문학, 직접 선택하며 5분 만에 끝냅니다. (CLS 고전문학 독서 게임)" />
+<meta property="og:url" content="https://chaminjae.or.kr/peopleworks/story/unsu/" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="description" content="읽으라면 안 읽는 고전문학, 직접 선택하며 5분 만에 끝냅니다. (CLS 고전문학 독서 게임)" />
+<style>
+/* LOOK — 이 페이지가 될 수 있는 것 셋:
+   ① 비 내리는 1920년대 경성의 밤 골목 — 젖은 길 위 가로등의 호박색 반사 (먹빛 감청 · 호박금)
+   ② 빛바랜 무명지에 찍은 인력거 삯전표 — 누런 종이와 먹, 붉은 도장 (황토 · 먹)
+   ③ 등잔 불빛이 스민 흙방의 윤슬 — 숯빛 벽과 온기 (숯 · 주황)
+   고른 것: ① 비 내리는 경성 골목. 바탕은 밤의 감청(#070D18–#0A1425), 지문과 ‘독서 콕’은 그 위에 얹은 빛바랜 한지(#F8EFDE–#F0E2C7),
+   강조는 가로등·등잔의 호박금(#E7B76E), 완성의 도장은 붉은 인주(#B33A2B).
+   배치: 한 장의 장면 카드처럼 위에서 아래로 — 그림 틀 → 마음 게이지 → 한지 지문 → 두 갈래 선택.
+   최대 520px의 한 줄 기둥이 가운데 서고, 넓은 화면에서는 감청 밤바탕 위에 그 기둥만 조용히 떠 있다. */
+
+:root{
+  --night-0:#060B15;
+  --night-1:#0A1425;
+  --night-2:#0F1D34;
+  --night-3:#162946;
+  --paper:#F8EFDE;
+  --paper-2:#F0E2C7;
+  --paper-3:#E6D3B1;
+  --ink:#2A2017;
+  --ink-2:#3A2C1D;
+  --ink-soft:#5A4A39;
+  --ink-mute:#8A7761;
+  --brown:#7C3F1D;
+  --brown-2:#8A5A2B;
+  --gold:#E7B76E;
+  --gold-2:#F8D89F;
+  --gold-deep:#B98640;
+  --lamp:#FFB55E;
+  --rose:#E08C93;
+  --steel:#8FA9D6;
+  --red:#B33A2B;
+  --line:rgba(231,183,110,.32);
+  --line-soft:rgba(231,183,110,.16);
+  --cream:#F4E8D2;
+  --cream-soft:rgba(244,232,210,.76);
+  --cream-mute:rgba(244,232,210,.60);
+  --serif:'Hahmlet','Nanum Myeongjo','Noto Serif KR','Noto Serif CJK KR','AppleMyungjo','Apple SD Gothic Neo','Batang',serif;
+  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{-webkit-text-size-adjust:100%; background:var(--night-0);}
+html,body{min-height:100%;}
+body{
+  font-family:var(--sans);
+  color:var(--cream);
+  background:
+    radial-gradient(120% 50% at 50% -8%, rgba(38,64,104,.85) 0%, rgba(11,21,38,0) 60%),
+    radial-gradient(90% 45% at 92% 108%, rgba(214,146,72,.18) 0%, rgba(11,21,38,0) 62%),
+    linear-gradient(180deg,#0A1425 0%, #070D18 70%);
+  background-attachment:fixed;
+  min-height:100dvh;
+  line-height:1.6;
+  letter-spacing:-.01em;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+button{font:inherit; color:inherit; background:none; border:0; cursor:pointer; touch-action:manipulation;}
+button:disabled{cursor:default;}
+ul,ol{list-style:none;}
+a{color:inherit;}
+.sr-only{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+:focus-visible{outline:3px solid var(--gold-2); outline-offset:3px; border-radius:12px;}
+[tabindex="-1"]:focus{outline:none;}
+
+.app{width:100%; max-width:520px; margin:0 auto; position:relative;}
+@media (min-width:760px){
+  html[data-wide] .app{
+    min-height:100dvh;
+    box-shadow:0 0 0 1px rgba(231,183,110,.12), 0 40px 120px rgba(0,0,0,.55);
+    background:rgba(6,11,21,.30);
+  }
+}
+
+/* ---------- screen switcher ---------- */
+.screen{display:none; flex-direction:column; min-height:100dvh; padding:18px 18px calc(26px + env(safe-area-inset-bottom));}
+.screen.on{display:flex; animation:screenIn .36s ease both;}
+@keyframes screenIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+@keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:56px; padding:12px 18px; border-radius:16px; font-weight:800; font-size:16.5px; letter-spacing:-.01em; transition:transform .12s ease, filter .15s ease, background .2s ease, box-shadow .2s ease;}
+.btn:active{transform:translateY(1px) scale(.992);}
+.btn.primary{background:linear-gradient(180deg,#F9DCA6 0%,#E3AA5A 100%); color:#24170A; box-shadow:0 12px 26px rgba(214,150,72,.26), inset 0 1px 0 rgba(255,255,255,.55);}
+.btn.primary:hover{filter:brightness(1.04);}
+.btn.ghost{background:rgba(244,232,210,.05); border:1px solid var(--line); color:var(--cream); margin-top:10px;}
+.btn.text{min-height:46px; color:var(--cream-soft); font-weight:600; font-size:14.5px; text-decoration:underline; text-underline-offset:4px; margin-top:4px;}
+.btn[hidden]{display:none;}
+
+/* ---------- title screen ---------- */
+#screen-title{position:relative; padding:0; overflow:hidden;}
+.hero-bg{position:absolute; inset:0; z-index:0;}
+.hero-bg svg{width:100%; height:100%; display:block;}
+.hero-fade{position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(180deg, rgba(6,11,21,0) 0%, rgba(6,11,21,0) 25%, rgba(7,13,24,.50) 41%, #0A1425 55%, #070D18 100%);}
+.title-inner{position:relative; z-index:2; margin-top:auto; padding:0 20px calc(22px + env(safe-area-inset-bottom)); display:flex; flex-direction:column;}
+.kicker{font-size:12px; letter-spacing:.12em; color:var(--gold); font-weight:700; display:flex; align-items:center; gap:8px; line-height:1.5;}
+.kicker:before{content:""; flex:0 0 18px; height:1px; background:var(--gold); opacity:.8;}
+.title{margin-top:10px; font-family:var(--serif); font-weight:800; line-height:1.1; letter-spacing:-.02em; color:#F9F1E1; text-shadow:0 3px 26px rgba(0,0,0,.55);}
+.title-main{display:block; font-size:clamp(40px, 12.6vw, 52px);}
+.title-sub{display:block; margin-top:6px; font-size:clamp(18px, 5.4vw, 22px); font-weight:600; color:var(--gold); letter-spacing:.05em;}
+.byline{margin-top:9px; font-size:12.5px; font-weight:600; color:var(--cream-mute); letter-spacing:.03em;}
+.lede{margin-top:12px; font-family:var(--serif); font-size:15.5px; line-height:1.7; color:var(--cream-soft); font-weight:500;}
+.facts{display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 16px;}
+.facts li{font-size:12px; font-weight:600; color:var(--cream-soft); border:1px solid var(--line-soft); background:rgba(244,232,210,.04); padding:5px 10px; border-radius:999px;}
+.fineprint{margin-top:12px; font-size:11.5px; line-height:1.6; color:var(--cream-mute);}
+
+/* ---------- top bar & steps ---------- */
+.topbar{display:flex; align-items:center; gap:12px; margin-bottom:10px; min-height:26px;}
+.topbar-label{font-size:12.5px; font-weight:700; color:var(--cream-soft); letter-spacing:.02em;}
+.topbar-label b{color:var(--gold); font-weight:800;}
+.topbar-right{margin-left:auto; font-size:12.5px; font-weight:800; color:var(--gold); letter-spacing:.02em;}
+.steps{display:flex; gap:5px; margin-left:auto;}
+.steps i{display:block; width:20px; height:4px; border-radius:999px; background:rgba(244,232,210,.16);}
+.steps i.done{background:rgba(231,183,110,.5);}
+.steps i.now{background:var(--gold); width:30px;}
+
+/* ---------- scene illustration frame ---------- */
+.frame{position:relative; height:170px; flex:0 0 auto; border-radius:20px; overflow:hidden; background:#0C1626; box-shadow:0 14px 36px rgba(0,0,0,.45), inset 0 0 0 1px rgba(231,183,110,.18);}
+.frame svg{width:100%; height:100%; display:block;}
+.frame:after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(5,9,17,0) 56%, rgba(5,9,17,.82) 100%); pointer-events:none;}
+.frame-cap{position:absolute; left:12px; right:12px; bottom:9px; z-index:2; display:flex; align-items:center; gap:8px;}
+.frame-chapter{flex:0 0 auto; font-size:11.5px; font-weight:800; color:#22160A; background:linear-gradient(180deg,#F6D79E,#DFA958); padding:3px 8px; border-radius:6px; letter-spacing:.02em;}
+.frame-place{font-size:12px; font-weight:600; color:rgba(247,237,218,.84); letter-spacing:.01em; min-width:0;}
+
+.scene-title{margin-top:13px; font-family:var(--serif); font-size:25px; font-weight:800; letter-spacing:-.01em; color:#F7EEDC; display:flex; align-items:center; gap:10px; line-height:1.3;}
+.scene-title:after{content:""; flex:1; height:1px; background:linear-gradient(90deg, rgba(231,183,110,.5), transparent);}
+
+/* ---------- emotion gauge ---------- */
+.gauge{margin-top:12px; background:rgba(12,22,38,.72); border:1px solid var(--line-soft); border-radius:16px; padding:10px 12px; display:flex; flex-direction:column; gap:8px;}
+.g-row{display:grid; grid-template-columns:76px 1fr 26px 34px; align-items:center; gap:7px;}
+.g-name{font-size:12px; font-weight:700; color:var(--cream-soft); white-space:nowrap;}
+.g-track{height:8px; border-radius:999px; background:rgba(244,232,210,.10); overflow:hidden;}
+.g-fill{height:100%; border-radius:999px; transition:width .75s cubic-bezier(.2,.8,.2,1);}
+.g-fill.joy{background:linear-gradient(90deg,#D79A46,#F8D391);}
+.g-fill.anx{background:linear-gradient(90deg,#6E88AE,#D08798);}
+.g-val{font-size:12.5px; font-weight:800; color:var(--cream); text-align:right; font-variant-numeric:tabular-nums;}
+.g-delta{font-size:11.5px; font-weight:800; text-align:left; font-variant-numeric:tabular-nums; opacity:0; white-space:nowrap;}
+.g-delta.up{color:#F3C57C;}
+.g-delta.rose{color:#EFA3AE;}
+.g-delta.down{color:#9CC3F0;}
+.g-delta.show{animation:deltaPop 2.6s ease both;}
+@keyframes deltaPop{0%{opacity:0; transform:translateY(4px);} 10%{opacity:1; transform:none;} 80%{opacity:1;} 100%{opacity:0;}}
+
+/* ---------- story (한지) card ---------- */
+.story-card{position:relative; margin-top:12px; background:linear-gradient(180deg,#F9F1E1 0%,#F0E2C7 100%); color:var(--ink); border-radius:18px; padding:15px 17px 14px; box-shadow:0 14px 34px rgba(0,0,0,.38);}
+.story-card:after{content:""; position:absolute; inset:6px; border:1px solid rgba(110,74,34,.16); border-radius:12px; pointer-events:none;}
+.story-head{display:flex; align-items:center; gap:8px; margin-bottom:7px;}
+.story-tag{font-size:11px; font-weight:800; letter-spacing:.14em; color:var(--brown); border:1px solid rgba(124,74,34,.36); padding:2px 7px; border-radius:5px;}
+.story-text{font-family:var(--serif); font-size:15px; line-height:1.8; color:#2C2116; font-weight:500;}
+.story-text p{margin:0 0 7px;}
+.story-text p:last-child{margin-bottom:0;}
+.story-text .say{color:#7A3E1C;}
+.story-text .say b{font-weight:800; font-family:var(--sans); font-size:12px; letter-spacing:.02em; margin-right:2px; vertical-align:1px; padding:1px 6px; border-radius:5px; background:rgba(124,63,29,.12);}
+
+/* ---------- choices ---------- */
+.choose{margin-top:14px;}
+.choose-label{font-size:12.5px; font-weight:800; color:var(--gold); letter-spacing:.05em; margin-bottom:8px; display:flex; align-items:center; gap:8px; line-height:1.5;}
+.choose-label:before{content:""; flex:0 0 6px; width:6px; height:6px; border-radius:50%; background:var(--gold);}
+.choice{width:100%; display:flex; align-items:center; gap:12px; text-align:left; min-height:62px; padding:11px 14px; border-radius:16px; background:rgba(244,232,210,.055); border:1px solid rgba(231,183,110,.32); color:#F7EEDC; transition:transform .12s ease, background .15s ease, border-color .15s ease;}
+.choice + .choice{margin-top:9px;}
+.choice:hover{background:rgba(244,232,210,.09); border-color:rgba(231,183,110,.55);}
+.choice:active{transform:scale(.985); background:rgba(231,183,110,.16);}
+.choice:disabled{opacity:.45;}
+.ch-key{flex:0 0 36px; width:36px; height:36px; border-radius:50%; display:grid; place-items:center; font-family:var(--serif); font-weight:800; font-size:16px; color:#2A1B0C; background:linear-gradient(180deg,#F7D9A0,#DFA957);}
+.ch-text{font-size:15px; font-weight:700; line-height:1.45; letter-spacing:-.01em; min-width:0;}
+
+/* ---------- 독서 콕 bottom sheet ---------- */
+.sheet{position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center;}
+.sheet[hidden]{display:none;}
+.sheet-dim{position:absolute; inset:0; background:rgba(4,8,16,.64); animation:fadeIn .25s ease both;}
+.sheet-panel{position:relative; width:100%; max-width:520px; max-height:88dvh; display:flex; flex-direction:column; background:linear-gradient(180deg,#F9F1E1 0%,#EFE0C4 100%); color:var(--ink); border-radius:24px 24px 0 0; padding:8px 18px calc(14px + env(safe-area-inset-bottom)); box-shadow:0 -18px 50px rgba(0,0,0,.5); animation:sheetUp .34s cubic-bezier(.2,.8,.2,1) both;}
+@keyframes sheetUp{from{transform:translateY(44px); opacity:.4;} to{transform:none; opacity:1;}}
+.sheet-grip{width:40px; height:4px; border-radius:999px; background:rgba(80,52,24,.25); margin:2px auto 10px; flex:0 0 auto;}
+.sheet-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex:0 0 auto;}
+.seal{display:inline-flex; align-items:center; gap:5px; padding:5px 11px; border-radius:999px; font-size:13px; font-weight:800; letter-spacing:.01em; line-height:1.4;}
+.seal.same{background:var(--brown); color:#FFEFD9;}
+.seal.diff{background:#2E4B70; color:#EAF2FC;}
+.sheet-kicker{font-family:var(--serif); font-weight:800; font-size:14px; color:var(--brown-2); letter-spacing:.14em;}
+.sheet-title{font-family:var(--serif); font-size:22px; font-weight:800; color:#2A1E12; margin-top:9px; line-height:1.32; flex:0 0 auto; letter-spacing:-.01em;}
+.sheet-body{overflow-y:auto; -webkit-overflow-scrolling:touch; padding:10px 0 4px; display:flex; flex-direction:column; gap:10px; min-height:0;}
+.point{display:flex; flex-direction:column; gap:5px;}
+.p-tag{align-self:flex-start; font-family:var(--sans); font-size:11.5px; font-weight:800; color:var(--brown); background:rgba(124,63,29,.10); border:1px solid rgba(124,63,29,.24); padding:2px 8px; border-radius:6px; letter-spacing:.02em; line-height:1.5;}
+.point p{font-family:var(--serif); font-size:15px; line-height:1.76; font-weight:500; color:#2F2418;}
+.oquote{margin-top:2px; border-left:3px solid var(--gold-deep); background:rgba(185,134,64,.10); border-radius:0 10px 10px 0; padding:9px 12px;}
+.oq-label{display:block; font-family:var(--sans); font-size:11px; font-weight:800; color:var(--brown-2); letter-spacing:.08em; margin-bottom:3px;}
+.oquote blockquote{font-family:var(--serif); font-size:14px; line-height:1.7; font-weight:500; color:#3A2C1D;}
+.sheet-foot{flex:0 0 auto; padding-top:10px; border-top:1px solid rgba(110,74,34,.16);}
+.sheet-gauge{font-size:12.5px; font-weight:700; color:#6C4B2A; margin-bottom:9px; text-align:center; line-height:1.5;}
+.sheet-gauge b{font-weight:800;}
+.sheet-gauge .up{color:#A5621E;}
+.sheet-gauge .rose{color:#A8465C;}
+.sheet-gauge .down{color:#2E5A8C;}
+
+/* ---------- ending ---------- */
+.ending-head{margin-top:13px;}
+.ending-badge{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:800; padding:5px 11px; border-radius:999px; letter-spacing:.02em; line-height:1.4;}
+.ending-badge.orig{background:rgba(179,58,43,.24); color:#F8C7B8; border:1px solid rgba(224,120,100,.48);}
+.ending-badge.alt{background:rgba(60,105,160,.26); color:#C9DDF8; border:1px solid rgba(120,165,220,.48);}
+.ending-title{font-family:var(--serif); font-size:27px; font-weight:800; margin-top:8px; color:#F7EEDC; line-height:1.28;}
+.ending-sub{margin-top:4px; font-size:13.5px; color:var(--gold); font-weight:600; font-family:var(--serif);}
+.learn-box{margin-top:12px; background:rgba(12,22,38,.72); border:1px solid var(--line-soft); border-radius:16px; padding:13px 14px;}
+.learn-box h3{font-size:12.5px; font-weight:800; color:var(--gold); letter-spacing:.05em; margin-bottom:9px; display:flex; gap:8px; align-items:center;}
+.learn-item{display:flex; gap:8px; align-items:flex-start; font-size:13.5px; line-height:1.68; color:var(--cream-soft);}
+.learn-item + .learn-item{margin-top:8px;}
+.learn-item p{font-family:var(--serif); font-size:14px; line-height:1.72; color:var(--cream-soft); font-weight:500; min-width:0;}
+.learn-item .p-tag{flex:0 0 auto; margin-top:2px; color:#F1CF95; background:rgba(231,183,110,.12); border-color:rgba(231,183,110,.32);}
+.dev-list{display:flex; flex-direction:column; gap:6px; margin-bottom:9px;}
+.dev-list li{display:flex; gap:8px; align-items:baseline; font-size:13.5px; color:var(--cream-soft); line-height:1.6;}
+.dev-list li b{flex:0 0 auto; font-size:11.5px; color:#C9DDF8; background:rgba(90,130,180,.25); border:1px solid rgba(120,165,220,.35); border-radius:5px; padding:1px 6px; font-weight:800;}
+.dev-title{font-size:11.5px; font-weight:800; letter-spacing:.08em; color:var(--cream-mute); margin-bottom:5px;}
+
+/* ---------- quiz ---------- */
+.q-card{background:linear-gradient(180deg,#F9F1E1 0%,#F0E2C7 100%); color:var(--ink); border-radius:18px; padding:16px 16px 14px; box-shadow:0 14px 34px rgba(0,0,0,.38);}
+.q-no{font-size:12px; font-weight:800; letter-spacing:.14em; color:var(--brown-2);}
+.q-text{font-family:var(--serif); font-size:17.5px; font-weight:800; line-height:1.52; color:#2A1E12; margin-top:5px; letter-spacing:-.01em;}
+.opts{display:flex; flex-direction:column; gap:8px; margin-top:12px;}
+.opt{width:100%; display:flex; align-items:flex-start; gap:10px; text-align:left; padding:11px 12px; min-height:52px; border-radius:13px; border:1.5px solid rgba(110,74,34,.22); background:rgba(255,255,255,.42); color:#2C2116; font-size:14.5px; font-weight:600; line-height:1.5; transition:background .15s ease, border-color .15s ease, transform .12s ease, opacity .2s ease;}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.72); border-color:rgba(110,74,34,.42);}
+.opt:active:not(:disabled){transform:scale(.99);}
+.opt .num{flex:0 0 24px; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; border:1.5px solid rgba(110,74,34,.4); font-size:12.5px; font-weight:800; color:var(--brown); background:#FBF4E6;}
+.opt.correct{border-color:#2F6B45; background:#E2F2E4;}
+.opt.correct .num{background:#2F6B45; border-color:#2F6B45; color:#fff;}
+.opt.wrong{border-color:var(--red); background:#F8E3DD;}
+.opt.wrong .num{background:var(--red); border-color:var(--red); color:#fff;}
+.opt.dim{opacity:.5;}
+.q-explain{margin-top:12px; padding:11px 12px; border-radius:12px; background:rgba(185,134,64,.13); border-left:3px solid var(--gold-deep);}
+.q-result{font-family:var(--sans); font-size:13px; font-weight:800; margin-bottom:4px;}
+.q-result.ok{color:#2F6B45;}
+.q-result.no{color:#A33A2C;}
+.q-explain p.q-exp{font-family:var(--serif); font-size:14.5px; line-height:1.75; color:#33271A; font-weight:500;}
+
+/* ---------- one-line thought ---------- */
+.thought-head h2{font-family:var(--serif); font-size:25px; font-weight:800; line-height:1.42; color:#F7EEDC; letter-spacing:-.01em;}
+.thought-hint{margin-top:8px; font-size:13.5px; color:var(--cream-soft); line-height:1.65;}
+.recap{margin-top:14px; background:rgba(12,22,38,.72); border:1px solid var(--line-soft); border-radius:16px; padding:11px 13px;}
+.recap h3{font-size:12px; font-weight:800; color:var(--gold); letter-spacing:.05em; margin-bottom:7px;}
+.recap li{display:flex; gap:8px; font-size:12.5px; color:var(--cream-soft); line-height:1.55;}
+.recap li + li{margin-top:5px;}
+.recap li .s{flex:0 0 auto; color:var(--gold); font-weight:700;}
+#thought-input{margin-top:14px; width:100%; min-height:120px; resize:vertical; border-radius:16px; border:1.5px solid rgba(231,183,110,.4); background:rgba(244,232,210,.06); color:#F7EEDC; padding:14px; font-family:var(--serif); font-size:16px; line-height:1.7; outline:none;}
+#thought-input::placeholder{color:rgba(244,232,210,.38);}
+#thought-input:focus{border-color:var(--gold); background:rgba(244,232,210,.09);}
+.counter{text-align:right; font-size:12px; color:var(--cream-mute); margin-top:5px; font-variant-numeric:tabular-nums;}
+.form-msg{margin-top:8px; font-size:13px; font-weight:700; color:#F3B4A4;}
+
+/* ---------- result card ---------- */
+.result-head{text-align:center; margin:2px 0 12px;}
+.result-head .k{font-size:12px; font-weight:800; letter-spacing:.16em; color:var(--gold);}
+.result-head h2{font-family:var(--serif); font-size:26px; font-weight:800; color:#F7EEDC; margin-top:2px;}
+.card-paper{position:relative; background:linear-gradient(180deg,#FAF2E2 0%,#F0E2C7 100%); color:var(--ink); border-radius:20px; padding:18px 17px 14px; box-shadow:0 18px 40px rgba(0,0,0,.45);}
+.card-paper:after{content:""; position:absolute; inset:6px; border:1px solid rgba(110,74,34,.16); border-radius:14px; pointer-events:none;}
+.rc-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
+.rc-brand{font-family:var(--serif); font-weight:800; font-size:14.5px; color:#3A2614;}
+.rc-brand-sub{font-size:10.5px; font-weight:700; letter-spacing:.08em; color:var(--brown-2); margin-top:2px;}
+.rc-stamp{flex:0 0 auto; border:2px solid var(--red); color:var(--red); font-family:var(--serif); font-weight:800; font-size:14px; letter-spacing:.16em; padding:4px 5px 4px 8px; border-radius:8px; transform:rotate(8deg); opacity:.88; animation:stampIn .5s cubic-bezier(.2,1.4,.4,1) both;}
+@keyframes stampIn{0%{opacity:0; transform:rotate(8deg) scale(1.6);} 100%{opacity:.88; transform:rotate(8deg) scale(1);}}
+.rc-type{margin-top:14px; text-align:center; padding:12px 8px 14px; border-top:1px dashed rgba(110,74,34,.25); border-bottom:1px dashed rgba(110,74,34,.25);}
+.rc-label{font-size:11px; font-weight:800; letter-spacing:.12em; color:var(--brown-2);}
+.rc-type-name{font-family:var(--serif); font-size:30px; font-weight:800; color:#2A1E12; margin-top:4px; line-height:1.25; letter-spacing:-.01em;}
+.rc-type-desc{font-family:var(--serif); font-size:14px; line-height:1.7; color:#4A3A28; margin-top:6px; font-weight:500;}
+.rc-endingline{margin-top:7px; font-size:12px; font-weight:700; color:var(--brown-2);}
+.rc-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px;}
+.rc-stats div{background:rgba(110,74,34,.07); border-radius:12px; padding:8px 4px; text-align:center;}
+.rc-stats span{display:block; font-size:10.5px; font-weight:700; color:#7A5B3A;}
+.rc-stats strong{display:block; font-size:19px; font-weight:800; color:#2A1E12; margin-top:1px; font-variant-numeric:tabular-nums; line-height:1.35;}
+.rc-block{margin-top:13px;}
+.rc-choices{margin-top:6px; display:flex; flex-direction:column; gap:6px;}
+.rc-choices li{display:flex; gap:7px; align-items:flex-start; font-size:13px; line-height:1.55; color:#3A2C1D;}
+.rc-choices .s{flex:0 0 auto; font-weight:800; color:var(--brown-2);}
+.rc-choices .badge{flex:0 0 auto; font-size:10.5px; font-weight:800; padding:1px 6px; border-radius:5px; margin-top:1px; line-height:1.5;}
+.badge.orig{background:var(--brown); color:#FFEFD9;}
+.badge.alt{background:#2E4B70; color:#EAF2FC;}
+.rc-points{margin-top:6px; display:flex; flex-direction:column; gap:7px;}
+.rc-points li{display:flex; gap:8px; align-items:flex-start; font-family:var(--serif); font-size:13.5px; line-height:1.66; color:#33271A; font-weight:500;}
+.rc-points li .p-tag{flex:0 0 auto; margin-top:1px;}
+.rc-thought{margin-top:6px; font-family:var(--serif); font-size:15px; line-height:1.7; font-weight:600; color:#3A2614; background:rgba(185,134,64,.13); border-left:3px solid var(--gold-deep); border-radius:0 10px 10px 0; padding:10px 12px;}
+.rc-foot{margin-top:14px; text-align:center; font-size:11px; color:#8A6A46; letter-spacing:.04em;}
+.share-view{margin-top:2px; background:rgba(12,22,38,.72); border:1px solid var(--line-soft); border-radius:14px; padding:11px 13px 12px;}
+.share-label{font-size:12px; font-weight:800; color:var(--gold); letter-spacing:.04em; margin-bottom:7px; display:flex; flex-wrap:wrap; gap:4px 6px; align-items:baseline;}
+.share-label span{font-weight:600; color:var(--cream-mute); letter-spacing:0;}
+.share-view pre{white-space:pre-wrap; word-break:break-word; font-family:var(--sans); font-size:12.5px; line-height:1.66; color:#E9DCC6; -webkit-user-select:text; user-select:text; cursor:text; -webkit-touch-callout:default;}
+.result-actions{margin-top:14px; display:flex; flex-direction:column; gap:10px;}
+.result-actions .btn{margin-top:0;}
+.copy-msg{margin-top:8px; font-size:12.5px; font-weight:700; color:#F3C57C; text-align:center; min-height:18px;}
+
+/* ---------- illustration motion ---------- */
+.rain-a{animation:rainSway 2.8s ease-in-out infinite alternate;}
+.rain-b{animation:rainSway 3.6s ease-in-out infinite alternate-reverse;}
+@keyframes rainSway{from{transform:translate(0,0);} to{transform:translate(-7px,9px);}}
+.glow-breathe{animation:breathe 4.2s ease-in-out infinite alternate;}
+@keyframes breathe{from{opacity:.82;} to{opacity:1;}}
+
+/* 작은 화면·짧은 화면에서 타이틀이 그림 위로 어색하게 올라앉지 않게 */
+@media (max-height: 690px){
+  .hero-fade{background:linear-gradient(180deg, rgba(6,11,21,0) 0%, rgba(6,11,21,.42) 18%, rgba(7,13,24,.90) 34%, #0A1425 46%, #070D18 100%);}
+  .title-main{font-size:clamp(36px, 11.4vw, 46px);}
+  .lede{font-size:14.5px; line-height:1.62; margin-top:9px;}
+  .facts{margin:10px 0 12px;}
+  .fineprint{margin-top:9px;}
+}
+@media (max-width: 345px){
+  .kicker{font-size:11px; letter-spacing:.08em;}
+  .lede{font-size:14.5px;}
+  .title-sub{font-size:17.5px;}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation-duration:.001ms!important; animation-iteration-count:1!important; transition-duration:.001ms!important;}
+}
+</style>
+</head>
+<body>
+
+<main class="app" id="app">
+
+  <!-- ===== 타이틀 ===== -->
+  <section class="screen on" id="screen-title" tabindex="-1" aria-labelledby="t-title">
+    <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
+    <div class="hero-fade" aria-hidden="true"></div>
+    <div class="title-inner">
+      <p class="kicker">CLS 고전문학 인터랙티브 독서 게임 · 파일럿</p>
+      <h1 class="title" id="t-title">
+        <span class="title-main">운수 좋은 날</span>
+        <span class="title-sub">: 그날의 선택</span>
+      </h1>
+      <p class="byline">현진건 원작 · 1924년 《개벽》</p>
+      <p class="lede">비 내리는 경성, 인력거꾼 김 첨지의 하루.<br />네 번의 선택이 그의 운명을 바꿉니다.</p>
+      <ul class="facts" aria-label="게임 정보">
+        <li>약 3~5분</li>
+        <li>선택 4번</li>
+        <li>독해 퀴즈 2문항</li>
+      </ul>
+      <button class="btn primary" id="btn-start" type="button">이야기 시작하기</button>
+      <button class="btn ghost" id="btn-continue" type="button" hidden>지난번 독후 카드 보기</button>
+      <p class="fineprint">원작 《운수 좋은 날》의 장면과 지문을 바탕으로 재구성한 학습용 게임입니다.</p>
+    </div>
+  </section>
+
+  <!-- ===== 장면 ===== -->
+  <section class="screen" id="screen-scene" tabindex="-1" aria-label="이야기 장면"></section>
+
+  <!-- ===== 결말 ===== -->
+  <section class="screen" id="screen-ending" tabindex="-1" aria-label="결말"></section>
+
+  <!-- ===== 퀴즈 ===== -->
+  <section class="screen" id="screen-quiz" tabindex="-1" aria-label="독해 퀴즈"></section>
+
+  <!-- ===== 한 줄 생각 ===== -->
+  <section class="screen" id="screen-thought" tabindex="-1" aria-labelledby="thought-q">
+    <header class="topbar">
+      <span class="topbar-label">마무리 독후 활동</span>
+      <span class="topbar-right">한 줄 생각</span>
+    </header>
+    <div class="recap" aria-label="나의 선택 되돌아보기">
+      <h3>나의 선택 되돌아보기</h3>
+      <ul id="recap"></ul>
+    </div>
+    <div class="thought-head" style="margin-top:16px">
+      <h2 id="thought-q">내가 김 첨지라면,<br />어떤 선택을 했을까?</h2>
+      <p class="thought-hint">정답은 없어요. 오늘 고른 선택과 그 이유를 한 줄로 적어 보세요.</p>
+    </div>
+    <label class="sr-only" for="thought-input">나의 한 줄 생각</label>
+    <textarea id="thought-input" maxlength="120" rows="4" placeholder="예: 아침에 아내의 손을 잡고, 설렁탕을 사 들고 곧장 집으로 갈 거예요."></textarea>
+    <p class="counter"><span id="thought-count">0</span> / 120</p>
+    <p class="form-msg" id="thought-msg" hidden>한 줄 생각을 적거나, 아래 ‘건너뛰기’를 눌러 주세요.</p>
+    <button class="btn primary" id="btn-finish" type="button" style="margin-top:12px">독후 카드 완성하기</button>
+    <button class="btn text" id="btn-skip" type="button">한 줄 생각 건너뛰기</button>
+  </section>
+
+  <!-- ===== 결과 카드 ===== -->
+  <section class="screen" id="screen-result" tabindex="-1" aria-labelledby="result-title">
+    <div class="result-head">
+      <p class="k">완성</p>
+      <h2 id="result-title">나의 독후 카드</h2>
+    </div>
+    <article class="card-paper" aria-label="나의 독후 카드">
+      <header class="rc-top">
+        <div>
+          <p class="rc-brand">운수 좋은 날 : 그날의 선택</p>
+          <p class="rc-brand-sub">CLS 고전문학 독서 게임 · 파일럿</p>
+        </div>
+        <div class="rc-stamp" aria-hidden="true">독후</div>
+      </header>
+      <div class="rc-type">
+        <p class="rc-label">나의 선택 유형</p>
+        <p class="rc-type-name" id="rc-type"></p>
+        <p class="rc-type-desc" id="rc-type-desc"></p>
+        <p class="rc-endingline" id="rc-ending-line"></p>
+      </div>
+      <div class="rc-stats">
+        <div><span>독해 퀴즈</span><strong id="rc-quiz">0 / 2</strong></div>
+        <div><span>원작과 같은 선택</span><strong id="rc-orig">0 / 4</strong></div>
+        <div><span>결말</span><strong id="rc-ending">-</strong></div>
+      </div>
+      <div class="rc-block">
+        <p class="rc-label">나의 선택</p>
+        <ul class="rc-choices" id="rc-choices"></ul>
+      </div>
+      <div class="rc-block">
+        <p class="rc-label">핵심 학습 포인트</p>
+        <ul class="rc-points" id="rc-points"></ul>
+      </div>
+      <div class="rc-block">
+        <p class="rc-label">나의 한 줄 생각</p>
+        <p class="rc-thought" id="rc-thought"></p>
+      </div>
+      <footer class="rc-foot">현진건 《운수 좋은 날》 · 1924 · <span id="rc-date"></span></footer>
+    </article>
+    <div class="result-actions">
+      <button class="btn primary" id="btn-copy" type="button">공유용 텍스트 복사</button>
+      <p class="copy-msg" id="copy-msg" role="status" aria-live="polite"></p>
+      <div class="share-view" id="share-view">
+        <p class="share-label">공유용 텍스트 <span>· 길게 눌러 복사</span></p>
+        <pre id="share-text"></pre>
+      </div>
+      <button class="btn ghost" id="btn-restart" type="button">처음부터 다시 하기</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- 독서 콕 바텀시트 -->
+<div class="sheet" id="sheet" hidden></div>
+<div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* =========================================================
+     삽화 (inline SVG — 외부 이미지 없음)
+     ========================================================= */
+  var HERO = ''
+  + '<svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'
+  + '<defs>'
+  +  '<linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060C18"/><stop offset=".34" stop-color="#0E1B31"/><stop offset=".52" stop-color="#1E2E49"/><stop offset=".62" stop-color="#0B1526"/><stop offset="1" stop-color="#070D18"/></linearGradient>'
+  +  '<radialGradient id="hGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD28C" stop-opacity=".95"/><stop offset=".3" stop-color="#F0A24E" stop-opacity=".45"/><stop offset=".7" stop-color="#E8923C" stop-opacity=".13"/><stop offset="1" stop-color="#E8923C" stop-opacity="0"/></radialGradient>'
+  +  '<linearGradient id="hRefl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC477" stop-opacity=".45"/><stop offset="1" stop-color="#FFC477" stop-opacity="0"/></linearGradient>'
+  +  '<linearGradient id="hGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12203A"/><stop offset="1" stop-color="#070D18"/></linearGradient>'
+  + '</defs>'
+  + '<rect width="390" height="844" fill="url(#hSky)"/>'
+  + '<g fill="#B9CBE6" opacity=".055"><ellipse cx="70" cy="86" rx="150" ry="44"/><ellipse cx="320" cy="150" rx="170" ry="48"/><ellipse cx="170" cy="214" rx="210" ry="46"/></g>'
+  /* 먼 동네 지붕 실루엣 */
+  + '<g fill="#0A1526">'
+  +  '<path d="M-12 404 L-12 366 Q16 366 32 346 Q48 366 76 366 L76 404 Z"/>'
+  +  '<path d="M64 404 L64 370 Q94 370 112 344 Q130 370 160 370 L160 404 Z"/>'
+  +  '<path d="M148 404 L148 374 Q176 374 192 352 Q208 374 236 374 L236 404 Z"/>'
+  +  '<path d="M222 404 L222 370 Q252 370 268 346 Q284 370 314 370 L314 404 Z"/>'
+  +  '<path d="M300 404 L300 366 Q332 366 350 344 Q368 366 402 366 L402 404 Z"/>'
+  + '</g>'
+  + '<g fill="#F2B766"><rect x="88" y="378" width="7" height="10" rx="1" opacity=".85"/><rect x="120" y="382" width="6" height="8" rx="1" opacity=".5"/><rect x="186" y="382" width="7" height="10" rx="1" opacity=".75"/><rect x="262" y="378" width="7" height="9" rx="1" opacity=".7"/><rect x="340" y="376" width="6" height="9" rx="1" opacity=".6"/></g>'
+  + '<g stroke="#0A1526" stroke-width="2.4" fill="none" opacity=".9"><line x1="34" y1="304" x2="34" y2="404"/><line x1="150" y1="278" x2="150" y2="404"/><line x1="28" y1="310" x2="150" y2="284"/><line x1="150" y1="284" x2="262" y2="302"/></g>'
+  /* 가로등 */
+  + '<ellipse class="glow-breathe" cx="302" cy="300" rx="132" ry="126" fill="url(#hGlow)"/>'
+  + '<rect x="301" y="286" width="5" height="122" fill="#050B14"/>'
+  + '<path d="M303 288 Q303 270 285 267" stroke="#050B14" stroke-width="4.4" fill="none" stroke-linecap="round"/>'
+  + '<path d="M276 262 h20 l-4.6 12 h-10.8 z" fill="#050B14"/>'
+  + '<ellipse cx="286" cy="276" rx="7.5" ry="5" fill="#FFDD9C"/>'
+  /* 길 */
+  + '<rect x="0" y="404" width="390" height="440" fill="url(#hGround)"/>'
+  + '<path d="M0 404 Q195 388 390 404 L390 446 Q195 430 0 446 Z" fill="#182A47" opacity=".7"/>'
+  + '<ellipse cx="290" cy="470" rx="84" ry="14" fill="#F2B766" opacity=".15"/>'
+  + '<rect x="282" y="436" width="26" height="126" fill="url(#hRefl)" opacity=".30"/>'
+  + '<ellipse cx="170" cy="452" rx="108" ry="10" fill="#050B14" opacity=".55"/>'
+  /* 인력거와 김 첨지 */
+  + '<g transform="translate(84 216)">'
+  +  '<line x1="58" y1="88" x2="170" y2="104" stroke="#050B14" stroke-width="4.2" stroke-linecap="round"/>'
+  +  '<path d="M18 86 Q28 26 92 24 Q142 26 146 86 Z" fill="#050B14"/>'
+  +  '<path d="M30 84 Q40 38 90 36 Q128 38 134 84" fill="none" stroke="#E7B76E" stroke-width="1.4" opacity=".55"/>'
+  +  '<rect x="26" y="84" width="108" height="18" rx="7" fill="#050B14"/>'
+  +  '<g transform="translate(94 110)">'
+  +   '<circle r="34" fill="none" stroke="#050B14" stroke-width="6"/>'
+  +   '<circle r="28" fill="none" stroke="#E7B76E" stroke-width="1" opacity=".4"/>'
+  +   '<g stroke="#050B14" stroke-width="2.2"><line x1="-30" y1="0" x2="30" y2="0"/><line x1="0" y1="-30" x2="0" y2="30"/><line x1="-21" y1="-21" x2="21" y2="21"/><line x1="-21" y1="21" x2="21" y2="-21"/></g>'
+  +   '<circle r="5" fill="#050B14"/>'
+  +  '</g>'
+  +  '<g fill="#050B14">'
+  +   '<circle cx="152" cy="58" r="10"/>'
+  +   '<path d="M141 66 Q168 66 178 94 L163 100 Q152 82 136 82 Z"/>'
+  +   '<path d="M158 96 L172 134 L162 137 L149 106 Z"/>'
+  +   '<path d="M168 96 L200 122 L192 130 L160 105 Z"/>'
+  +   '<path d="M170 82 L208 96 L205 103 L166 91 Z"/>'
+  +   '<path d="M138 55 Q153 42 168 55 Q153 51 138 55 Z"/>'
+  +  '</g>'
+  +  '<path d="M34 80 Q42 42 88 38" fill="none" stroke="#F2CE8F" stroke-width="1.2" opacity=".38"/>'
+  + '</g>'
+  /* 빗줄기 */
+  + '<g class="rain-a" stroke="#C9DCF5" stroke-width="1.1" opacity=".30" stroke-linecap="round">'
+  +  '<line x1="30" y1="18" x2="22" y2="46"/><line x1="82" y1="64" x2="74" y2="92"/><line x1="132" y1="14" x2="124" y2="42"/><line x1="184" y1="70" x2="176" y2="98"/>'
+  +  '<line x1="236" y1="24" x2="228" y2="52"/><line x1="286" y1="88" x2="278" y2="116"/><line x1="340" y1="40" x2="332" y2="68"/><line x1="372" y1="120" x2="364" y2="148"/>'
+  +  '<line x1="58" y1="140" x2="50" y2="168"/><line x1="160" y1="150" x2="152" y2="178"/><line x1="260" y1="166" x2="252" y2="194"/><line x1="352" y1="190" x2="344" y2="218"/>'
+  +  '<line x1="110" y1="214" x2="102" y2="242"/><line x1="212" y1="232" x2="204" y2="260"/><line x1="310" y1="246" x2="302" y2="274"/><line x1="18" y1="250" x2="10" y2="278"/>'
+  + '</g>'
+  + '<g class="rain-b" stroke="#C9DCF5" stroke-width="1" opacity=".22" stroke-linecap="round">'
+  +  '<line x1="54" y1="32" x2="46" y2="60"/><line x1="108" y1="86" x2="100" y2="114"/><line x1="158" y1="36" x2="150" y2="64"/><line x1="210" y1="96" x2="202" y2="124"/>'
+  +  '<line x1="262" y1="46" x2="254" y2="74"/><line x1="314" y1="112" x2="306" y2="140"/><line x1="366" y1="62" x2="358" y2="90"/><line x1="86" y1="176" x2="78" y2="204"/>'
+  +  '<line x1="188" y1="188" x2="180" y2="216"/><line x1="288" y1="206" x2="280" y2="234"/><line x1="44" y1="226" x2="36" y2="254"/><line x1="140" y1="256" x2="132" y2="284"/>'
+  + '</g>'
+  + '</svg>';
+
+  var ILL = {};
+
+  /* 1장면 — 아침의 방 */
+  ILL.s1 = ''
+  + '<svg viewBox="0 0 390 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+  + '<defs>'
+  +  '<linearGradient id="s1bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2639"/><stop offset="1" stop-color="#0A111D"/></linearGradient>'
+  +  '<linearGradient id="s1win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9C3E2" stop-opacity=".66"/><stop offset="1" stop-color="#5C7799" stop-opacity=".42"/></linearGradient>'
+  +  '<radialGradient id="s1lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFCC80" stop-opacity=".88"/><stop offset=".45" stop-color="#E89B45" stop-opacity=".35"/><stop offset="1" stop-color="#E89B45" stop-opacity="0"/></radialGradient>'
+  + '</defs>'
+  + '<rect width="390" height="170" fill="url(#s1bg)"/>'
+  + '<g stroke="#22314A" stroke-width="1" opacity=".55"><line x1="0" y1="26" x2="390" y2="26"/><line x1="0" y1="60" x2="390" y2="60"/><line x1="0" y1="94" x2="390" y2="94"/></g>'
+  /* 창호지 문 */
+  + '<g>'
+  +  '<rect x="22" y="18" width="106" height="98" rx="2" fill="url(#s1win)"/>'
+  +  '<g stroke="#0C1421" stroke-width="3.2"><rect x="22" y="18" width="106" height="98" rx="2" fill="none"/><line x1="57" y1="18" x2="57" y2="116"/><line x1="93" y1="18" x2="93" y2="116"/><line x1="22" y1="50" x2="128" y2="50"/><line x1="22" y1="83" x2="128" y2="83"/></g>'
+  +  '<g stroke="#DCE9F8" stroke-width="1" opacity=".55"><line x1="34" y1="26" x2="29" y2="44"/><line x1="48" y1="58" x2="43" y2="76"/><line x1="70" y1="30" x2="65" y2="46"/><line x1="84" y1="60" x2="79" y2="76"/><line x1="104" y1="28" x2="99" y2="44"/><line x1="116" y1="88" x2="111" y2="104"/></g>'
+  + '</g>'
+  /* 바닥 */
+  + '<rect x="0" y="116" width="390" height="54" fill="#0A111D"/>'
+  + '<line x1="0" y1="116" x2="390" y2="116" stroke="#263856" stroke-width="1.6"/>'
+  /* 등잔 불빛 */
+  + '<ellipse class="glow-breathe" cx="334" cy="92" rx="82" ry="64" fill="url(#s1lamp)"/>'
+  + '<rect x="296" y="112" width="78" height="6" rx="2" fill="#1C293C"/>'
+  + '<rect x="302" y="118" width="5" height="24" fill="#141F30"/><rect x="362" y="118" width="5" height="24" fill="#141F30"/>'
+  + '<path d="M326 98 q-6 8 0 14 h16 q6 -6 0 -14 z" fill="#EBD2A2"/>'
+  + '<ellipse cx="334" cy="96" rx="7" ry="3.6" fill="#FFE0A8"/>'
+  /* 이불 속 아내 */
+  + '<rect x="118" y="130" width="152" height="12" rx="6" fill="#26354E"/>'
+  + '<circle cx="138" cy="121" r="13" fill="#C9A588"/>'
+  + '<path d="M128 127 q4 -17 22 -15 q8 2 8 8" fill="none" stroke="#0A111D" stroke-width="7" stroke-linecap="round"/>'
+  + '<path d="M152 134 q28 -34 78 -18 q24 8 32 18 z" fill="#3A4C6B"/>'
+  + '<path d="M164 123 q30 -15 64 -6" fill="none" stroke="#E7B76E" stroke-width="1.2" opacity=".4"/>'
+  /* 빈 그릇 */
+  + '<path d="M78 140 h30 l-5 10 h-20 z" fill="#E5D5BA" opacity=".9"/>'
+  + '<ellipse cx="93" cy="140" rx="15" ry="3" fill="#F2E5CF" opacity=".85"/>'
+  /* 서 있는 김 첨지 실루엣 */
+  + '<g fill="#04080F"><circle cx="280" cy="58" r="10"/><path d="M260 170 L262 88 Q263 72 274 67 L286 67 Q297 72 298 88 L300 170 Z"/></g>'
+  + '<path d="M262 166 L264 90 Q265 76 274 70" fill="none" stroke="#E7B76E" stroke-width="1.3" opacity=".45"/>'
+  + '</svg>';
+
+  /* 2장면 — 비 오는 종로 거리 */
+  ILL.s2 = ''
+  + '<svg viewBox="0 0 390 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+  + '<defs>'
+  +  '<linearGradient id="s2bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3050"/><stop offset=".7" stop-color="#12233C"/><stop offset="1" stop-color="#0A1526"/></linearGradient>'
+  +  '<radialGradient id="s2glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFC57A" stop-opacity=".9"/><stop offset=".4" stop-color="#E59A4A" stop-opacity=".35"/><stop offset="1" stop-color="#E59A4A" stop-opacity="0"/></radialGradient>'
+  + '</defs>'
+  + '<rect width="390" height="170" fill="url(#s2bg)"/>'
+  + '<g fill="#B9CBE6" opacity=".07"><ellipse cx="90" cy="20" rx="120" ry="26"/><ellipse cx="300" cy="34" rx="130" ry="28"/></g>'
+  + '<g fill="#0A1526">'
+  +  '<path d="M0 120 V86 Q22 86 34 68 Q46 86 70 86 V120 Z"/>'
+  +  '<path d="M60 120 V92 Q86 92 100 72 Q114 92 140 92 V120 Z"/>'
+  +  '<path d="M130 120 V98 Q152 98 164 82 Q176 98 198 98 V120 Z"/>'
+  +  '<path d="M190 120 V88 Q214 88 226 70 Q238 88 262 88 V120 Z"/>'
+  +  '<path d="M254 120 V94 Q278 94 290 78 Q302 94 326 94 V120 Z"/>'
+  +  '<path d="M318 120 V86 Q342 86 356 66 Q370 86 392 86 V120 Z"/>'
+  + '</g>'
+  + '<g fill="#F2B766"><rect x="84" y="98" width="6" height="8" rx="1" opacity=".75"/><rect x="214" y="94" width="6" height="9" rx="1" opacity=".8"/><rect x="240" y="100" width="5" height="8" rx="1" opacity=".5"/><rect x="282" y="98" width="6" height="8" rx="1" opacity=".6"/></g>'
+  + '<g stroke="#0A1526" stroke-width="2.4" fill="none"><line x1="34" y1="46" x2="34" y2="120"/><line x1="28" y1="52" x2="180" y2="62"/><line x1="34" y1="60" x2="180" y2="66"/></g>'
+  + '<ellipse class="glow-breathe" cx="344" cy="50" rx="86" ry="76" fill="url(#s2glow)"/>'
+  + '<rect x="340" y="48" width="4.4" height="82" fill="#060C16"/>'
+  + '<path d="M342 48 Q342 38 328 36" stroke="#060C16" stroke-width="3.6" fill="none" stroke-linecap="round"/>'
+  + '<ellipse cx="326" cy="41" rx="6.5" ry="4.4" fill="#FFD998"/>'
+  + '<rect x="0" y="120" width="390" height="50" fill="#0A1423"/>'
+  + '<line x1="0" y1="120" x2="390" y2="120" stroke="#223556" stroke-width="1.4"/>'
+  + '<ellipse cx="236" cy="157" rx="62" ry="7" fill="#F2B766" opacity=".16"/>'
+  + '<ellipse cx="66" cy="152" rx="40" ry="5" fill="#F2B766" opacity=".10"/>'
+  /* 우산 쓴 행인 */
+  + '<g fill="#050A13"><path d="M52 120 L52 92 Q52 82 61 80 L69 80 Q78 82 78 92 L78 120 Z"/><circle cx="65" cy="74" r="6.5"/><path d="M38 74 Q65 42 92 74 Z"/><line x1="65" y1="74" x2="65" y2="94" stroke="#050A13" stroke-width="2"/></g>'
+  /* 속도선 */
+  + '<g stroke="#B9D2F2" stroke-width="1.4" stroke-linecap="round" opacity=".28"><line x1="70" y1="86" x2="100" y2="86"/><line x1="56" y1="102" x2="100" y2="102"/><line x1="78" y1="118" x2="102" y2="118"/></g>'
+  /* 인력거와 달리는 김 첨지 */
+  + '<g transform="translate(116 16)">'
+  +  '<line x1="58" y1="88" x2="170" y2="104" stroke="#050A13" stroke-width="4" stroke-linecap="round"/>'
+  +  '<path d="M18 86 Q28 26 92 24 Q142 26 146 86 Z" fill="#050A13"/>'
+  +  '<path d="M30 84 Q40 38 90 36 Q128 38 134 84" fill="none" stroke="#E7B76E" stroke-width="1.3" opacity=".55"/>'
+  +  '<rect x="26" y="84" width="108" height="18" rx="7" fill="#050A13"/>'
+  +  '<g transform="translate(94 110)">'
+  +   '<circle r="34" fill="none" stroke="#050A13" stroke-width="6"/>'
+  +   '<circle r="28" fill="none" stroke="#E7B76E" stroke-width="1" opacity=".4"/>'
+  +   '<g stroke="#050A13" stroke-width="2.2"><line x1="-30" y1="0" x2="30" y2="0"/><line x1="0" y1="-30" x2="0" y2="30"/><line x1="-21" y1="-21" x2="21" y2="21"/><line x1="-21" y1="21" x2="21" y2="-21"/></g>'
+  +   '<circle r="5" fill="#050A13"/>'
+  +  '</g>'
+  +  '<g fill="#050A13">'
+  +   '<circle cx="152" cy="58" r="10"/>'
+  +   '<path d="M141 66 Q168 66 178 94 L163 100 Q152 82 136 82 Z"/>'
+  +   '<path d="M158 96 L172 134 L162 137 L149 106 Z"/>'
+  +   '<path d="M168 96 L200 122 L192 130 L160 105 Z"/>'
+  +   '<path d="M170 82 L208 96 L205 103 L166 91 Z"/>'
+  +   '<path d="M138 55 Q153 42 168 55 Q153 51 138 55 Z"/>'
+  +  '</g>'
+  +  '<path d="M34 80 Q42 42 88 38" fill="none" stroke="#F2CE8F" stroke-width="1.2" opacity=".38"/>'
+  + '</g>'
+  + '<g stroke="#C9DCF5" stroke-width="1" opacity=".32" stroke-linecap="round">'
+  +  '<line x1="26" y1="10" x2="20" y2="30"/><line x1="64" y1="34" x2="58" y2="54"/><line x1="108" y1="8" x2="102" y2="28"/>'
+  +  '<line x1="150" y1="30" x2="144" y2="50"/><line x1="196" y1="12" x2="190" y2="32"/><line x1="240" y1="36" x2="234" y2="56"/>'
+  +  '<line x1="286" y1="10" x2="280" y2="30"/><line x1="330" y1="28" x2="324" y2="48"/><line x1="372" y1="56" x2="366" y2="76"/>'
+  +  '<line x1="44" y1="66" x2="38" y2="86"/><line x1="122" y1="58" x2="116" y2="78"/><line x1="216" y1="64" x2="210" y2="84"/>'
+  +  '<line x1="298" y1="70" x2="292" y2="90"/><line x1="356" y1="96" x2="350" y2="116"/>'
+  + '</g>'
+  + '</svg>';
+
+  /* 3장면 — 설렁탕집 앞 */
+  ILL.s3 = ''
+  + '<svg viewBox="0 0 390 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+  + '<defs>'
+  +  '<linearGradient id="s3bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#152640"/><stop offset="1" stop-color="#0A121F"/></linearGradient>'
+  +  '<linearGradient id="s3wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74492A"/><stop offset="1" stop-color="#3A2416"/></linearGradient>'
+  +  '<radialGradient id="s3glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD28C" stop-opacity=".9"/><stop offset=".5" stop-color="#E89B45" stop-opacity=".32"/><stop offset="1" stop-color="#E89B45" stop-opacity="0"/></radialGradient>'
+  + '</defs>'
+  + '<rect width="390" height="170" fill="url(#s3bg)"/>'
+  + '<rect x="0" y="138" width="390" height="32" fill="#0A121F"/><line x1="0" y1="138" x2="390" y2="138" stroke="#263856" stroke-width="1.3"/>'
+  /* 설렁탕집 */
+  + '<rect x="146" y="56" width="182" height="82" fill="url(#s3wood)"/>'
+  + '<path d="M132 60 Q236 26 342 56 L344 64 Q236 38 130 68 Z" fill="#0A1322"/>'
+  + '<path d="M148 62 Q236 36 334 58" fill="none" stroke="#E7B76E" stroke-width="1" opacity=".3"/>'
+  + '<rect x="156" y="74" width="92" height="52" rx="3" fill="#F6B55D"/>'
+  + '<rect x="156" y="74" width="92" height="52" rx="3" fill="none" stroke="#2B1A10" stroke-width="3"/>'
+  + '<line x1="202" y1="74" x2="202" y2="126" stroke="#2B1A10" stroke-width="3"/>'
+  + '<ellipse cx="180" cy="113" rx="22" ry="8" fill="#4A2A16"/>'
+  + '<rect x="158" y="104" width="44" height="9" rx="4" fill="#5A341B"/>'
+  + '<ellipse cx="180" cy="104" rx="22" ry="4.6" fill="#2B1A10"/>'
+  + '<g fill="none" stroke="#FFF3DE" stroke-width="2.2" stroke-linecap="round" opacity=".6"><path d="M172 98 q-7 -10 2 -18 q8 -7 1 -16"/><path d="M186 98 q7 -12 -2 -20 q-6 -6 1 -14"/><path d="M226 98 q-6 -10 3 -18 q6 -6 0 -13"/><path d="M236 118 q6 -8 -1 -15"/></g>'
+  /* 등롱 */
+  + '<line x1="264" y1="56" x2="264" y2="68" stroke="#0A1322" stroke-width="2"/>'
+  + '<ellipse class="glow-breathe" cx="264" cy="78" rx="26" ry="30" fill="url(#s3glow)" opacity=".85"/>'
+  + '<ellipse cx="264" cy="76" rx="6" ry="8" fill="#FFC879"/>'
+  /* 간판 */
+  + '<rect x="272" y="62" width="52" height="22" rx="2" fill="#F4E6C8"/>'
+  + '<text x="298" y="78" font-size="14.5" font-weight="700" text-anchor="middle" fill="#3B2312" font-family="Hahmlet, Batang, serif">설렁탕</text>'
+  /* 선술집 문가의 치삼 */
+  + '<rect x="332" y="70" width="46" height="68" rx="2" fill="#F6B55D"/>'
+  + '<rect x="332" y="70" width="46" height="68" rx="2" fill="none" stroke="#1E120A" stroke-width="3"/>'
+  + '<g fill="#1A0F08"><circle cx="360" cy="96" r="10"/><path d="M342 138 L342 112 Q342 102 353 100 L367 100 Q378 102 378 112 L378 138 Z"/><path d="M348 108 L331 95 L334 90 L352 101 Z"/></g>'
+  /* 김 첨지 실루엣과 인력거 */
+  + '<g fill="#04080F"><circle cx="30" cy="132" r="30" fill="none" stroke="#04080F" stroke-width="6"/></g>'
+  + '<circle cx="30" cy="132" r="24" fill="none" stroke="#E7B76E" stroke-width="1" opacity=".3"/>'
+  + '<line x1="54" y1="104" x2="96" y2="118" stroke="#04080F" stroke-width="4" stroke-linecap="round"/>'
+  + '<g fill="#04080F"><circle cx="102" cy="70" r="10"/><path d="M82 142 L84 96 Q85 80 96 75 L108 75 Q119 80 120 96 L122 142 Z"/><path d="M101 78 Q89 90 85 105 L91 109 Q95 96 105 86 Z"/></g>'
+  + '<path d="M84 138 L86 98 Q87 84 96 78" fill="none" stroke="#E7B76E" stroke-width="1.2" opacity=".4"/>'
+  + '<g stroke="#C9DCF5" stroke-width="1" opacity=".28" stroke-linecap="round">'
+  +  '<line x1="18" y1="14" x2="12" y2="34"/><line x1="58" y1="30" x2="52" y2="50"/><line x1="104" y1="10" x2="98" y2="30"/>'
+  +  '<line x1="132" y1="44" x2="126" y2="64"/><line x1="24" y1="58" x2="18" y2="78"/><line x1="76" y1="60" x2="70" y2="80"/>'
+  +  '<line x1="370" y1="14" x2="364" y2="34"/><line x1="336" y1="22" x2="330" y2="42"/><line x1="160" y1="10" x2="154" y2="30"/>'
+  + '</g>'
+  + '</svg>';
+
+  /* 4장면 — 선술집 술자리 */
+  ILL.s4 = ''
+  + '<svg viewBox="0 0 390 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+  + '<defs>'
+  +  '<linearGradient id="s4bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1B13"/><stop offset=".7" stop-color="#1A1310"/><stop offset="1" stop-color="#0B0D15"/></linearGradient>'
+  +  '<radialGradient id="s4glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFCE86" stop-opacity=".8"/><stop offset=".5" stop-color="#E59A4A" stop-opacity=".28"/><stop offset="1" stop-color="#E59A4A" stop-opacity="0"/></radialGradient>'
+  + '</defs>'
+  + '<rect width="390" height="170" fill="url(#s4bg)"/>'
+  /* 창문 (비 오는 밤) */
+  + '<rect x="18" y="16" width="66" height="80" rx="2" fill="#1B3050"/>'
+  + '<g stroke="#0B0D15" stroke-width="3"><rect x="18" y="16" width="66" height="80" rx="2" fill="none"/><line x1="51" y1="16" x2="51" y2="96"/><line x1="18" y1="56" x2="84" y2="56"/></g>'
+  + '<g stroke="#C9DCF5" stroke-width="1" opacity=".45"><line x1="28" y1="24" x2="24" y2="40"/><line x1="40" y1="60" x2="36" y2="76"/><line x1="62" y1="28" x2="58" y2="44"/><line x1="74" y1="64" x2="70" y2="80"/><line x1="34" y1="82" x2="31" y2="92"/></g>'
+  /* 벽 선반과 병 */
+  + '<line x1="104" y1="72" x2="300" y2="72" stroke="#3B2A1C" stroke-width="3"/>'
+  + '<g fill="#2A1E14"><rect x="118" y="52" width="9" height="20" rx="2"/><rect x="134" y="56" width="8" height="16" rx="2"/><rect x="232" y="54" width="9" height="18" rx="2"/><rect x="252" y="58" width="8" height="14" rx="2"/><rect x="276" y="50" width="10" height="22" rx="3"/></g>'
+  /* 등롱 */
+  + '<ellipse class="glow-breathe" cx="196" cy="70" rx="150" ry="96" fill="url(#s4glow)"/>'
+  + '<line x1="196" y1="0" x2="196" y2="14" stroke="#120C08" stroke-width="2"/>'
+  + '<path d="M184 20 Q196 12 208 20 L204 36 Q196 40 188 36 Z" fill="#FFC879"/>'
+  + '<ellipse cx="196" cy="28" rx="8" ry="11" fill="#FFE0A8"/>'
+  /* 탁자 */
+  + '<rect x="86" y="122" width="278" height="10" rx="3" fill="#1A100A"/>'
+  + '<rect x="104" y="132" width="8" height="30" fill="#140C08"/><rect x="338" y="132" width="8" height="30" fill="#140C08"/>'
+  /* 탁자 위 그릇과 잔 */
+  + '<path d="M118 122 q-3 -12 14 -12 h20 q17 0 14 12 z" fill="#D8C4A2"/>'
+  + '<ellipse cx="142" cy="110" rx="24" ry="4" fill="#F1E3C9"/>'
+  + '<path d="M244 122 q-3 -12 14 -12 h20 q17 0 14 12 z" fill="#C9B693"/>'
+  + '<ellipse cx="268" cy="110" rx="24" ry="4" fill="#E9DCC2"/>'
+  + '<path d="M196 122 q-6 -14 4 -22 q4 -4 10 0 q10 8 4 22 z" fill="#B9784A"/>'
+  + '<rect x="200" y="94" width="10" height="8" rx="2" fill="#8A5630"/>'
+  + '<g fill="#EADCC0"><rect x="168" y="112" width="11" height="10" rx="2"/><rect x="300" y="112" width="11" height="10" rx="2"/></g>'
+  + '<g fill="none" stroke="#FFF3DE" stroke-width="2" stroke-linecap="round" opacity=".5"><path d="M132 100 q-6 -9 2 -16 q6 -6 0 -12"/><path d="M146 100 q6 -10 -1 -18"/><path d="M260 100 q-6 -9 2 -16 q6 -6 0 -12"/></g>'
+  /* 김 첨지 (왼쪽, 마른 실루엣, 잔을 든 팔) */
+  + '<g fill="#120B07"><circle cx="118" cy="80" r="10"/><path d="M96 124 Q98 98 116 92 L130 96 Q136 108 136 124 Z"/><path d="M128 102 L154 84 L158 90 L134 110 Z"/><rect x="152" y="74" width="11" height="12" rx="2"/></g>'
+  /* 치삼 (오른쪽, 살찐 실루엣) */
+  + '<g fill="#120B07"><circle cx="296" cy="78" r="13"/><path d="M258 126 Q258 92 296 92 Q334 92 334 126 Z"/><path d="M270 106 L244 96 L247 90 L276 99 Z"/></g>'
+  + '<path d="M100 120 Q102 100 116 94" fill="none" stroke="#E7B76E" stroke-width="1.2" opacity=".4"/>'
+  + '</svg>';
+
+  /* 5장면(원작 엔딩) — 집 문턱, 비극 */
+  ILL.eOrig = ''
+  + '<svg viewBox="0 0 390 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+  + '<defs>'
+  +  '<linearGradient id="e1bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1C30"/><stop offset="1" stop-color="#050A13"/></linearGradient>'
+  +  '<linearGradient id="e1door" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A6C9C"/><stop offset="1" stop-color="#16273F"/></linearGradient>'
+  + '</defs>'
+  + '<rect width="390" height="170" fill="url(#e1bg)"/>'
+  + '<g stroke="#1B2C46" stroke-width="1" opacity=".6"><line x1="0" y1="30" x2="390" y2="30"/><line x1="0" y1="64" x2="390" y2="64"/><line x1="0" y1="98" x2="390" y2="98"/></g>'
+  /* 열린 문과 빗속 밤 */
+  + '<rect x="300" y="26" width="70" height="112" fill="url(#e1door)"/>'
+  + '<rect x="300" y="26" width="70" height="112" fill="none" stroke="#050A13" stroke-width="4"/>'
+  + '<g stroke="#C9DCF5" stroke-width="1" opacity=".4"><line x1="314" y1="34" x2="310" y2="52"/><line x1="330" y1="54" x2="326" y2="72"/><line x1="350" y1="38" x2="346" y2="56"/><line x1="360" y1="84" x2="356" y2="102"/><line x1="322" y1="92" x2="318" y2="110"/></g>'
+  + '<polygon points="300,30 370,30 236,158 120,158" fill="#86AEE0" opacity=".07"/>'
+  /* 바닥 */
+  + '<rect x="0" y="138" width="390" height="32" fill="#050A13"/>'
+  /* 누운 아내 */
+  + '<rect x="34" y="128" width="150" height="10" rx="5" fill="#16243A"/>'
+  + '<circle cx="52" cy="120" r="11" fill="#8E9EB3"/>'
+  + '<path d="M64 132 q26 -26 76 -12 q24 6 34 12 z" fill="#2B3D59"/>'
+  + '<path d="M76 121 q30 -13 62 -4" fill="none" stroke="#8FA9D6" stroke-width="1.1" opacity=".35"/>'
+  /* 개똥이 */
+  + '<g fill="#04080F"><circle cx="190" cy="116" r="7"/><path d="M176 132 Q176 118 190 118 Q202 118 202 132 Z"/></g>'
+  /* 문턱에 선 김 첨지 */
+  + '<g fill="#04080F"><circle cx="276" cy="58" r="10"/><path d="M256 170 L258 88 Q259 72 270 67 L282 67 Q293 72 294 88 L296 170 Z"/></g>'
+  + '<path d="M258 166 L260 90 Q261 76 270 70" fill="none" stroke="#8FA9D6" stroke-width="1.2" opacity=".45"/>'
+  /* 엎어진 설렁탕 그릇 */
+  + '<ellipse cx="146" cy="150" rx="14" ry="6" fill="#D9CBB2" opacity=".92"/>'
+  + '<path d="M160 152 q24 7 44 2" fill="none" stroke="#D9CBB2" stroke-width="3.4" stroke-linecap="round" opacity=".5"/>'
+  + '<path d="M132 148 q-10 -3 -16 4" fill="none" stroke="#D9CBB2" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>'
+  + '</svg>';
+
+  /* 5장면(재해석 엔딩) — 집 문턱, 따뜻한 상상 */
+  ILL.eWarm = ''
+  + '<svg viewBox="0 0 390 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+  + '<defs>'
+  +  '<linearGradient id="e2bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33231A"/><stop offset="1" stop-color="#120E14"/></linearGradient>'
+  +  '<radialGradient id="e2glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD28C" stop-opacity=".85"/><stop offset=".5" stop-color="#E89B45" stop-opacity=".3"/><stop offset="1" stop-color="#E89B45" stop-opacity="0"/></radialGradient>'
+  + '</defs>'
+  + '<rect width="390" height="170" fill="url(#e2bg)"/>'
+  + '<ellipse class="glow-breathe" cx="210" cy="92" rx="190" ry="110" fill="url(#e2glow)"/>'
+  + '<g stroke="#3B2A1C" stroke-width="1" opacity=".5"><line x1="0" y1="30" x2="390" y2="30"/><line x1="0" y1="64" x2="390" y2="64"/><line x1="0" y1="98" x2="390" y2="98"/></g>'
+  /* 등잔 */
+  + '<ellipse cx="318" cy="42" rx="54" ry="44" fill="url(#e2glow)"/>'
+  + '<path d="M310 36 q-6 8 0 14 h16 q6 -6 0 -14 z" fill="#EBD2A2"/>'
+  + '<ellipse cx="318" cy="34" rx="7" ry="3.8" fill="#FFE6B4"/>'
+  /* 문 (비 그친 골목) */
+  + '<rect x="300" y="26" width="70" height="112" fill="#2A3F5E"/>'
+  + '<rect x="300" y="26" width="70" height="112" fill="none" stroke="#120C08" stroke-width="4"/>'
+  + '<polygon points="300,30 370,30 250,158 140,158" fill="#FFD28C" opacity=".07"/>'
+  + '<rect x="0" y="138" width="390" height="32" fill="#120E14"/>'
+  /* 아직 살아 있는 아내 — 고개를 조금 든 모습 */
+  + '<rect x="34" y="128" width="150" height="10" rx="5" fill="#3A2C22"/>'
+  + '<path d="M64 132 q26 -24 76 -12 q24 6 34 12 z" fill="#5A4634"/>'
+  + '<path d="M76 121 q30 -13 62 -4" fill="none" stroke="#F2CE8F" stroke-width="1.2" opacity=".5"/>'
+  + '<circle cx="54" cy="110" r="11" fill="#D5AE8E"/>'
+  + '<path d="M44 116 q4 -16 21 -14 q7 2 7 8" fill="none" stroke="#3A2C22" stroke-width="7" stroke-linecap="round"/>'
+  /* 개똥이 */
+  + '<g fill="#1A0F08"><circle cx="196" cy="114" r="7"/><path d="M182 132 Q182 116 196 116 Q208 116 208 132 Z"/></g>'
+  /* 설렁탕을 내미는 김 첨지 */
+  + '<g fill="#120B07"><circle cx="286" cy="62" r="10"/><path d="M266 170 L268 92 Q269 76 280 71 L290 71 Q300 76 301 92 L303 170 Z"/><path d="M274 100 L220 110 L221 118 L278 112 Z"/></g>'
+  + '<path d="M212 108 q-2 -9 10 -9 h18 q12 0 10 9 z" fill="#F1E3C9"/>'
+  + '<ellipse cx="232" cy="100" rx="19" ry="3.4" fill="#FFF4E0"/>'
+  + '<g fill="none" stroke="#FFF3DE" stroke-width="2" stroke-linecap="round" opacity=".6"><path d="M226 92 q-5 -8 2 -14 q5 -5 0 -11"/><path d="M238 92 q5 -9 -1 -15"/></g>'
+  + '<path d="M268 166 L270 94 Q271 80 280 74" fill="none" stroke="#E7B76E" stroke-width="1.2" opacity=".45"/>'
+  + '</svg>';
+
+  /* =========================================================
+     게임 데이터
+     ========================================================= */
+  var GAUGE_START = { joy: 30, anx: 35 };
+
+  var SCENES = [
+    {
+      title: '아침의 출발',
+      place: '동소문 안 · 비 내리는 새벽',
+      illus: 's1',
+      story: [
+        { text: '비가 추적추적 내리는 새벽. 동소문 안의 인력거꾼 김 첨지에게 근 열흘 만에 손님이 들었다. 앞집 마나님 30전, 양복장이 50전. 손바닥에 떨어진 80전은 눈물겨울 만큼 기쁜 돈이다.' },
+        { text: '그런데 집을 나서려는 그를, 병든 아내가 붙잡는다.' },
+        { say: '아내', text: '오늘은 나가지 말아요. 제발 덕분에 집에 붙어 있어요. 내가 이렇게 아픈데……' },
+        { text: '달포 넘게 앓아누운 아내는 사흘 전부터 설렁탕 국물을 먹고 싶다고 졸랐다. 크고 움푹한 그 눈이 울 듯이 그를 올려다본다.' }
+      ],
+      prompt: '김 첨지, 어떻게 할까요?',
+      original: 'A',
+      choices: {
+        A: {
+          text: '냉정하게 뿌리치고 인력거를 끌러 나간다',
+          original: true,
+          headline: '거친 말 뒤에 숨은 마음',
+          points: [
+            { tag: '인물 심리', text: '김 첨지는 아내가 미워서 화를 낸 게 아니에요. 약 한 첩 못 써 보는 자신과 가난을, 거친 말로 숨기고 있었지요.' },
+            { tag: '반어', text: '겉으로는 “젠장맞을 년”이라 욕하면서도, 속으로는 설렁탕 한 그릇 사 줄 생각에 마음이 바빴어요.' }
+          ],
+          quote: { who: '김 첨지', text: '압다, 젠장맞을 년, 별 빌어먹을 소리를 다 하네. 맞붙들고 앉았으면 누가 먹여 살릴 줄 알아.' },
+          d: { joy: 8, anx: 10 },
+          summary: '냉정하게 뿌리치고 인력거를 끌러 나갔다'
+        },
+        B: {
+          text: '잠시 머물러 아내의 손을 잡아 준다',
+          original: false,
+          headline: '원작에 없던 다정한 상상',
+          points: [
+            { tag: '인물 심리', text: '원작의 김 첨지는 아내의 말을 뿌리치고 나가요. 하지만 길 위에서도 아내의 “나가지 말아요”가 귀에 맴돌았지요.' },
+            { tag: '상상', text: '손을 잡아 주는 다정함 — 거친 겉모습 뒤에 숨은 김 첨지의 속마음을 헤아린 선택이에요.' }
+          ],
+          quote: { who: '아내', text: '오늘은 나가지 말아요. 제발 덕분에 집에 붙어 있어요. 내가 이렇게 아픈데……' },
+          d: { joy: 4, anx: -6 },
+          summary: '잠시 머물러 아내의 손을 잡아 주었다'
+        }
+      }
+    },
+    {
+      title: '비 오는 종로 거리',
+      place: '동광학교 앞 · 남대문 정거장',
+      illus: 's2',
+      story: [
+        { text: '「인력거!」 남대문 정거장까지 가겠다는 학생 손님. 김 첨지는 「일 원 오 십 전만 줍시요」 하고, 제 입으로 부르고도 그 액수에 스스로 놀란다.' },
+        { text: '“그 돈 벌 용기가 병자에 대한 염려를 사르고 말았다.” 설마 오늘 내로 어떠랴 싶었다.' },
+        { text: '정거장에 닿고도 그는 정류장 근처를 빙빙 돌며 한 번 더 요행을 기다린다. 과연, 커다란 가방을 든 손님이 인사동까지 60전.' },
+        { text: '비는 굵어지고 행운은 꼬리를 물고 이어진다. 인력거가 무거울수록 몸은 가벼워지고, 가벼워지면 아내 걱정이 다시 무겁게 내려앉는다.' }
+      ],
+      prompt: '행운이 이어지는 비 오는 거리. 김 첨지는?',
+      original: 'A',
+      choices: {
+        A: {
+          text: '비를 맞으며 더 많은 손님을 받는다',
+          original: true,
+          headline: '행운이 무거워질수록 마음도',
+          points: [
+            { tag: '인물 심리', text: '행운이 이어질수록 마음에 드는 건 기쁨만이 아니었어요. 아내의 말이 자꾸 귀에 울려, 그는 달려야만 걱정을 잊을 수 있었지요.' },
+            { tag: '복선', text: '계속되는 행운과 불길한 느낌 — 원작은 이 대목에서 이미 비극의 끝을 살며시 보여 줍니다.' }
+          ],
+          quote: { who: '원작', text: '다리를 재게 놀려야만 쉴새없이 자기의 머리에 떠오르는 모든 근심과 걱정을 잊을 듯이.' },
+          d: { joy: 22, anx: 18 },
+          summary: '비를 맞으며 더 많은 손님을 받았다'
+        },
+        B: {
+          text: '충분히 벌었으니 일찍 멈춘다',
+          original: false,
+          headline: '원작에 없던 발걸음 멈추기',
+          points: [
+            { tag: '인물 심리', text: '원작의 김 첨지는 행운을 놓칠 수 없다는 마음에, 아내에 대한 염려마저 ‘돈벌 용기’가 사르고 말았다고 해요.' },
+            { tag: '복선', text: '원작에서 돈이 더해지는 순간은, 아내 곁을 비워 두는 시간이 길어지는 순간이었어요.' }
+          ],
+          quote: { who: '원작', text: '인력거가 무거워지매 그의 몸은 이상하게도 가벼워졌고 그리고 또 인력거가 가벼워지니 몸은 다시금 무거워졌건만……' },
+          d: { joy: 10, anx: -8 },
+          summary: '충분히 벌었으니 일찍 인력거를 멈추었다'
+        }
+      }
+    },
+    {
+      title: '설렁탕집 앞',
+      place: '창경원 앞 · 해 질 녘',
+      illus: 's3',
+      story: [
+        { text: '해가 기울고, 창경원 앞을 지나 집이 가까워질수록 발걸음이 무거워진다. 가게 앞 솥뚜껑이 열릴 때마다 고기국 냄새가 밀려온다. 사흘 전부터 아내가 먹고 싶어 하던 설렁탕. 오늘 번 돈이면 한 그릇을 사고도 남는다.' },
+        { text: '그때, 길가 선술집에서 살찐 얼굴의 친구 치삼이 나온다.' },
+        { say: '치삼', text: '여보게 김 첨지, 자네 문안 들어갔다 오는 모양일세그려. 돈 많이 벌었을 테니 한 잔 빨리게.' },
+        { text: '훈훈한 선술집 안에서 추어탕과 막걸리 냄새가 코끝을 간질인다.' }
+      ],
+      prompt: '설렁탕집과 선술집 사이, 김 첨지는?',
+      original: 'B',
+      choices: {
+        A: {
+          text: '설렁탕을 사 들고 바로 집으로 뛰어간다',
+          original: false,
+          headline: '원작에 없던 곧장 가는 길',
+          points: [
+            { tag: '상징', text: '설렁탕은 가난한 김 첨지가 아내에게 해 줄 수 있는 가장 다정한 일이었어요. 취중에도 잊지 않고 사 온 건, 그만큼 아내를 아꼈다는 증거지요.' },
+            { tag: '복선', text: '원작의 김 첨지는 이 문턱에서 발을 돌리지 못해요. 그 한 잔이 아내 곁에 닿을 시간을 늦춥니다.' }
+          ],
+          quote: { who: '원작', text: '김 첨지는 취중에도 설렁탕을 사가지고 집에 다달았다.' },
+          d: { joy: 10, anx: -4 },
+          summary: '설렁탕을 사 들고 바로 집으로 뛰었다'
+        },
+        B: {
+          text: '치삼을 만나 선술집으로 들어간다',
+          original: true,
+          headline: '살려준 은인 같은 친구',
+          points: [
+            { tag: '인물 심리', text: '김 첨지는 치삼을 ‘자기를 살려준 은인’처럼 반가워했어요. 집에 들어가면 마주할 무서운 침묵을 모르는 척, 시간을 늦추고 싶었던 거예요.' },
+            { tag: '시대 배경', text: '1920년대 경성의 선술집은, 비 맞으며 하루 종일 뛴 하층민에게 가난을 잠시 잊게 하는 위안이었지요.' }
+          ],
+          quote: { who: '원작', text: '김 첨지는 이 친구를 만난 게 어떻게 반가운지 몰랐다. 자기를 살려준 은인이나 무엇같이 고맙기도 하였다.' },
+          d: { joy: 14, anx: 16 },
+          summary: '치삼을 만나 선술집으로 들어갔다'
+        }
+      }
+    },
+    {
+      title: '선술집 술자리',
+      place: '길가 선술집 · 밤',
+      illus: 's4',
+      story: [
+        { text: '추어탕 두 그릇, 막걸리 곱배기. 빈 속에 술이 퍼지자 눈이 풀린다. 「오늘 내가 돈을 막 벌었어. 참 오늘 운수가 좋았느니.」' },
+        { text: '김 첨지는 껄껄 웃더니 갑자기 훌쩍훌쩍 운다. 「우리 마누라가 죽었다네.」' },
+        { text: '「죽기는 누가 죽어, 생때같이 살아만 있단다!」 어린애처럼 손뼉을 치고 웃는 얼굴에, 불안이 가득 차오른다.' }
+      ],
+      storyAlt: [
+        { text: '설렁탕을 들고 집으로 뛰는 길, 선술집 앞에서 치삼이 손짓한다. 「여보게, 비에 젖었으니 한 잔만 빨리게.」 발이 멈춘다.' },
+        { text: '잔이 채워지자 취기가 오르고, 마음 한켠에 눌러 둔 불안이 고개를 든다. 「설마…… 오늘 내로 어떠랴.」' },
+        { text: '웃음이 터지고, 헛웃음이 이어진다. 아내의 얼굴이 잔 위로 어른거린다.' }
+      ],
+      prompt: '술잔을 앞에 두고, 김 첨지는?',
+      original: 'A',
+      choices: {
+        A: {
+          text: '웃음 뒤에 숨은 불안을 떨치려 술을 더 마신다',
+          original: true,
+          headline: '웃음과 울음 사이',
+          points: [
+            { tag: '인물 심리', text: '껄껄 웃다가 훌쩍 우는 것 — 모두 같은 마음에서 나와요. 아내가 죽었을지도 모른다는 불안을 웃음과 술로 밀어내려 한 거예요.' },
+            { tag: '반어', text: '“오늘 운수가 좋았느니”라고 외칠수록, 그날은 가장 운수 나쁜 날로 기울고 있었지요.' }
+          ],
+          quote: { who: '원작', text: '김 첨지는 홧증을 내며 확신있게 소리를 질렀으되 그 소리엔 안 죽은 것을 믿으려고 애쓰는 가락이 있었다.' },
+          d: { joy: 8, anx: 18 },
+          summary: '불안을 떨치려 술을 더 마셨다'
+        },
+        B: {
+          text: '술잔을 내려놓고 지금 당장 달려간다',
+          original: false,
+          headline: '원작의 김 첨지가 하지 못한 선택',
+          points: [
+            { tag: '인물 심리', text: '원작의 김 첨지는 끝내 술자리를 벗어나지 못해요. “안 죽었어!”라고 소리치며 한 잔을 더 비웠지요.' },
+            { tag: '상상', text: '술잔을 내려놓는 건, 불안을 술로 덮지 않고 마주하기로 한 선택이에요.' }
+          ],
+          quote: { who: '치삼', text: '원 이 사람이, 참말을 하나 거짓말을 하나. 그러면 집으로 가세, 가.' },
+          d: { joy: 2, anx: -16 },
+          summary: '술잔을 내려놓고 달려갔다'
+        }
+      }
+    }
+  ];
+
+  var QUIZ = [
+    {
+      q: '제목 「운수 좋은 날」에 쓰인 표현 방법과 그 효과로 알맞은 것은?',
+      opts: [
+        '역설 — 모순되는 말을 겹쳐 놓아 웃음을 준다',
+        '반어 — 겉과 반대되는 뜻으로 표현해 비극을 더욱 강조한다',
+        '직유 — 빗소리를 사람에 빗대어 슬픔을 나타낸다',
+        '풍자 — 우스갯소리로 시대를 꾸짖는다'
+      ],
+      ans: 1,
+      exp: '정답은 ② 반어예요. 제목만 보면 돈을 많이 번 ‘운수 좋은 날’ 같지만, 실제로는 아내가 죽은 가장 비참한 날이지요. 겉과 반대되는 표현을 써서 오히려 비극을 더 크게 드러냅니다.'
+    },
+    {
+      q: '설렁탕이 이 작품에서 지니는 의미로 가장 알맞은 것은?',
+      opts: [
+        '김 첨지가 어릴 적부터 좋아하던 음식',
+        '1920년대 경성의 화려한 외식 문화',
+        '가난 속에서도 아내를 아끼는 김 첨지의 마음, 그리고 끝내 전하지 못한 비극',
+        '아내의 병이 곧 나을 것임을 알려 주는 복선'
+      ],
+      ans: 2,
+      exp: '정답은 ③이에요. 설렁탕은 사흘 전부터 아내가 먹고 싶어 한 음식이자, 취중에도 잊지 않고 사 올 만큼 아내를 아끼는 마음의 표징이지요. 그러나 끝내 아내는 그것을 먹지 못하고 죽음으로써, 설렁탕은 가난과 비극을 더욱 깊게 보여 줍니다.'
+    }
+  ];
+
+  var LEARNING = [
+    { tag: '반어', text: '제목 ‘운수 좋은 날’은 가장 비참한 날을 반대로 부른 말이에요. 겉과 반대되는 표현으로 비극을 더욱 크게 드러냅니다.' },
+    { tag: '복선', text: '추적추적 내리는 비, 계속되는 행운, “오늘은 나가지 말아요”라는 아내의 말이 아내의 죽음을 미리 알려 줍니다.' },
+    { tag: '상징', text: '설렁탕은 가난 속에서도 아내를 아끼는 김 첨지의 마음이자, 끝내 전하지 못한 사랑을 보여 주는 소재예요.' }
+  ];
+
+  var TYPES = [
+    { min: 4, max: 4, name: '원작 탐험가', desc: '원작의 길을 끝까지 따라가며, 김 첨지의 심리와 반어법을 온몸으로 체험했어요.' },
+    { min: 3, max: 3, name: '원작 곁의 탐험가', desc: '대부분의 선택은 원작과 같았어요. 달라진 한 번의 선택이 어떤 의미였는지 돌아보세요.' },
+    { min: 2, max: 2, name: '갈림길 독해가', desc: '원작과 상상 사이를 오갔어요. 어느 선택이 더 따뜻했을지, 원작은 왜 그렇게 썼을지 생각해 보세요.' },
+    { min: 0, max: 1, name: '따뜻한 재해석가', desc: '김 첨지의 마음을 헤아려 원작과 다른 길을 골랐어요. 그 다정함을 원작의 비극과 견주어 보세요.' }
+  ];
+
+  var DEV_LINE = {
+    0: '아침에 아내의 손을 잡아 주었습니다.',
+    1: '충분히 벌었으니 일찍 걸음을 멈추었습니다.',
+    2: '설렁탕을 사 들고 집으로 뛰었습니다.',
+    3: '술잔을 내려놓고 집으로 달려갔습니다.'
+  };
+  var DEV_CHIP = { 0: '1장면', 1: '2장면', 2: '3장면', 3: '4장면' };
+
+  /* =========================================================
+     상태와 도우미
+     ========================================================= */
+  var state = { i: 0, choices: [], quiz: [], qi: 0, thought: '', gauge: { joy: GAUGE_START.joy, anx: GAUGE_START.anx } };
+
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $all(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function clamp(v){ return Math.max(0, Math.min(100, v)); }
+  function esc(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function announce(msg){
+    var l = $('#live'); if(!l) return;
+    l.textContent = '';
+    setTimeout(function(){ l.textContent = msg; }, 40);
+  }
+
+  function go(id){
+    $all('.screen').forEach(function(s){ s.classList.toggle('on', s.id === id); });
+    window.scrollTo(0, 0);
+    var sec = document.getElementById(id);
+    if(sec){ try{ sec.focus({ preventScroll: true }); }catch(e){ sec.focus(); } }
+  }
+
+  function resetState(){
+    state.i = 0; state.choices = []; state.quiz = []; state.qi = 0; state.thought = '';
+    state.gauge = { joy: GAUGE_START.joy, anx: GAUGE_START.anx };
+  }
+
+  function storyHTML(list){
+    return list.map(function(p){
+      if(p.say) return '<p class="say"><b>' + esc(p.say) + '</b>「' + esc(p.text) + '」</p>';
+      return '<p>' + esc(p.text) + '</p>';
+    }).join('');
+  }
+
+  /* =========================================================
+     타이틀 → 장면
+     ========================================================= */
+  function startGame(){
+    resetState();
+    renderScene();
+    go('screen-scene');
+    announce('1장면 아침의 출발');
+  }
+
+  function renderScene(){
+    var i = state.i, sc = SCENES[i];
+    var story = (sc.storyAlt && state.choices[2] === 'A') ? sc.storyAlt : sc.story;
+    var steps = SCENES.map(function(_, k){
+      return '<i class="' + (k < i ? 'done' : (k === i ? 'now' : '')) + '"></i>';
+    }).join('');
+    var html = ''
+      + '<header class="topbar">'
+      +   '<span class="topbar-label">장면 <b>' + (i + 1) + '</b> / 4</span>'
+      +   '<span class="steps" aria-hidden="true">' + steps + '</span>'
+      + '</header>'
+      + '<div class="frame">' + ILL[sc.illus]
+      +   '<div class="frame-cap"><span class="frame-chapter">' + (i + 1) + '장면</span><span class="frame-place">' + esc(sc.place) + '</span></div>'
+      + '</div>'
+      + '<h2 class="scene-title">' + esc(sc.title) + '</h2>'
+      + '<div class="gauge" role="group" aria-label="김 첨지의 마음 변화">'
+      +   '<div class="g-row"><span class="g-name">기쁨</span><div class="g-track"><div class="g-fill joy" id="g-joy" style="width:' + state.gauge.joy + '%"></div></div><span class="g-val" id="g-joy-v">' + state.gauge.joy + '</span><span class="g-delta" id="g-joy-d"></span></div>'
+      +   '<div class="g-row"><span class="g-name">불안·죄책감</span><div class="g-track"><div class="g-fill anx" id="g-anx" style="width:' + state.gauge.anx + '%"></div></div><span class="g-val" id="g-anx-v">' + state.gauge.anx + '</span><span class="g-delta" id="g-anx-d"></span></div>'
+      + '</div>'
+      + '<article class="story-card"><div class="story-head"><span class="story-tag">지문</span></div><div class="story-text">' + storyHTML(story) + '</div></article>'
+      + '<div class="choose">'
+      +   '<p class="choose-label">' + esc(sc.prompt) + '</p>'
+      +   '<button class="choice" type="button" data-choice="A"><span class="ch-key" aria-hidden="true">A</span><span class="ch-text">' + esc(sc.choices.A.text) + '</span></button>'
+      +   '<button class="choice" type="button" data-choice="B"><span class="ch-key" aria-hidden="true">B</span><span class="ch-text">' + esc(sc.choices.B.text) + '</span></button>'
+      + '</div>';
+    var root = $('#screen-scene');
+    root.innerHTML = html;
+    $all('.choice', root).forEach(function(btn){
+      btn.addEventListener('click', function(){ onChoose(btn.getAttribute('data-choice')); });
+    });
+  }
+
+  function setGauge(kind, val, delta){
+    var fill = document.getElementById('g-' + kind);
+    var v = document.getElementById('g-' + kind + '-v');
+    var d = document.getElementById('g-' + kind + '-d');
+    if(fill) fill.style.width = val + '%';
+    if(v) v.textContent = val;
+    if(d && delta !== 0){
+      d.textContent = (delta > 0 ? '+' : '−') + Math.abs(delta);
+      d.classList.remove('up', 'rose', 'down', 'show');
+      var cls = delta > 0 ? (kind === 'anx' ? 'rose' : 'up') : 'down';
+      d.classList.add(cls);
+      void d.offsetWidth;
+      d.classList.add('show');
+    }
+  }
+
+  function onChoose(key){
+    var i = state.i, sc = SCENES[i], opt = sc.choices[key];
+    if(!opt || state.choices[i]) return;
+    state.choices[i] = key;
+    var before = { joy: state.gauge.joy, anx: state.gauge.anx };
+    state.gauge.joy = clamp(state.gauge.joy + opt.d.joy);
+    state.gauge.anx = clamp(state.gauge.anx + opt.d.anx);
+    var dj = state.gauge.joy - before.joy;
+    var da = state.gauge.anx - before.anx;
+    setGauge('joy', state.gauge.joy, dj);
+    setGauge('anx', state.gauge.anx, da);
+    $all('#screen-scene .choice').forEach(function(b){
+      b.disabled = true;
+      if(b.getAttribute('data-choice') === key) b.style.background = 'rgba(231,183,110,.18)';
+    });
+    var chosenText = opt.text;
+    announce(chosenText + ' 선택');
+    setTimeout(function(){ openSheet(i, key, opt, dj, da); }, 280);
+  }
+
+  /* =========================================================
+     독서 콕 바텀시트
+     ========================================================= */
+  function openSheet(i, key, opt, dj, da){
+    var sheet = $('#sheet');
+    var isLast = i === SCENES.length - 1;
+    var verdictTxt = opt.original ? '이 선택은 원작과 같아요' : '이 선택은 원작과 달라요';
+    var pointsHTML = opt.points.map(function(p){
+      return '<div class="point"><span class="p-tag">' + esc(p.tag) + '</span><p>' + esc(p.text) + '</p></div>';
+    }).join('');
+    var quoteHTML = opt.quote
+      ? '<div class="oquote"><span class="oq-label">' + (opt.quote.who === '원작' ? '원작 지문' : '원작 한 줄 · ' + esc(opt.quote.who)) + '</span><blockquote>「' + esc(opt.quote.text) + '」</blockquote></div>'
+      : '';
+    var djTxt = dj === 0 ? '변화 없음' : (dj > 0 ? '+' + dj : '−' + Math.abs(dj));
+    var daTxt = da === 0 ? '변화 없음' : (da > 0 ? '+' + da : '−' + Math.abs(da));
+    sheet.innerHTML = ''
+      + '<div class="sheet-dim"></div>'
+      + '<div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">'
+      +   '<div class="sheet-grip" aria-hidden="true"></div>'
+      +   '<div class="sheet-top"><span class="seal ' + (opt.original ? 'same' : 'diff') + '">' + verdictTxt + '</span><span class="sheet-kicker">독서 콕</span></div>'
+      +   '<h2 class="sheet-title" id="sheet-title">' + esc(opt.headline) + '</h2>'
+      +   '<div class="sheet-body">' + pointsHTML + quoteHTML + '</div>'
+      +   '<div class="sheet-foot">'
+      +     '<p class="sheet-gauge">김 첨지의 마음 · 기쁨 <b class="' + (dj >= 0 ? 'up' : 'down') + '">' + djTxt + '</b> / 불안·죄책감 <b class="' + (da > 0 ? 'rose' : 'down') + '">' + daTxt + '</b></p>'
+      +     '<button class="btn primary" id="sheet-next" type="button">' + (isLast ? '결말 보기 →' : '다음 장면으로 →') + '</button>'
+      +   '</div>'
+      + '</div>';
+    sheet.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    $('#sheet-next', sheet).addEventListener('click', sheetNext);
+    var panel = $('.sheet-panel', sheet);
+    setTimeout(function(){ try{ panel.focus({ preventScroll: true }); }catch(e){ panel.focus(); } }, 30);
+    announce(verdictTxt + '. ' + opt.headline);
+  }
+
+  function closeSheet(){
+    var sheet = $('#sheet');
+    sheet.hidden = true;
+    sheet.innerHTML = '';
+    document.documentElement.style.overflow = '';
+  }
+
+  function sheetNext(){
+    closeSheet();
+    if(state.i < SCENES.length - 1){
+      state.i += 1;
+      renderScene();
+      go('screen-scene');
+      announce((state.i + 1) + '장면 ' + SCENES[state.i].title);
+    } else {
+      renderEnding();
+      go('screen-ending');
+      announce('5장면 집 문턱, 결말');
+    }
+  }
+
+  /* =========================================================
+     결말
+     ========================================================= */
+  function evaluate(){
+    var keys = state.choices.slice(0, 4);
+    var flags = keys.map(function(k, i){ return k === SCENES[i].original; });
+    var origCount = flags.filter(Boolean).length;
+    var devs = [];
+    keys.forEach(function(k, i){ if(!flags[i]) devs.push(i); });
+    var endingKey = origCount === 4 ? 'orig' : (keys[3] === 'B' ? 'warm' : 'cold');
+    var type = TYPES.filter(function(t){ return origCount >= t.min && origCount <= t.max; })[0] || TYPES[TYPES.length - 1];
+    var quizScore = 0;
+    QUIZ.forEach(function(q, qi){ if(state.quiz[qi] === q.ans) quizScore += 1; });
+    return { keys: keys, flags: flags, origCount: origCount, devs: devs, endingKey: endingKey, type: type, quizScore: quizScore };
+  }
+
+  function devListHTML(devs){
+    return devs.map(function(i){
+      return '<li><b>' + DEV_CHIP[i] + '</b><span>' + esc(DEV_LINE[i]) + '</span></li>';
+    }).join('');
+  }
+
+  function buildEnding(r){
+    if(r.endingKey === 'orig'){
+      return {
+        cls: 'orig',
+        badge: '원작 엔딩 · 비극과 반어법',
+        title: '운수 좋은 날',
+        sub: '가장 비참한 날에 붙은, 반어적인 이름',
+        illus: ILL.eOrig,
+        story: [
+          { text: '김 첨지는 취중에도 설렁탕을 사 들고 집에 다다랐다. 대문을 들어서자, 쿨룩거리는 기침 소리도 그르렁거리는 숨소리도 들리지 않는다. 무덤 같은 침묵 속에서, 세 살 개똥이가 빈 젖을 빠는 소리만 들린다.' },
+          { text: '방문을 열자 — 아내는 이미 숨이 끊긴 채, 두 눈을 위로 뜨고 천장만 바라보고 있었다.' },
+          { say: '김 첨지', text: '설렁탕을 사다 놓았는데 왜 먹지를 못하니, 왜 먹지를 못하니…… 괴상하게도 오늘은! 운수가 좋더니만……' },
+          { text: '오늘은, 김 첨지에게 가장 운수 나쁜 날이었다.' }
+        ],
+        learnHTML: ''
+          + '<div class="learn-box"><h3>원작 엔딩의 열쇠</h3>'
+          +   '<div class="learn-item"><span class="p-tag">반어</span><p>‘운수 좋은 날’이라는 제목은 겉으로 보면 돈을 많이 번 행운의 날 같아요. 그러나 실제로는 아내가 죽은 가장 비참한 날 — 반대의 뜻을 겹쳐 비극을 더욱 크게 만듭니다.</p></div>'
+          +   '<div class="learn-item"><span class="p-tag">복선</span><p>추적추적 내리는 비, 계속되는 행운, ‘오늘은 나가지 말아요’라는 말 — 모두 아내의 죽음을 예고하는 복선이었어요.</p></div>'
+          + '</div>'
+      };
+    }
+
+    if(r.endingKey === 'warm'){
+      var k1 = r.keys[0], k2 = r.keys[1], k3 = r.keys[2];
+      var p1 = '김 첨지는 술잔을 내려놓고 뛰었다. 궂은비가 얼굴을 때렸다.';
+      if(k3 === 'B') p1 += ' 집으로 가는 길에 설렁탕 한 그릇을 사 들었다.';
+      else p1 += ' 그는 이미 설렁탕을 품에 안고 있었다.';
+      if(k2 === 'B') p1 += ' 일찍 멈춘 발걸음 덕분에, 날이 완전히 어두워지기 전에 집에 닿을 수 있었다.';
+      var story = [{ text: p1 }];
+      if(k1 === 'B') story.push({ text: '아침에 잡아 주었던 아내의 손은, 아직 체온을 남기고 있었다.' });
+      story.push({ text: '대문을 들어서자 무서운 침묵이 아니라, 가쁜 숨소리가 들려왔다. 방문을 열자 — 아내의 눈이 가늘게 떠 있었다.' });
+      story.push({ say: '김 첨지', text: '설렁탕 사 왔어…….' });
+      story.push({ text: '아내의 입술에 국물 한 숟가락이 닿자, 닳고 닳은 얼굴 위로 눈물이 번졌다. 개똥이도 빈 젖을 떼고, 오랜만에 배부른 잠이 들었다. 원작에서는 오지 않았던 저녁이다.' });
+      return {
+        cls: 'alt',
+        badge: '재해석 엔딩 · 만약 다른 선택을 했다면',
+        title: '설렁탕이 식기 전에',
+        sub: '원작과 다른, 당신이 만든 상상 결말',
+        illus: ILL.eWarm,
+        story: story,
+        learnHTML: ''
+          + '<div class="learn-box"><h3>이 결말의 의미</h3>'
+          +   (r.devs.length ? '<p class="dev-title">원작과 달랐던 선택</p><ul class="dev-list">' + devListHTML(r.devs) + '</ul>' : '')
+          +   '<div class="learn-item"><span class="p-tag">반어</span><p>이것은 원작에 없는 상상의 결말이에요. 원작의 김 첨지는 그날 밤 아내를 잃었지요. 그래서 《운수 좋은 날》은 가장 비참한 날에 ‘운수 좋은 날’이라는 반어적인 제목을 달았답니다.</p></div>'
+          + '</div>'
+      };
+    }
+
+    /* cold: 원작과 달랐지만 마지막 갈림길에서 술을 더 마신 경우 */
+    var devText = r.devs.map(function(i){ return DEV_LINE[i]; }).join(' ');
+    return {
+      cls: 'alt',
+      badge: '재해석 엔딩 · 만약 다른 선택을 했다면',
+      title: '닿지 못한 손',
+      sub: '원작과 달랐지만, 끝내 같은 문턱에 서다',
+      illus: ILL.eOrig,
+      story: [
+        { text: devText + ' 분명 원작과 다른 선택이었어요.' },
+        { text: '하지만 선술집에서 만난 치삼의 한 잔이, 발걸음을 다시 붙잡았다. 김 첨지는 “안 죽었어!”라고 소리치며 한 잔을 더 비웠다. 궂은 비는 의연히 추적추적 내린다.' },
+        { text: '집 문을 열었을 때 — 무덤 같은 침묵이 그를 기다리고 있었다.' },
+        { text: '마지막 갈림길에서 원작과 같은 길을 골랐듯, 결말도 원작의 문턱에 닿았다.' }
+      ],
+      learnHTML: ''
+        + '<div class="learn-box"><h3>결말을 가른 마지막 갈림길</h3>'
+        +   '<div class="learn-item"><span class="p-tag">인물 심리</span><p>아내 곁으로 돌아가는 길목에서, 김 첨지는 불안을 술로 덮었어요. 원작이 비극인 까닭은 사건만이 아니라, 그가 불안을 마주하지 못했다는 데 있어요.</p></div>'
+        +   '<div class="learn-item"><span class="p-tag">반어</span><p>“오늘 운수가 좋았느니”라고 외칠수록, 그날은 가장 운수 나쁜 날로 기울고 있었답니다.</p></div>'
+        + '</div>'
+    };
+  }
+
+  function renderEnding(){
+    var r = evaluate();
+    var e = buildEnding(r);
+    var steps = SCENES.map(function(){ return '<i class="done"></i>'; }).join('');
+    $('#screen-ending').innerHTML = ''
+      + '<header class="topbar"><span class="topbar-label">장면 <b>5</b> / 5 · 집 문턱</span><span class="steps" aria-hidden="true">' + steps + '</span></header>'
+      + '<div class="frame">' + e.illus + '<div class="frame-cap"><span class="frame-chapter">5장면</span><span class="frame-place">집 문턱 · 그날 밤</span></div></div>'
+      + '<div class="ending-head">'
+      +   '<span class="ending-badge ' + e.cls + '">' + esc(e.badge) + '</span>'
+      +   '<h2 class="ending-title">' + esc(e.title) + '</h2>'
+      +   '<p class="ending-sub">' + esc(e.sub) + '</p>'
+      + '</div>'
+      + '<article class="story-card"><div class="story-head"><span class="story-tag">결말</span></div><div class="story-text">' + storyHTML(e.story) + '</div></article>'
+      + e.learnHTML
+      + '<button class="btn primary" id="btn-to-quiz" type="button" style="margin-top:14px">독해 퀴즈 풀기 →</button>';
+    $('#btn-to-quiz').addEventListener('click', function(){
+      state.qi = 0;
+      renderQuiz();
+      go('screen-quiz');
+      announce('독해 퀴즈 1번');
+    });
+  }
+
+  /* =========================================================
+     독해 퀴즈
+     ========================================================= */
+  function renderQuiz(){
+    var qi = state.qi, q = QUIZ[qi];
+    var answered = state.quiz[qi] !== undefined && state.quiz[qi] !== null;
+    var chosen = state.quiz[qi];
+    var optsHTML = q.opts.map(function(t, k){
+      var cls = 'opt';
+      if(answered){
+        if(k === q.ans) cls += ' correct';
+        else if(k === chosen) cls += ' wrong';
+        else cls += ' dim';
+      }
+      return '<button class="' + cls + '" type="button" data-opt="' + k + '"' + (answered ? ' disabled' : '') + '><span class="num" aria-hidden="true">' + (k + 1) + '</span><span>' + esc(t) + '</span></button>';
+    }).join('');
+    var explain = '';
+    if(answered){
+      explain = '<div class="q-explain" role="status">'
+        + '<p class="q-result ' + (chosen === q.ans ? 'ok' : 'no') + '">' + (chosen === q.ans ? '정답이에요!' : '아쉬워요. 정답은 ' + (q.ans + 1) + '번이에요.') + '</p>'
+        + '<p class="q-exp">' + esc(q.exp) + '</p></div>';
+    }
+    var nextLabel = qi < QUIZ.length - 1 ? '다음 문제 →' : '한 줄 생각 쓰기 →';
+    $('#screen-quiz').innerHTML = ''
+      + '<header class="topbar"><span class="topbar-label">마무리 독후 활동 · 독해 퀴즈</span><span class="topbar-right">' + (qi + 1) + ' / ' + QUIZ.length + '</span></header>'
+      + '<article class="q-card">'
+      +   '<p class="q-no">Q' + (qi + 1) + '</p>'
+      +   '<h2 class="q-text">' + esc(q.q) + '</h2>'
+      +   '<div class="opts" role="group" aria-label="보기">' + optsHTML + '</div>'
+      +   explain
+      + '</article>'
+      + '<button class="btn primary" id="btn-quiz-next" type="button" style="margin-top:14px"' + (answered ? '' : ' hidden') + '>' + nextLabel + '</button>';
+    if(!answered){
+      $all('#screen-quiz .opt').forEach(function(b){
+        b.addEventListener('click', function(){ answerQuiz(Number(b.getAttribute('data-opt'))); });
+      });
+    } else {
+      $('#btn-quiz-next').addEventListener('click', function(){
+        if(qi < QUIZ.length - 1){
+          state.qi += 1;
+          renderQuiz();
+          go('screen-quiz');
+          announce('독해 퀴즈 ' + (state.qi + 1) + '번');
+        } else {
+          renderThought();
+          go('screen-thought');
+          announce('한 줄 생각');
+        }
+      });
+    }
+  }
+
+  function answerQuiz(k){
+    var qi = state.qi;
+    if(state.quiz[qi] !== undefined && state.quiz[qi] !== null) return;
+    state.quiz[qi] = k;
+    renderQuiz();
+    var q = QUIZ[qi];
+    announce(k === q.ans ? '정답입니다.' : '아쉽습니다. 정답은 ' + (q.ans + 1) + '번입니다.');
+    var btn = $('#btn-quiz-next');
+    if(btn){ try{ btn.scrollIntoView({ behavior: 'smooth', block: 'center' }); }catch(e){} }
+  }
+
+  /* =========================================================
+     한 줄 생각 → 결과 카드
+     ========================================================= */
+  function renderThought(){
+    var recap = state.choices.map(function(k, i){
+      var opt = SCENES[i].choices[k];
+      return '<li><span class="s">' + (i + 1) + '장면</span><span>' + esc(opt.summary) + '</span></li>';
+    }).join('');
+    $('#recap').innerHTML = recap;
+    var ta = $('#thought-input');
+    ta.value = state.thought || '';
+    $('#thought-count').textContent = ta.value.length;
+    $('#thought-msg').hidden = true;
+  }
+
+  function buildShareText(r){
+    var e = buildEnding(r);
+    var L = [];
+    L.push('【운수 좋은 날 : 그날의 선택 — 독후 카드】');
+    L.push('현진건 《운수 좋은 날》 인터랙티브 독서 게임 · CLS 고전문학 파일럿');
+    L.push('');
+    L.push('▸ 나의 선택 유형: ' + r.type.name);
+    L.push('▸ 독해 퀴즈: ' + r.quizScore + ' / ' + QUIZ.length);
+    L.push('▸ 원작과 같은 선택: ' + r.origCount + ' / 4');
+    L.push('▸ 결말: ' + e.badge + ' — ' + e.title);
+    L.push('');
+    L.push('▸ 나의 선택');
+    state.choices.forEach(function(k, i){
+      var o = SCENES[i].choices[k];
+      L.push((i + 1) + '장면 ' + SCENES[i].title + ' — ' + o.summary + ' (' + (o.original ? '원작과 같음' : '다르게 상상') + ')');
+    });
+    L.push('');
+    L.push('▸ 핵심 학습 포인트');
+    LEARNING.forEach(function(p, i){ L.push((i + 1) + '. ' + p.tag + ' — ' + p.text); });
+    L.push('');
+    L.push('▸ 나의 한 줄 생각: ' + (state.thought ? state.thought : '(적지 않음)'));
+    L.push('');
+    L.push('— CLS 독서프로그램 파일럿 · 운수 좋은 날');
+    return L.join('\n');
+  }
+
+  function renderResult(){
+    var r = evaluate();
+    var e = buildEnding(r);
+    $('#rc-type').textContent = r.type.name;
+    $('#rc-type-desc').textContent = r.type.desc;
+    $('#rc-ending-line').textContent = '결말 · ' + e.title + ' (' + e.badge.split(' · ')[0] + ')';
+    $('#rc-quiz').textContent = r.quizScore + ' / ' + QUIZ.length;
+    $('#rc-orig').textContent = r.origCount + ' / 4';
+    $('#rc-ending').textContent = r.endingKey === 'orig' ? '원작' : '재해석';
+    $('#rc-choices').innerHTML = state.choices.map(function(k, i){
+      var opt = SCENES[i].choices[k];
+      return '<li><span class="s">' + (i + 1) + '장면</span><span class="badge ' + (opt.original ? 'orig' : 'alt') + '">' + (opt.original ? '원작' : '상상') + '</span><span>' + esc(opt.summary) + '</span></li>';
+    }).join('');
+    $('#rc-points').innerHTML = LEARNING.map(function(p){
+      return '<li><span class="p-tag">' + esc(p.tag) + '</span><span>' + esc(p.text) + '</span></li>';
+    }).join('');
+    $('#rc-thought').textContent = state.thought ? '“' + state.thought + '”' : '(한 줄 생각을 적지 않았어요)';
+    var d = new Date();
+    $('#rc-date').textContent = d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.';
+    $('#share-text').textContent = buildShareText(r);
+    $('#btn-copy').textContent = '공유용 텍스트 복사';
+    $('#copy-msg').textContent = '';
+  }
+
+  function finishGame(){
+    saveResult();
+    renderResult();
+    go('screen-result');
+    announce('독후 카드가 완성되었습니다.');
+  }
+
+  /* =========================================================
+     저장 (localStorage) · 복사
+     ========================================================= */
+  var SAVE_KEY = 'unsu.result.v1';
+
+  function saveResult(){
+    try{
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        v: 1,
+        choices: state.choices.slice(0, 4),
+        quiz: state.quiz.slice(0, 2),
+        thought: state.thought || '',
+        at: Date.now()
+      }));
+    }catch(e){}
+  }
+
+  function loadSaved(){
+    try{
+      var s = localStorage.getItem(SAVE_KEY);
+      if(!s) return null;
+      var o = JSON.parse(s);
+      if(!o || o.v !== 1) return null;
+      if(!Array.isArray(o.choices) || o.choices.length !== 4) return null;
+      for(var i = 0; i < 4; i++){ if(o.choices[i] !== 'A' && o.choices[i] !== 'B') return null; }
+      if(!Array.isArray(o.quiz) || o.quiz.length !== 2) return null;
+      return o;
+    }catch(e){ return null; }
+  }
+
+  function refreshContinueButton(){
+    var b = $('#btn-continue');
+    var saved = loadSaved();
+    if(!saved){ b.hidden = true; return; }
+    var dt = new Date(saved.at || Date.now());
+    b.hidden = false;
+    b.textContent = '지난번 독후 카드 보기 (' + (dt.getMonth() + 1) + '. ' + dt.getDate() + '.)';
+  }
+
+  function selectShareText(){
+    try{
+      var pre = $('#share-text');
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }catch(e){}
+  }
+
+  function fallbackCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+
+  /* =========================================================
+     이벤트 연결
+     ========================================================= */
+  $('#hero-bg').innerHTML = HERO;
+
+  $('#btn-start').addEventListener('click', startGame);
+
+  $('#btn-continue').addEventListener('click', function(){
+    var saved = loadSaved();
+    if(!saved){ refreshContinueButton(); return; }
+    resetState();
+    state.choices = saved.choices.slice(0, 4);
+    state.quiz = saved.quiz.slice(0, 2);
+    state.thought = saved.thought || '';
+    /* 게이지도 선택대로 계산해 둔다 (결과 화면에는 쓰이지 않지만 상태를 일관되게) */
+    state.choices.forEach(function(k, i){
+      var d = SCENES[i].choices[k].d;
+      state.gauge.joy = clamp(state.gauge.joy + d.joy);
+      state.gauge.anx = clamp(state.gauge.anx + d.anx);
+    });
+    renderResult();
+    go('screen-result');
+    announce('지난번 독후 카드');
+  });
+
+  var thoughtInput = $('#thought-input');
+  thoughtInput.addEventListener('input', function(){
+    state.thought = thoughtInput.value.slice(0, 120);
+    $('#thought-count').textContent = thoughtInput.value.length;
+    if(thoughtInput.value.trim().length > 0) $('#thought-msg').hidden = true;
+  });
+
+  $('#btn-finish').addEventListener('click', function(){
+    var v = thoughtInput.value.trim();
+    if(v.length === 0){
+      $('#thought-msg').hidden = false;
+      thoughtInput.focus();
+      return;
+    }
+    state.thought = v.slice(0, 120);
+    finishGame();
+  });
+
+  $('#btn-skip').addEventListener('click', function(){
+    state.thought = '';
+    finishGame();
+  });
+
+  $('#btn-copy').addEventListener('click', function(){
+    var text = $('#share-text').textContent || '';
+    var ok = fallbackCopy(text);
+    var btn = $('#btn-copy');
+    var msg = $('#copy-msg');
+    if(ok){
+      btn.textContent = '복사했어요 ✓';
+      msg.textContent = '학부모·선생님께 붙여넣어 보내세요.';
+      announce('공유용 텍스트를 복사했어요.');
+      setTimeout(function(){ btn.textContent = '공유용 텍스트 복사'; }, 2400);
+    } else {
+      selectShareText();
+      msg.textContent = '아래 공유용 텍스트를 길게 눌러 ‘복사’를 탭해 주세요.';
+      announce('공유용 텍스트를 선택했어요. 길게 눌러 복사해 주세요.');
+    }
+  });
+
+  $('#btn-restart').addEventListener('click', startGame);
+
+  /* 시작 */
+  refreshContinueButton();
+})();
+</script>
+</body>
+</html>
