@@ -166,6 +166,16 @@ input,textarea{font:inherit;}
 .story-text .say{color:#8A4A2C;}
 .story-text .say b{font-weight:800; font-family:var(--sans); font-size:12px; letter-spacing:.02em; margin-right:3px; vertical-align:1px; padding:1px 6px; border-radius:5px; background:rgba(138,74,44,.12);}
 
+/* ---------- 읽어주기 (장면별 내레이션) ---------- */
+.listen{flex:0 0 auto; margin-left:auto; display:inline-flex; align-items:center; gap:5px; min-height:30px; padding:6px 12px 6px 10px; border-radius:999px; background:rgba(196,112,79,.12); border:1px solid rgba(138,74,44,.36); color:#8A4A2C; font-family:var(--sans); font-size:12.5px; font-weight:800; letter-spacing:-.01em; line-height:1.2; white-space:nowrap; transition:background .18s ease, color .18s ease, border-color .18s ease, transform .12s ease, box-shadow .18s ease;}
+.listen:hover{background:rgba(196,112,79,.20); border-color:rgba(138,74,44,.54);}
+.listen:active{transform:scale(.97);}
+.listen.playing{background:linear-gradient(180deg,#C4704F 0%,#9C5636 100%); border-color:#9C5636; color:#FFF3E4; box-shadow:0 6px 16px rgba(156,86,54,.30), inset 0 1px 0 rgba(255,255,255,.2);}
+.listen .lic{font-size:13px; line-height:1; display:inline-block;}
+.listen.playing .lic{animation:listenPulse 1.1s ease-in-out infinite;}
+@keyframes listenPulse{0%,100%{transform:scale(1); opacity:.9;} 50%{transform:scale(1.14); opacity:1;}}
+.listen:focus-visible{outline:2px solid var(--gold-deep); outline-offset:2px;}
+
 /* ---------- choices ---------- */
 .choose{margin-top:14px;}
 .choose-label{font-size:12.5px; font-weight:800; color:var(--gold); letter-spacing:.04em; margin-bottom:8px; display:flex; align-items:center; gap:8px; line-height:1.5;}
@@ -1008,6 +1018,7 @@ input,textarea{font:inherit;}
   }
 
   function go(id){
+    narrStop();
     $all('.screen').forEach(function(s){ s.classList.toggle('on', s.id === id); });
     window.scrollTo(0, 0);
     var sec = document.getElementById(id);
@@ -1037,6 +1048,90 @@ input,textarea{font:inherit;}
   }
 
   /* =========================================================
+     읽어주기 — 장면별 MP3 재생 (실패하면 브라우저 한국어 음성)
+     ========================================================= */
+  var NARR = { audio: null, mode: '', scene: -1, src: '', text: '' };
+
+  function narrSet(on){
+    var b = document.getElementById('btn-listen');
+    if(!b) return;
+    b.classList.toggle('playing', !!on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var ic = b.querySelector('.lic'); if(ic) ic.textContent = on ? '⏹' : '🔊';
+    var tx = b.querySelector('.ltxt'); if(tx) tx.textContent = on ? '멈추기' : '읽어주기';
+    b.setAttribute('aria-label', on ? '이 장면의 지문 읽기를 멈춥니다' : '이 장면의 지문을 읽어줍니다');
+  }
+
+  function narrStop(){
+    if(NARR.audio){
+      try{ NARR.audio.onended = null; NARR.audio.onerror = null; NARR.audio.pause(); if(NARR.audio.currentTime) NARR.audio.currentTime = 0; }catch(e){}
+    }
+    if(NARR.mode === 'speech' && window.speechSynthesis){
+      try{ window.speechSynthesis.cancel(); }catch(e){}
+    }
+    NARR.mode = '';
+    narrSet(false);
+  }
+
+  function narrFallback(text, i){
+    if(!('speechSynthesis' in window)){ narrStop(); return; }
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR'; u.rate = 0.92; u.pitch = 0.96;
+      var vs = window.speechSynthesis.getVoices() || [];
+      for(var k = 0; k < vs.length; k++){
+        if(String(vs[k].lang || '').toLowerCase().indexOf('ko') === 0){ u.voice = vs[k]; break; }
+      }
+      u.onend = function(){ if(NARR.mode === 'speech' && NARR.scene === i) narrStop(); };
+      u.onerror = function(){ if(NARR.mode === 'speech' && NARR.scene === i) narrStop(); };
+      NARR.mode = 'speech';
+      narrSet(true);
+      window.speechSynthesis.speak(u);
+    }catch(e){ narrStop(); }
+  }
+
+  function narrPlay(i, src, text){
+    narrStop();
+    NARR.scene = i; NARR.src = src; NARR.text = text;
+    NARR.mode = 'audio';
+    narrSet(true);
+    try{
+      if(!NARR.audio){ NARR.audio = new Audio(); NARR.audio.preload = 'auto'; }
+      var a = NARR.audio;
+      a.onended = function(){ if(NARR.mode === 'audio' && NARR.scene === i) narrStop(); };
+      a.onerror = function(){ if(NARR.mode === 'audio' && NARR.scene === i){ NARR.mode = ''; narrFallback(text, i); } };
+      a.src = src;
+      a.currentTime = 0;
+      var p = a.play();
+      if(p && typeof p.then === 'function'){
+        p.then(function(){}).catch(function(){
+          if(NARR.mode === 'audio' && NARR.scene === i){ NARR.mode = ''; narrFallback(text, i); }
+        });
+      }
+    }catch(e){ NARR.mode = ''; narrFallback(text, i); }
+  }
+
+  function narrToggle(){
+    if(NARR.mode){ narrStop(); announce('읽어주기를 멈췄어요'); return; }
+    if(NARR.scene < 0 || !NARR.src) return;
+    narrPlay(NARR.scene, NARR.src, NARR.text);
+    announce('읽어주기를 시작합니다');
+  }
+
+  function setupListen(i, isAlt, storyList){
+    var plain = storyList.map(function(p){
+      var t = String(p.text || '').replace(/[「」『』“”"]/g, '').replace(/……/g, '…').trim();
+      return p.say ? (p.say + '. ' + t) : t;
+    }).join(' ');
+    NARR.scene = i;
+    NARR.src = 'audio/scene' + (i + 1) + (isAlt ? '-alt' : '') + '.mp3';
+    NARR.text = plain;
+    var b = document.getElementById('btn-listen');
+    if(b) b.addEventListener('click', narrToggle);
+  }
+
+  /* =========================================================
      타이틀 → 장면
      ========================================================= */
   function startGame(){
@@ -1048,9 +1143,11 @@ input,textarea{font:inherit;}
   }
 
   function renderScene(){
+    narrStop();
     var i = state.i, sc = SCENES[i];
     var alt = (i === 3 && state.choices[2] === 'B');
-    var story = (alt && sc.storyAlt) ? sc.storyAlt : sc.story;
+    var isAlt = !!(alt && sc.storyAlt);
+    var story = isAlt ? sc.storyAlt : sc.story;
     var place = (alt && sc.placeAlt) ? sc.placeAlt : sc.place;
     var ill = (alt && sc.illusAlt) ? sc.illusAlt : sc.illus;
     var steps = SCENES.map(function(_, k){
@@ -1069,7 +1166,7 @@ input,textarea{font:inherit;}
       +   '<div class="g-row"><span class="g-name">겉으로 쓴 가면</span><div class="g-track"><div class="g-fill mask" id="g-mask" style="width:' + state.gauge.mask + '%"></div></div><span class="g-val" id="g-mask-v">' + state.gauge.mask + '</span><span class="g-delta" id="g-mask-d"></span></div>'
       +   '<div class="g-row"><span class="g-name">속으로 아낀 마음</span><div class="g-track"><div class="g-fill heart" id="g-heart" style="width:' + state.gauge.heart + '%"></div></div><span class="g-val" id="g-heart-v">' + state.gauge.heart + '</span><span class="g-delta" id="g-heart-d"></span></div>'
       + '</div>'
-      + '<article class="story-card"><div class="story-head"><span class="story-tag">지문</span></div><div class="story-text">' + storyHTML(story) + '</div></article>'
+      + '<article class="story-card"><div class="story-head"><span class="story-tag">지문</span><button class="listen" id="btn-listen" type="button" aria-pressed="false" aria-label="이 장면의 지문을 읽어줍니다"><span class="lic" aria-hidden="true">🔊</span><span class="ltxt">읽어주기</span></button></div><div class="story-text">' + storyHTML(story) + '</div></article>'
       + '<div class="choose">'
       +   '<p class="choose-label">' + esc(sc.prompt) + '</p>'
       +   '<button class="choice" type="button" data-choice="A"><span class="ch-key" aria-hidden="true">A</span><span class="ch-text">' + esc(sc.choices.A.text) + '</span></button>'
@@ -1080,6 +1177,7 @@ input,textarea{font:inherit;}
     $all('.choice', root).forEach(function(btn){
       btn.addEventListener('click', function(){ onChoose(btn.getAttribute('data-choice')); });
     });
+    setupListen(i, isAlt, story);
   }
 
   function setGauge(kind, val, delta){
@@ -1099,6 +1197,7 @@ input,textarea{font:inherit;}
   }
 
   function onChoose(key){
+    narrStop();
     var i = state.i, sc = SCENES[i], opt = sc.choices[key];
     if(!opt || state.choices[i]) return;
     state.choices[i] = key;
@@ -1121,6 +1220,7 @@ input,textarea{font:inherit;}
      마음 거울 바텀시트
      ========================================================= */
   function openSheet(i, key, opt, dm, dh){
+    narrStop();
     var sheet = $('#sheet');
     var isLast = i === SCENES.length - 1;
     var dmTxt = dm === 0 ? '변화 없음' : (dm > 0 ? '+' + dm : '−' + Math.abs(dm));
