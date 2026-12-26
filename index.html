@@ -1170,6 +1170,71 @@
     transform: scale(0.97) !important;
     transition: transform .08s;
   }
+
+  /* ============================================================
+     사업분야 — 4대 전용 페이지 (교회 · 학원 · 인성교육원 · 학교)
+     딥 네이비 · 웜 아이보리 · 소프트 골드
+     ============================================================ */
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  /* 상단 메뉴에 '사업분야'가 더해져도 전화번호가 두 줄로 끊기지 않게 */
+  .hdr-tel { white-space: nowrap; flex: none; }
+  .sol {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(60% 55% at 90% 0%, rgba(231, 183, 110, 0.20) 0%, transparent 60%),
+      radial-gradient(46% 46% at 0% 100%, rgba(231, 183, 110, 0.12) 0%, transparent 66%),
+      linear-gradient(175deg, var(--navy) 0%, var(--navy-2) 58%, #0D1B33 100%);
+    color: var(--on-navy);
+    padding: 82px 0 78px;
+  }
+  .sol::before {
+    content: ""; position: absolute; inset: 16px; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 28px; pointer-events: none;
+  }
+  .sol > .container { position: relative; }
+  .sol-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.18em; color: #F3D59F; text-transform: uppercase; }
+  .sol-eyebrow::before { content: ""; width: 18px; height: 1.5px; background: #E7B76E; }
+  .sol-title { margin-top: 8px; font-size: clamp(40px, 5vw, 60px); line-height: 1.1; font-weight: 800; letter-spacing: -0.05em; color: #FFFFFF; }
+  .sol-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px 36px; flex-wrap: wrap; }
+  .sol-lead { max-width: 44ch; font-size: 15px; line-height: 1.75; color: var(--on-navy-2); }
+  .sol-lead b { color: #F3D59F; font-weight: 700; }
+  .sol-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
+  .sol-card {
+    display: flex; flex-direction: column; overflow: hidden;
+    border-radius: 20px; background: #FBF7EE; border: 1px solid rgba(231, 183, 110, 0.32);
+    box-shadow: 0 34px 60px -40px rgba(0, 0, 0, 0.85);
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+  }
+  .sol-card:hover { transform: translateY(-4px); border-color: rgba(231, 183, 110, 0.7); box-shadow: 0 44px 70px -40px rgba(0, 0, 0, 0.95); }
+  .sol-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #0B1B33; }
+  .sol-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  .sol-card:hover .sol-thumb img { transform: scale(1.045); }
+  .sol-no { position: absolute; left: 10px; top: 10px; z-index: 1; display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 999px; background: rgba(11, 21, 40, 0.80); border: 1px solid rgba(231, 183, 110, 0.5); color: #F3D59F; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; }
+  .sol-body { display: flex; flex-direction: column; flex: 1 1 auto; padding: 15px 15px 14px; color: #1E1B16; }
+  .sol-badge { display: inline-flex; align-self: flex-start; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: #0B1528; color: #F3D59F; font-size: 12px; font-weight: 800; letter-spacing: -0.01em; }
+  .sol-body h3 { margin-top: 10px; font-size: 18.5px; line-height: 1.32; font-weight: 800; letter-spacing: -0.04em; color: #0B1528; word-break: keep-all; }
+  .sol-body h3 a:hover { color: #8A5A14; }
+  .sol-desc { margin-top: 5px; font-size: 13px; line-height: 1.55; color: #57503F; }
+  .sol-point { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #DFD2B4; font-size: 12.5px; font-weight: 750; line-height: 1.5; color: #8A5A14; }
+  .sol-actions { display: flex; gap: 6px; margin-top: auto; padding-top: 14px; }
+  .sol-go { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 42px; padding: 0 8px; border-radius: 12px; background: #0B1528; color: #F7F1E4; font-size: 13px; font-weight: 800; white-space: nowrap; transition: background .2s; }
+  .sol-go:hover { background: #1A2E4E; color: #FFFFFF; }
+  .sol-copy { flex: none; display: inline-flex; align-items: center; justify-content: center; height: 42px; min-width: 86px; padding: 0 11px; border-radius: 12px; border: 1px solid #D9C7A0; background: #FFFDF8; color: #0B1528; font-size: 13px; font-weight: 800; white-space: nowrap; transition: background .2s, border-color .2s, color .2s; }
+  .sol-copy:hover { border-color: #8A5A14; color: #8A5A14; }
+  .sol-copy.is-copied { background: #0B1528; border-color: #0B1528; color: #F3D59F; }
+  .sol-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 22px; font-size: 13px; color: var(--on-navy-2); }
+  .sol-foot b { color: #F3D59F; font-weight: 700; }
+  .sol-foot a { color: #FFFFFF; font-weight: 700; }
+  .sol-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 1080px) {
+    .sol-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .sol { padding: 60px 0 56px; }
+    .sol::before { inset: 8px; border-radius: 20px; }
+    .sol-lead { font-size: 14px; }
+    .sol-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
+    .sol-body h3 { font-size: 19px; }
+  }
 </style>
 </head>
 <body>
@@ -1202,6 +1267,7 @@
 
       <nav class="nav" aria-label="주요 메뉴">
       <a href="#about">회사 소개</a>
+      <a href="#solutions">사업분야</a>
       <a href="#business">사업 영역</a>
       <a href="./ppt/">PPT·컨설팅</a>
       <a href="#plans">제작 등급</a>
@@ -1245,6 +1311,7 @@
   </div>
   <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴">
     <a href="#about">회사 소개</a>
+    <a href="#solutions">사업분야</a>
     <a href="#business">사업 영역</a>
     <a href="./ppt/">PPT·컨설팅</a>
     <a href="#plans">제작 등급</a>
@@ -1349,6 +1416,97 @@
     </div>
   </div>
 </div>
+
+<!-- ============ SOLUTIONS · 사업분야 ============ -->
+<section class="sol" id="solutions" aria-labelledby="solutionsTitle">
+  <div class="container">
+    <div class="sol-head reveal">
+      <div>
+        <p class="sol-eyebrow">Solutions · 4 Business Lines</p>
+        <h2 class="sol-title" id="solutionsTitle">사업분야</h2>
+      </div>
+      <p class="sol-lead">
+        교회·학원·인성교육원·학교 — 현장에 맞춘 <b>4대 스토리 콘텐츠</b>입니다.
+        카드를 누르거나 <b>링크 복사</b>로 카톡에 바로 보내 보세요.
+      </p>
+    </div>
+
+    <div class="sol-grid">
+      <article class="sol-card reveal">
+        <a class="sol-thumb" href="./solutions/church/" tabindex="-1" aria-hidden="true">
+          <img src="./solutions/images/thumb_church.png" alt="" width="1280" height="720" loading="lazy" />
+          <span class="sol-no">01</span>
+        </a>
+        <div class="sol-body">
+          <span class="sol-badge">⛪ 교회용</span>
+          <h3><a href="./solutions/church/">인터랙티브 QT</a></h3>
+          <p class="sol-desc">하루 3분, 선택하며 묵상하는 디지털 QT</p>
+          <p class="sol-point">30일 무료 파일럿 · 1인당 월 390~780원</p>
+          <div class="sol-actions">
+            <a class="sol-go" href="./solutions/church/">자세히 보기 <span aria-hidden="true">→</span></a>
+            <button type="button" class="sol-copy" data-copy-url="https://chaminjae.or.kr/peopleworks/solutions/church/" aria-label="교회용 페이지 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sol-card reveal">
+        <a class="sol-thumb" href="./solutions/academy/" tabindex="-1" aria-hidden="true">
+          <img src="./solutions/images/thumb_academy.png" alt="" width="1280" height="720" loading="lazy" />
+          <span class="sol-no">02</span>
+        </a>
+        <div class="sol-body">
+          <span class="sol-badge">🏫 학원용</span>
+          <h3><a href="./solutions/academy/">고전문학 독서게임 &amp; 전용서점</a></h3>
+          <p class="sol-desc">직접 선택하며 5분 만에 끝내는 수업</p>
+          <p class="sol-point">5분 선택·퀴즈 · 교재비 정산 자동화</p>
+          <div class="sol-actions">
+            <a class="sol-go" href="./solutions/academy/">자세히 보기 <span aria-hidden="true">→</span></a>
+            <button type="button" class="sol-copy" data-copy-url="https://chaminjae.or.kr/peopleworks/solutions/academy/" aria-label="학원용 페이지 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sol-card reveal">
+        <a class="sol-thumb" href="./solutions/character/" tabindex="-1" aria-hidden="true">
+          <img src="./solutions/images/thumb_character.png" alt="" width="1280" height="720" loading="lazy" />
+          <span class="sol-no">03</span>
+        </a>
+        <div class="sol-body">
+          <span class="sol-badge">🌿 인성교육원용</span>
+          <h3><a href="./solutions/character/">마음 산책 &amp; 공감 시나리오</a></h3>
+          <p class="sol-desc">스스로 체크하고 위로받는 1분 마음 돌봄</p>
+          <p class="sol-point">민감정보 0% · 자가 돌봄</p>
+          <div class="sol-actions">
+            <a class="sol-go" href="./solutions/character/">자세히 보기 <span aria-hidden="true">→</span></a>
+            <button type="button" class="sol-copy" data-copy-url="https://chaminjae.or.kr/peopleworks/solutions/character/" aria-label="인성교육원용 페이지 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sol-card reveal">
+        <a class="sol-thumb" href="./solutions/school/" tabindex="-1" aria-hidden="true">
+          <img src="./solutions/images/thumb_school.png" alt="" width="1280" height="720" loading="lazy" />
+          <span class="sol-no">04</span>
+        </a>
+        <div class="sol-body">
+          <span class="sol-badge">🏛️ 학교용</span>
+          <h3><a href="./solutions/school/">연령별 5단계 고전·인성</a></h3>
+          <p class="sol-desc">유아~성인 · 자유학기·늘봄·S2B</p>
+          <p class="sol-point">현직 교사 무료 · 개인정보 0%</p>
+          <div class="sol-actions">
+            <a class="sol-go" href="./solutions/school/">자세히 보기 <span aria-hidden="true">→</span></a>
+            <button type="button" class="sol-copy" data-copy-url="https://chaminjae.or.kr/peopleworks/solutions/school/" aria-label="학교용 페이지 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <p class="sol-foot">
+      <span>4개 분야 모두 <b>30일 무료 체험</b> · <b>견적서·세금계산서 발급 가능</b></span>
+      <span>문의 <a href="tel:07080642844">070-8064-2844</a></span>
+    </p>
+  </div>
+</section>
 
 <!-- ============ KEYWORDS ============ -->
 <section class="kwords" aria-label="피플원의 세 가지 의미">
@@ -2534,5 +2692,7 @@
   })();
 </script>
 
+<div id="copyStatus" class="sr-only" aria-live="polite"></div>
+<script src="./solutions/solutions.js?v=20261226" defer></script>
 </body>
 </html>
