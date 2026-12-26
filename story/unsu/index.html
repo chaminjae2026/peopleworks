@@ -178,6 +178,14 @@ a{color:inherit;}
 .listen.playing .lic{animation:listenPulse 1.1s ease-in-out infinite;}
 @keyframes listenPulse{0%,100%{transform:scale(1); opacity:.9;} 50%{transform:scale(1.14); opacity:1;}}
 .listen:focus-visible{outline:2px solid var(--gold-deep); outline-offset:2px;}
+/* ---------- 읽어주기 목소리 선택 [여 | 남] ---------- */
+.voice-seg{flex:0 0 auto; margin-left:auto; display:inline-flex; align-items:center; height:30px; padding:2px; border-radius:999px; background:rgba(185,134,64,.10); border:1px solid rgba(124,63,29,.30); font-family:var(--sans);}
+.vbtn{appearance:none; -webkit-appearance:none; border:0; background:transparent; color:#8A5A34; font-family:inherit; font-size:12px; font-weight:800; line-height:1; letter-spacing:-.01em; height:24px; min-width:26px; padding:0 9px; border-radius:999px; cursor:pointer; white-space:nowrap; transition:background .18s ease, color .18s ease, box-shadow .18s ease, transform .12s ease;}
+.vbtn:active{transform:scale(.96);}
+.vbtn.on{background:linear-gradient(180deg,#8A4A24 0%,#6E3416 100%); color:#FFF1DC; box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 2px 6px rgba(110,52,22,.22);}
+.vbtn:focus-visible{outline:2px solid var(--gold-deep); outline-offset:2px;}
+.vdiv{flex:0 0 auto; width:1px; height:12px; background:rgba(124,63,29,.28); margin:0 1px;}
+.story-head .listen{margin-left:0;}
 
 /* ---------- choices ---------- */
 .choose{margin-top:14px;}
@@ -1032,7 +1040,36 @@ a{color:inherit;}
   /* =========================================================
      읽어주기 — 장면별 MP3 재생 (실패하면 브라우저 한국어 음성)
      ========================================================= */
-  var NARR = { audio: null, mode: '', scene: -1, src: '', text: '' };
+  var NARR = { audio: null, mode: '', scene: -1, alt: false, src: '', text: '' };
+  var VOICE_KEY = 'unsu.voice';
+  var VOICE = 'f';
+  try{ var vSaved = localStorage.getItem(VOICE_KEY); if(vSaved === 'f' || vSaved === 'm') VOICE = vSaved; }catch(e){}
+
+  function narrSrc(i, isAlt){
+    return 'audio/' + VOICE + '/scene' + (i + 1) + (isAlt ? '-alt' : '') + '.mp3';
+  }
+
+  function narrSyncVoice(){
+    $all('.vbtn').forEach(function(b){
+      var on = b.getAttribute('data-voice') === VOICE;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function setVoice(v){
+    if(v !== 'f' && v !== 'm') return;
+    if(v === VOICE){ narrSyncVoice(); return; }
+    var wasPlaying = !!NARR.mode;
+    VOICE = v;
+    try{ localStorage.setItem(VOICE_KEY, VOICE); }catch(e){}
+    narrSyncVoice();
+    if(NARR.scene >= 0 && NARR.src) NARR.src = narrSrc(NARR.scene, NARR.alt);
+    if(wasPlaying && NARR.scene >= 0){
+      narrPlay(NARR.scene, NARR.src, NARR.text);
+      announce(VOICE === 'f' ? '여성 목소리로 바꿔 이어서 읽습니다' : '남성 목소리로 바꿔 이어서 읽습니다');
+    }
+  }
 
   function narrSet(on){
     var b = document.getElementById('btn-listen');
@@ -1045,6 +1082,7 @@ a{color:inherit;}
   }
 
   function narrStop(){
+    NARR.gen = (NARR.gen || 0) + 1;
     if(NARR.audio){
       try{ NARR.audio.onended = null; NARR.audio.onerror = null; NARR.audio.pause(); if(NARR.audio.currentTime) NARR.audio.currentTime = 0; }catch(e){}
     }
@@ -1057,6 +1095,7 @@ a{color:inherit;}
 
   function narrFallback(text, i){
     if(!('speechSynthesis' in window)){ narrStop(); return; }
+    var fg = NARR.gen;
     try{
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
@@ -1065,8 +1104,8 @@ a{color:inherit;}
       for(var k = 0; k < vs.length; k++){
         if(String(vs[k].lang || '').toLowerCase().indexOf('ko') === 0){ u.voice = vs[k]; break; }
       }
-      u.onend = function(){ if(NARR.mode === 'speech' && NARR.scene === i) narrStop(); };
-      u.onerror = function(){ if(NARR.mode === 'speech' && NARR.scene === i) narrStop(); };
+      u.onend = function(){ if(NARR.mode === 'speech' && NARR.scene === i && NARR.gen === fg) narrStop(); };
+      u.onerror = function(){ if(NARR.mode === 'speech' && NARR.scene === i && NARR.gen === fg) narrStop(); };
       NARR.mode = 'speech';
       narrSet(true);
       window.speechSynthesis.speak(u);
@@ -1075,20 +1114,21 @@ a{color:inherit;}
 
   function narrPlay(i, src, text){
     narrStop();
+    var g = NARR.gen;
     NARR.scene = i; NARR.src = src; NARR.text = text;
     NARR.mode = 'audio';
     narrSet(true);
     try{
       if(!NARR.audio){ NARR.audio = new Audio(); NARR.audio.preload = 'auto'; }
       var a = NARR.audio;
-      a.onended = function(){ if(NARR.mode === 'audio' && NARR.scene === i) narrStop(); };
-      a.onerror = function(){ if(NARR.mode === 'audio' && NARR.scene === i){ NARR.mode = ''; narrFallback(text, i); } };
+      a.onended = function(){ if(NARR.mode === 'audio' && NARR.scene === i && NARR.gen === g) narrStop(); };
+      a.onerror = function(){ if(NARR.mode === 'audio' && NARR.scene === i && NARR.gen === g){ NARR.mode = ''; narrFallback(text, i); } };
       a.src = src;
       a.currentTime = 0;
       var p = a.play();
       if(p && typeof p.then === 'function'){
         p.then(function(){}).catch(function(){
-          if(NARR.mode === 'audio' && NARR.scene === i){ NARR.mode = ''; narrFallback(text, i); }
+          if(NARR.mode === 'audio' && NARR.scene === i && NARR.gen === g){ NARR.mode = ''; narrFallback(text, i); }
         });
       }
     }catch(e){ NARR.mode = ''; narrFallback(text, i); }
@@ -1107,10 +1147,15 @@ a{color:inherit;}
       return p.say ? (p.say + '. ' + t) : t;
     }).join(' ');
     NARR.scene = i;
-    NARR.src = 'audio/scene' + (i + 1) + (isAlt ? '-alt' : '') + '.mp3';
+    NARR.alt = !!isAlt;
+    NARR.src = narrSrc(i, isAlt);
     NARR.text = plain;
     var b = document.getElementById('btn-listen');
     if(b) b.addEventListener('click', narrToggle);
+    $all('#screen-scene .vbtn').forEach(function(vb){
+      vb.addEventListener('click', function(){ setVoice(vb.getAttribute('data-voice')); });
+    });
+    narrSyncVoice();
   }
 
   /* =========================================================
@@ -1144,7 +1189,7 @@ a{color:inherit;}
       +   '<div class="g-row"><span class="g-name">기쁨</span><div class="g-track"><div class="g-fill joy" id="g-joy" style="width:' + state.gauge.joy + '%"></div></div><span class="g-val" id="g-joy-v">' + state.gauge.joy + '</span><span class="g-delta" id="g-joy-d"></span></div>'
       +   '<div class="g-row"><span class="g-name">불안·죄책감</span><div class="g-track"><div class="g-fill anx" id="g-anx" style="width:' + state.gauge.anx + '%"></div></div><span class="g-val" id="g-anx-v">' + state.gauge.anx + '</span><span class="g-delta" id="g-anx-d"></span></div>'
       + '</div>'
-      + '<article class="story-card"><div class="story-head"><span class="story-tag">지문</span><button class="listen" id="btn-listen" type="button" aria-pressed="false" aria-label="이 장면의 지문을 읽어줍니다"><span class="lic" aria-hidden="true">🔊</span><span class="ltxt">읽어주기</span></button></div><div class="story-text">' + storyHTML(story) + '</div></article>'
+      + '<article class="story-card"><div class="story-head"><span class="story-tag">지문</span><div class="voice-seg" role="group" aria-label="읽어주는 목소리 선택"><button class="vbtn on" type="button" data-voice="f" aria-pressed="true" aria-label="여성 목소리로 듣기">여</button><span class="vdiv" aria-hidden="true"></span><button class="vbtn" type="button" data-voice="m" aria-pressed="false" aria-label="남성 목소리로 듣기">남</button></div><button class="listen" id="btn-listen" type="button" aria-pressed="false" aria-label="이 장면의 지문을 읽어줍니다"><span class="lic" aria-hidden="true">🔊</span><span class="ltxt">읽어주기</span></button></div><div class="story-text">' + storyHTML(story) + '</div></article>'
       + '<div class="choose">'
       +   '<p class="choose-label">' + esc(sc.prompt) + '</p>'
       +   '<button class="choice" type="button" data-choice="A"><span class="ch-key" aria-hidden="true">A</span><span class="ch-text">' + esc(sc.choices.A.text) + '</span></button>'
