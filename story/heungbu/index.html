@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#2B2518" />
+<title>고전 다시 읽기 · 성인판 (흥부전) — 고전 소설</title>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="고전 다시 읽기 · 성인판" />
+<meta property="og:title" content="고전 다시 읽기 : 나를 만나는 문학 (흥부전) · 고전 소설" />
+<meta property="og:description" content="[고전 소설] 제비 다리를 고쳐 준 흥부와 욕심 많은 놀부. 착한 마음과 현실의 무게, 나눔의 기쁨을 만나는 5분 마음 산책." />
+<meta property="og:url" content="https://chaminjae.or.kr/peopleworks/story/heungbu/" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="description" content="[고전 소설] 제비 다리를 고쳐 준 흥부와 욕심 많은 놀부. 착한 마음과 현실의 무게, 나눔의 기쁨을 만나는 5분 마음 산책." />
+<link rel="canonical" href="https://chaminjae.or.kr/peopleworks/story/heungbu/" />
+<style>
+:root{
+  --bg-0:#2B2518;
+  --bg-1:#1F1B11;
+  --bg-2:#15120B;
+  --glow-1:rgba(150,122,52,.52);
+  --glow-2:rgba(240,220,170,.17);
+  --panel-rgb:42,36,24;
+  --gold:#EED9A0;
+  --gold-2:#FBF0CF;
+  --gold-deep:#B79F62;
+  --line:rgba(238,217,160,0.38);
+  --line-soft:rgba(238,217,160,0.18);
+  --btn-a:#F8E7B8;
+  --btn-b:#DDBE72;
+  --btn-ink:#2A1F0A;
+  --btn-glow:rgba(168,130,46,0.30);
+  --cream:#F5EFDD;
+  --cream-soft:rgba(245,239,221,0.82);
+  --cream-mute:rgba(245,239,221,0.64);
+  --cream-rgb:245,239,221;
+  --terra:#A8822E;
+  --terra-ink:#FFF9EA;
+  --brown:#8A6A2E;
+  --brown-2:#A8864A;
+  --brown-rgb:138,106,46;
+  --paper-a:#FBF7E8;
+  --paper-b:#F0E8CE;
+  --paper-ink:#2E2714;
+  --paper-ink-2:#3C341E;
+  --paper-soft:#544A2A;
+  --paper-say:#8A6A2E;
+  --paper-line:rgba(138,106,46,0.20);
+  --paper-line-strong:rgba(138,106,46,0.40);
+  --paper-muted:rgba(168,134,74,0.92);
+  --paper-faint:rgba(168,134,74,0.78);
+  --sheet-up:#8A7A2E;
+  --sheet-rose:#A65A3A;
+  --sheet-down:#8A7A54;
+  --mask-a:#8A6B3A;
+  --mask-b:#C5A263;
+  --heart-a:#C7A142;
+  --heart-b:#F2DDA0;
+  --hero-mid:rgba(31,27,17,0.52);
+  --hero-solid:#1F1B11;
+  --frame-bg:#221D12;
+  --frame-shade:rgba(21,18,11,0.84);
+  --delta-up:#FBF0CF;
+  --delta-rose:#C5A263;
+  --delta-down:rgba(245,239,221,0.72);
+  --red:#AB4A38;
+}
+
+:root{
+  --serif:'Hahmlet','Nanum Myeongjo','Noto Serif KR','Noto Serif CJK KR','AppleMyungjo','Apple SD Gothic Neo','Batang',serif;
+  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',sans-serif;
+  --cream-rgb:244,232,213;
+  --brown-rgb:138,74,44;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{-webkit-text-size-adjust:100%; background:var(--bg-2);}
+html,body{min-height:100%;}
+body{
+  font-family:var(--sans);
+  color:var(--cream);
+  background:
+    radial-gradient(120% 55% at 50% -8%, var(--glow-1) 0%, rgba(0,0,0,0) 60%),
+    radial-gradient(90% 45% at 92% 108%, var(--glow-2) 0%, rgba(0,0,0,0) 62%),
+    linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 68%, var(--bg-2) 100%);
+  background-attachment:fixed;
+  min-height:100dvh;
+  line-height:1.6;
+  letter-spacing:-.01em;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+button{font:inherit; color:inherit; background:none; border:0; cursor:pointer; touch-action:manipulation;}
+button:disabled{cursor:default;}
+ul,ol{list-style:none;}
+a{color:inherit;}
+input,textarea{font:inherit;}
+.sr-only{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+:focus-visible{outline:3px solid var(--gold-2); outline-offset:3px; border-radius:12px;}
+[tabindex="-1"]:focus{outline:none;}
+
+.app{width:100%; max-width:520px; margin:0 auto; position:relative;}
+@media (min-width:760px){
+  html[data-wide] .app{
+    min-height:100dvh;
+    box-shadow:0 0 0 1px var(--line), 0 40px 120px rgba(0,0,0,.55);
+    background:rgba(var(--panel-rgb),.34);
+  }
+}
+
+/* ---------- screen switcher ---------- */
+.screen{display:none; flex-direction:column; min-height:100dvh; padding:18px 18px calc(26px + env(safe-area-inset-bottom));}
+.screen.on{display:flex; animation:screenIn .36s ease both;}
+@keyframes screenIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+@keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:56px; padding:12px 18px; border-radius:16px; font-weight:800; font-size:16.5px; letter-spacing:-.01em; transition:transform .12s ease, filter .15s ease, background .2s ease, box-shadow .2s ease;}
+.btn:active{transform:translateY(1px) scale(.992);}
+.btn.primary{background:linear-gradient(180deg,var(--btn-a) 0%,var(--btn-b) 100%); color:var(--btn-ink); box-shadow:0 12px 26px var(--btn-glow), inset 0 1px 0 rgba(255,255,255,.5);}
+.btn.primary:hover{filter:brightness(1.04);}
+.btn.ghost{background:rgba(var(--cream-rgb),.06); border:1px solid var(--line); color:var(--cream); margin-top:10px;}
+.btn.text{min-height:46px; color:var(--cream-soft); font-weight:600; font-size:14.5px; text-decoration:underline; text-underline-offset:4px; margin-top:4px;}
+.btn[hidden]{display:none;}
+
+/* ---------- title screen ---------- */
+#screen-title{position:relative; padding:0; overflow-x:clip;}
+.hero-bg{position:absolute; top:0; left:0; right:0; height:100dvh; z-index:0; overflow:hidden;}
+.hero-bg svg{width:100%; height:100%; display:block;}
+.hero-fade{position:absolute; top:0; left:0; right:0; height:100dvh; z-index:1; pointer-events:none;
+  background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 36%, var(--hero-mid) 47%, var(--hero-solid) 56%, var(--bg-1) 100%);}
+.title-inner{position:relative; z-index:2; margin-top:auto; padding:calc(100dvh - 404px) 20px calc(20px + env(safe-area-inset-bottom)); display:flex; flex-direction:column;}
+.kicker{font-size:12.5px; letter-spacing:.09em; color:var(--gold); font-weight:700; display:flex; align-items:center; gap:8px; line-height:1.5;}
+.kicker:before{content:""; flex:0 0 8px; width:8px; height:8px; border-radius:50%; background:var(--gold); opacity:.95; box-shadow:0 0 12px var(--gold);}
+.genre-row{display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px;}
+.genre-badge{display:inline-flex; align-items:center; gap:6px; padding:4px 11px 4px 9px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:.01em; color:var(--btn-ink); background:linear-gradient(180deg,var(--btn-a),var(--btn-b)); box-shadow:0 6px 14px var(--btn-glow); line-height:1.5;}
+.gb-dot{width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.6; flex:0 0 auto;}
+.genre-meta{font-size:11.5px; font-weight:700; color:var(--cream-soft); letter-spacing:.01em;}
+.title{margin-top:8px; font-family:var(--serif); font-weight:800; line-height:1.1; letter-spacing:-.02em; color:#FBF3E4; text-shadow:0 3px 26px rgba(0,0,0,.5);}
+.title-main{display:block; font-size:clamp(40px, 12.4vw, 52px);}
+.byline{margin-top:9px; font-size:13px; font-weight:700; color:var(--gold); letter-spacing:.02em; line-height:1.5;}
+.lede{margin-top:10px; font-family:var(--serif); font-size:15px; line-height:1.68; color:var(--cream-soft); font-weight:500;}
+.facts{display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 14px;}
+.facts li{font-size:12px; font-weight:600; color:var(--cream-soft); border:1px solid var(--line-soft); background:rgba(var(--cream-rgb),.05); padding:5px 10px; border-radius:999px;}
+.fineprint{margin-top:12px; font-size:11.5px; line-height:1.62; color:var(--cream-mute);}
+.maker{margin-top:10px; font-size:11.5px; color:var(--cream-mute); letter-spacing:.01em;}
+.maker a{color:var(--gold); text-decoration:underline; text-underline-offset:3px; font-weight:700;}
+.maker-result{margin-top:10px; text-align:center;}
+
+/* ---------- 📖 원작 한눈에 보기 (접기/펼치기) ---------- */
+.look-card{margin-top:13px; border-radius:16px; border:1px solid var(--line); background:rgba(var(--cream-rgb),.055); overflow:hidden;}
+.look-toggle{width:100%; display:flex; align-items:center; gap:8px; min-height:52px; padding:11px 13px; text-align:left;}
+.look-ic{font-size:17px; line-height:1; flex:0 0 auto;}
+.look-title{font-size:14.5px; font-weight:800; color:var(--gold-2); letter-spacing:-.01em; flex:0 0 auto;}
+.look-sub{font-size:11.5px; font-weight:600; color:var(--cream-mute); letter-spacing:-.01em; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.look-chev{margin-left:auto; flex:0 0 auto; font-size:13px; color:var(--gold); transition:transform .28s ease; display:inline-block;}
+.look-card.open .look-chev{transform:rotate(180deg);}
+.look-body{display:grid; grid-template-rows:0fr; transition:grid-template-rows .34s cubic-bezier(.2,.8,.2,1);}
+.look-card.open .look-body{grid-template-rows:1fr;}
+.look-inner{overflow:hidden; min-height:0;}
+.look-list{padding:0 13px 13px; border-top:1px solid var(--line-soft); margin:0; display:flex; flex-direction:column; gap:9px;}
+.look-row{display:flex; flex-direction:column; gap:3px; padding-top:10px;}
+.look-row + .look-row{border-top:1px dashed var(--line-soft);}
+.look-row dt{font-size:11px; font-weight:800; letter-spacing:.06em; color:var(--gold); display:flex; align-items:center; gap:6px; line-height:1.5;}
+.look-row dt:before{content:""; width:5px; height:5px; border-radius:50%; background:var(--gold); flex:0 0 auto;}
+.look-row dd{font-size:13.2px; line-height:1.68; color:var(--cream-soft); font-weight:500;}
+
+/* ---------- top bar & steps ---------- */
+.topbar{display:flex; align-items:center; gap:12px; margin-bottom:10px; min-height:26px;}
+.topbar-label{font-size:12.5px; font-weight:700; color:var(--cream-soft); letter-spacing:.02em;}
+.topbar-label b{color:var(--gold); font-weight:800;}
+.topbar-right{margin-left:auto; font-size:12.5px; font-weight:800; color:var(--gold); letter-spacing:.02em;}
+.steps{display:flex; gap:5px; margin-left:auto;}
+.steps i{display:block; width:20px; height:4px; border-radius:999px; background:rgba(var(--cream-rgb),.16);}
+.steps i.done{background:var(--line);}
+.steps i.now{background:var(--gold); width:30px;}
+
+/* ---------- scene illustration frame ---------- */
+.frame{position:relative; height:170px; flex:0 0 auto; border-radius:20px; overflow:hidden; background:var(--frame-bg); box-shadow:0 14px 36px rgba(0,0,0,.42), inset 0 0 0 1px var(--line-soft);}
+.frame svg{width:100%; height:100%; display:block;}
+.frame:after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 56%, var(--frame-shade) 100%); pointer-events:none;}
+.frame-cap{position:absolute; left:12px; right:12px; bottom:9px; z-index:2; display:flex; align-items:center; gap:8px;}
+.frame-chapter{flex:0 0 auto; font-size:11.5px; font-weight:800; color:var(--btn-ink); background:linear-gradient(180deg,var(--btn-a),var(--btn-b)); padding:3px 8px; border-radius:6px; letter-spacing:.02em;}
+.frame-place{font-size:12px; font-weight:600; color:rgba(var(--cream-rgb),.90); letter-spacing:.01em; min-width:0;}
+
+.scene-title{margin-top:13px; font-family:var(--serif); font-size:24px; font-weight:800; letter-spacing:-.01em; color:#F8F0E0; display:flex; align-items:center; gap:10px; line-height:1.3;}
+.scene-title:after{content:""; flex:1; height:1px; background:linear-gradient(90deg, var(--line), transparent);}
+
+/* ---------- the two gauges ---------- */
+.gauge{margin-top:12px; background:rgba(var(--panel-rgb),.72); border:1px solid var(--line-soft); border-radius:16px; padding:10px 12px; display:flex; flex-direction:column; gap:8px;}
+.g-row{display:grid; grid-template-columns:104px 1fr 24px 30px; align-items:center; gap:6px;}
+.g-name{font-size:11px; font-weight:700; color:var(--cream-soft); white-space:nowrap; letter-spacing:-.02em;}
+.g-track{height:8px; border-radius:999px; background:rgba(var(--cream-rgb),.10); overflow:hidden;}
+.g-fill{height:100%; border-radius:999px; transition:width .75s cubic-bezier(.2,.8,.2,1);}
+.g-fill.mask{background:linear-gradient(90deg,var(--mask-a),var(--mask-b));}
+.g-fill.heart{background:linear-gradient(90deg,var(--heart-a),var(--heart-b));}
+.g-val{font-size:12.5px; font-weight:800; color:var(--cream); text-align:right; font-variant-numeric:tabular-nums;}
+.g-delta{font-size:11.5px; font-weight:800; text-align:left; font-variant-numeric:tabular-nums; opacity:0; white-space:nowrap;}
+.g-delta.up{color:var(--delta-up);}
+.g-delta.rose{color:var(--delta-rose);}
+.g-delta.down{color:var(--delta-down);}
+.g-delta.show{animation:deltaPop 2.6s ease both;}
+@keyframes deltaPop{0%{opacity:0; transform:translateY(4px);} 10%{opacity:1; transform:none;} 80%{opacity:1;} 100%{opacity:0;}}
+
+/* ---------- story (paper) card ---------- */
+.story-card{position:relative; margin-top:12px; background:linear-gradient(180deg,var(--paper-a) 0%,var(--paper-b) 100%); color:var(--paper-ink); border-radius:18px; padding:15px 17px 14px; box-shadow:0 14px 34px rgba(0,0,0,.36);}
+.story-card:after{content:""; position:absolute; inset:6px; border:1px solid var(--paper-line); border-radius:12px; pointer-events:none;}
+.story-head{display:flex; align-items:center; gap:8px; margin-bottom:7px;}
+.story-tag{font-size:11px; font-weight:800; letter-spacing:.14em; color:var(--brown); border:1px solid var(--paper-line-strong); padding:2px 7px; border-radius:5px;}
+.story-text{font-family:var(--serif); font-size:15px; line-height:1.82; color:var(--paper-ink); font-weight:500;}
+.story-text p{margin:0 0 7px;}
+.story-text p:last-child{margin-bottom:0;}
+.story-text .say{color:var(--paper-say);}
+.story-text .say b{font-weight:800; font-family:var(--sans); font-size:12px; letter-spacing:.02em; margin-right:3px; vertical-align:1px; padding:1px 6px; border-radius:5px; background:rgba(var(--brown-rgb),.12);}
+
+/* ---------- choices ---------- */
+.choose{margin-top:14px;}
+.choose-label{font-size:12.5px; font-weight:800; color:var(--gold); letter-spacing:.04em; margin-bottom:8px; display:flex; align-items:center; gap:8px; line-height:1.5;}
+.choose-label:before{content:""; flex:0 0 6px; width:6px; height:6px; border-radius:50%; background:var(--gold);}
+.choice{width:100%; display:flex; align-items:center; gap:12px; text-align:left; min-height:62px; padding:11px 14px; border-radius:16px; background:rgba(var(--cream-rgb),.06); border:1px solid var(--line); color:#F8F0E0; transition:transform .12s ease, background .15s ease, border-color .15s ease;}
+.choice + .choice{margin-top:9px;}
+.choice:hover{background:rgba(var(--cream-rgb),.10); border-color:var(--line);}
+.choice:active{transform:scale(.985); background:rgba(var(--cream-rgb),.16);}
+.choice:disabled{opacity:.5;}
+.ch-key{flex:0 0 36px; width:36px; height:36px; border-radius:50%; display:grid; place-items:center; font-family:var(--serif); font-weight:800; font-size:16px; color:var(--btn-ink); background:linear-gradient(180deg,var(--btn-a),var(--btn-b));}
+.ch-text{font-size:15px; font-weight:700; line-height:1.45; letter-spacing:-.01em; min-width:0;}
+
+/* ---------- 마음 거울 bottom sheet ---------- */
+.sheet{position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center;}
+.sheet[hidden]{display:none;}
+.sheet-dim{position:absolute; inset:0; background:rgba(0,0,0,.64); animation:fadeIn .25s ease both;}
+.sheet-panel{position:relative; width:100%; max-width:520px; max-height:88dvh; display:flex; flex-direction:column; background:linear-gradient(180deg,var(--paper-a) 0%,var(--paper-b) 100%); color:var(--paper-ink); border-radius:24px 24px 0 0; padding:8px 18px calc(14px + env(safe-area-inset-bottom)); box-shadow:0 -18px 50px rgba(0,0,0,.5); animation:sheetUp .34s cubic-bezier(.2,.8,.2,1) both;}
+@keyframes sheetUp{from{transform:translateY(44px); opacity:.4;} to{transform:none; opacity:1;}}
+.sheet-grip{width:40px; height:4px; border-radius:999px; background:rgba(var(--brown-rgb),.26); margin:2px auto 10px; flex:0 0 auto;}
+.sheet-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex:0 0 auto;}
+.sheet-kicker{display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px; font-size:13px; font-weight:800; letter-spacing:.02em; line-height:1.4; background:var(--terra); color:var(--terra-ink);}
+.sheet-chapter{font-size:12px; font-weight:700; color:var(--brown-2); letter-spacing:.02em; text-align:right;}
+.sheet-title{font-family:var(--serif); font-size:22px; font-weight:800; color:var(--paper-ink); margin-top:9px; line-height:1.34; flex:0 0 auto; letter-spacing:-.01em;}
+.sheet-body{overflow-y:auto; -webkit-overflow-scrolling:touch; padding:10px 0 4px; display:flex; flex-direction:column; gap:10px; min-height:0;}
+.oquote{border-left:3px solid var(--brown-2); background:rgba(var(--brown-rgb),.10); border-radius:0 10px 10px 0; padding:9px 12px;}
+.oq-label{display:block; font-family:var(--sans); font-size:11px; font-weight:800; color:var(--brown-2); letter-spacing:.07em; margin-bottom:3px;}
+.oquote blockquote{font-family:var(--serif); font-size:14.5px; line-height:1.72; font-weight:500; color:var(--paper-ink-2);}
+.coach{background:rgba(var(--brown-rgb),.10); border-left:3px solid var(--terra); border-radius:0 12px 12px 0; padding:10px 13px;}
+.coach-lead{font-family:var(--serif); font-size:16px; font-weight:800; color:var(--paper-ink); line-height:1.55; margin-bottom:3px;}
+.coach p.coach-body{font-family:var(--serif); font-size:14.6px; line-height:1.78; color:var(--paper-ink); font-weight:500;}
+.today-q{background:rgba(var(--brown-rgb),.12); border:1px dashed var(--paper-line-strong); border-radius:12px; padding:10px 13px;}
+.tq-label{display:inline-block; font-size:11px; font-weight:800; color:var(--brown); letter-spacing:.08em; margin-bottom:2px;}
+.today-q p{font-family:var(--serif); font-size:15px; font-weight:600; line-height:1.68; color:var(--paper-ink);}
+.sheet-foot{flex:0 0 auto; padding-top:10px; border-top:1px solid var(--paper-line);}
+.sheet-gauge{font-size:12.5px; font-weight:700; color:var(--paper-muted); margin-bottom:9px; text-align:center; line-height:1.5;}
+.sheet-gauge b{font-weight:800;}
+.sheet-gauge .up{color:var(--sheet-up);}
+.sheet-gauge .rose{color:var(--sheet-rose);}
+.sheet-gauge .down{color:var(--sheet-down);}
+
+/* ---------- reflection screen ---------- */
+.reflect-head h2{font-family:var(--serif); font-size:25px; font-weight:800; line-height:1.42; color:#F8F0E0; letter-spacing:-.01em;}
+.reflect-hint{margin-top:8px; font-size:13.5px; color:var(--cream-soft); line-height:1.68;}
+.recap{margin-top:14px; background:rgba(var(--panel-rgb),.72); border:1px solid var(--line-soft); border-radius:16px; padding:11px 13px;}
+.recap h3{font-size:12px; font-weight:800; color:var(--gold); letter-spacing:.05em; margin-bottom:7px;}
+.recap li{display:flex; gap:8px; font-size:12.5px; color:var(--cream-soft); line-height:1.55;}
+.recap li + li{margin-top:5px;}
+.recap li .s{flex:0 0 auto; color:var(--gold); font-weight:700;}
+.qblock{margin-top:16px;}
+.qblock-q{display:flex; gap:8px; align-items:baseline; font-family:var(--serif); font-size:16.5px; font-weight:800; color:#F8F0E0; line-height:1.5;}
+.qblock-q .qn{flex:0 0 auto; font-family:var(--sans); font-size:11.5px; font-weight:800; color:var(--btn-ink); background:linear-gradient(180deg,var(--btn-a),var(--btn-b)); border-radius:6px; padding:2px 7px; letter-spacing:.02em; vertical-align:1px;}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:9px;}
+.chip{min-height:44px; padding:8px 13px; border-radius:999px; border:1px solid var(--line); background:rgba(var(--cream-rgb),.055); color:var(--cream); font-size:14px; font-weight:700; line-height:1.35; transition:transform .12s ease, background .15s ease, border-color .15s ease, color .15s ease;}
+.chip:hover{border-color:var(--line);}
+.chip:active{transform:scale(.97);}
+.chip.sel{background:linear-gradient(180deg,var(--btn-a),var(--btn-b)); border-color:var(--btn-a); color:var(--btn-ink); box-shadow:0 6px 16px var(--btn-glow);}
+.who-row{margin-top:9px; display:flex; align-items:center; gap:8px;}
+.who-row label{flex:0 0 auto; font-size:12.5px; font-weight:700; color:var(--cream-mute);}
+#who-input{flex:1 1 auto; min-width:0; min-height:44px; border-radius:12px; border:1.5px solid var(--line); background:rgba(var(--cream-rgb),.05); color:#F8F0E0; padding:8px 12px; font-size:16px; font-family:var(--sans); outline:none;}
+#who-input::placeholder{color:rgba(var(--cream-rgb),.42);}
+#who-input:focus{border-color:var(--gold); background:rgba(var(--cream-rgb),.08);}
+.letter-block{margin-top:16px;}
+#letter-input{margin-top:10px; width:100%; min-height:112px; resize:vertical; border-radius:16px; border:1.5px solid var(--line); background:rgba(var(--cream-rgb),.06); color:#F8F0E0; padding:14px; font-family:var(--serif); font-size:16px; line-height:1.72; outline:none;}
+#letter-input::placeholder{color:rgba(var(--cream-rgb),.42);}
+#letter-input:focus{border-color:var(--gold); background:rgba(var(--cream-rgb),.085);}
+.counter{text-align:right; font-size:12px; color:var(--cream-mute); margin-top:5px; font-variant-numeric:tabular-nums;}
+
+/* ---------- result card ---------- */
+.result-head{text-align:center; margin:2px 0 12px;}
+.result-head .k{font-size:12px; font-weight:800; letter-spacing:.16em; color:var(--gold);}
+.result-head h2{font-family:var(--serif); font-size:26px; font-weight:800; color:#F8F0E0; margin-top:2px;}
+.card-paper{position:relative; background:linear-gradient(180deg,var(--paper-a) 0%,var(--paper-b) 100%); color:var(--paper-ink); border-radius:20px; padding:18px 17px 14px; box-shadow:0 18px 40px rgba(0,0,0,.42);}
+.card-paper:after{content:""; position:absolute; inset:6px; border:1px solid var(--paper-line); border-radius:14px; pointer-events:none;}
+.rc-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
+.rc-brand{font-family:var(--serif); font-weight:800; font-size:14.5px; color:var(--paper-ink);}
+.rc-brand-sub{font-size:10.5px; font-weight:700; letter-spacing:.07em; color:var(--brown-2); margin-top:2px;}
+.rc-genre{display:inline-flex; align-items:center; gap:5px; margin-top:6px; padding:3px 9px 3px 7px; border-radius:999px; font-size:11px; font-weight:800; color:var(--brown); background:rgba(var(--brown-rgb),.10); border:1px solid var(--paper-line-strong); line-height:1.45;}
+.rc-stamp{flex:0 0 auto; border:2px solid var(--red); color:var(--red); font-family:var(--serif); font-weight:800; font-size:14px; letter-spacing:.14em; padding:4px 5px 4px 8px; border-radius:8px; transform:rotate(7deg); opacity:.9; animation:stampIn .5s cubic-bezier(.2,1.4,.4,1) both;}
+@keyframes stampIn{0%{opacity:0; transform:rotate(7deg) scale(1.6);} 100%{opacity:.9; transform:rotate(7deg) scale(1);}}
+.rc-type{margin-top:14px; text-align:center; padding:12px 8px 13px; border-top:1px dashed var(--paper-line); border-bottom:1px dashed var(--paper-line);}
+.rc-label{display:block; font-size:11px; font-weight:800; letter-spacing:.12em; color:var(--brown-2);}
+.rc-type-name{font-family:var(--serif); font-size:28px; font-weight:800; color:var(--paper-ink); margin-top:4px; line-height:1.28; letter-spacing:-.01em;}
+.rc-type-desc{font-family:var(--serif); font-size:14px; line-height:1.72; color:var(--paper-soft); margin-top:6px; font-weight:500;}
+.rc-mood{display:flex; flex-direction:column; gap:7px; margin-top:12px;}
+.rc-mood-row{display:grid; grid-template-columns:104px 1fr 30px; align-items:center; gap:8px;}
+.rc-mood-name{font-size:11.5px; font-weight:800; color:var(--paper-muted); white-space:nowrap;}
+.rc-mood-track{height:8px; border-radius:999px; background:rgba(var(--brown-rgb),.16); overflow:hidden;}
+.rc-mood-fill{height:100%; border-radius:999px;}
+.rc-mood-fill.mask{background:linear-gradient(90deg,var(--mask-a),var(--mask-b));}
+.rc-mood-fill.heart{background:linear-gradient(90deg,var(--heart-a),var(--heart-b));}
+.rc-mood-val{font-size:12.5px; font-weight:800; color:var(--paper-ink); text-align:right; font-variant-numeric:tabular-nums;}
+.rc-letter{margin-top:13px; padding:12px 14px 11px; border-radius:14px; background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.18)); border:1px solid var(--paper-line);}
+.rc-letter .rc-label{margin-bottom:6px;}
+.rc-letter p{font-family:var(--serif); font-size:15px; line-height:1.78; color:var(--paper-ink); font-weight:600; margin-bottom:2px;}
+.rc-letter p.to{color:var(--paper-say); font-weight:800;}
+.rc-letter .rc-sig{font-family:var(--sans); font-size:12px; font-weight:600; color:var(--brown-2); margin-top:6px; text-align:right; margin-bottom:0;}
+.rc-block{margin-top:13px;}
+.rc-points{margin-top:6px; display:flex; flex-direction:column; gap:7px;}
+.rc-points li{display:flex; gap:8px; align-items:flex-start; font-family:var(--serif); font-size:13.5px; line-height:1.66; color:var(--paper-ink); font-weight:500;}
+.rc-points li .p-tag{flex:0 0 auto; align-self:flex-start; font-family:var(--sans); font-size:11px; font-weight:800; color:var(--brown); background:rgba(var(--brown-rgb),.10); border:1px solid var(--paper-line-strong); padding:2px 7px; border-radius:6px; letter-spacing:.02em; line-height:1.5; margin-top:1px;}
+.rc-check{margin-top:6px; display:flex; flex-direction:column; gap:6px;}
+.rc-check li{display:flex; gap:8px; align-items:flex-start; font-family:var(--serif); font-size:13.5px; line-height:1.66; color:var(--paper-ink); font-weight:500;}
+.rc-check .ck-q{flex:0 0 auto; font-family:var(--sans); font-size:11px; font-weight:800; color:var(--brown); background:rgba(var(--brown-rgb),.10); border:1px solid var(--paper-line-strong); padding:2px 7px; border-radius:6px; line-height:1.5; margin-top:1px;}
+.rc-thought{margin-top:6px; font-family:var(--serif); font-size:15px; line-height:1.7; font-weight:600; color:var(--paper-ink); background:rgba(var(--brown-rgb),.12); border-left:3px solid var(--brown-2); border-radius:0 10px 10px 0; padding:10px 12px;}
+.rc-choices{margin-top:6px; display:flex; flex-direction:column; gap:6px;}
+.rc-choices li{display:flex; gap:7px; align-items:flex-start; font-size:12.5px; line-height:1.55; color:var(--paper-ink-2);}
+.rc-choices .s{flex:0 0 auto; font-weight:800; color:var(--brown-2);}
+.rc-expand-block{margin-top:13px; padding:10px 12px; border-radius:12px; background:rgba(var(--brown-rgb),.08); border:1px dashed var(--paper-line-strong);}
+.rc-expand{font-family:var(--sans); font-size:11.8px; line-height:1.62; color:var(--paper-muted); font-weight:600;}
+.rc-foot{margin-top:14px; text-align:center; font-size:11px; color:var(--paper-faint); letter-spacing:.04em;}
+.closing-note{margin-top:14px; padding:13px 14px; border-radius:16px; background:rgba(var(--panel-rgb),.72); border:1px solid var(--line-soft);}
+.closing-note p{font-family:var(--serif); font-size:13.5px; line-height:1.76; color:var(--cream-soft); font-weight:500;}
+.closing-note .closing-expand{font-family:var(--sans); font-size:11.8px; line-height:1.62; color:var(--cream-mute); margin-top:9px; padding-top:9px; border-top:1px dashed var(--line-soft); font-weight:600;}
+.share-view{margin-top:2px; background:rgba(var(--panel-rgb),.72); border:1px solid var(--line-soft); border-radius:14px; padding:11px 13px 12px;}
+.share-label{font-size:12px; font-weight:800; color:var(--gold); letter-spacing:.04em; margin-bottom:7px; display:flex; flex-wrap:wrap; gap:4px 6px; align-items:baseline;}
+.share-label span{font-weight:600; color:var(--cream-mute); letter-spacing:0;}
+.share-view pre{white-space:pre-wrap; word-break:break-word; font-family:var(--sans); font-size:12.5px; line-height:1.66; color:#EADFCB; -webkit-user-select:text; user-select:text; cursor:text; -webkit-touch-callout:default;}
+.result-actions{margin-top:14px; display:flex; flex-direction:column; gap:10px;}
+.result-actions .btn{margin-top:0;}
+.copy-msg{margin-top:-2px; font-size:12.5px; font-weight:700; color:var(--delta-up); text-align:center; min-height:18px;}
+
+/* ---------- illustration motion ---------- */
+.float-a{animation:floatA 3.4s ease-in-out infinite alternate;}
+.float-b{animation:floatB 4.4s ease-in-out infinite alternate-reverse;}
+@keyframes floatA{from{transform:translate(0,0);} to{transform:translate(-5px,4px);}}
+@keyframes floatB{from{transform:translate(0,0);} to{transform:translate(4px,-3px);}}
+.glow-breathe{animation:breathe 4.2s ease-in-out infinite alternate;}
+@keyframes breathe{from{opacity:.78;} to{opacity:1;}}
+.steam{animation:steamRise 3.4s ease-in-out infinite alternate;}
+@keyframes steamRise{from{transform:translateY(1.5px); opacity:.35;} to{transform:translateY(-3px); opacity:.72;}}
+.petal{animation:petalFall 5.2s ease-in-out infinite alternate;}
+@keyframes petalFall{from{transform:translate(0,0) rotate(0deg);} to{transform:translate(-8px,10px) rotate(16deg);}}
+.twinkle{animation:twinkle 2.8s ease-in-out infinite alternate;}
+@keyframes twinkle{from{opacity:.35;} to{opacity:.95;}}
+
+/* 작은 화면·짧은 화면 */
+@media (max-height: 690px){
+  .title-inner{padding-top:calc(100dvh - 380px);}
+  .title-main{font-size:clamp(34px, 11vw, 44px);}
+  .lede{font-size:14px; line-height:1.6; margin-top:8px;}
+  .facts{margin:9px 0 11px;}
+  .fineprint{margin-top:9px;}
+}
+@media (max-width: 345px){
+  .kicker{font-size:11.2px; letter-spacing:.05em;}
+  .byline{font-size:12px;}
+  .lede{font-size:14px;}
+  .g-row{grid-template-columns:96px 1fr 22px 28px; gap:5px;}
+  .ch-text{font-size:14.5px;}
+  .chip{font-size:13.5px; padding:7px 11px;}
+  .rc-mood-row{grid-template-columns:96px 1fr 28px; gap:6px;}
+  .rc-brand{font-size:13.5px;}
+  .rc-type-name{font-size:25px;}
+}
+@media (max-height: 640px){
+  .sheet-panel{padding:6px 16px calc(12px + env(safe-area-inset-bottom)); max-height:94dvh;}
+  .sheet-grip{margin:2px auto 6px;}
+  .sheet-title{font-size:20px; margin-top:6px;}
+  .sheet-body{padding:7px 0 1px; gap:6px;}
+  .oquote{padding:8px 11px;}
+  .oquote blockquote{font-size:13.4px; line-height:1.56;}
+  .coach{padding:8px 11px;}
+  .coach-lead{font-size:14.6px; line-height:1.42;}
+  .coach p.coach-body{font-size:13.4px; line-height:1.56;}
+  .today-q{padding:7px 11px;}
+  .today-q p{font-size:14px; line-height:1.5;}
+  .sheet-foot{padding-top:7px;}
+  .sheet-gauge{font-size:11.8px; margin-bottom:6px;}
+  .sheet-foot .btn{min-height:50px; font-size:15.5px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation-duration:.001ms!important; animation-iteration-count:1!important; transition-duration:.001ms!important;}
+}
+
+</style>
+</head>
+<body>
+
+<main class="app" id="app">
+
+  <!-- ===== 타이틀 ===== -->
+  <section class="screen on" id="screen-title" tabindex="-1" aria-labelledby="t-title">
+    <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
+    <div class="hero-fade" aria-hidden="true"></div>
+    <div class="title-inner">
+      <p class="kicker">고전 다시 읽기 : 나를 만나는 문학</p>
+      <p class="genre-row"><span class="genre-badge" id="genre-badge"><span class="gb-dot" aria-hidden="true"></span>고전 소설</span><span class="genre-meta">조선 후기 · 판소리계 소설</span></p>
+      <h1 class="title" id="t-title"><span class="title-main">흥부전</span></h1>
+      <p class="byline">작자 미상 · 조선 후기 — 착한 마음과 나눔, 오늘의 나</p>
+      <p class="lede">제비 다리를 고쳐 준 흥부에게 찾아온 박 하나.<br />현실의 무게 앞에서도 나눔의 마음을 지켜 봅니다.</p>
+      <ul class="facts" aria-label="안내">
+        <li>약 3~5분</li>
+        <li>선택 4번</li>
+        <li>정답 없음</li>
+      </ul>
+      <button class="btn primary" id="btn-start" type="button">조용히 읽어 보기</button>
+      <button class="btn ghost" id="btn-continue" type="button" hidden>지난번 내 편지 카드 보기</button>
+      <div class="look-card" id="look-card">
+        <button class="look-toggle" id="look-toggle" type="button" aria-expanded="false" aria-controls="look-body">
+          <span class="look-ic" aria-hidden="true">📖</span>
+          <span class="look-title">원작 한눈에 보기</span>
+          <span class="look-sub">배경 · 줄거리 · 주제</span>
+          <span class="look-chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="look-body" id="look-body">
+          <div class="look-inner">
+            <dl class="look-list">
+              <div class="look-row"><dt>작가 · 발표 시기</dt><dd>작자 미상 · 조선 후기(18세기~19세기 경판본·완판본 전승), 판소리계 소설</dd></div>
+              <div class="look-row"><dt>시대적 배경</dt><dd>조선 후기 농촌. 부모의 재산을 독차지한 형과 쫓겨난 동생의 대비, 그리고 판소리 특유의 해학과 과장이 배경입니다.</dd></div>
+              <div class="look-row"><dt>전체 줄거리</dt><dd>부모의 전답을 혼자 차지한 형 놀부는 어진 동생 흥부를 건넌산 언덕 아래로 쫓아낸다. 굶주린 흥부는 처마 밑에서 다리가 부러진 새끼 제비를 고쳐 주고, 이듬해 제비가 물어다 준 박씨를 울타리 밑에 심어 가을에 박을 탄다. 박에서 금은보화와 새 집, 소와 밭이 쏟아져 흥부 일가는 가난에서 벗어난다. 소문을 들은 놀부는 일부러 제비 다리를 부러뜨려 박씨를 얻어 더 큰 박을 타지만, 그의 박에서는 도깨비와 망령이 나와 그의 못된 짓을 벌한다. 놀부는 흥부에게 빌고, 흥부는 형을 다시 받아들여 화해한다.</dd></div>
+              <div class="look-row"><dt>핵심 주제 · 읽는 포인트</dt><dd>판소리 특유의 해학과 과장, ‘착함과 보상’의 의미를 오늘의 관점에서 묻는 것, 그리고 나눔이 주는 기쁨을 읽는 것이 포인트입니다.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <p class="fineprint">《흥부전》의 장면을 성인의 마음으로 다시 읽는 5분 마음 산책. 시험도, 정답도 없습니다.</p>
+      <p class="maker"><a href="https://chaminjae.or.kr/peopleworks/" target="_blank" rel="noopener noreferrer">제작 · 주식회사 피플원</a></p>
+    </div>
+  </section>
+
+  <!-- ===== 장면 ===== -->
+  <section class="screen" id="screen-scene" tabindex="-1" aria-label="이야기 장면"></section>
+
+  <!-- ===== 마음 성찰 (편지) ===== -->
+  <section class="screen" id="screen-reflect" tabindex="-1" aria-labelledby="reflect-title">
+    <header class="topbar">
+      <span class="topbar-label">마무리 · 오늘의 나에게</span>
+      <span class="topbar-right">정답 없음</span>
+    </header>
+    <div class="reflect-head">
+      <h2 id="reflect-title">오늘의 나에게<br />한 장의 편지를</h2>
+      <p class="reflect-hint">네 번의 선택을 지나 여기까지 왔어요. 정답을 맞히는 대신, 오늘의 내 마음을 천천히 들여다봐요.</p>
+    </div>
+    <div class="recap" aria-label="나의 네 가지 선택">
+      <h3>나의 네 가지 선택</h3>
+      <ul id="recap"></ul>
+    </div>
+    <div class="qblock">
+      <p class="qblock-q" id="q1-label"><span class="qn" aria-hidden="true">Q1</span><span>요즘 나를 서운하게 하는 “현실의 무게”는?</span></p>
+      <div class="chips" id="q1-chips" role="group" aria-labelledby="q1-label"></div>
+    </div>
+    <div class="qblock">
+      <p class="qblock-q" id="q2-label"><span class="qn" aria-hidden="true">Q2</span><span>오늘 내가 받은 기쁨의 한 조각을 누군가에게 나눈다면?</span></p>
+      <div class="chips" id="q2-chips" role="group" aria-labelledby="q2-label"></div>
+      <div class="who-row">
+        <label for="who-input">그 사람은</label>
+        <input id="who-input" type="text" maxlength="16" placeholder="예: 형님처럼, 이웃, 식구, 나 자신" autocomplete="off" />
+      </div>
+    </div>
+    <div class="letter-block">
+      <p class="qblock-q" id="letter-label"><span class="qn" aria-hidden="true">편지</span><span>나에게 쓰는 한 줄 편지</span></p>
+      <p class="reflect-hint" style="margin-top:4px">정답도, 잘 쓴 글이어야 한다는 부담도 내려놓고, 오늘 꼭 해 주고 싶은 말 한 줄을 적어 보세요.</p>
+      <label class="sr-only" for="letter-input">나에게 쓰는 한 줄 편지</label>
+      <textarea id="letter-input" maxlength="150" rows="3" placeholder="예: 오늘의 나에게 — 가난해도 손을 내밀 줄 아는 사람이 되자."></textarea>
+      <p class="counter"><span id="letter-count">0</span> / 150</p>
+    </div>
+    <button class="btn primary" id="btn-finish" type="button" style="margin-top:12px">내게 쓰는 편지 카드 완성하기</button>
+    <button class="btn text" id="btn-skip-letter" type="button">편지 없이 마무리하기</button>
+  </section>
+
+  <!-- ===== 결과 카드 ===== -->
+  <section class="screen" id="screen-result" tabindex="-1" aria-labelledby="result-title">
+    <div class="result-head">
+      <p class="k">오늘의 마음 편지</p>
+      <h2 id="result-title">나를 만나는 편지 카드</h2>
+    </div>
+    <article class="card-paper" aria-label="나를 만나는 편지 카드">
+      <header class="rc-top">
+        <div>
+          <p class="rc-brand">흥부전 : 나를 만나는 문학</p>
+          <p class="rc-brand-sub">고전 다시 읽기 · 성인판 마음 산책</p>
+          <p class="rc-genre" id="rc-genre"><span class="gb-dot" aria-hidden="true"></span>고전 소설</p>
+        </div>
+        <div class="rc-stamp" aria-hidden="true">마음</div>
+      </header>
+      <div class="rc-type">
+        <p class="rc-label">나의 독서 성향</p>
+        <p class="rc-type-name" id="rc-type"></p>
+        <p class="rc-type-desc" id="rc-type-desc"></p>
+      </div>
+      <div class="rc-mood" role="group" aria-label="오늘의 마음 두 갈래">
+        <div class="rc-mood-row"><span class="rc-mood-name" id="rc-mask-name"></span><div class="rc-mood-track"><div class="rc-mood-fill mask" id="rc-mask"></div></div><span class="rc-mood-val" id="rc-mask-v">0</span></div>
+        <div class="rc-mood-row"><span class="rc-mood-name" id="rc-heart-name"></span><div class="rc-mood-track"><div class="rc-mood-fill heart" id="rc-heart"></div></div><span class="rc-mood-val" id="rc-heart-v">0</span></div>
+      </div>
+      <div class="rc-letter">
+        <p class="rc-label">나에게 보내는 편지</p>
+        <div id="rc-letter"></div>
+        <p class="rc-sig">— 《흥부전》을 다시 읽으며</p>
+      </div>
+      <div class="rc-block">
+        <p class="rc-label">핵심 울림 3가지</p>
+        <ul class="rc-points" id="rc-echoes"></ul>
+      </div>
+      <div class="rc-block">
+        <p class="rc-label">오늘의 마음 체크</p>
+        <ul class="rc-check" id="rc-check"></ul>
+      </div>
+      <div class="rc-block">
+        <p class="rc-label">나의 한 줄 편지</p>
+        <p class="rc-thought" id="rc-thought"></p>
+      </div>
+      <div class="rc-block">
+        <p class="rc-label">나의 네 가지 선택</p>
+        <ul class="rc-choices" id="rc-choices"></ul>
+      </div>
+      <div class="rc-block rc-expand-block">
+        <p class="rc-expand" id="rc-expand">이 작품은 핵심 장면 4컷 버전입니다. 수업용 심화 학습 시 전체 줄거리 요약과 추가 장면·회차별 활동으로 확장할 수 있습니다.</p>
+      </div>
+      <footer class="rc-foot">작자 미상 《흥부전》 · 조선 후기 · <span id="rc-date"></span></footer>
+    </article>
+    <div class="closing-note"><p id="closing-note"></p><p class="closing-expand" id="closing-expand">이 작품은 핵심 장면 4컷 버전입니다. 수업용 심화 학습 시 전체 줄거리 요약과 추가 장면·회차별 활동으로 확장할 수 있습니다.</p></div>
+    <p class="maker maker-result"><a href="https://chaminjae.or.kr/peopleworks/" target="_blank" rel="noopener noreferrer">제작 · 주식회사 피플원</a></p>
+    <div class="result-actions">
+      <button class="btn primary" id="btn-copy" type="button">공유용 텍스트 복사</button>
+      <p class="copy-msg" id="copy-msg" role="status" aria-live="polite"></p>
+      <div class="share-view" id="share-view">
+        <p class="share-label">공유용 텍스트 <span>· 길게 눌러 복사</span></p>
+        <pre id="share-text"></pre>
+      </div>
+      <button class="btn ghost" id="btn-restart" type="button">처음부터 다시 하기</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- 마음 거울 바텀시트 -->
+<div class="sheet" id="sheet" hidden></div>
+<div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var CFG = {"key": "classic.heungbu.v1", "title": "흥부전", "author": "작자 미상", "year": "조선 후기", "genre": "고전 소설", "start": {"mask": 44, "heart": 44}, "gauges": {"mask": "현실의 서운함", "heart": "나눔의 기쁨"}, "coachLead": "당신이 그렇게 고른 마음, 충분히 이해해요.", "scenes": [{"title": "건넌산 언덕 아래 — 쫓겨난 흥부", "place": "경상도 견냥도 · 놀부 집과 흥부의 오막살이", "illus": "s1", "story": [{"text": "“놀부는 형이오 흥부는 아이라.” 놀부는 부모가 물려준 전답을 혼자 차지하고, 어진 동생 흥부를 건넌산 언덕 아래로 내쫓았다. 나가며 조롱하고, 들어가며 비양했다."}, {"text": "놀부의 심술은 이루 말할 수 없다. 초상난 데 춤추기, 불붓는 데 부채질하기, 우는 아이 볼기 치기… 동네 사람들은 그를 손가락질했지만, 놀부는 재산이 많아 호의호식했다."}, {"text": "흥부는 오막살이에서 아내와 자식 열둘을 데리고 산다. 집은 새도 안 날 만큼 헐었고, 굶는 아이들이 “젖 달라, 밥 달라” 울어 댄다."}, {"text": "그래도 흥부는 마음이 인후하여 이웃의 어려움을 보면 그냥 지나치지 못한다. 오늘도 굶주린 아이들에게 줄 죽 한 그릇이 없다."}], "prompt": "형에게 쫓겨나 굶는 아이들 앞에 선 흥부, 나라면?", "choices": {"A": {"text": "“형님이 나를 이렇게 만들었다” — 서운함이 먼저 올라온다", "headline": "억울한 마음이 차오를 때", "quote": {"who": "원작", "text": "놀부는 형이오 흥부는 아이라. 놀부 심사 무기하여…"}, "coach": "억울한 마음이 차오르는 건 당연해요. 나만 굶고, 나만 헐린 집에 산다는 서운함은 사람을 지치게 합니다. 그런데 그 서운함이 가슴을 다 채우면, 정작 눈앞의 아이들이 보이지 않게 됩니다. 서운함은 억울함의 이름이고, 그것은 적이 아닙니다.", "question": "요즘 나를 가장 서운하게 하는 “형님 같은” 사람은 누구인가요?", "d": {"mask": 12, "heart": 4}, "summary": "“형님이 나를 이렇게 만들었다”며 서운해했다"}, "B": {"text": "“서운해도 아이들은 배불리 먹자” — 놀부 생각 말고 오늘의 밥상부터", "headline": "서운함을 내려놓고 밥상을 차리다", "quote": {"who": "원작", "text": "흥부 마음 인후하여 청산녹수와 곤륜옥결이라 성덕을 본받고 악인을 제어하며 물욕의 탐이 없고 득색에 무심하니…"}, "coach": "원작의 흥부는 형이 준 것 없이도 마음이 인후했다고 해요. 서운함을 모르는 사람이 아니라, 서운함보다 지금 눈앞의 사람을 먼저 챙긴 사람이지요. 억울함을 내려놓는 것이 아니라, 그것에 내 하루를 다 내어주지 않는 것 — 그게 착한 마음의 비결입니다.", "question": "오늘 서운함보다 먼저 챙겨야 할 “눈앞의 사람”은 누구인가요?", "d": {"mask": -10, "heart": 14}, "summary": "서운함을 내려놓고 오늘의 밥상부터 챙겼다"}}}, {"title": "제비 다리 — 작은 연민", "place": "흥부의 오막살이 · 처마 밑 제비집", "illus": "s2", "story": [{"text": "봄이 되자 제비 한 쌍이 흥부의 처마 밑에 집을 짓는다. 어느 날 새끼 제비 한 마리가 둥지에서 떨어져 두 발목이 부러지고 피를 흘린다."}, {"text": "흥부는 제비를 주워 들고 잔잉히 여겨 말한다. “불상하다, 이 제비야.” 아내는 한숨을 쉬지만, 흥부는 약을 구해 제비의 다리를 감아 주고 매일 먹이를 챙긴다."}, {"text": "이듬해 봄, 그 제비가 돌아와 흥부에게 박씨 한 알을 물어다 준다. “네 박씨를 갖다가 주어 은혜를 갚으라”는 제비 황제의 말을 전하듯. 흥부는 박씨를 울타리 밑에 심었다."}, {"text": "그리고 놀부는 그 소식을 듣고 일부러 제비 다리를 부러뜨려 자기 처마 밑에 둥지를 짓게 하고 박씨를 얻어 간다."}], "prompt": "제비 한 마리의 다리 앞에서, 나라면?", "choices": {"A": {"text": "“먹을 것도 없는데 제비는 무슨…” — 지나간다", "headline": "현실이 급할 때 연민은 작아진다", "quote": {"who": "원작", "text": "어린 자식 젖 달라 울고 자란 자식 밥 달라 우니…"}, "coach": "굶는 제비를 돌보는 것이 사치처럼 느껴질 때가 있어요. 현실이 급하면 사람의 마음은 눈앞의 밥으로 좁아집니다. 그 좁아진 마음은 나쁜 게 아니라 지친 마음이지요. 다만 그럴 때일수록 작은 연민 하나가 나를 다시 사람답게 해 줍니다.", "question": "요즘 “그럴 여유 없다”며 지나쳐 버린 작은 연민이 있나요?", "d": {"mask": 12, "heart": 5}, "summary": "“먹을 것도 없는데” 하며 지나가 버렸다"}, "B": {"text": "“다리 부러진 제비다, 고쳐 주자” — 작은 손을 내민다", "headline": "가난해도 내밀 수 있는 손", "quote": {"who": "원작", "text": "불상하다 이 제비야. …네 박씨를 갖다가 주어 은혜를 갚으라 하니…"}, "coach": "흥부는 제비 한 마리에게도 손을 내밀었어요. 가난은 사람을 좁게 만들기도 하지만, 그것이 모든 사람을 그렇게 만들지는 않습니다. 작은 연민 하나가 사람을 다시 사람답게 하고, 때로 그 작은 씨앗이 한 계절을 바꾸기도 하지요.", "question": "오늘 “작은 연민”으로 내밀 수 있는 손 하나는 무엇인가요?", "d": {"mask": -10, "heart": 14}, "summary": "“고쳐 주자”며 제비에게 손을 내밀었다"}}}, {"title": "박이 열리다 — 기쁨을 나눌 사람", "place": "흥부의 울타리 밑 · 가을", "illus": "s3", "story": [{"text": "가을, 울타리 밑 박 하나가 커다랗게 여문다. 흥부가 박을 타 보자. 사람 머리만 한 박이 어찌나 무거운지 베어지지 않는다."}, {"text": "박을 톱으로 켜는 순간, 안에서 보물이 쏟아진다. 금은보화, 곡식, 비단, 새 집, 소와 밭까지. 흥부 일가의 굶주린 시절이 끝난다."}, {"text": "흥부는 기뻐하며 “이제 형님께도 좋은 것을 나누어 드려야지” 한다. 아내가 만류하지만 그는 고개를 젓는다. “형님이 우리를 쫓아내지 않았더라면, 이 기쁨을 누구와 나누겠소.”"}, {"text": "소문을 들은 놀부도 박을 얻어 와 커다란 박을 탄다. 그러나 그의 박에서는 도깨비와 망령이 나와 “네가 흥부에게 못한 짓”을 낱낱이 꾸짖는다."}], "prompt": "박이 열려 모든 것이 손에 들어온 순간, 나라면?", "choices": {"A": {"text": "“이제 좋은 것을 다 내 차지” — 나눔을 미루고 내 것부터 챙긴다", "headline": "기쁨을 혼자 쥐면 가벼워지지 않는다", "quote": {"who": "원작", "text": "놀부는 형이오 흥부는 아이라. 놀부 심사 무기하여…"}, "coach": "원작의 놀부도 박에서 보물을 얻은 뒤 더 큰 박을 탔어요. 얻을 것은 다 얻고 나누기만 잊었지요. 기쁨은 혼자 쥐면 오히려 무거워집니다. 오늘은 내가 얻은 것 중 하나를 “누구와 나눌까”를 먼저 물어 보세요.", "question": "요즘 나는 어떤 기쁨을 “나만의 것”으로 쥐고 있나요?", "d": {"mask": 13, "heart": 5}, "summary": "“내 차지”라며 나누기를 미뤘다"}, "B": {"text": "“형님께도 나누어 드려야지” — 기쁨을 첫사람과 나눈다", "headline": "나눔은 내가 받은 기쁨의 첫째 쓰임", "quote": {"who": "원작", "text": "물욕의 탐이 없고 득색에 무심하니…"}, "coach": "흥부는 가난 때문에 형을 미워하지 않았어요. 보물을 얻고 나서도 제일 먼저 형님께 나눌 생각을 했지요. 나눔은 여유가 생겼을 때 비로소 하는 일이 아니라, 기쁨을 진짜 기쁨으로 만드는 첫 번째 쓰임입니다.", "question": "오늘 내가 받은 기쁨을 가장 먼저 나눌 사람은 누구인가요?", "d": {"mask": -12, "heart": 16}, "summary": "“형님께도 나누어 드려야지” 하고 첫 기쁨을 나누었다"}}}, {"title": "흥부는 착해서 박을 탄다? — 착함의 값을 묻다", "place": "놀부의 집 · 흥부의 새 집", "illus": "s4", "story": [{"text": "놀부는 도깨비에게 혼이 나서 흥부를 찾아가 빌고, 흥부는 형을 다시 받아들인다. 이 이야기는 오래도록 “흥부는 착해서 박을 타고, 놀부는 나빠서 벌을 받는다”고 전해진다."}, {"text": "그런데 어른이 되어 다시 읽어 보면, 흥부의 착함은 그저 “보상받기 위한 착함”이 아니었어요. 굶는 아이들 앞에서도, 제비 한 마리 앞에서도, 그는 먼저 손을 내밀었지요."}, {"text": "다만 현실의 무게는 만만치 않습니다. 착한 마음만으로는 밥이 되지 않을 때가 많아요. 흥부처럼 “아이들이 굶는다”는 현실 앞에서, 나는 오늘 무엇을 해야 할까."}, {"text": "흥부의 기쁨은 박에서 나온 보물이 아니라, “그래도 나는 형을 미워하지 않았고, 연민을 잃지 않았다”는 데서 왔는지도 모른다."}], "prompt": "착함과 현실의 무게 사이에서 — 오늘의 나라면?", "choices": {"A": {"text": "“착하게 살면 손해만 본다” — 마음을 닫고 내 몫만 지킨다", "headline": "현실의 무게가 마음을 닫게 할 때", "quote": {"who": "원작", "text": "빈 방안에 자식은 풀마다 나 하니…"}, "coach": "착하게 살면 손해 본다는 말이 틀리지 않을 때도 있어요. 현실은 만만치 않지요. 그런데 마음을 닫으면 손해는 막을 수 있어도, 사람이 조금씩 메마릅니다. 오늘은 “다 주지 않아도, 한 번은 내밀어 보는” 정도만 해 보세요.", "question": "요즘 “손해 볼까 봐” 닫아 둔 내 마음의 문은 무엇인가요?", "d": {"mask": 12, "heart": 5}, "summary": "“손해만 본다”며 마음을 닫고 내 몫만 지켰다"}, "B": {"text": "“내가 받은 만큼은, 오늘 한 사람에게 나눠 보자”", "headline": "현실을 알기에 더 귀한 나눔", "quote": {"who": "원작", "text": "물욕의 탐이 없고 득색에 무심하니, 마음이 이러하매 부귀를 바랄소냐."}, "coach": "원작은 흥부를 “물욕의 탐이 없고 득색에 무심한” 사람이라고 했어요. 현실의 무게를 알면서도 마음을 닫지 않는 것 — 그것이 가장 어려운 착함이지요. 오늘 내가 받은 만큼의 한 조각을 누군가에게 나눌 때, 그 나눔은 손해가 아니라 내가 받은 기쁨을 완성하는 일이 됩니다.", "question": "오늘 내가 받은 것 중 “한 조각”을 나눌 수 있는 사람은 누구인가요?", "d": {"mask": -14, "heart": 18}, "summary": "“받은 만큼 오늘 한 사람에게 나눠 보자” 했다"}}}], "types": [{"min": 0, "max": 1, "name": "현실을 챙기는 가장", "desc": "마음의 여유보다 밥상부터 걱정하는 사람이에요. 그 현실감이 가족을 굶기지 않게 지켜 왔지요. 다만 마음의 문을 조금만 열어 두면, 나눔의 기쁨도 들어옵니다.", "letter": ["사랑하는 나에게,", "현실의 무게를 혼자 견뎌 온 당신.", "밥상을 먼저 챙기는 그 마음도 사랑입니다.", "오늘은 마음의 문을 조금만 열어 두어도 좋아요."]}, {"min": 2, "max": 2, "name": "서운함과 나눔 사이", "desc": "서운함이 올라올 때도 있지만, 이내 아이들과 이웃을 먼저 챙기는 사람이에요. 그 사이에서 균형을 배워 가고 있습니다.", "letter": ["사랑하는 나에게,", "서운함과 나눔 사이에서 한 번 더 마음을 쓴 당신.", "그 한 번의 마음이 오늘의 밥상을 따뜻하게 했어요.", "오늘은 그 마음을 스스로 안아 주세요."]}, {"min": 3, "max": 3, "name": "작은 연민을 실천하는 사람", "desc": "제비 한 마리, 굶는 아이 하나를 그냥 지나치지 않는 사람이에요. 작은 연민이 한 계절을 바꾸는 것을 몸으로 보여 주었습니다.", "letter": ["사랑하는 나에게,", "작은 연민의 손을 내밀 줄 아는 오늘의 당신.", "그 손이 누군가의 한 계절을 바꿉니다.", "오늘은 그 손을 오래 기억해 주세요."]}, {"min": 4, "max": 4, "name": "나눌 줄 아는 큰 박", "desc": "현실의 무게를 알면서도 마음을 닫지 않고, 받은 기쁨을 첫사람과 나눌 줄 아는 사람이에요. 흥부의 박은 바로 그 마음에서 열렸습니다.", "letter": ["사랑하는 나에게,", "현실을 알면서도 마음을 닫지 않은 당신.", "받은 기쁨을 나눌 줄 아는 그 마음이 진짜 박입니다.", "오늘의 나눔을 오래 이어 가세요."]}], "echoes": [{"tag": "서운함", "text": "억울함은 적이 아니에요. 다만 그 서운함에 내 하루를 다 내어주지 않아도 됩니다."}, {"tag": "제비 다리", "text": "가난해도 내밀 수 있는 작은 손이 한 계절을 바꿉니다."}, {"tag": "나눔", "text": "나눔은 여유가 생겼을 때 하는 일이 아니라, 기쁨을 진짜 기쁨으로 만드는 첫째 쓰임이에요."}], "closing": "《흥부전》은 착한 동생 흥부와 욕심 많은 형 놀부의 이야기예요. 그런데 어른이 되어 읽으면 묻습니다. 흥부의 착함은 정말 “보상받기 위한 착함”이었을까요. 굶주린 날에도 제비 한 마리에게 손을 내민 그 마음은, 박이 열리기 전부터 이미 씨앗이었습니다.", "check1": {"q": "요즘 나를 서운하게 하는 “현실의 무게”는?", "tag": "서운함", "line": "요즘 나의 서운함", "empty": "요즘 나의 서운함 — 오늘은 가만히 들여다보았어요", "opts": ["나만 손해 보는 것 같은 마음", "형편이 나를 짓누르는 느낌", "노력만큼 돌아오지 않는 서운함", "누군가에게 못한 말을 삼키는 마음", "혼자 참는 마음"]}, "check2": {"q": "오늘 내가 받은 기쁨의 한 조각을 누군가에게 나눈다면?", "tag": "나눔", "empty": "나눌 한 조각 — 아직 마음속에 담아 두었어요", "whoLabel": "그 사람은", "whoPlaceholder": "예: 형님처럼, 이웃, 식구, 나 자신", "opts": ["따뜻한 한 끼", "작은 선물 한 가지", "내 시간 한 조각", "“고마워, 함께 하자”", "“이걸 나눠 먹자”"]}, "shareExpand": "이 작품은 핵심 장면 4컷 버전입니다. 수업용 심화 학습 시 전체 줄거리 요약과 추가 장면·회차별 활동으로 확장할 수 있습니다."};
+  var HERO = "<svg viewBox=\"0 0 390 844\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"hb-hsky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3B331B\"/><stop offset=\".55\" stop-color=\"#262012\"/><stop offset=\"1\" stop-color=\"#16130B\"/></linearGradient><radialGradient id=\"hb-hglow\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#FBF0CF\" stop-opacity=\".6\"/><stop offset=\".5\" stop-color=\"#DDBE72\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#DDBE72\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"390\" height=\"844\" fill=\"url(#hb-hsky)\"/><circle class=\"glow-breathe\" cx=\"292\" cy=\"112\" r=\"180\" fill=\"url(#hb-hglow)\"/><circle cx=\"292\" cy=\"112\" r=\"42\" fill=\"#FBF0CF\" opacity=\".92\"/><path d=\"M0 320 Q80 250 170 290 Q260 244 340 284 Q370 272 390 286 L390 470 L0 470 Z\" fill=\"#2A2416\"/><g><path d=\"M30 318 L180 218 L330 318 L312 336 L180 250 L48 336 Z\" fill=\"#3E321C\"/><rect x=\"70\" y=\"326\" width=\"220\" height=\"150\" fill=\"#221C10\"/><rect x=\"148\" y=\"360\" width=\"64\" height=\"116\" fill=\"#E8C860\" opacity=\".35\"/><path d=\"M30 318 L180 218 L330 318\" fill=\"none\" stroke=\"#EED9A0\" stroke-width=\"1.6\" opacity=\".3\"/></g><g fill=\"none\" stroke=\"#5E6B2E\" stroke-width=\"7\" stroke-linecap=\"round\"><path d=\"M392 470 Q350 330 292 300 Q250 280 232 300\"/><path d=\"M320 320 Q336 360 330 404\"/></g><g><ellipse cx=\"330\" cy=\"432\" rx=\"34\" ry=\"42\" fill=\"#E8C860\"/><ellipse cx=\"330\" cy=\"432\" rx=\"22\" ry=\"30\" fill=\"#C7A142\" opacity=\".5\"/><ellipse cx=\"274\" cy=\"336\" rx=\"26\" ry=\"32\" fill=\"#E8C860\"/><ellipse cx=\"274\" cy=\"336\" rx=\"16\" ry=\"22\" fill=\"#C7A142\" opacity=\".5\"/><ellipse cx=\"228\" cy=\"300\" rx=\"18\" ry=\"22\" fill=\"#F2D87A\"/></g><g fill=\"#6E7A32\" opacity=\".9\"><path d=\"M300 300 Q330 280 350 300 Q330 316 300 300 Z\"/><path d=\"M244 290 Q262 268 282 284 Q264 300 244 290 Z\"/><path d=\"M350 374 Q382 362 390 388 Q366 398 350 374 Z\"/></g><g stroke=\"#6B5A2E\" stroke-width=\"5\"><line x1=\"0\" y1=\"470\" x2=\"390\" y2=\"470\"/></g><rect x=\"0\" y=\"470\" width=\"390\" height=\"360\" fill=\"#16130B\"/><g fill=\"#141009\" class=\"float-a\"><path d=\"M88 176 q14 -12 28 -2 q-12 2 -16 10 q-4 -8 -12 -8 Z\"/><path d=\"M104 182 q10 -6 20 0 q-10 2 -14 8 Z\"/></g><g fill=\"#141009\" class=\"float-b\"><path d=\"M196 140 q12 -10 24 -2 q-10 2 -14 9 q-4 -7 -10 -7 Z\"/></g><g fill=\"#0E0B06\"><circle cx=\"86\" cy=\"512\" r=\"14\"/><path d=\"M62 560 Q62 528 86 524 Q110 528 110 560 Z\"/><circle cx=\"126\" cy=\"524\" r=\"11\"/><path d=\"M108 560 Q108 536 126 532 Q144 536 144 560 Z\"/></g><g fill=\"#FBF0CF\" opacity=\"0.55\" class=\"twinkle\"><circle cx=\"60.0\" cy=\"60.0\" r=\"2.0\"/><circle cx=\"150.0\" cy=\"100.0\" r=\"1.8\"/><circle cx=\"230.0\" cy=\"70.0\" r=\"2.0\"/><circle cx=\"360.0\" cy=\"200.0\" r=\"1.8\"/><circle cx=\"40.0\" cy=\"220.0\" r=\"1.8\"/><circle cx=\"130.0\" cy=\"280.0\" r=\"1.6\"/></g></svg>";
+  var ILL = {"s1": "<svg viewBox=\"0 0 390 170\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"hb-a1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#362E18\"/><stop offset=\"1\" stop-color=\"#14110A\"/></linearGradient><radialGradient id=\"hb-a1g\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#FBF0CF\" stop-opacity=\".5\"/><stop offset=\"1\" stop-color=\"#DDBE72\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"390\" height=\"170\" fill=\"url(#hb-a1)\"/><circle cx=\"316\" cy=\"40\" r=\"62\" fill=\"url(#hb-a1g)\"/><circle cx=\"316\" cy=\"40\" r=\"18\" fill=\"#FBF0CF\" opacity=\".85\"/><path d=\"M0 108 Q90 76 190 94 Q280 72 390 98 L390 170 L0 170 Z\" fill=\"#262012\"/><g fill=\"#120E07\"><path d=\"M276 84 Q316 56 356 84 L352 90 Q316 68 280 90 Z\"/><rect x=\"288\" y=\"88\" width=\"56\" height=\"34\"/></g><rect x=\"308\" y=\"96\" width=\"16\" height=\"18\" fill=\"#E8C860\" opacity=\".5\"/><g><path d=\"M24 96 L116 60 L200 98 L190 108 L116 78 L34 106 Z\" fill=\"#3E321C\"/><rect x=\"52\" y=\"98\" width=\"130\" height=\"52\" fill=\"#1E180D\"/><rect x=\"102\" y=\"112\" width=\"28\" height=\"38\" fill=\"#E8C860\" opacity=\".35\"/><path d=\"M52 98 L76 120 M182 98 L158 120\" stroke=\"#120E07\" stroke-width=\"3\"/></g><g stroke=\"#6B5A2E\" stroke-width=\"4\" stroke-linecap=\"round\"><line x1=\"0\" y1=\"142\" x2=\"390\" y2=\"142\"/><line x1=\"20\" y1=\"132\" x2=\"20\" y2=\"162\"/><line x1=\"58\" y1=\"134\" x2=\"58\" y2=\"162\" transform=\"rotate(8 58 148)\"/><line x1=\"230\" y1=\"132\" x2=\"230\" y2=\"162\"/><line x1=\"268\" y1=\"134\" x2=\"268\" y2=\"162\"/></g><g fill=\"#0B0804\"><circle cx=\"148\" cy=\"118\" r=\"7\"/><path d=\"M136 150 L138 128 Q140 122 148 120 Q156 122 158 128 L160 150 Z\"/><circle cx=\"172\" cy=\"122\" r=\"6\"/><path d=\"M162 150 L164 132 Q166 126 172 124 Q178 126 180 132 L182 150 Z\"/></g><path d=\"M148 122 Q146 112 150 106\" fill=\"none\" stroke=\"#0B0804\" stroke-width=\"4\" stroke-linecap=\"round\"/><rect x=\"0\" y=\"162\" width=\"390\" height=\"8\" fill=\"#100D07\"/><g opacity=\"0.90\"><circle cx=\"348.0\" cy=\"145.3\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"352.5\" cy=\"148.6\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"350.8\" cy=\"153.8\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"345.2\" cy=\"153.8\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"343.5\" cy=\"148.6\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"348.0\" cy=\"150.0\" r=\"3.1\" fill=\"#C7A142\"/></g><g opacity=\"0.90\"><circle cx=\"36.0\" cy=\"147.8\" r=\"4.4\" fill=\"#FBF0CF\"/><circle cx=\"40.0\" cy=\"150.7\" r=\"4.4\" fill=\"#FBF0CF\"/><circle cx=\"38.4\" cy=\"155.4\" r=\"4.4\" fill=\"#FBF0CF\"/><circle cx=\"33.6\" cy=\"155.4\" r=\"4.4\" fill=\"#FBF0CF\"/><circle cx=\"32.0\" cy=\"150.7\" r=\"4.4\" fill=\"#FBF0CF\"/><circle cx=\"36.0\" cy=\"152.0\" r=\"2.7\" fill=\"#C7A142\"/></g></svg>", "s2": "<svg viewBox=\"0 0 390 170\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"hb-a2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3A321A\"/><stop offset=\"1\" stop-color=\"#1A150C\"/></linearGradient><radialGradient id=\"hb-a2g\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#FBF0CF\" stop-opacity=\".5\"/><stop offset=\"1\" stop-color=\"#DDBE72\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"390\" height=\"170\" fill=\"url(#hb-a2)\"/><circle cx=\"70\" cy=\"40\" r=\"60\" fill=\"url(#hb-a2g)\"/><circle cx=\"70\" cy=\"40\" r=\"16\" fill=\"#FBF0CF\" opacity=\".85\"/><path d=\"M0 34 L390 20 L390 44 L0 58 Z\" fill=\"#3E321C\"/><path d=\"M0 58 L390 44\" stroke=\"#6B5A2E\" stroke-width=\"3\"/><line x1=\"10\" y1=\"36\" x2=\"14\" y2=\"56\" stroke=\"#5E4E28\" stroke-width=\"3\" opacity=\".8\"/><line x1=\"32\" y1=\"36\" x2=\"36\" y2=\"56\" stroke=\"#5E4E28\" stroke-width=\"3\" opacity=\".8\"/><line x1=\"54\" y1=\"36\" x2=\"58\" y2=\"56\" stroke=\"#5E4E28\" stroke-width=\"3\" opacity=\".8\"/><line x1=\"76\" y1=\"36\" x2=\"80\" y2=\"56\" stroke=\"#5E4E28\" stroke-width=\"3\" opacity=\".8\"/><line x1=\"98\" y1=\"36\" x2=\"102\" y2=\"56\" stroke=\"#5E4E28\" stroke-width=\"3\" opacity=\".8\"/><line x1=\"120\" y1=\"36\" x2=\"124\" y2=\"56\" stroke=\"#5E4E28\" stroke-width=\"3\" opacity=\".8\"/><line x1=\"142\" y1=\"36\" x2=\"146\" y2=\"56\" stroke=\"#5E4E28\" stroke-width=\"3\" opacity=\".8\"/><line x1=\"164\" y1=\"36\" x2=\"168\" y2=\"56\" stroke=\"#5E4E28\" stroke-width=\"3\" opacity=\".8\"/><line x1=\"186\" y1=\"36\" x2=\"190\" y2=\"56\" stroke=\"#5E4E28\" stroke-width=\"3\" opacity=\".8\"/><line x1=\"208\" y1=\"36\" x2=\"212\" y2=\"56\" stroke=\"#5E4E28\" stroke-width=\"3\" opacity=\".8\"/><line x1=\"230\" y1=\"36\" x2=\"234\" y2=\"56\" stroke=\"#5E4E28\" stroke-width=\"3\" opacity=\".8\"/><line x1=\"252\" y1=\"36\" x2=\"256\" y2=\"56\" stroke=\"#5E4E28\" stroke-width=\"3\" opacity=\".8\"/><line x1=\"274\" y1=\"36\" x2=\"278\" y2=\"56\" stroke=\"#5E4E28\" stroke-width=\"3\" opacity=\".8\"/><line x1=\"296\" y1=\"36\" x2=\"300\" y2=\"56\" stroke=\"#5E4E28\" stroke-width=\"3\" opacity=\".8\"/><line x1=\"318\" y1=\"36\" x2=\"322\" y2=\"56\" stroke=\"#5E4E28\" stroke-width=\"3\" opacity=\".8\"/><line x1=\"340\" y1=\"36\" x2=\"344\" y2=\"56\" stroke=\"#5E4E28\" stroke-width=\"3\" opacity=\".8\"/><line x1=\"362\" y1=\"36\" x2=\"366\" y2=\"56\" stroke=\"#5E4E28\" stroke-width=\"3\" opacity=\".8\"/><line x1=\"384\" y1=\"36\" x2=\"388\" y2=\"56\" stroke=\"#5E4E28\" stroke-width=\"3\" opacity=\".8\"/><path d=\"M244 60 Q270 88 300 60 Q280 70 264 70 Q252 70 244 60 Z\" fill=\"#6B5A2E\"/><ellipse cx=\"272\" cy=\"62\" rx=\"28\" ry=\"9\" fill=\"#8A7438\"/><g fill=\"#1A150A\"><ellipse cx=\"258\" cy=\"54\" rx=\"8\" ry=\"5\" transform=\"rotate(-24 258 54)\"/><ellipse cx=\"284\" cy=\"54\" rx=\"8\" ry=\"5\" transform=\"rotate(24 284 54)\"/></g><path d=\"M272 58 l0 10\" stroke=\"#E8C860\" stroke-width=\"3\" stroke-linecap=\"round\"/><ellipse cx=\"272\" cy=\"72\" rx=\"5\" ry=\"3\" fill=\"#E8C860\"/><rect x=\"0\" y=\"58\" width=\"390\" height=\"112\" fill=\"#1E180D\"/><rect x=\"40\" y=\"72\" width=\"86\" height=\"60\" rx=\"2\" fill=\"#3A3018\"/><g stroke=\"#100C06\" stroke-width=\"3\"><rect x=\"40\" y=\"72\" width=\"86\" height=\"60\" rx=\"2\" fill=\"none\"/><line x1=\"83\" y1=\"72\" x2=\"83\" y2=\"132\"/><line x1=\"40\" y1=\"102\" x2=\"126\" y2=\"102\"/></g><g fill=\"#0C0905\"><circle cx=\"176\" cy=\"88\" r=\"10\"/><path d=\"M152 152 L156 102 Q160 90 176 88 Q194 90 198 102 L202 152 Z\"/></g><path d=\"M190 100 Q212 86 228 88\" fill=\"none\" stroke=\"#0C0905\" stroke-width=\"7\" stroke-linecap=\"round\"/><ellipse cx=\"236\" cy=\"86\" rx=\"10\" ry=\"6\" fill=\"#E8C860\"/><g fill=\"#0C0905\"><circle cx=\"304\" cy=\"94\" r=\"9\"/><path d=\"M284 152 L286 108 Q290 98 304 96 Q318 98 322 108 L324 152 Z\"/></g><path d=\"M290 96 Q296 86 304 86\" fill=\"none\" stroke=\"#0C0905\" stroke-width=\"4\" stroke-linecap=\"round\"/><g fill=\"#FBF0CF\" opacity=\"0.50\" class=\"twinkle\"><circle cx=\"140.0\" cy=\"40.0\" r=\"2.0\"/><circle cx=\"210.0\" cy=\"30.0\" r=\"1.8\"/><circle cx=\"340.0\" cy=\"66.0\" r=\"2.0\"/><circle cx=\"368.0\" cy=\"100.0\" r=\"1.8\"/></g></svg>", "s3": "<svg viewBox=\"0 0 390 170\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"hb-a3\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3E3418\"/><stop offset=\"1\" stop-color=\"#17130A\"/></linearGradient><radialGradient id=\"hb-a3g\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#FBF0CF\" stop-opacity=\".65\"/><stop offset=\".5\" stop-color=\"#E8C860\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#E8C860\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"390\" height=\"170\" fill=\"url(#hb-a3)\"/><ellipse class=\"glow-breathe\" cx=\"196\" cy=\"86\" rx=\"170\" ry=\"90\" fill=\"url(#hb-a3g)\"/><rect x=\"0\" y=\"132\" width=\"390\" height=\"38\" fill=\"#15110A\"/><g fill=\"none\" stroke=\"#5E6B2E\" stroke-width=\"6\" stroke-linecap=\"round\"><path d=\"M0 150 Q60 100 130 122 Q180 134 210 128\"/></g><g fill=\"#6E7A32\"><path d=\"M60 118 Q84 92 112 110 Q88 128 60 118 Z\"/><path d=\"M300 112 Q330 86 362 108 Q332 128 300 112 Z\"/><path d=\"M140 122 Q160 100 184 118 Q162 132 140 122 Z\"/></g><g transform=\"rotate(-10 196 108)\"><ellipse cx=\"150\" cy=\"108\" rx=\"44\" ry=\"34\" fill=\"#E8C860\"/><ellipse cx=\"150\" cy=\"108\" rx=\"30\" ry=\"22\" fill=\"#B8923E\" opacity=\".5\"/></g><g transform=\"rotate(12 250 106)\"><ellipse cx=\"250\" cy=\"106\" rx=\"44\" ry=\"34\" fill=\"#DDBE72\"/><ellipse cx=\"250\" cy=\"106\" rx=\"30\" ry=\"22\" fill=\"#B8923E\" opacity=\".5\"/></g><circle cx=\"180\" cy=\"80\" r=\"7\" fill=\"#F2D87A\"/><circle cx=\"198\" cy=\"66\" r=\"6\" fill=\"#FBF0CF\"/><circle cx=\"214\" cy=\"80\" r=\"7\" fill=\"#F2D87A\"/><circle cx=\"190\" cy=\"96\" r=\"8\" fill=\"#FBF0CF\"/><circle cx=\"206\" cy=\"98\" r=\"7\" fill=\"#F2D87A\"/><circle cx=\"172\" cy=\"96\" r=\"5\" fill=\"#FBF0CF\"/><circle cx=\"222\" cy=\"94\" r=\"5\" fill=\"#F2D87A\"/><circle cx=\"198\" cy=\"54\" r=\"5\" fill=\"#FBF0CF\"/><circle cx=\"186\" cy=\"44\" r=\"4\" fill=\"#F2D87A\"/><circle cx=\"210\" cy=\"42\" r=\"4\" fill=\"#FBF0CF\"/><g><path d=\"M120 122 q10 -14 24 0 z\" fill=\"#F2D87A\"/><rect x=\"126\" y=\"116\" width=\"12\" height=\"8\" rx=\"3\" fill=\"#FBF0CF\"/><path d=\"M252 126 q10 -14 24 0 z\" fill=\"#F2D87A\"/><rect x=\"258\" y=\"120\" width=\"12\" height=\"8\" rx=\"3\" fill=\"#FBF0CF\"/></g><line x1=\"196\" y1=\"90\" x2=\"150\" y2=\"40\" stroke=\"#FBF0CF\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\".55\"/><line x1=\"196\" y1=\"90\" x2=\"196\" y2=\"30\" stroke=\"#FBF0CF\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\".55\"/><line x1=\"196\" y1=\"90\" x2=\"240\" y2=\"40\" stroke=\"#FBF0CF\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\".55\"/><line x1=\"196\" y1=\"90\" x2=\"120\" y2=\"60\" stroke=\"#FBF0CF\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\".55\"/><line x1=\"196\" y1=\"90\" x2=\"270\" y2=\"60\" stroke=\"#FBF0CF\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\".55\"/><g fill=\"#0C0905\"><circle cx=\"52\" cy=\"100\" r=\"9\"/><path d=\"M32 150 L34 114 Q38 104 52 102 Q66 104 70 114 L72 150 Z\"/><path d=\"M68 114 Q82 102 86 90\" fill=\"none\" stroke=\"#0C0905\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"352\" cy=\"104\" r=\"9\"/><path d=\"M334 150 L336 118 Q340 108 352 106 Q364 108 368 118 L370 150 Z\"/></g><g opacity=\"0.90\"><circle cx=\"30.0\" cy=\"149.3\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"34.5\" cy=\"152.6\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"32.8\" cy=\"157.8\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"27.2\" cy=\"157.8\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"25.5\" cy=\"152.6\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"30.0\" cy=\"154.0\" r=\"3.1\" fill=\"#C7A142\"/></g><g opacity=\"0.90\"><circle cx=\"368.0\" cy=\"147.3\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"372.5\" cy=\"150.6\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"370.8\" cy=\"155.8\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"365.2\" cy=\"155.8\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"363.5\" cy=\"150.6\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"368.0\" cy=\"152.0\" r=\"3.1\" fill=\"#C7A142\"/></g></svg>", "s4": "<svg viewBox=\"0 0 390 170\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"hb-a4\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3C341A\"/><stop offset=\"1\" stop-color=\"#16130A\"/></linearGradient><radialGradient id=\"hb-a4g\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#FBF0CF\" stop-opacity=\".6\"/><stop offset=\".5\" stop-color=\"#E8C860\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#E8C860\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"390\" height=\"170\" fill=\"url(#hb-a4)\"/><circle cx=\"196\" cy=\"56\" r=\"70\" fill=\"url(#hb-a4g)\"/><circle cx=\"196\" cy=\"56\" r=\"22\" fill=\"#FBF0CF\" opacity=\".9\"/><path d=\"M0 112 Q90 84 190 100 Q280 82 390 104 L390 170 L0 170 Z\" fill=\"#262012\"/><g fill=\"#1E180D\"><path d=\"M14 104 L74 70 L134 104 Z\" fill=\"#3E321C\"/><rect x=\"30\" y=\"104\" width=\"88\" height=\"48\"/><rect x=\"58\" y=\"118\" width=\"20\" height=\"30\" fill=\"#E8C860\" opacity=\".4\"/></g><g fill=\"#1E180D\"><path d=\"M256 104 L316 70 L376 104 Z\" fill=\"#3E321C\"/><rect x=\"272\" y=\"104\" width=\"88\" height=\"48\"/><rect x=\"300\" y=\"118\" width=\"20\" height=\"30\" fill=\"#E8C860\" opacity=\".4\"/></g><rect x=\"0\" y=\"142\" width=\"390\" height=\"28\" fill=\"#14110A\"/><g fill=\"#0C0905\"><circle cx=\"158\" cy=\"86\" r=\"10\"/><path d=\"M136 146 L140 100 Q144 88 158 86 Q172 88 176 100 L180 146 Z\"/><circle cx=\"234\" cy=\"86\" r=\"10\"/><path d=\"M212 146 L216 100 Q220 88 234 86 Q248 88 252 100 L256 146 Z\"/></g><g fill=\"#0C0905\"><path d=\"M176 104 Q196 100 214 104\" fill=\"none\" stroke=\"#0C0905\" stroke-width=\"6\" stroke-linecap=\"round\"/></g><ellipse cx=\"196\" cy=\"128\" rx=\"20\" ry=\"14\" fill=\"#E8C860\"/><ellipse cx=\"196\" cy=\"128\" rx=\"9\" ry=\"6\" fill=\"#C7A142\"/><g fill=\"#141009\" class=\"float-a\"><path d=\"M64 40 q10 -8 20 -2 q-8 2 -11 7 q-3 -5 -9 -5 Z\"/><path d=\"M318 44 q10 -8 20 -2 q-8 2 -11 7 q-3 -5 -9 -5 Z\"/></g><g opacity=\"0.90\"><circle cx=\"30.0\" cy=\"147.3\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"34.5\" cy=\"150.6\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"32.8\" cy=\"155.8\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"27.2\" cy=\"155.8\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"25.5\" cy=\"150.6\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"30.0\" cy=\"152.0\" r=\"3.1\" fill=\"#C7A142\"/></g><g opacity=\"0.90\"><circle cx=\"360.0\" cy=\"147.3\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"364.5\" cy=\"150.6\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"362.8\" cy=\"155.8\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"357.2\" cy=\"155.8\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"355.5\" cy=\"150.6\" r=\"5.0\" fill=\"#FBF0CF\"/><circle cx=\"360.0\" cy=\"152.0\" r=\"3.1\" fill=\"#C7A142\"/></g></svg>"};
+  var SCENES = CFG.scenes, TYPES = CFG.types, ECHOES = CFG.echoes, CLOSING = CFG.closing;
+  var CHECK1 = CFG.check1, CHECK2 = CFG.check2;
+  var GAUGE_NAMES = CFG.gauges, GAUGE_START = CFG.start, COACH_LEAD = CFG.coachLead;
+  var SAVE_KEY = CFG.key, TITLE = CFG.title;
+
+  /* =========================================================
+     상태와 도우미
+     ========================================================= */
+  var state = { i: 0, choices: [], q1: '', q2: '', who: '', letter: '', gauge: { mask: GAUGE_START.mask, heart: GAUGE_START.heart } };
+
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $all(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function clamp(v){ return Math.max(0, Math.min(100, v)); }
+  function esc(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  function announce(msg){
+    var l = $('#live'); if(!l) return;
+    l.textContent = '';
+    setTimeout(function(){ l.textContent = msg; }, 40);
+  }
+
+  function go(id){
+    $all('.screen').forEach(function(s){ s.classList.toggle('on', s.id === id); });
+    window.scrollTo(0, 0);
+    var sec = document.getElementById(id);
+    if(sec){ try{ sec.focus({ preventScroll: true }); }catch(e){ sec.focus(); } }
+  }
+
+  function resetState(){
+    state.i = 0; state.choices = [];
+    state.q1 = ''; state.q2 = ''; state.who = ''; state.letter = '';
+    state.gauge = { mask: GAUGE_START.mask, heart: GAUGE_START.heart };
+  }
+
+  function resetReflectUI(){
+    $all('#screen-reflect .chip').forEach(function(c){
+      c.classList.remove('sel'); c.setAttribute('aria-pressed', 'false');
+    });
+    var who = $('#who-input'); if(who) who.value = '';
+    var ta = $('#letter-input'); if(ta) ta.value = '';
+    var cnt = $('#letter-count'); if(cnt) cnt.textContent = '0';
+  }
+
+  function storyHTML(list){
+    return list.map(function(p){
+      if(p.say) return '<p class="say"><b>' + esc(p.say) + '</b>「' + esc(p.text) + '」</p>';
+      return '<p>' + esc(p.text) + '</p>';
+    }).join('');
+  }
+
+  /* =========================================================
+     타이틀 → 장면
+     ========================================================= */
+  function startGame(){
+    resetState();
+    resetReflectUI();
+    renderScene();
+    go('screen-scene');
+    announce('1장면 ' + SCENES[0].title);
+  }
+
+  function renderScene(){
+    var i = state.i, sc = SCENES[i];
+    var alt = (i === 3 && state.choices[2] === 'B' && sc.storyAlt);
+    var story = (alt && sc.storyAlt) ? sc.storyAlt : sc.story;
+    var place = (alt && sc.placeAlt) ? sc.placeAlt : sc.place;
+    var ill = (alt && sc.illusAlt) ? sc.illusAlt : sc.illus;
+    var steps = SCENES.map(function(_, k){
+      return '<i class="' + (k < i ? 'done' : (k === i ? 'now' : '')) + '"></i>';
+    }).join('');
+    var html = ''
+      + '<header class="topbar">'
+      +   '<span class="topbar-label">장면 <b>' + (i + 1) + '</b> / 4</span>'
+      +   '<span class="steps" aria-hidden="true">' + steps + '</span>'
+      + '</header>'
+      + '<div class="frame">' + ILL[ill]
+      +   '<div class="frame-cap"><span class="frame-chapter">' + (i + 1) + '장면</span><span class="frame-place">' + esc(place) + '</span></div>'
+      + '</div>'
+      + '<h2 class="scene-title">' + esc(sc.title) + '</h2>'
+      + '<div class="gauge" role="group" aria-label="오늘의 마음 두 갈래">'
+      +   '<div class="g-row"><span class="g-name">' + esc(GAUGE_NAMES.mask) + '</span><div class="g-track"><div class="g-fill mask" id="g-mask" style="width:' + state.gauge.mask + '%"></div></div><span class="g-val" id="g-mask-v">' + state.gauge.mask + '</span><span class="g-delta" id="g-mask-d"></span></div>'
+      +   '<div class="g-row"><span class="g-name">' + esc(GAUGE_NAMES.heart) + '</span><div class="g-track"><div class="g-fill heart" id="g-heart" style="width:' + state.gauge.heart + '%"></div></div><span class="g-val" id="g-heart-v">' + state.gauge.heart + '</span><span class="g-delta" id="g-heart-d"></span></div>'
+      + '</div>'
+      + '<article class="story-card"><div class="story-head"><span class="story-tag">지문</span></div><div class="story-text">' + storyHTML(story) + '</div></article>'
+      + '<div class="choose">'
+      +   '<p class="choose-label">' + esc(sc.prompt) + '</p>'
+      +   '<button class="choice" type="button" data-choice="A"><span class="ch-key" aria-hidden="true">A</span><span class="ch-text">' + esc(sc.choices.A.text) + '</span></button>'
+      +   '<button class="choice" type="button" data-choice="B"><span class="ch-key" aria-hidden="true">B</span><span class="ch-text">' + esc(sc.choices.B.text) + '</span></button>'
+      + '</div>';
+    var root = $('#screen-scene');
+    root.innerHTML = html;
+    $all('.choice', root).forEach(function(btn){
+      btn.addEventListener('click', function(){ onChoose(btn.getAttribute('data-choice')); });
+    });
+  }
+
+  function setGauge(kind, val, delta){
+    var fill = document.getElementById('g-' + kind);
+    var v = document.getElementById('g-' + kind + '-v');
+    var d = document.getElementById('g-' + kind + '-d');
+    if(fill) fill.style.width = val + '%';
+    if(v) v.textContent = val;
+    if(d && delta !== 0){
+      d.textContent = (delta > 0 ? '+' : '−') + Math.abs(delta);
+      d.classList.remove('up', 'rose', 'down', 'show');
+      var cls = delta > 0 ? (kind === 'heart' ? 'up' : 'rose') : 'down';
+      d.classList.add(cls);
+      void d.offsetWidth;
+      d.classList.add('show');
+    }
+  }
+
+  function onChoose(key){
+    var i = state.i, sc = SCENES[i], opt = sc.choices[key];
+    if(!opt || state.choices[i]) return;
+    state.choices[i] = key;
+    var before = { mask: state.gauge.mask, heart: state.gauge.heart };
+    state.gauge.mask = clamp(state.gauge.mask + opt.d.mask);
+    state.gauge.heart = clamp(state.gauge.heart + opt.d.heart);
+    var dm = state.gauge.mask - before.mask;
+    var dh = state.gauge.heart - before.heart;
+    setGauge('mask', state.gauge.mask, dm);
+    setGauge('heart', state.gauge.heart, dh);
+    $all('#screen-scene .choice').forEach(function(b){
+      b.disabled = true;
+      if(b.getAttribute('data-choice') === key) b.style.background = 'rgba(232,179,107,.20)';
+    });
+    announce(opt.text + ' 선택');
+    setTimeout(function(){ openSheet(i, key, opt, dm, dh); }, 280);
+  }
+
+  /* =========================================================
+     마음 거울 바텀시트
+     ========================================================= */
+  function openSheet(i, key, opt, dm, dh){
+    var sheet = $('#sheet');
+    var isLast = i === SCENES.length - 1;
+    var dmTxt = dm === 0 ? '변화 없음' : (dm > 0 ? '+' + dm : '−' + Math.abs(dm));
+    var dhTxt = dh === 0 ? '변화 없음' : (dh > 0 ? '+' + dh : '−' + Math.abs(dh));
+    sheet.innerHTML = ''
+      + '<div class="sheet-dim"></div>'
+      + '<div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">'
+      +   '<div class="sheet-grip" aria-hidden="true"></div>'
+      +   '<div class="sheet-top"><span class="sheet-kicker">마음 거울</span><span class="sheet-chapter">' + (i + 1) + '장면 · ' + esc(SCENES[i].title) + '</span></div>'
+      +   '<h2 class="sheet-title" id="sheet-title">' + esc(opt.headline) + '</h2>'
+      +   '<div class="sheet-body">'
+      +     '<div class="oquote"><span class="oq-label">원작 한 줄 · ' + esc(opt.quote.who) + '</span><blockquote>「' + esc(opt.quote.text) + '」</blockquote></div>'
+      +     '<div class="coach"><p class="coach-lead">' + esc(COACH_LEAD) + '</p><p class="coach-body">' + esc(opt.coach) + '</p></div>'
+      +     '<div class="today-q"><span class="tq-label">오늘의 질문</span><p>' + esc(opt.question) + '</p></div>'
+      +   '</div>'
+      +   '<div class="sheet-foot">'
+      +     '<p class="sheet-gauge">마음의 두 갈래 · ' + esc(GAUGE_NAMES.mask) + ' <b class="' + (dm > 0 ? 'rose' : (dm < 0 ? 'down' : '')) + '">' + dmTxt + '</b> / ' + esc(GAUGE_NAMES.heart) + ' <b class="' + (dh > 0 ? 'up' : (dh < 0 ? 'down' : '')) + '">' + dhTxt + '</b></p>'
+      +     '<button class="btn primary" id="sheet-next" type="button">' + (isLast ? '오늘의 나에게 편지 쓰기 →' : '다음 장면으로 →') + '</button>'
+      +   '</div>'
+      + '</div>';
+    sheet.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    $('#sheet-next', sheet).addEventListener('click', sheetNext);
+    var panel = $('.sheet-panel', sheet);
+    setTimeout(function(){ try{ panel.focus({ preventScroll: true }); }catch(e){ panel.focus(); } }, 30);
+    announce('마음 거울. ' + opt.headline);
+  }
+
+  function closeSheet(){
+    var sheet = $('#sheet');
+    sheet.hidden = true;
+    sheet.innerHTML = '';
+    document.documentElement.style.overflow = '';
+  }
+
+  function sheetNext(){
+    closeSheet();
+    if(state.i < SCENES.length - 1){
+      state.i += 1;
+      renderScene();
+      go('screen-scene');
+      announce((state.i + 1) + '장면 ' + SCENES[state.i].title);
+    } else {
+      renderReflect();
+      go('screen-reflect');
+      announce('오늘의 나에게 편지 쓰기');
+    }
+  }
+
+  /* =========================================================
+     마음 성찰 (체크 2개 + 한 줄 편지)
+     ========================================================= */
+  function buildChips(){
+    [['q1', 'q1-chips', CHECK1], ['q2', 'q2-chips', CHECK2]].forEach(function(it){
+      var el = document.getElementById(it[1]);
+      el.innerHTML = it[2].opts.map(function(v){
+        return '<button class="chip" type="button" data-group="' + it[0] + '" data-val="' + esc(v) + '" aria-pressed="false">' + esc(v) + '</button>';
+      }).join('');
+    });
+  }
+
+  function renderReflect(){
+    $('#recap').innerHTML = state.choices.map(function(k, i){
+      var opt = SCENES[i].choices[k];
+      return '<li><span class="s">' + (i + 1) + '장면</span><span>' + esc(opt.summary) + '</span></li>';
+    }).join('');
+    $all('#screen-reflect .chip').forEach(function(c){
+      var g = c.getAttribute('data-group'), v = c.getAttribute('data-val');
+      var on = (g === 'q1' && state.q1 === v) || (g === 'q2' && state.q2 === v);
+      c.classList.toggle('sel', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var who = $('#who-input'); if(who) who.value = state.who || '';
+    var ta = $('#letter-input');
+    if(ta){ ta.value = state.letter || ''; $('#letter-count').textContent = ta.value.length; }
+  }
+
+  function onChipClick(e){
+    var root = $('#screen-reflect');
+    var t = e.target;
+    while(t && t !== root && !(t.classList && t.classList.contains('chip'))) t = t.parentNode;
+    if(!t || t === root) return;
+    var g = t.getAttribute('data-group'), v = t.getAttribute('data-val');
+    if(g === 'q1') state.q1 = (state.q1 === v ? '' : v);
+    if(g === 'q2') state.q2 = (state.q2 === v ? '' : v);
+    var cur = (g === 'q1') ? state.q1 : state.q2;
+    $all('#screen-reflect .chip[data-group="' + g + '"]').forEach(function(c){
+      var on = c.getAttribute('data-val') === cur;
+      c.classList.toggle('sel', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    announce(t.textContent + (cur === v ? ' 선택' : ' 해제'));
+  }
+
+  /* =========================================================
+     결과 카드
+     ========================================================= */
+  function evaluate(){
+    var bCount = 0;
+    state.choices.forEach(function(k){ if(k === 'B') bCount += 1; });
+    var type = TYPES.filter(function(t){ return bCount >= t.min && bCount <= t.max; })[0] || TYPES[TYPES.length - 1];
+    return { bCount: bCount, type: type };
+  }
+
+  function checkLines(){
+    var l1 = state.q1 ? (CHECK1.line + ' — “' + state.q1 + '”') : CHECK1.empty;
+    var l2;
+    if(state.q2){
+      l2 = (state.who ? state.who.trim() + '에게 ' : '누군가에게 ') + state.q2;
+    } else {
+      l2 = CHECK2.empty;
+    }
+    return { l1: l1, l2: l2 };
+  }
+
+  function buildShareText(r){
+    var c = checkLines();
+    var L = [];
+    L.push('【' + TITLE + ' : 나를 만나는 문학 — 오늘의 마음 편지】');
+    L.push('고전 다시 읽기 · 성인판 마음 산책 · ' + CFG.genre);
+    L.push('');
+    L.push('▸ 나의 독서 성향: ' + r.type.name);
+    L.push('  ' + r.type.desc);
+    L.push('▸ ' + GAUGE_NAMES.mask + ' ' + state.gauge.mask + ' · ' + GAUGE_NAMES.heart + ' ' + state.gauge.heart);
+    L.push('');
+    L.push('▸ 나에게 보내는 편지');
+    r.type.letter.forEach(function(line){ L.push(line); });
+    L.push('— 《' + TITLE + '》을 다시 읽으며');
+    L.push('');
+    L.push('▸ 핵심 울림 3가지');
+    ECHOES.forEach(function(p, i){ L.push((i + 1) + '. ' + p.tag + ' — ' + p.text); });
+    L.push('');
+    L.push('▸ 오늘의 마음 체크');
+    L.push('- ' + c.l1);
+    L.push('- ' + c.l2);
+    L.push('');
+    L.push('▸ 나의 네 가지 선택');
+    state.choices.forEach(function(k, i){
+      var o = SCENES[i].choices[k];
+      L.push((i + 1) + '장면 ' + SCENES[i].title + ' — ' + o.summary);
+    });
+    L.push('');
+    L.push('▸ 나의 한 줄 편지: ' + (state.letter ? state.letter : '(오늘은 편지를 적지 않았어요)'));
+    L.push('');
+    L.push('— 고전 다시 읽기 · 나를 만나는 문학 (성인판)');
+    L.push(CFG.shareExpand);
+    return L.join('\n');
+  }
+
+  function renderResult(){
+    var r = evaluate();
+    var c = checkLines();
+    $('#rc-mask-name').textContent = GAUGE_NAMES.mask;
+    $('#rc-heart-name').textContent = GAUGE_NAMES.heart;
+    $('#rc-type').textContent = r.type.name;
+    $('#rc-type-desc').textContent = r.type.desc;
+    $('#rc-mask').style.width = state.gauge.mask + '%';
+    $('#rc-heart').style.width = state.gauge.heart + '%';
+    $('#rc-mask-v').textContent = state.gauge.mask;
+    $('#rc-heart-v').textContent = state.gauge.heart;
+    $('#rc-letter').innerHTML = r.type.letter.map(function(line, i){
+      return '<p' + (i === 0 ? ' class="to"' : '') + '>' + esc(line) + '</p>';
+    }).join('');
+    $('#rc-echoes').innerHTML = ECHOES.map(function(p){
+      return '<li><span class="p-tag">' + esc(p.tag) + '</span><span>' + esc(p.text) + '</span></li>';
+    }).join('');
+    $('#rc-check').innerHTML = ''
+      + '<li><span class="ck-q">' + esc(CHECK1.tag) + '</span><span>' + esc(c.l1) + '</span></li>'
+      + '<li><span class="ck-q">' + esc(CHECK2.tag) + '</span><span>' + esc(c.l2) + '</span></li>';
+    $('#rc-thought').textContent = state.letter ? '“' + state.letter + '”' : '(오늘은 편지를 적지 않고, 마음만 담아 두었어요)';
+    $('#rc-choices').innerHTML = state.choices.map(function(k, i){
+      var opt = SCENES[i].choices[k];
+      return '<li><span class="s">' + (i + 1) + '장면</span><span>' + esc(opt.summary) + '</span></li>';
+    }).join('');
+    var d = new Date();
+    $('#rc-date').textContent = d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.';
+    $('#closing-note').textContent = CLOSING;
+    $('#share-text').textContent = buildShareText(r);
+    $('#btn-copy').textContent = '공유용 텍스트 복사';
+    $('#copy-msg').textContent = '';
+  }
+
+  function finishGame(){
+    saveResult();
+    renderResult();
+    go('screen-result');
+    announce('오늘의 마음 편지 카드가 완성되었습니다.');
+  }
+
+  /* =========================================================
+     저장 (localStorage) · 복사 (execCommand 폴백)
+     ========================================================= */
+  function saveResult(){
+    try{
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        v: 1,
+        choices: state.choices.slice(0, 4),
+        q1: state.q1 || '',
+        q2: state.q2 || '',
+        who: state.who || '',
+        letter: state.letter || '',
+        at: Date.now()
+      }));
+    }catch(e){}
+  }
+
+  function loadSaved(){
+    try{
+      var s = localStorage.getItem(SAVE_KEY);
+      if(!s) return null;
+      var o = JSON.parse(s);
+      if(!o || o.v !== 1) return null;
+      if(!Array.isArray(o.choices) || o.choices.length !== 4) return null;
+      for(var i = 0; i < 4; i++){ if(o.choices[i] !== 'A' && o.choices[i] !== 'B') return null; }
+      return o;
+    }catch(e){ return null; }
+  }
+
+  function refreshContinueButton(){
+    var b = $('#btn-continue');
+    var saved = loadSaved();
+    if(!saved){ b.hidden = true; return; }
+    var dt = new Date(saved.at || Date.now());
+    b.hidden = false;
+    b.textContent = '지난번 내 편지 카드 보기 (' + (dt.getMonth() + 1) + '. ' + dt.getDate() + '.)';
+  }
+
+  function selectShareText(){
+    try{
+      var pre = $('#share-text');
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }catch(e){}
+  }
+
+  function fallbackCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+
+  /* =========================================================
+     이벤트 연결
+     ========================================================= */
+  $('#hero-bg').innerHTML = HERO;
+  buildChips();
+
+  var lookBtn = $('#look-toggle');
+  if(lookBtn){
+    lookBtn.addEventListener('click', function(){
+      var card = $('#look-card');
+      var open = card.classList.toggle('open');
+      lookBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      announce(open ? '원작 한눈에 보기 펼침' : '원작 한눈에 보기 접힘');
+    });
+  }
+
+  $('#btn-start').addEventListener('click', startGame);
+
+  $('#btn-continue').addEventListener('click', function(){
+    var saved = loadSaved();
+    if(!saved){ refreshContinueButton(); return; }
+    resetState();
+    state.choices = saved.choices.slice(0, 4);
+    state.q1 = saved.q1 || ''; state.q2 = saved.q2 || '';
+    state.who = saved.who || ''; state.letter = saved.letter || '';
+    state.choices.forEach(function(k, i){
+      var d = SCENES[i].choices[k].d;
+      state.gauge.mask = clamp(state.gauge.mask + d.mask);
+      state.gauge.heart = clamp(state.gauge.heart + d.heart);
+    });
+    renderResult();
+    go('screen-result');
+    announce('지난번 내 편지 카드');
+  });
+
+  $('#screen-reflect').addEventListener('click', onChipClick);
+
+  var whoInput = $('#who-input');
+  whoInput.addEventListener('input', function(){ state.who = whoInput.value.slice(0, 16); });
+
+  var letterInput = $('#letter-input');
+  letterInput.addEventListener('input', function(){
+    state.letter = letterInput.value.slice(0, 150);
+    if(letterInput.value.length > 150) letterInput.value = state.letter;
+    $('#letter-count').textContent = letterInput.value.length;
+  });
+
+  $('#btn-finish').addEventListener('click', function(){
+    state.letter = letterInput.value.trim().slice(0, 150);
+    finishGame();
+  });
+
+  $('#btn-skip-letter').addEventListener('click', function(){
+    state.letter = '';
+    finishGame();
+  });
+
+  $('#btn-copy').addEventListener('click', function(){
+    var text = $('#share-text').textContent || '';
+    var ok = fallbackCopy(text);
+    var btn = $('#btn-copy');
+    var msg = $('#copy-msg');
+    if(ok){
+      btn.textContent = '복사했어요 ✓';
+      msg.textContent = '가족·친구·모임에 붙여넣어 보내 보세요.';
+      announce('공유용 텍스트를 복사했어요.');
+      setTimeout(function(){ btn.textContent = '공유용 텍스트 복사'; }, 2400);
+    } else {
+      selectShareText();
+      msg.textContent = '아래 공유용 텍스트를 길게 눌러 ‘복사’를 탭해 주세요.';
+      announce('공유용 텍스트를 선택했어요. 길게 눌러 복사해 주세요.');
+    }
+  });
+
+  $('#btn-restart').addEventListener('click', startGame);
+
+  /* 시작 */
+  refreshContinueButton();
+})();
+</script>
+</body>
+</html>
