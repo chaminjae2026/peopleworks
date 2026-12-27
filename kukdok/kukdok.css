@@ -315,3 +315,182 @@
   .kd-board-cols { grid-template-columns: 1fr; }
   .w-go { display: none; }
 }
+
+/* ============================================================
+   v3 additions (2026-12-28) — 확정 요금제 · 5명 단위 계산기 · 수익 시뮬레이션 · 교사용 무료
+   ============================================================ */
+.compare-col h3 small { display: inline-block; margin-left: 6px; font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+.compare-col.is-new h3 small { color: var(--gold-2); opacity: .92; }
+
+/* 5명 단위 요금 계산기 */
+.kd-calc {
+  margin-top: 16px; padding: 22px 20px 20px; border-radius: 22px;
+  background: var(--paper); border: 1px solid var(--line);
+  box-shadow: 0 18px 40px -34px rgba(30, 27, 22, 0.35);
+}
+.kc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.kc-kicker {
+  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px;
+  background: var(--part-soft); color: var(--part-ink); font-size: 11.5px; font-weight: 800; letter-spacing: .02em;
+}
+.kp-calc .kc-kicker { align-self: flex-start; }
+.kd-calc h3, .kp-calc h3 { margin-top: 8px; font-size: clamp(18px, 2.2vw, 22px); font-weight: 800; color: var(--navy-1); letter-spacing: -0.035em; line-height: 1.32; }
+.kc-trial {
+  flex: none; height: 40px; padding: 0 16px; border-radius: 999px;
+  border: 1.5px solid #E7B76E; background: linear-gradient(135deg, #FFF9EC 0%, #FCEFCF 100%);
+  color: #5A3A08; font-size: 13.5px; font-weight: 800; white-space: nowrap;
+  transition: background .2s, border-color .2s, color .2s, transform .15s;
+}
+.kc-trial:hover { transform: translateY(-1px); }
+.kc-trial.is-on { background: var(--navy-1); border-color: var(--navy-1); color: var(--gold-2); }
+.kc-control { margin-top: 16px; }
+.kc-range-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.kc-range-top label { font-size: 13px; font-weight: 800; color: var(--navy-1); }
+.kc-range-top b { font-size: 24px; font-weight: 800; color: var(--part-ink); letter-spacing: -0.04em; }
+#calc-range {
+  width: 100%; margin-top: 10px; accent-color: #2C5BFF; height: 28px; cursor: pointer;
+}
+#calc-range:disabled { opacity: .35; cursor: not-allowed; }
+.kc-ticks { display: flex; justify-content: space-between; margin-top: 2px; font-size: 11.5px; font-weight: 650; color: var(--muted); }
+.kc-quick { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.kc-quick button {
+  height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--ivory); color: var(--ink-2); font-size: 12.5px; font-weight: 750;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.kc-quick button:hover { border-color: var(--part); }
+.kc-quick button.is-on { background: var(--navy-1); border-color: var(--navy-1); color: var(--gold-2); }
+.kc-out { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.kc-res { border-radius: 16px; padding: 14px 16px 14px; border: 1px solid var(--line); background: var(--paper); min-width: 0; }
+.kc-res.is-std { border-color: rgba(110, 155, 255, 0.45); background: var(--part-soft); }
+.kc-res.is-prem { border-color: #E7B76E; background: linear-gradient(135deg, #FFF9EC 0%, #FCEFCF 100%); }
+.kc-res small { display: block; font-size: 11.5px; font-weight: 750; color: var(--muted); line-height: 1.4; }
+.kc-res.is-std small { color: var(--part-ink); }
+.kc-res.is-prem small { color: #7A4A06; }
+.kc-res b { display: block; margin-top: 5px; font-size: clamp(22px, 2.5vw, 28px); font-weight: 800; letter-spacing: -0.04em; color: var(--navy-1); line-height: 1.15; }
+.kc-res span { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 650; color: var(--ink-2); }
+.kc-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; }
+.kc-foot p { font-size: 12px; color: var(--muted); line-height: 1.55; }
+.kc-apply { flex: none; min-height: 44px; padding: 0 18px; font-size: 13.5px; border-radius: 13px; white-space: nowrap; }
+
+/* 요금 한눈에 보기 표 */
+.kd-table-wrap { margin-top: 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 20px; border: 1px solid var(--line); background: var(--paper); }
+.kd-ptable { width: 100%; min-width: 620px; border-collapse: collapse; }
+.kd-ptable caption { caption-side: top; text-align: left; padding: 14px 18px 0; font-size: 12px; font-weight: 750; color: var(--muted); }
+.kd-ptable th, .kd-ptable td { padding: 11px 16px; text-align: left; border-bottom: 1px solid #EEF1F5; vertical-align: middle; font-size: 13.5px; line-height: 1.4; }
+.kd-ptable tbody tr:last-child th, .kd-ptable tbody tr:last-child td { border-bottom: 0; }
+.kd-ptable thead th { background: var(--ivory); font-size: 14px; font-weight: 800; color: var(--navy-1); }
+.kd-ptable thead th small { display: block; margin-top: 2px; font-size: 11px; font-weight: 650; color: var(--muted); }
+.kd-ptable thead th.is-std { background: var(--part-ink); color: #FFFFFF; }
+.kd-ptable thead th.is-std small { color: #CDDCFF; }
+.kd-ptable thead th.is-prem { background: var(--navy-1); color: var(--gold-2); }
+.kd-ptable thead th.is-prem small { color: var(--on-navy-2); }
+.kd-ptable tbody th { font-weight: 800; color: var(--navy-1); white-space: nowrap; }
+.kd-ptable tbody th small { display: inline; margin-left: 6px; font-size: 11.5px; font-weight: 650; color: var(--muted); }
+.kd-ptable td b { font-weight: 800; color: var(--navy-1); letter-spacing: -0.02em; }
+.kd-ptable td small { margin-left: 6px; font-size: 12px; font-weight: 650; color: var(--muted); }
+.kd-ptable td.is-std { background: #F5F8FF; }
+.kd-ptable td.is-std b { color: #24479E; }
+.kd-ptable td.is-prem { background: #FFFCF5; }
+.kd-ptable tr.is-free td.is-std b { font-size: 16px; color: var(--part-ink); }
+.kd-ptable tr.is-free td.is-prem b { color: #A79D8C; }
+.kd-ptable tr.is-hot td b { font-size: 15px; }
+
+/* 현직 학교 선생님 무료 */
+.kd-teacher {
+  position: relative; overflow: hidden; display: flex; align-items: center; gap: 16px;
+  margin-top: 16px; padding: 20px 22px; border-radius: 22px;
+  background: linear-gradient(135deg, #FFF9EC 0%, #FCEFCF 100%); border: 1.5px solid #E7B76E;
+  box-shadow: 0 22px 44px -36px rgba(138, 90, 20, 0.5);
+}
+.kt-ico { flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 15px; background: var(--navy-1); font-size: 24px; line-height: 1; }
+.kt-body { flex: 1 1 auto; min-width: 0; }
+.kt-kicker { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #8A5A14; }
+.kd-teacher h3 { margin-top: 3px; font-size: clamp(16px, 2vw, 19px); font-weight: 800; letter-spacing: -0.03em; color: var(--navy-1); line-height: 1.35; }
+.kd-teacher p { margin-top: 4px; font-size: 13px; color: #5A4A2E; line-height: 1.55; }
+.kt-acts { flex: none; display: grid; gap: 7px; }
+.kt-tel, .kt-mail {
+  display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 15px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 800; white-space: nowrap;
+}
+.kt-tel { background: var(--navy-1); color: var(--gold-2); }
+.kt-mail { background: #FFFFFF; border: 1px solid #E7B76E; color: #5A3A08; }
+
+/* 일반학원 수익 시뮬레이션 */
+.kd-profit { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 14px; align-items: stretch; }
+.kp-ex, .kp-calc {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 20px 18px 18px; min-width: 0;
+  box-shadow: 0 18px 40px -34px rgba(30, 27, 22, 0.35);
+}
+.kp-ex h3 { font-size: 16.5px; font-weight: 800; color: var(--navy-1); letter-spacing: -0.03em; }
+.kp-ex h3 small { display: block; margin-top: 2px; font-size: 12px; font-weight: 650; color: var(--muted); letter-spacing: 0; }
+.kp-table-wrap { margin-top: 12px; overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; }
+.kp-table { width: 100%; min-width: 400px; border-collapse: collapse; }
+.kp-table th, .kp-table td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #EEF1F5; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+.kp-table tbody tr:last-child th, .kp-table tbody tr:last-child td { border-bottom: 0; }
+.kp-table thead th { background: var(--ivory); font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.kp-table thead th.is-hl { color: var(--part-ink); }
+.kp-table tbody th { font-weight: 800; color: var(--navy-1); }
+.kp-table td.is-hl { background: var(--part-soft); color: var(--part-ink); font-weight: 800; font-size: 14px; }
+.kp-calc { display: flex; flex-direction: column; }
+.kp-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.kp-calc .fld label small { font-weight: 650; color: var(--muted); margin-left: 3px; }
+.kp-calc .fld input { height: 46px; }
+.kp-out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.kp-out > div { border-radius: 14px; padding: 10px 11px 11px; background: var(--ivory); border: 1px solid var(--line); min-width: 0; }
+.kp-out > div.is-hl { background: var(--navy-1); border-color: var(--navy-1); }
+.kp-out small { display: block; font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.35; }
+.kp-out > div.is-hl small { color: var(--on-navy-2); }
+.kp-out b { display: block; margin-top: 3px; font-size: clamp(15px, 1.7vw, 19px); font-weight: 800; color: var(--navy-1); letter-spacing: -0.03em; line-height: 1.2; white-space: nowrap; }
+.kp-out > div.is-hl b { color: var(--gold-2); }
+.kp-out b.is-minus { color: #B4553A; }
+.kp-note { margin-top: 10px; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+
+/* 매뉴얼 PDF 다운로드 */
+.apply-doc {
+  display: flex; align-items: center; gap: 11px; margin-bottom: 10px; padding: 12px 14px;
+  border-radius: 14px; border: 1px solid rgba(231, 183, 110, 0.55);
+  background: rgba(231, 183, 110, 0.12); color: var(--on-navy);
+  transition: background .2s, transform .15s;
+}
+.apply-doc:hover { background: rgba(231, 183, 110, 0.22); transform: translateY(-1px); }
+.apply-doc .ad-ico { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: rgba(231, 183, 110, 0.22); font-size: 17px; }
+.apply-doc .ad-txt { flex: 1 1 auto; min-width: 0; }
+.apply-doc .ad-txt b { display: block; font-size: 13.5px; font-weight: 800; color: var(--gold-2); letter-spacing: -0.01em; line-height: 1.35; }
+.apply-doc .ad-txt small { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; color: var(--on-navy-2); line-height: 1.4; }
+.apply-doc .ad-arrow { flex: none; color: var(--gold-2); font-size: 17px; font-weight: 800; }
+
+@media (max-width: 980px) {
+  .kd-profit { grid-template-columns: 1fr; }
+  .kd-teacher { flex-wrap: wrap; }
+  .kt-acts { width: 100%; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .kd-calc, .kp-ex, .kp-calc { padding: 18px 14px 16px; border-radius: 18px; }
+  .kd-table-wrap { border-radius: 16px; }
+  .kd-ptable { min-width: 0; }
+  .kd-ptable caption { padding: 12px 12px 0; font-size: 11px; }
+  .kd-ptable th, .kd-ptable td { padding: 8px 7px; font-size: 11.5px; }
+  .kd-ptable thead th { font-size: 12px; }
+  .kd-ptable thead th small { font-size: 9.5px; }
+  .kd-ptable tbody th small { display: block; margin-left: 0; font-size: 10px; }
+  .kd-ptable td b { font-size: 12.5px; }
+  .kd-ptable td small { display: block; margin-left: 0; font-size: 10.5px; }
+  .kd-ptable tr.is-free td.is-std b, .kd-ptable tr.is-hot td b { font-size: 13px; }
+  .kp-table { min-width: 0; }
+  .kp-table th, .kp-table td { padding: 9px 8px; font-size: 11.5px; }
+  .kp-table td.is-hl { font-size: 12px; }
+  .kc-head { flex-direction: column; }
+  .kc-trial { align-self: flex-start; }
+  .kc-out { grid-template-columns: 1fr; }
+  .kc-foot { flex-direction: column; align-items: stretch; gap: 10px; }
+  .kc-apply { width: 100%; }
+  .kd-teacher { padding: 16px 14px; border-radius: 18px; gap: 12px; }
+  .kt-ico { width: 44px; height: 44px; font-size: 21px; border-radius: 13px; }
+  .kp-fields { grid-template-columns: 1fr; }
+  .kp-out { grid-template-columns: 1fr; }
+  .kp-out b { white-space: normal; font-size: 20px; }
+  .kd-ptable th, .kd-ptable td { padding: 10px 12px; }
+  .apply-doc .ad-txt b { font-size: 12.5px; }
+  .apply-doc .ad-txt small { font-size: 10.5px; }
+}

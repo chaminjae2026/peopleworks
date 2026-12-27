@@ -1,15 +1,22 @@
 /* ============================================================
-   피플원 북클래스(BookClass) 라이브 판매 페이지 — 도입 신청 동선 (외부 접수 사이트 0%)
-   · 학원명 / 원장님 성함 / 연락처 / 희망 요금제 / 학생 수 구간 → 문구 자동 완성
-   · ① 전화 바로 걸기(tel:) ② 이메일 신청 열기(mailto: 제목·본문 자동) ③ 카톡·문자용 문구 복사
+   피플원 북클래스(BookClass) 라이브 판매 페이지 — v3 (확정 요금제)
+   · 5명 단위 요금 계산기 (스탠다드 14,000 + 700×n / 프리미엄 14,000 + 1,400×n)
+   · 일반학원 수익 시뮬레이션 계산기
+   · 도입 신청 동선 (외부 접수 사이트 0%): 학원명 / 성함 / 연락처 / 학생 수 / 희망 요금제
+     → ① 전화(tel:) ② 이메일(mailto: 제목·본문 자동) ③ 카톡·문자용 문구 복사
    ============================================================ */
 (function () {
   'use strict';
 
   var MAIL_TO = 'kimchitouch@gmail.com';
   var PAGE_URL = 'https://chaminjae.or.kr/peopleworks/kukdok/';
+  var BASE = 14000;
+  var STD_PER = 700;
+  var PREM_PER = 1400;
 
   function $(id) { return document.getElementById(id); }
+  function n2(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function won(n) { return n2(n) + '원'; }
 
   function legacyCopy(text) {
     var ta = document.createElement('textarea');
@@ -39,6 +46,119 @@
     return Promise.resolve(legacyCopy(text));
   }
 
+  /* ───────────── 1) 5명 단위 요금 계산기 ───────────── */
+  var range = $('calc-range');
+  var nLabel = $('calc-n-label');
+  var stdEl = $('calc-std'), stdPerEl = $('calc-std-per');
+  var premEl = $('calc-prem'), premPerEl = $('calc-prem-per');
+  var calcNote = $('calc-note');
+  var calcTrial = $('calc-trial');
+  var calcApply = $('calc-apply');
+  var quickBtns = document.querySelectorAll('[data-calc-n]');
+  var trialMode = false;
+  var calcN = 30;
+
+  function renderCalc() {
+    if (!range) return;
+    if (trialMode) {
+      nLabel.textContent = '최대 3명 · 무료';
+      stdEl.textContent = '무료';
+      stdPerEl.textContent = '실전 학생 3명 · 이번 주부터 바로 사용';
+      premEl.textContent = '—';
+      premPerEl.textContent = '체험은 스탠다드 기준';
+      if (calcNote) calcNote.textContent = '체험(최대 3명)은 무료입니다. 마음에 들면 10명(월 21,000원)부터 정식 구독으로 시작합니다.';
+      if (calcApply) calcApply.textContent = '체험(3명 무료)으로 신청하기 →';
+      range.disabled = true;
+      return;
+    }
+    range.disabled = false;
+    calcN = parseInt(range.value, 10) || 10;
+    nLabel.textContent = calcN + '명';
+    var s = BASE + STD_PER * calcN;
+    var p = BASE + PREM_PER * calcN;
+    stdEl.textContent = '월 ' + won(s);
+    stdPerEl.textContent = '1인당 월 ' + won(s / calcN);
+    premEl.textContent = '월 ' + won(p);
+    premPerEl.textContent = '1인당 월 ' + won(p / calcN);
+    if (calcNote) calcNote.textContent = '기본 14,000원 + 1인당 요금 · 5명이 늘 때마다 스탠다드 +3,500원 / 프리미엄 +7,000원 · 부가세(VAT) 별도';
+    if (calcApply) calcApply.textContent = calcN + '명 조건으로 신청하기 →';
+  }
+
+  function setTrial(on) {
+    trialMode = !!on;
+    if (calcTrial) calcTrial.setAttribute('aria-pressed', trialMode ? 'true' : 'false');
+    if (calcTrial) calcTrial.classList.toggle('is-on', trialMode);
+    renderCalc();
+  }
+  function clearQuick() {
+    Array.prototype.forEach.call(quickBtns, function (b) { b.classList.remove('is-on'); });
+  }
+
+  if (range) {
+    range.addEventListener('input', function () {
+      if (trialMode) setTrial(false);
+      clearQuick();
+      renderCalc();
+    });
+    Array.prototype.forEach.call(quickBtns, function (b) {
+      b.addEventListener('click', function () {
+        var n = parseInt(b.getAttribute('data-calc-n'), 10);
+        if (!n) return;
+        if (trialMode) { trialMode = false; if (calcTrial) { calcTrial.setAttribute('aria-pressed', 'false'); calcTrial.classList.remove('is-on'); } }
+        range.value = String(n);
+        clearQuick();
+        b.classList.add('is-on');
+        renderCalc();
+      });
+    });
+    if (calcTrial) {
+      calcTrial.addEventListener('click', function () {
+        clearQuick();
+        setTrial(!trialMode);
+      });
+    }
+    renderCalc();
+  }
+
+  /* ───────────── 2) 일반학원 수익 시뮬레이션 계산기 ───────────── */
+  var pfN = $('pf-n'), pfFee = $('pf-fee');
+  var pfCost = $('pf-cost'), pfProfit = $('pf-profit'), pfBe = $('pf-be');
+
+  function renderProfit() {
+    if (!pfN || !pfFee || !pfCost) return;
+    var n = parseFloat(pfN.value);
+    var fee = parseFloat(pfFee.value);
+    if (isNaN(n) || n < 0) n = 0;
+    if (isNaN(fee) || fee < 0) fee = 0;
+    var cost;
+    if (n <= 3) {
+      cost = 0;
+    } else {
+      var m = Math.ceil(n / 5) * 5;
+      if (m < 10) m = 10;
+      cost = BASE + STD_PER * m;
+    }
+    var profit = n * fee - cost;
+    pfCost.textContent = cost === 0 ? '무료 체험' : won(cost);
+    pfProfit.textContent = (profit < 0 ? '-' : '') + won(Math.abs(profit));
+    pfProfit.classList.toggle('is-minus', profit < 0);
+    if (fee <= 0) {
+      pfBe.textContent = '—';
+    } else if (cost === 0) {
+      pfBe.textContent = '무료 체험';
+    } else {
+      pfBe.textContent = Math.ceil(cost / fee) + '명';
+    }
+  }
+  if (pfN && pfFee) {
+    [pfN, pfFee].forEach(function (el) {
+      el.addEventListener('input', renderProfit);
+      el.addEventListener('change', renderProfit);
+    });
+    renderProfit();
+  }
+
+  /* ───────────── 3) 도입 신청 폼 ───────────── */
   var academy = $('f-academy');
   var name = $('f-name');
   var tel = $('f-tel');
@@ -48,6 +168,7 @@
   var mailBtn = $('btn-mail');
   var copyMsgBtn = $('btn-copy-msg');
   var copyStatus = $('copyStatus');
+  var feeEstimate = $('fee-estimate');
   if (!academy || !name || !tel || !plan || !size || !preview || !mailBtn) return;
 
   var planTouched = false;
@@ -72,16 +193,42 @@
   function nameLine() { return val(name, '(성함을 적어 주세요)'); }
   function telLine() { return val(tel, '(연락처를 적어 주세요)'); }
 
+  function parseCount(sizeVal) {
+    if (!sizeVal) return null;
+    if (sizeVal.indexOf('3명 이하') === 0) return 3;
+    if (sizeVal.indexOf('이상') !== -1) return null;
+    var m = sizeVal.match(/^(\d+)\s*명/);
+    return m ? parseInt(m[1], 10) : null;
+  }
+
+  function estimate() {
+    var p = plan.value;
+    var n = parseCount(size.value);
+    if (p === 'trial') {
+      return { text: '무료 (체험 · 최대 3명)', kind: 'trial' };
+    }
+    if ((p === 'standard' || p === 'premium') && n && n >= 5) {
+      var m = Math.ceil(n / 5) * 5;
+      if (m < 10) m = 10;
+      var amt = BASE + (p === 'standard' ? STD_PER : PREM_PER) * m;
+      return { text: '월 ' + won(amt) + ' (부가세 별도 · ' + m + '명 기준)', kind: p, amount: amt };
+    }
+    return null;
+  }
+
   function buildMessage() {
-    return [
+    var lines = [
       '[피플원 북클래스(BookClass) 도입 신청]',
       '· 학원명: ' + academyLine(),
       '· 원장님 성함: ' + nameLine(),
       '· 연락처: ' + telLine(),
       '· 희망 요금제: ' + planText(),
-      '· 학생 수 구간: ' + sizeText(),
-      '· 북클래스 페이지: ' + PAGE_URL
-    ].join('\n');
+      '· 학생 수: ' + sizeText()
+    ];
+    var e = estimate();
+    if (e) lines.push('· 예상 월 구독료: ' + e.text);
+    lines.push('· 북클래스 페이지: ' + PAGE_URL);
+    return lines.join('\n');
   }
 
   function buildSubject() {
@@ -94,11 +241,23 @@
     var msg = buildMessage();
     preview.textContent = msg;
     mailBtn.href = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(buildSubject()) + '&body=' + encodeURIComponent(msg + '\n\n— 위 내용은 피플원 북클래스 페이지에서 자동으로 작성되었습니다.');
+    if (feeEstimate) {
+      var e = estimate();
+      if (!e) {
+        feeEstimate.textContent = '학생 수를 고르면 알맞은 요금제와 예상 월 구독료가 자동으로 계산됩니다. 비워 두고 보내셔도 피플원에서 정리해 회신드립니다.';
+      } else if (e.kind === 'trial') {
+        feeEstimate.innerHTML = '선택한 조건: <b>체험 · 최대 3명 · 무료</b> — 이번 주부터 실제 학생 3명과 바로 쓰실 수 있습니다.';
+      } else {
+        var unit = e.kind === 'standard' ? '스탠다드' : '프리미엄';
+        feeEstimate.innerHTML = '선택한 조건: <b>' + unit + ' ' + n2(e.amount) + '원/월</b> (부가세 별도) · 5명 단위로 늘어날 때마다 ' + (e.kind === 'standard' ? '+3,500원' : '+7,000원');
+      }
+    }
   }
 
   [academy, name, tel].forEach(function (el) {
     el.addEventListener('input', refresh);
   });
+
   function resetPickButtons() {
     var btns = document.querySelectorAll('[data-plan-pick]');
     Array.prototype.forEach.call(btns, function (b) {
@@ -106,10 +265,30 @@
       b.textContent = b.getAttribute('data-label') || b.textContent;
     });
   }
+
   plan.addEventListener('change', function () { planTouched = true; resetPickButtons(); refresh(); });
+
+  function setSizeValue(text) {
+    var found = false;
+    Array.prototype.forEach.call(size.options, function (o) { if (o.value === text) found = true; });
+    if (!found) {
+      var op = document.createElement('option');
+      op.value = text;
+      op.textContent = text;
+      size.appendChild(op);
+    }
+    size.value = text;
+  }
+
   size.addEventListener('change', function () {
-    var map = { '50명 이하': 'starter', '51~150명': 'standard', '151명 이상': 'premium' };
-    if (!planTouched && map[size.value]) plan.value = map[size.value];
+    var isTrial = size.value.indexOf('3명 이하') === 0;
+    if (isTrial) {
+      plan.value = 'trial';
+      planTouched = false;
+      resetPickButtons();
+    } else if (!planTouched && size.value && size.value !== '아직 미정' && plan.value !== 'premium') {
+      plan.value = 'standard';
+    }
     refresh();
   });
 
@@ -120,9 +299,15 @@
       var key = btn.getAttribute('data-plan-pick');
       plan.value = key;
       planTouched = true;
-      var sizeMap = { starter: '50명 이하', standard: '51~150명', premium: '151명 이상' };
-      if (sizeMap[key]) size.value = sizeMap[key];
-      Array.prototype.forEach.call(pickButtons, function (b) { b.classList.remove('is-picked'); b.textContent = b.getAttribute('data-label') || b.textContent; });
+      if (key === 'trial') {
+        setSizeValue('3명 이하 (무료 체험)');
+      } else if (plan.value && !size.value) {
+        setSizeValue('10명');
+      }
+      Array.prototype.forEach.call(pickButtons, function (b) {
+        b.classList.remove('is-picked');
+        b.textContent = b.getAttribute('data-label') || b.textContent;
+      });
       btn.classList.add('is-picked');
       btn.textContent = '선택됨 ✓ — 아래에서 학원 정보 입력';
       refresh();
@@ -131,6 +316,25 @@
       window.setTimeout(function () { if (academy && academy.focus) academy.focus({ preventScroll: true }); }, 350);
     });
   });
+
+  /* 계산기 → 신청 폼 연동 */
+  if (calcApply) {
+    calcApply.addEventListener('click', function () {
+      if (trialMode) {
+        plan.value = 'trial';
+        setSizeValue('3명 이하 (무료 체험)');
+      } else {
+        setSizeValue(calcN + '명');
+        if (plan.value !== 'premium') plan.value = 'standard';
+      }
+      planTouched = false;
+      resetPickButtons();
+      refresh();
+      var apply = $('apply');
+      if (apply && apply.scrollIntoView) apply.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.setTimeout(function () { if (academy && academy.focus) academy.focus({ preventScroll: true }); }, 350);
+    });
+  }
 
   /* 카톡·문자용 신청 문구 복사 */
   if (copyMsgBtn) {
