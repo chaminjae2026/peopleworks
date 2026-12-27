@@ -476,7 +476,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .btn, .linkbox a.lb, .chip { transition: none; }
 }
 
-/* ── 국독(國讀) 라이브 판매 배너 (학원용 페이지 상단 · 2026-12-28) ── */
+/* ── 피플원 북클래스(BookClass) 라이브 판매 배너 (학원용 페이지 상단 · 2026-12-28) ── */
 .kd-banner { padding: 18px 0 0; }
 .kd-banner-in {
   display: flex; align-items: center; gap: 15px;
@@ -492,7 +492,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 17px;
   background: var(--navy-1); color: var(--gold-2);
   font-family: 'Hahmlet', 'Nanum Myeongjo', 'Noto Serif KR', serif;
-  font-size: 20px; font-weight: 800; letter-spacing: -0.06em; line-height: 1;
+  font-size: 24px; font-weight: 800; letter-spacing: -0.06em; line-height: 1;
 }
 .kd-b-txt { flex: 1 1 auto; min-width: 0; display: block; }
 .kd-b-kicker { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; color: #8A5A14; }
@@ -506,7 +506,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 760px) {
   .kd-banner { padding: 12px 0 0; }
   .kd-banner-in { flex-wrap: wrap; gap: 10px 12px; padding: 14px 14px 14px; border-radius: 18px; }
-  .kd-b-ico { width: 46px; height: 46px; font-size: 17px; border-radius: 14px; }
+  .kd-b-ico { width: 46px; height: 46px; font-size: 21px; border-radius: 14px; }
   .kd-b-txt { flex-basis: calc(100% - 60px); }
   .kd-b-txt b { font-size: 16px; }
   .kd-b-sub { font-size: 12.5px; }

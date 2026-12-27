@@ -1,5 +1,5 @@
 /* ============================================================
-   피플원 국독(國讀) 라이브 판매 페이지 — 도입 신청 동선 (외부 접수 사이트 0%)
+   피플원 북클래스(BookClass) 라이브 판매 페이지 — 도입 신청 동선 (외부 접수 사이트 0%)
    · 학원명 / 원장님 성함 / 연락처 / 희망 요금제 / 학생 수 구간 → 문구 자동 완성
    · ① 전화 바로 걸기(tel:) ② 이메일 신청 열기(mailto: 제목·본문 자동) ③ 카톡·문자용 문구 복사
    ============================================================ */
@@ -74,26 +74,26 @@
 
   function buildMessage() {
     return [
-      '[피플원 국독(國讀) 도입 신청]',
+      '[피플원 북클래스(BookClass) 도입 신청]',
       '· 학원명: ' + academyLine(),
       '· 원장님 성함: ' + nameLine(),
       '· 연락처: ' + telLine(),
       '· 희망 요금제: ' + planText(),
       '· 학생 수 구간: ' + sizeText(),
-      '· 국독 페이지: ' + PAGE_URL
+      '· 북클래스 페이지: ' + PAGE_URL
     ].join('\n');
   }
 
   function buildSubject() {
     var a = (academy && academy.value.trim()) ? academy.value.trim() : '학원명 미입력';
     var p = plan.value ? plan.options[plan.selectedIndex].text.split(' · ')[0] : '요금제 미선택';
-    return '[피플원 국독 도입 신청] ' + a + ' · ' + p;
+    return '[피플원 북클래스 도입 신청] ' + a + ' · ' + p;
   }
 
   function refresh() {
     var msg = buildMessage();
     preview.textContent = msg;
-    mailBtn.href = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(buildSubject()) + '&body=' + encodeURIComponent(msg + '\n\n— 위 내용은 피플원 국독 페이지에서 자동으로 작성되었습니다.');
+    mailBtn.href = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(buildSubject()) + '&body=' + encodeURIComponent(msg + '\n\n— 위 내용은 피플원 북클래스 페이지에서 자동으로 작성되었습니다.');
   }
 
   [academy, name, tel].forEach(function (el) {
@@ -144,7 +144,7 @@
         t.textContent = ok ? '복사되었어요 ✓ — 카톡·문자에 붙여넣기' : '복사가 막혔어요 — 아래 문구를 길게 눌러 복사';
         if (copyStatus) {
           copyStatus.textContent = '';
-          window.setTimeout(function () { copyStatus.textContent = ok ? '국독 도입 신청 문구가 복사되었어요.' : '복사에 실패했어요. 아래 문구를 길게 눌러 복사해 주세요.'; }, 30);
+          window.setTimeout(function () { copyStatus.textContent = ok ? '북클래스 도입 신청 문구가 복사되었어요.' : '복사에 실패했어요. 아래 문구를 길게 눌러 복사해 주세요.'; }, 30);
         }
         if (copyMsgBtn._timer) window.clearTimeout(copyMsgBtn._timer);
         copyMsgBtn._timer = window.setTimeout(function () {

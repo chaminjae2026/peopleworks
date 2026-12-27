@@ -36,12 +36,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url>
-    <loc>https://chaminjae.or.kr/peopleworks/kukdok/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
+  <!-- 2026-12-28: 피플원 북클래스(BookClass) 판매 페이지(/peopleworks/kukdok/)는 판매·구독 방식 확정 전까지 noindex 로 조용히 대기 — 색인 재개 시 이 항목을 다시 추가 -->
   <url>
     <loc>https://chaminjae.or.kr/peopleworks/manual/</loc>
     <lastmod>2026-12-26</lastmod>
