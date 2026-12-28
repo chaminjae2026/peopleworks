@@ -95,6 +95,12 @@ a{color:inherit}
 .link-pill .em{font-size:14px;line-height:1;font-weight:400}
 .link-pill:active{transform:scale(.97);background:rgba(228,203,147,.16);border-color:rgba(228,203,147,.8)}
 .hero-feats{margin:16px 0 0;font-size:12px;letter-spacing:.03em;color:rgba(248,244,236,.55)}
+.hero-admin{margin-top:12px;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:0 15px;border-radius:999px;
+  border:1px solid rgba(228,203,147,.4);background:rgba(248,244,236,.04);color:rgba(248,244,236,.8);
+  font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:.04em;line-height:1.2;white-space:nowrap;
+  transition:transform .12s ease, background .15s ease, border-color .15s ease}
+.hero-admin .em{font-size:12.5px;line-height:1;font-weight:400}
+.hero-admin:active{transform:scale(.97);background:rgba(228,203,147,.14);border-color:rgba(228,203,147,.75);color:var(--gold-2)}
 
 /* ================= PAPER SCREENS ================= */
 .screen-paper{background:var(--paper);background-image:linear-gradient(180deg, rgba(201,164,92,.12) 0, rgba(201,164,92,0) 200px)}
@@ -274,7 +280,7 @@ a{color:inherit}
 
 
 /* ================= 선생님 관리 (PIN + 발문 편집) ================= */
-.site-foot .foot-admin{margin-top:6px;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 10px;background:transparent;border:none;color:rgba(248,244,236,.4);font-size:11.5px;letter-spacing:.04em}
+.site-foot .foot-admin{margin-top:6px;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 10px;background:transparent;border:none;color:rgba(248,244,236,.7);font-size:11.5px;letter-spacing:.04em}
 .site-foot .foot-admin svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .site-foot .foot-admin:active{color:var(--gold-2);background:rgba(228,203,147,.08)}
 .admin-mask{position:fixed;inset:0;z-index:85;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(7,12,22,.66);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -387,6 +393,7 @@ body.admin-open{overflow:hidden}
         <a class="link-pill" href="https://www.clsedu.co.kr/" target="_blank" rel="noopener"><span class="em" aria-hidden="true">🏠</span>CLS홈페이지 바로가기</a>
         <a class="link-pill" href="https://blog.naver.com/clsjn" target="_blank" rel="noopener"><span class="em" aria-hidden="true">📝</span>CLS블로그 바로가기</a>
       </nav>
+      <button type="button" class="hero-admin" id="btnTeacherAdminTop" aria-label="선생님 관리"><span class="em" aria-hidden="true">🔒</span>선생님 관리</button>
     </div>
   </section>
 
@@ -1945,6 +1952,7 @@ body.admin-open{overflow:hidden}
     else openPinModal();
   }
   $('#btnTeacherAdmin').addEventListener('click', openTeacher);
+  $('#btnTeacherAdminTop').addEventListener('click', openTeacher);
   $('#pinClose').addEventListener('click', closePinModal);
   pinModal.addEventListener('click', function(e){ if(e.target === pinModal) closePinModal(); });
   $('#editClose').addEventListener('click', closeEditModal);
