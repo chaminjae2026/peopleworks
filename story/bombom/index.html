@@ -350,6 +350,49 @@ input,textarea{font:inherit;}
 .twinkle{animation:twinkle 2.8s ease-in-out infinite alternate;}
 @keyframes twinkle{from{opacity:.35;} to{opacity:.95;}}
 
+
+/* ---------- 🎧 원작 요약 읽어주기 (타이틀) ---------- */
+.listen-card{margin-top:12px; display:flex; align-items:center; flex-wrap:wrap; gap:8px; border-radius:16px; border:1px solid var(--line); background:rgba(var(--cream-rgb),.055); padding:10px 11px;}
+.listen-ic{flex:0 0 auto; font-size:15px; line-height:1;}
+.listen-meta{flex:1 1 auto; min-width:96px; line-height:1.3;}
+.listen-title{font-size:13px; font-weight:800; color:var(--gold-2); letter-spacing:-.01em;}
+.listen-sub{font-size:10.5px; font-weight:600; color:var(--cream-mute); letter-spacing:-.01em; margin-top:1px; white-space:nowrap;}
+.voice-seg{flex:0 0 auto; margin-left:auto; display:inline-flex; align-items:center; height:30px; padding:2px; border-radius:999px; background:rgba(var(--cream-rgb),.07); border:1px solid var(--line); font-family:var(--sans);}
+.vbtn{appearance:none; -webkit-appearance:none; border:0; background:transparent; color:var(--cream-soft); font-family:inherit; font-size:12px; font-weight:800; line-height:1; letter-spacing:-.01em; height:24px; min-width:26px; padding:0 9px; border-radius:999px; cursor:pointer; white-space:nowrap; transition:background .18s ease, color .18s ease, box-shadow .18s ease, transform .12s ease;}
+.vbtn:active{transform:scale(.96);}
+.vbtn.on{background:linear-gradient(180deg,var(--btn-a) 0%,var(--btn-b) 100%); color:var(--btn-ink); box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 2px 6px var(--btn-glow);}
+.vbtn:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+.vdiv{flex:0 0 auto; width:1px; height:12px; background:var(--line); margin:0 1px;}
+.listen{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:38px; padding:7px 13px 7px 10px; border-radius:999px; background:linear-gradient(180deg,var(--btn-a) 0%,var(--btn-b) 100%); border:1px solid var(--btn-a); color:var(--btn-ink); font-family:var(--sans); font-size:13px; font-weight:800; letter-spacing:-.01em; line-height:1.2; white-space:nowrap; box-shadow:0 6px 14px var(--btn-glow), inset 0 1px 0 rgba(255,255,255,.4); transition:filter .18s ease, transform .12s ease, box-shadow .18s ease;}
+.listen:hover{filter:brightness(1.04);}
+.listen:active{transform:scale(.97);}
+.listen.playing{background:var(--terra); border-color:var(--terra); color:var(--terra-ink); box-shadow:0 6px 16px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.18);}
+.listen .lic{font-size:13px; line-height:1; display:inline-block;}
+.listen.playing .lic{animation:listenPulse 1.1s ease-in-out infinite;}
+@keyframes listenPulse{0%,100%{transform:scale(1); opacity:.9;} 50%{transform:scale(1.14); opacity:1;}}
+.listen:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+
+/* ---------- 어휘·독해 퀴즈 ---------- */
+.q-card{background:linear-gradient(180deg,var(--paper-a) 0%,var(--paper-b) 100%); color:var(--paper-ink); border-radius:18px; padding:16px 16px 14px; box-shadow:0 14px 34px rgba(0,0,0,.36);}
+.q-no{font-size:12px; font-weight:800; letter-spacing:.14em; color:var(--brown-2);}
+.q-text{font-family:var(--serif); font-size:17.5px; font-weight:800; line-height:1.52; color:var(--paper-ink); margin-top:5px; letter-spacing:-.01em;}
+.opts{display:flex; flex-direction:column; gap:8px; margin-top:12px;}
+.opt{width:100%; display:flex; align-items:flex-start; gap:10px; text-align:left; padding:11px 12px; min-height:52px; border-radius:13px; border:1.5px solid var(--paper-line); background:rgba(255,255,255,.42); color:var(--paper-ink); font-size:14.5px; font-weight:600; line-height:1.5; transition:background .15s ease, border-color .15s ease, transform .12s ease, opacity .2s ease;}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.72); border-color:var(--paper-line-strong);}
+.opt:active:not(:disabled){transform:scale(.99);}
+.opt .num{flex:0 0 24px; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; border:1.5px solid var(--paper-line-strong); font-size:12.5px; font-weight:800; color:var(--brown); background:var(--paper-a);}
+.opt.correct{border-color:#2F6B45; background:#E2F2E4;}
+.opt.correct .num{background:#2F6B45; border-color:#2F6B45; color:#fff;}
+.opt.wrong{border-color:var(--red); background:#F8E3DD;}
+.opt.wrong .num{background:var(--red); border-color:var(--red); color:#fff;}
+.opt.dim{opacity:.5;}
+.q-explain{margin-top:12px; padding:11px 12px; border-radius:12px; background:rgba(var(--brown-rgb),.10); border-left:3px solid var(--brown-2);}
+.q-result{font-family:var(--sans); font-size:13px; font-weight:800; margin-bottom:4px;}
+.q-result.ok{color:#2F6B45;}
+.q-result.no{color:#A33A2C;}
+.q-explain p.q-exp{font-family:var(--serif); font-size:14.5px; line-height:1.75; color:var(--paper-ink-2); font-weight:500;}
+.rc-quiz{margin-top:6px; font-family:var(--serif); font-size:15px; line-height:1.6; font-weight:800; color:var(--paper-ink); background:rgba(var(--brown-rgb),.10); border-left:3px solid var(--brown-2); border-radius:0 10px 10px 0; padding:8px 12px;}
+
 /* 작은 화면·짧은 화면 */
 @media (max-height: 690px){
   .title-inner{padding-top:calc(100dvh - 380px);}
@@ -416,7 +459,7 @@ input,textarea{font:inherit;}
       <ul class="facts" aria-label="안내">
         <li>약 3~5분</li>
         <li>선택 4번</li>
-        <li>정답 없음</li>
+        <li>어휘·독해 퀴즈 3문항</li>
       </ul>
       <button class="btn primary" id="btn-start" type="button">조용히 읽어 보기</button>
       <button class="btn ghost" id="btn-continue" type="button" hidden>지난번 내 편지 카드 보기</button>
@@ -438,13 +481,34 @@ input,textarea{font:inherit;}
           </div>
         </div>
       </div>
-      <p class="fineprint">《봄봄》의 장면을 성인의 마음으로 다시 읽는 5분 마음 산책. 시험도, 정답도 없습니다.</p>
+
+      <!-- ===== 🎧 원작 요약 읽어주기 ([여|남]) ===== -->
+      <div class="listen-card" id="listen-card" aria-label="원작 요약 읽어주기">
+        <span class="listen-ic" aria-hidden="true">🎧</span>
+        <div class="listen-meta">
+          <p class="listen-title">원작 요약 읽어주기</p>
+          <p class="listen-sub">약 41초 · 여·남 목소리</p>
+        </div>
+        <div class="voice-seg" role="group" aria-label="읽어주는 목소리 선택">
+          <button class="vbtn on" type="button" data-voice="f" aria-pressed="true" aria-label="여성 목소리로 듣기">여</button>
+          <span class="vdiv" aria-hidden="true"></span>
+          <button class="vbtn" type="button" data-voice="m" aria-pressed="false" aria-label="남성 목소리로 듣기">남</button>
+        </div>
+        <button class="listen" id="btn-listen" type="button" aria-pressed="false" aria-label="원작 요약을 읽어줍니다">
+          <span class="lic" aria-hidden="true">🔊</span><span class="ltxt">읽어주기</span>
+        </button>
+      </div>
+
+      <p class="fineprint">《봄봄》의 장면을 성인의 마음으로 다시 읽는 5분 마음 산책. 선택에 정답은 없고, 마무리에서 어휘·독해 퀴즈로 가볍게 되새깁니다.</p>
       <p class="maker"><a href="https://chaminjae.or.kr/peopleworks/" target="_blank" rel="noopener noreferrer">제작 · 주식회사 피플원</a></p>
     </div>
   </section>
 
   <!-- ===== 장면 ===== -->
   <section class="screen" id="screen-scene" tabindex="-1" aria-label="이야기 장면"></section>
+
+  <!-- ===== 어휘·독해 퀴즈 ===== -->
+  <section class="screen" id="screen-quiz" tabindex="-1" aria-label="어휘·독해 퀴즈"></section>
 
   <!-- ===== 마음 성찰 (편지) ===== -->
   <section class="screen" id="screen-reflect" tabindex="-1" aria-labelledby="reflect-title">
@@ -521,6 +585,10 @@ input,textarea{font:inherit;}
         <ul class="rc-check" id="rc-check"></ul>
       </div>
       <div class="rc-block">
+        <p class="rc-label">어휘·독해 퀴즈</p>
+        <p class="rc-quiz" id="rc-quiz"></p>
+      </div>
+      <div class="rc-block">
         <p class="rc-label">나의 한 줄 편지</p>
         <p class="rc-thought" id="rc-thought"></p>
       </div>
@@ -556,18 +624,20 @@ input,textarea{font:inherit;}
 (function(){
   'use strict';
 
-  var CFG = {"key": "classic.bombom.v1", "title": "봄봄", "author": "김유정", "year": "1935", "genre": "근·현대 문학", "start": {"mask": 42, "heart": 46}, "gauges": {"mask": "겉으로 쓴 체념", "heart": "속으로 세운 기준"}, "coachLead": "당신이 그렇게 고른 마음, 충분히 이해해요.", "scenes": [{"title": "삼 년 하고도 일곱 달 — 기다림의 값", "place": "마름집 논 · 모내기 철", "illus": "s1", "story": [{"text": "“내가 여기에 와서 돈 한 푼 안 받고 일하기를 삼 년 하고 꼬바기 일곱 달 동안을 했다.” 데릴사위로 들어온 ‘나’는 장인님 봉필이의 집에서 일만 한다. “이태면 이태, 삼 년이면 삼 년, 기한을 딱 작정하고 일을 해야 원통할 것이다.”"}, {"text": "장인님은 “딸이 자라는 대로 성례를 시켜 주마”고만 한다. 그러나 점순이의 키는 내 겨드랑 밑에서 넘을락 말락, 밤낮 그 모양이다."}, {"text": "“개 돼지는 푹푹 크는데 왜 이리도 사람은 안 크는지.” 나는 물동이도 대신 길어 주고, 서낭당에 돌을 올려 놓고 점순이 키를 크게 해 달라고 치성도 드렸다."}, {"say": "장인님", "text": "글쎄, 내가 안 하는 거냐, 그년이 안 크니까."}, {"text": "그리고는 어름어름 담배만 담는다."}], "prompt": "삼 년 일곱 달, 여전히 “키가 안 크니”라며 미루는 장인님, 나라면?", "choices": {"A": {"text": "또 기다려 보지, 뭐. 언젠가는 크겠지", "headline": "기다림이 습관이 될 때", "quote": {"who": "원작", "text": "덮어놓고 딸이 자라는 대로 성례를 시켜 주마, 했으니 누가 늘 지키고 섰는 것도 아니고, 그 키가 언제 자라는지 알 수 있는가."}, "coach": "“언젠가는” 하고 기다리는 마음은 순해 보이지만, 기한 없는 약속은 기다리는 사람만 지치게 합니다. 원작의 ‘나’는 사 년을 기다렸어요. 기다리는 것만으로는 아무것도 정해지지 않는다는 걸, 오늘 몸으로 배우고 있습니다.", "question": "요즘 나는 “언젠가 되겠지” 하며 기한 없이 기다리는 일이 있나요?", "d": {"mask": 12, "heart": 4}, "summary": "또 기다려 보기로 했다"}, "B": {"text": "“삼 년 넘게 일했으면 이제 성례 날을 잡아 주십쇼”", "headline": "기다림 대신 기한을 묻는 용기", "quote": {"who": "원작", "text": "“그러면 얼찐 성례를 해줘야 안하지유. 밤낮 부려만 먹구 해준다, 해준다……”"}, "coach": "“해 준다, 해 준다”는 말만 반복하는 사이에 세월이 갔어요. 기한을 묻는 건 버릇없는 게 아니라, 내 시간을 소중히 여기는 일이지요. 약속은 달력 위에 올려놓을 때 비로소 약속이 됩니다.", "question": "요즘 나는 어떤 약속을 “해 준다, 해 준다” 소리만 듣고 기다리고 있나요?", "d": {"mask": -10, "heart": 14}, "summary": "성례 날을 잡아 달라고 정면으로 말했다"}}}, {"title": "뺨 한 대와 “올 갈엔” — 화와 미안함 사이", "place": "논둑 · 모내기 한복판", "illus": "s2", "story": [{"text": "모를 붓다 말고 “아이구 배야!” 하며 논둑에 누운 나. 장인님은 멱살을 움켜잡고 뺨을 때린다. “이자식아, 일 허다 말면 누굴 망해 놀 속셈이냐.”"}, {"text": "그러나 장인님은 뒷생각을 못 하고 뺨 한 개를 딱 때려 놓고는 무색해서 덤덤히 쓴 침만 삼킨다. 한참 바쁜 때인데 내가 일 안 하고 집으로 가면 그만이니까."}, {"say": "장인님", "text": "예, 그만 일어나 일 좀 해라. 그래야 올 갈에 벼 잘되면 너 장가 들지 않니."}, {"text": "그 말에 귀가 번쩍 뜨여 그날로 남이 이틀 품들일 논을 혼자 다 삶아 놓는다. 그것도 내 속은 점순이의 키를 보고 울화가 났던 것이다. 그러면서도 나는 장인님이 미워서 그런 게 아니라고 스스로를 다독인다."}], "prompt": "뺨을 맞고도 “올 갈엔 장가”라는 말에 일어섰다. 그 순간 나라면?", "choices": {"A": {"text": "툭툭 털고 일어나, 올 갈만 바라보며 논으로 간다", "headline": "미움보다 무서운 “올 갈”의 약속", "quote": {"who": "원작", "text": "그래 귀가 번쩍 띄어서 그날로 일어나서 남이 이틀 품들일 논을 혼자 삶아 놓으니까 장인님도 눈깔이 커다랗게 놀랐다."}, "coach": "“올 갈”이라는 말 한마디에 다시 일어서는 마음을 알겠어요. 그 안에 점순이를 얻고 싶은 순수한 바람이 있지요. 다만 뺨이 아픈 걸 “괜찮다”고 넘기면, 다음에도 또 같은 자리에 서게 됩니다. 일어서되, 아픈 건 아픈 거지요.", "question": "오늘 나는 어떤 “올 갈”의 약속 때문에 아픈 것을 괜찮다고 넘기고 있나요?", "d": {"mask": 13, "heart": 5}, "summary": "귀가 번쩍 뛰어 논으로 다시 갔다"}, "B": {"text": "“뺨은 왜 때리십쇼. 일이면 일, 약속이면 약속으로 합시다”", "headline": "미안함에 기대지 않고 기준을 세운다", "quote": {"who": "원작", "text": "뒷생각은 못하고 뺨 한 개를 딱 때려놓고는 장인님은 무색해서 덤덤히 쓴 침만 삼킨다."}, "coach": "장인님도 뺨을 때린 뒤 무색해하며 쓴 침을 삼켰어요. 그 사람도 미안하지만, 미안함만으로는 일이 바뀌지 않습니다. “일이면 일, 약속이면 약속”이라고 말로 그어 주는 것이 오늘의 기준입니다. 미워하지 않아도 선을 긋는 건 할 수 있어요.", "question": "오늘 누군가에게 “여기까지는 이렇게 해 주세요”라고 말해야 할 선이 있나요?", "d": {"mask": -11, "heart": 15}, "summary": "뺨의 이유와 약속의 기한을 정면으로 물었다"}}}, {"title": "구장님 앞에서 — 약속은 말로 남긴다", "place": "구장님 집 싸리문 앞", "illus": "s3", "story": [{"text": "나는 장인님의 소매자락을 끌고 구장님을 찾아간다. “빙장님과 쯤에 계약하기를…” 구장님이 듣더니 딱해한다. “그럼 봉필 씨, 얼른 성례를 시켜 주구려.”"}, {"text": "장인님은 삿대질로 눈을 부라린다. “아 성례구 뭐구 계집애년이 미처 자라야 할 게 아닌가?” 이번엔 내가 대꾸한다. “거진 사 년 동안에도 안 자랐더니 그 키는 언제 자라지유?”"}, {"say": "구장님", "text": "농사가 한층 바쁜 때 일을 안 하면 손해죄로 징역을 간다. 법률에 성년은 스물한 살이라네. 점순이는 이제 겨우 열여섯이 아닌가. 그래도 빙장님 말씀에 올 갈에는 열일을 제치고라도 성례를 시켜 주겠다 하시니, 어서 가서 모 마저 붓게."}, {"text": "나는 구장님 말을 듣고 오늘 아침까지 끽소리 없이 왔다. 그러나 가슴 한쪽에는 아직 뭉치는 분이 남아 있다."}], "prompt": "구장님 앞에서 “올 갈엔 꼭”이라는 말은 또 흐지부지되었다. 나라면?", "choices": {"A": {"text": "어른들이 알아서 하겠지, 또 기다린다", "headline": "누구도 날 대신 책임져 주지 않는다", "quote": {"who": "원작", "text": "“올 갈엔 꼭 성례를 시켜 주마. 암만 말구 가서 뒷골의 콩밭이나 얼른 갈아라.”"}, "coach": "“어른들이 알아서 하겠지” 하는 마음은 어릴 때 배운 예의이기도 해요. 원작의 ‘나’는 그렇게 사 년을 흘려보냈습니다. 하지만 내 시간과 마음을 여럿이 나눠 주지는 않습니다. “언제까지”라는 날짜를 스스로 챙겨야 할 때가 옵니다.", "question": "내 삶의 어떤 약속을 아직 “어른들이” 알아서 해 줄 거라 기대하고 있나요?", "d": {"mask": 12, "heart": 5}, "summary": "어른들이 알아서 하겠거니 또 기다렸다"}, "B": {"text": "“올 가을이 마지막입지요. 날짜를 적어 두십쇼”", "headline": "약속에 날짜를 적으면 기준이 된다", "quote": {"who": "구장님", "text": "법률에 성년이란 게 있는데 스물하나가 돼야지 비로소 결혼을 할 수가 있는걸세."}, "coach": "구장님은 법과 현실을 잘 설명해 주었지요. 그 안에서 내가 할 수 있는 일은 “올 가을”이라는 말을 날짜로 바꾸는 것입니다. 꼭 이뤄지지 않더라도, 날짜를 적어 보는 순간 그 약속이 사람의 말인지 바람인지 가려지게 됩니다.", "question": "오늘 내가 날짜를 적어 두고 싶은 약속은 무엇인가요?", "d": {"mask": -11, "heart": 14}, "summary": "올 가을이 마지막이라고 날짜를 적어 두었다"}}}, {"title": "특별한 봄날 — 기다림의 끝에서", "place": "뒷골 화전밭 · 봄 햇살", "illus": "s4", "story": [{"text": "장인님과 한바탕 싸움이 났다. 장인님은 지게막대기로 내 어깨와 허리를 내리쳤고, 나는 끝내 “부려만 먹구 왜 성례 안하지유!” 하고 호령하며 장인님을 밭 아래로 떠밀어 굴려 버렸다."}, {"text": "한참 뒤 장인님은 기어 올라와 내 바짓가랑이를 움켜잡고 매달렸다. “할아버지! 놔라!” 내가 소리를 지르자 장모님과 점순이가 달려 나온다. 그런데 점순이는 아버지를 혼내 주기는 제가 해 놓고, 이제 와서는 “이 망할 게 아버지 죽이네!” 하며 내 귀를 잡아당기며 운다."}, {"text": "나는 그 꼴이 이해되지 않아 얼빠진 등신이 되고 만다. 장인님은 그 틈에 지게막대기를 들어 내려치고, 며칠 뒤 터진 머리를 볼솜으로 지져 주며 말한다. “올 갈엔 꼭 성례를 시켜 주마. 가서 뒷골의 콩밭이나 얼른 갈아라.”"}, {"text": "나는 장인님이 고마워 눈물까지 난다. “빙장님! 인제 다시는 안 그러겠어유!” 그러나 점순이의 눈빛은 아까 그대로인 게 걸린다. 저 아이의 속을 나는 정말 모르겠다."}], "prompt": "기다림의 봄날, 점순이의 속을 정말 모르겠다. 나라면?", "choices": {"A": {"text": "장인님 말을 믿고 꾹 참고 또 일만 한다", "headline": "기다림은 해마다 봄에 다시 온다", "quote": {"who": "원작", "text": "“올 갈엔 꼭 성례를 시켜 주마. 암만 말구 가서 뒷골의 콩밭이나 얼른 갈아라.”"}, "coach": "원작의 ‘나’는 그렇게 되풀이되는 봄을 지냈어요. “올 갈”이라는 말은 봄마다 새로 피는 꽃처럼 따라오지만, 해가 바뀌면 또 같은 자리입니다. 참는 것도 사랑이지만, 참는 것만으로는 아무 자리도 바뀌지 않습니다.", "question": "나는 “올 갈” 같은 약속 앞에서 얼마나 오래 참아 왔나요?", "d": {"mask": 13, "heart": 5}, "summary": "장인님 말을 믿고 또 일만 하기로 했다"}, "B": {"text": "“될 때 되면 갈 거유” — 이번엔 내 기준을 말해 보기로 한다", "headline": "봄볕처럼 미지근한 기다림에 기준을 세우다", "quote": {"who": "원작", "text": "“그럼 너 이담부텀 안 그럴 테냐?” … 점순이는 아버질 혼내 주기는 제가 내래 놓고 이제 와서는 달겨들며 “에그머니! 이 망할 게 아버지 죽이네!” 하고…"}, "coach": "원작의 ‘나’는 점순이의 마음도 장인님의 약속도 끝내 알지 못한 채 봄을 지냈어요. 기다림이 미덕일 때도 있지만, 내 기준 없이 기다리는 것은 나를 지우는 일입니다. “어느 봄에는 내가 갈 거유”라고 말해 보세요. 그 한마디가 기다림의 주인을 바꿉니다.", "question": "오늘 내가 “언제까지”라는 기준을 세워 보고 싶은 일은 무엇인가요?", "d": {"mask": -15, "heart": 17}, "summary": "기다림의 기준을 내가 세워 보기로 했다"}}}], "types": [{"min": 0, "max": 1, "name": "느긋한 기다림의 사람", "desc": "화가 나도 곧 익어 버리는 순한 사람이에요. 그 인내가 주변을 편안하게 했지요. 다만 “언제까지”라는 기준 하나쯤은 내 편으로 세워 두세요.", "letter": ["사랑하는 나에게,", "뺨 맞고도 일어나 다시 논으로 간 당신.", "그 순함이 사람들을 지탱해 왔습니다.", "오늘은 그 인내에 “내 기준” 한 줄을 더해 봐요."]}, {"min": 2, "max": 2, "name": "기다림과 기준 사이", "desc": "참아야 할 때와 말해야 할 때를 번갈아 겪으며 균형을 배우는 사람이에요. 때로 흔들려도 그 한 번의 고민이 성장입니다.", "letter": ["사랑하는 나에게,", "참는 것과 말하는 것 사이에서 고민한 당신.", "그 고민이 오늘의 봄을 만들었어요.", "오늘은 그 한 걸음을 칭찬해 주세요."]}, {"min": 3, "max": 3, "name": "기준을 세워 가는 사람", "desc": "기한 없는 약속 앞에서 날짜를 묻고, 아픈 것을 괜찮다고 넘기지 않을 줄 아는 사람이에요. 그 한마디가 관계를 건강하게 합니다.", "letter": ["사랑하는 나에게,", "“언제까지”라고 물어 본 오늘의 당신.", "그 질문이 기다림의 주인을 바꿉니다.", "오늘은 그 기준을 오래 지켜 주세요."]}, {"min": 4, "max": 4, "name": "봄을 스스로 여는 사람", "desc": "오래 미뤄진 약속 앞에서도 스스로 기준을 세우고, 존중하는 말로 자기 몫을 찾아간 사람이에요. 봄은 기다리는 게 아니라 여는 것임을 보여 주었습니다.", "letter": ["사랑하는 나에게,", "기다리던 봄을 스스로 연 당신.", "“올 갈”의 주어를 내 이름으로 바꾸었군요.", "올 봄에는 꼭 당신이 바라는 자리에 서 보세요."]}], "echoes": [{"tag": "기한 없는 약속", "text": "“해 준다, 해 준다”는 말에 날짜가 없으면, 기다리는 사람만 닳습니다."}, {"tag": "미안함", "text": "뺨을 때린 사람의 미안함만으로는 일이 바뀌지 않아요. 기준은 말로 그어야 합니다."}, {"tag": "올 갈", "text": "봄은 기다리는 계절이 아니라, 내 이름으로 여는 계절이에요."}], "closing": "《봄봄》은 해마다 “올 갈”만 기약하는 장인 곁에서 사 년을 일한 데릴사위의 이야기예요. 김유정은 그를 우스개로 그리지만, 그 웃음 아래에는 기한 없는 기다림이 얼마나 닳는지가 놓여 있습니다. 봄은 기다리는 것이 아니라 여는 것입니다.", "check1": {"q": "요즘 나를 “올 갈”의 기다림에 붙잡고 있는 것은?", "tag": "기다림", "line": "요즘 나의 기다림", "empty": "요즘 나의 기다림 — 오늘은 가만히 들여다보았어요", "opts": ["언젠가 될 거라 믿는 약속", "말하지 못하고 참는 마음", "봐 주지 않을까 하고 기다리는 마음", "좋은 날만 기다리는 마음", "기한 없이 미루는 마음"]}, "check2": {"q": "오늘 누군가에게 내 기준을 한 줄 말하며 건네고 싶은 말은?", "tag": "기준", "empty": "내 기준 한 줄 — 아직 마음속에 담아 두었어요", "whoLabel": "그 사람은", "whoPlaceholder": "예: 가족, 오래 만난 사람, 나 자신", "opts": ["“언제까지는 이렇게 해 주세요”", "“이번엔 날짜를 정해요”", "“아픈 건 아프다고 할게요”", "“저도 제 몫이 있어요”", "“오늘은 제가 먼저 말할게요”"]}, "shareExpand": "이 작품은 핵심 장면 4컷 버전입니다. 수업용 심화 학습 시 전체 줄거리 요약과 추가 장면·회차별 활동으로 확장할 수 있습니다."};
+  var CFG = {"key": "classic.bombom.v1", "title": "봄봄", "author": "김유정", "year": "1935", "genre": "근·현대 문학", "start": {"mask": 42, "heart": 46}, "gauges": {"mask": "겉으로 쓴 체념", "heart": "속으로 세운 기준"}, "coachLead": "당신이 그렇게 고른 마음, 충분히 이해해요.", "scenes": [{"title": "삼 년 하고도 일곱 달 — 기다림의 값", "place": "마름집 논 · 모내기 철", "illus": "s1", "story": [{"text": "“내가 여기에 와서 돈 한 푼 안 받고 일하기를 삼 년 하고 꼬바기 일곱 달 동안을 했다.” 데릴사위로 들어온 ‘나’는 장인님 봉필이의 집에서 일만 한다. “이태면 이태, 삼 년이면 삼 년, 기한을 딱 작정하고 일을 해야 원통할 것이다.”"}, {"text": "장인님은 “딸이 자라는 대로 성례를 시켜 주마”고만 한다. 그러나 점순이의 키는 내 겨드랑 밑에서 넘을락 말락, 밤낮 그 모양이다."}, {"text": "“개 돼지는 푹푹 크는데 왜 이리도 사람은 안 크는지.” 나는 물동이도 대신 길어 주고, 서낭당에 돌을 올려 놓고 점순이 키를 크게 해 달라고 치성도 드렸다."}, {"say": "장인님", "text": "글쎄, 내가 안 하는 거냐, 그년이 안 크니까."}, {"text": "그리고는 어름어름 담배만 담는다."}], "prompt": "삼 년 일곱 달, 여전히 “키가 안 크니”라며 미루는 장인님, 나라면?", "choices": {"A": {"text": "또 기다려 보지, 뭐. 언젠가는 크겠지", "headline": "기다림이 습관이 될 때", "quote": {"who": "원작", "text": "덮어놓고 딸이 자라는 대로 성례를 시켜 주마, 했으니 누가 늘 지키고 섰는 것도 아니고, 그 키가 언제 자라는지 알 수 있는가."}, "coach": "“언젠가는” 하고 기다리는 마음은 순해 보이지만, 기한 없는 약속은 기다리는 사람만 지치게 합니다. 원작의 ‘나’는 사 년을 기다렸어요. 기다리는 것만으로는 아무것도 정해지지 않는다는 걸, 오늘 몸으로 배우고 있습니다.", "question": "요즘 나는 “언젠가 되겠지” 하며 기한 없이 기다리는 일이 있나요?", "d": {"mask": 12, "heart": 4}, "summary": "또 기다려 보기로 했다"}, "B": {"text": "“삼 년 넘게 일했으면 이제 성례 날을 잡아 주십쇼”", "headline": "기다림 대신 기한을 묻는 용기", "quote": {"who": "원작", "text": "“그러면 얼찐 성례를 해줘야 안하지유. 밤낮 부려만 먹구 해준다, 해준다……”"}, "coach": "“해 준다, 해 준다”는 말만 반복하는 사이에 세월이 갔어요. 기한을 묻는 건 버릇없는 게 아니라, 내 시간을 소중히 여기는 일이지요. 약속은 달력 위에 올려놓을 때 비로소 약속이 됩니다.", "question": "요즘 나는 어떤 약속을 “해 준다, 해 준다” 소리만 듣고 기다리고 있나요?", "d": {"mask": -10, "heart": 14}, "summary": "성례 날을 잡아 달라고 정면으로 말했다"}}}, {"title": "뺨 한 대와 “올 갈엔” — 화와 미안함 사이", "place": "논둑 · 모내기 한복판", "illus": "s2", "story": [{"text": "모를 붓다 말고 “아이구 배야!” 하며 논둑에 누운 나. 장인님은 멱살을 움켜잡고 뺨을 때린다. “이자식아, 일 허다 말면 누굴 망해 놀 속셈이냐.”"}, {"text": "그러나 장인님은 뒷생각을 못 하고 뺨 한 개를 딱 때려 놓고는 무색해서 덤덤히 쓴 침만 삼킨다. 한참 바쁜 때인데 내가 일 안 하고 집으로 가면 그만이니까."}, {"say": "장인님", "text": "예, 그만 일어나 일 좀 해라. 그래야 올 갈에 벼 잘되면 너 장가 들지 않니."}, {"text": "그 말에 귀가 번쩍 뜨여 그날로 남이 이틀 품들일 논을 혼자 다 삶아 놓는다. 그것도 내 속은 점순이의 키를 보고 울화가 났던 것이다. 그러면서도 나는 장인님이 미워서 그런 게 아니라고 스스로를 다독인다."}], "prompt": "뺨을 맞고도 “올 갈엔 장가”라는 말에 일어섰다. 그 순간 나라면?", "choices": {"A": {"text": "툭툭 털고 일어나, 올 갈만 바라보며 논으로 간다", "headline": "미움보다 무서운 “올 갈”의 약속", "quote": {"who": "원작", "text": "그래 귀가 번쩍 띄어서 그날로 일어나서 남이 이틀 품들일 논을 혼자 삶아 놓으니까 장인님도 눈깔이 커다랗게 놀랐다."}, "coach": "“올 갈”이라는 말 한마디에 다시 일어서는 마음을 알겠어요. 그 안에 점순이를 얻고 싶은 순수한 바람이 있지요. 다만 뺨이 아픈 걸 “괜찮다”고 넘기면, 다음에도 또 같은 자리에 서게 됩니다. 일어서되, 아픈 건 아픈 거지요.", "question": "오늘 나는 어떤 “올 갈”의 약속 때문에 아픈 것을 괜찮다고 넘기고 있나요?", "d": {"mask": 13, "heart": 5}, "summary": "귀가 번쩍 뛰어 논으로 다시 갔다"}, "B": {"text": "“뺨은 왜 때리십쇼. 일이면 일, 약속이면 약속으로 합시다”", "headline": "미안함에 기대지 않고 기준을 세운다", "quote": {"who": "원작", "text": "뒷생각은 못하고 뺨 한 개를 딱 때려놓고는 장인님은 무색해서 덤덤히 쓴 침만 삼킨다."}, "coach": "장인님도 뺨을 때린 뒤 무색해하며 쓴 침을 삼켰어요. 그 사람도 미안하지만, 미안함만으로는 일이 바뀌지 않습니다. “일이면 일, 약속이면 약속”이라고 말로 그어 주는 것이 오늘의 기준입니다. 미워하지 않아도 선을 긋는 건 할 수 있어요.", "question": "오늘 누군가에게 “여기까지는 이렇게 해 주세요”라고 말해야 할 선이 있나요?", "d": {"mask": -11, "heart": 15}, "summary": "뺨의 이유와 약속의 기한을 정면으로 물었다"}}}, {"title": "구장님 앞에서 — 약속은 말로 남긴다", "place": "구장님 집 싸리문 앞", "illus": "s3", "story": [{"text": "나는 장인님의 소매자락을 끌고 구장님을 찾아간다. “빙장님과 쯤에 계약하기를…” 구장님이 듣더니 딱해한다. “그럼 봉필 씨, 얼른 성례를 시켜 주구려.”"}, {"text": "장인님은 삿대질로 눈을 부라린다. “아 성례구 뭐구 계집애년이 미처 자라야 할 게 아닌가?” 이번엔 내가 대꾸한다. “거진 사 년 동안에도 안 자랐더니 그 키는 언제 자라지유?”"}, {"say": "구장님", "text": "농사가 한층 바쁜 때 일을 안 하면 손해죄로 징역을 간다. 법률에 성년은 스물한 살이라네. 점순이는 이제 겨우 열여섯이 아닌가. 그래도 빙장님 말씀에 올 갈에는 열일을 제치고라도 성례를 시켜 주겠다 하시니, 어서 가서 모 마저 붓게."}, {"text": "나는 구장님 말을 듣고 오늘 아침까지 끽소리 없이 왔다. 그러나 가슴 한쪽에는 아직 뭉치는 분이 남아 있다."}], "prompt": "구장님 앞에서 “올 갈엔 꼭”이라는 말은 또 흐지부지되었다. 나라면?", "choices": {"A": {"text": "어른들이 알아서 하겠지, 또 기다린다", "headline": "누구도 날 대신 책임져 주지 않는다", "quote": {"who": "원작", "text": "“올 갈엔 꼭 성례를 시켜 주마. 암만 말구 가서 뒷골의 콩밭이나 얼른 갈아라.”"}, "coach": "“어른들이 알아서 하겠지” 하는 마음은 어릴 때 배운 예의이기도 해요. 원작의 ‘나’는 그렇게 사 년을 흘려보냈습니다. 하지만 내 시간과 마음을 여럿이 나눠 주지는 않습니다. “언제까지”라는 날짜를 스스로 챙겨야 할 때가 옵니다.", "question": "내 삶의 어떤 약속을 아직 “어른들이” 알아서 해 줄 거라 기대하고 있나요?", "d": {"mask": 12, "heart": 5}, "summary": "어른들이 알아서 하겠거니 또 기다렸다"}, "B": {"text": "“올 가을이 마지막입지요. 날짜를 적어 두십쇼”", "headline": "약속에 날짜를 적으면 기준이 된다", "quote": {"who": "구장님", "text": "법률에 성년이란 게 있는데 스물하나가 돼야지 비로소 결혼을 할 수가 있는걸세."}, "coach": "구장님은 법과 현실을 잘 설명해 주었지요. 그 안에서 내가 할 수 있는 일은 “올 가을”이라는 말을 날짜로 바꾸는 것입니다. 꼭 이뤄지지 않더라도, 날짜를 적어 보는 순간 그 약속이 사람의 말인지 바람인지 가려지게 됩니다.", "question": "오늘 내가 날짜를 적어 두고 싶은 약속은 무엇인가요?", "d": {"mask": -11, "heart": 14}, "summary": "올 가을이 마지막이라고 날짜를 적어 두었다"}}}, {"title": "특별한 봄날 — 기다림의 끝에서", "place": "뒷골 화전밭 · 봄 햇살", "illus": "s4", "story": [{"text": "장인님과 한바탕 싸움이 났다. 장인님은 지게막대기로 내 어깨와 허리를 내리쳤고, 나는 끝내 “부려만 먹구 왜 성례 안하지유!” 하고 호령하며 장인님을 밭 아래로 떠밀어 굴려 버렸다."}, {"text": "한참 뒤 장인님은 기어 올라와 내 바짓가랑이를 움켜잡고 매달렸다. “할아버지! 놔라!” 내가 소리를 지르자 장모님과 점순이가 달려 나온다. 그런데 점순이는 아버지를 혼내 주기는 제가 해 놓고, 이제 와서는 “이 망할 게 아버지 죽이네!” 하며 내 귀를 잡아당기며 운다."}, {"text": "나는 그 꼴이 이해되지 않아 얼빠진 등신이 되고 만다. 장인님은 그 틈에 지게막대기를 들어 내려치고, 며칠 뒤 터진 머리를 볼솜으로 지져 주며 말한다. “올 갈엔 꼭 성례를 시켜 주마. 가서 뒷골의 콩밭이나 얼른 갈아라.”"}, {"text": "나는 장인님이 고마워 눈물까지 난다. “빙장님! 인제 다시는 안 그러겠어유!” 그러나 점순이의 눈빛은 아까 그대로인 게 걸린다. 저 아이의 속을 나는 정말 모르겠다."}], "prompt": "기다림의 봄날, 점순이의 속을 정말 모르겠다. 나라면?", "choices": {"A": {"text": "장인님 말을 믿고 꾹 참고 또 일만 한다", "headline": "기다림은 해마다 봄에 다시 온다", "quote": {"who": "원작", "text": "“올 갈엔 꼭 성례를 시켜 주마. 암만 말구 가서 뒷골의 콩밭이나 얼른 갈아라.”"}, "coach": "원작의 ‘나’는 그렇게 되풀이되는 봄을 지냈어요. “올 갈”이라는 말은 봄마다 새로 피는 꽃처럼 따라오지만, 해가 바뀌면 또 같은 자리입니다. 참는 것도 사랑이지만, 참는 것만으로는 아무 자리도 바뀌지 않습니다.", "question": "나는 “올 갈” 같은 약속 앞에서 얼마나 오래 참아 왔나요?", "d": {"mask": 13, "heart": 5}, "summary": "장인님 말을 믿고 또 일만 하기로 했다"}, "B": {"text": "“될 때 되면 갈 거유” — 이번엔 내 기준을 말해 보기로 한다", "headline": "봄볕처럼 미지근한 기다림에 기준을 세우다", "quote": {"who": "원작", "text": "“그럼 너 이담부텀 안 그럴 테냐?” … 점순이는 아버질 혼내 주기는 제가 내래 놓고 이제 와서는 달겨들며 “에그머니! 이 망할 게 아버지 죽이네!” 하고…"}, "coach": "원작의 ‘나’는 점순이의 마음도 장인님의 약속도 끝내 알지 못한 채 봄을 지냈어요. 기다림이 미덕일 때도 있지만, 내 기준 없이 기다리는 것은 나를 지우는 일입니다. “어느 봄에는 내가 갈 거유”라고 말해 보세요. 그 한마디가 기다림의 주인을 바꿉니다.", "question": "오늘 내가 “언제까지”라는 기준을 세워 보고 싶은 일은 무엇인가요?", "d": {"mask": -15, "heart": 17}, "summary": "기다림의 기준을 내가 세워 보기로 했다"}}}], "types": [{"min": 0, "max": 1, "name": "느긋한 기다림의 사람", "desc": "화가 나도 곧 익어 버리는 순한 사람이에요. 그 인내가 주변을 편안하게 했지요. 다만 “언제까지”라는 기준 하나쯤은 내 편으로 세워 두세요.", "letter": ["사랑하는 나에게,", "뺨 맞고도 일어나 다시 논으로 간 당신.", "그 순함이 사람들을 지탱해 왔습니다.", "오늘은 그 인내에 “내 기준” 한 줄을 더해 봐요."]}, {"min": 2, "max": 2, "name": "기다림과 기준 사이", "desc": "참아야 할 때와 말해야 할 때를 번갈아 겪으며 균형을 배우는 사람이에요. 때로 흔들려도 그 한 번의 고민이 성장입니다.", "letter": ["사랑하는 나에게,", "참는 것과 말하는 것 사이에서 고민한 당신.", "그 고민이 오늘의 봄을 만들었어요.", "오늘은 그 한 걸음을 칭찬해 주세요."]}, {"min": 3, "max": 3, "name": "기준을 세워 가는 사람", "desc": "기한 없는 약속 앞에서 날짜를 묻고, 아픈 것을 괜찮다고 넘기지 않을 줄 아는 사람이에요. 그 한마디가 관계를 건강하게 합니다.", "letter": ["사랑하는 나에게,", "“언제까지”라고 물어 본 오늘의 당신.", "그 질문이 기다림의 주인을 바꿉니다.", "오늘은 그 기준을 오래 지켜 주세요."]}, {"min": 4, "max": 4, "name": "봄을 스스로 여는 사람", "desc": "오래 미뤄진 약속 앞에서도 스스로 기준을 세우고, 존중하는 말로 자기 몫을 찾아간 사람이에요. 봄은 기다리는 게 아니라 여는 것임을 보여 주었습니다.", "letter": ["사랑하는 나에게,", "기다리던 봄을 스스로 연 당신.", "“올 갈”의 주어를 내 이름으로 바꾸었군요.", "올 봄에는 꼭 당신이 바라는 자리에 서 보세요."]}], "echoes": [{"tag": "기한 없는 약속", "text": "“해 준다, 해 준다”는 말에 날짜가 없으면, 기다리는 사람만 닳습니다."}, {"tag": "미안함", "text": "뺨을 때린 사람의 미안함만으로는 일이 바뀌지 않아요. 기준은 말로 그어야 합니다."}, {"tag": "올 갈", "text": "봄은 기다리는 계절이 아니라, 내 이름으로 여는 계절이에요."}], "closing": "《봄봄》은 해마다 “올 갈”만 기약하는 장인 곁에서 사 년을 일한 데릴사위의 이야기예요. 김유정은 그를 우스개로 그리지만, 그 웃음 아래에는 기한 없는 기다림이 얼마나 닳는지가 놓여 있습니다. 봄은 기다리는 것이 아니라 여는 것입니다.", "check1": {"q": "요즘 나를 “올 갈”의 기다림에 붙잡고 있는 것은?", "tag": "기다림", "line": "요즘 나의 기다림", "empty": "요즘 나의 기다림 — 오늘은 가만히 들여다보았어요", "opts": ["언젠가 될 거라 믿는 약속", "말하지 못하고 참는 마음", "봐 주지 않을까 하고 기다리는 마음", "좋은 날만 기다리는 마음", "기한 없이 미루는 마음"]}, "check2": {"q": "오늘 누군가에게 내 기준을 한 줄 말하며 건네고 싶은 말은?", "tag": "기준", "empty": "내 기준 한 줄 — 아직 마음속에 담아 두었어요", "whoLabel": "그 사람은", "whoPlaceholder": "예: 가족, 오래 만난 사람, 나 자신", "opts": ["“언제까지는 이렇게 해 주세요”", "“이번엔 날짜를 정해요”", "“아픈 건 아프다고 할게요”", "“저도 제 몫이 있어요”", "“오늘은 제가 먼저 말할게요”"]}, "shareExpand": "이 작품은 핵심 장면 4컷 버전입니다. 수업용 심화 학습 시 전체 줄거리 요약과 추가 장면·회차별 활동으로 확장할 수 있습니다.", "narr": "김유정의 봄봄입니다. 돈 한 푼 받지 않고 장인 봉필이의 집에서 삼 년 하고도 일곱 달을 일한 나는, 점순이 키가 자라면 성례를 시켜 주겠다는 약속만 믿습니다. 모내기철 논에서 배가 아프다며 버티다 뺨을 맞지만, 올 갈엔 장가 들지 않니 하는 말에 벌떡 일어나 논을 다 맡아 해냅니다. 구장님 앞에서도 약속은 흐지부지되고, 결국 장인과 몸싸움까지 벌인 끝에 올 갈엔 꼭 성례를 시켜 주겠다는 같은 약속을 또 듣습니다. 그러나 점순이가 아버지 편을 드는 것을 보며, 나는 끝내 그 마음을 알지 못합니다.", "quiz": [{"q": "“올 갈엔 꼭 성례를 시켜 주마” 하시는 장인님. 여기서 ‘성례’의 뜻으로 알맞은 것은?", "opts": ["농사일을 마무리하는 일", "혼인을 올리는 예식", "구장님을 찾아가 정한 약속", "논의 물꼬를 돌보는 일"], "ans": 1, "exp": "정답은 ②이에요. ‘성례’는 혼인을 올리는 예식을 말해요. 데릴사위인 ‘나’가 기다리는 것은 바로 점순이와 혼인을 올리는 날이지요."}, {"q": "‘나’가 장인님에게 뺨을 맞고도 논으로 다시 돌아간 까닭으로 가장 알맞은 것은?", "opts": ["“올 갈엔 장가 들지 않니”라는 말에 귀가 번쩍 뛰어서", "구장님이 논으로 가라고 시켜서", "점순이가 함께 가자고 부탁해서", "장인님이 너무 무서워서"], "ans": 0, "exp": "정답은 ①이에요. 뺨을 맞고도 ‘나’는 “올 갈엔 장가 들지 않니”라는 한마디에 귀가 번쩍 뜨여, 남이 이틀 품들일 논을 하루 만에 다 삶아 놓아요. 그만큼 ‘올 갈’이라는 약속을 간절히 믿고 있었다는 뜻이지요."}, {"q": "이 작품이 우스개로 보여 주면서도 함께 드러내는 문제로 가장 알맞은 것은?", "opts": ["흉년이 들면 농사꾼들이 겪는 고생", "친구 사이에 지켜야 할 의리", "날짜도 기한도 없이 ‘해 준다’는 말만 믿고 기다려야 하는 일", "도시 사람들의 빠른 생활 방식"], "ans": 2, "exp": "정답은 ③이에요. 장인님은 해마다 “올 갈엔”만 되풀이하고 ‘나’는 그 말에 다시 논으로 달려가요. 웃음 뒤에는 기한 없는 약속을 믿고 기다리기만 하는 사람의 닳아 가는 마음이 놓여 있습니다."}]};
   var HERO = "<svg viewBox=\"0 0 390 844\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"bb-hsky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3E4C24\"/><stop offset=\".55\" stop-color=\"#28321A\"/><stop offset=\"1\" stop-color=\"#181E12\"/></linearGradient><radialGradient id=\"bb-hglow\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#F6EFA0\" stop-opacity=\".65\"/><stop offset=\".5\" stop-color=\"#D9C27A\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#D9C27A\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"390\" height=\"844\" fill=\"url(#bb-hsky)\"/><circle class=\"glow-breathe\" cx=\"292\" cy=\"112\" r=\"190\" fill=\"url(#bb-hglow)\"/><circle cx=\"292\" cy=\"112\" r=\"46\" fill=\"#F2E58A\" opacity=\".92\"/><g stroke=\"#F2E58A\" stroke-width=\"3\" opacity=\".28\" stroke-linecap=\"round\"><line x1=\"292\" y1=\"40\" x2=\"292\" y2=\"20\"/><line x1=\"342\" y1=\"70\" x2=\"360\" y2=\"54\"/><line x1=\"242\" y1=\"70\" x2=\"224\" y2=\"54\"/><line x1=\"360\" y1=\"116\" x2=\"380\" y2=\"116\"/><line x1=\"224\" y1=\"116\" x2=\"204\" y2=\"116\"/></g><path d=\"M0 300 Q80 240 170 280 Q250 234 330 274 Q360 264 390 280 L390 470 L0 470 Z\" fill=\"#2E3D1E\"/><path d=\"M0 340 Q100 312 200 328 Q300 306 390 326 L390 560 L0 560 Z\" fill=\"#394B22\"/><path d=\"M-20 360 Q20 352 60 358\" stroke=\"#9DB86A\" stroke-width=\"3\" fill=\"none\" opacity=\".6\" stroke-linecap=\"round\"/><path d=\"M50 360 Q90 352 130 358\" stroke=\"#9DB86A\" stroke-width=\"3\" fill=\"none\" opacity=\".6\" stroke-linecap=\"round\"/><path d=\"M120 360 Q160 352 200 358\" stroke=\"#9DB86A\" stroke-width=\"3\" fill=\"none\" opacity=\".6\" stroke-linecap=\"round\"/><path d=\"M190 360 Q230 352 270 358\" stroke=\"#9DB86A\" stroke-width=\"3\" fill=\"none\" opacity=\".6\" stroke-linecap=\"round\"/><path d=\"M260 360 Q300 352 340 358\" stroke=\"#9DB86A\" stroke-width=\"3\" fill=\"none\" opacity=\".6\" stroke-linecap=\"round\"/><path d=\"M330 360 Q370 352 410 358\" stroke=\"#9DB86A\" stroke-width=\"3\" fill=\"none\" opacity=\".6\" stroke-linecap=\"round\"/><line x1=\"30\" y1=\"356\" x2=\"-151\" y2=\"560\" stroke=\"#7C9450\" stroke-width=\"1.4\" opacity=\".45\"/><line x1=\"100\" y1=\"348\" x2=\"-4\" y2=\"560\" stroke=\"#7C9450\" stroke-width=\"1.4\" opacity=\".45\"/><line x1=\"170\" y1=\"344\" x2=\"142\" y2=\"560\" stroke=\"#7C9450\" stroke-width=\"1.4\" opacity=\".45\"/><line x1=\"240\" y1=\"344\" x2=\"289\" y2=\"560\" stroke=\"#7C9450\" stroke-width=\"1.4\" opacity=\".45\"/><line x1=\"310\" y1=\"348\" x2=\"436\" y2=\"560\" stroke=\"#7C9450\" stroke-width=\"1.4\" opacity=\".45\"/><line x1=\"370\" y1=\"356\" x2=\"562\" y2=\"560\" stroke=\"#7C9450\" stroke-width=\"1.4\" opacity=\".45\"/><g fill=\"#8FAE5A\" opacity=\".75\"><path d=\"M0 400 q-4 -12 0 -18 q4 6 0 18 Z\"/><path d=\"M22 400 q-4 -12 0 -18 q4 6 0 18 Z\"/><path d=\"M44 400 q-4 -12 0 -18 q4 6 0 18 Z\"/><path d=\"M66 400 q-4 -12 0 -18 q4 6 0 18 Z\"/><path d=\"M88 400 q-4 -12 0 -18 q4 6 0 18 Z\"/><path d=\"M110 400 q-4 -12 0 -18 q4 6 0 18 Z\"/><path d=\"M132 400 q-4 -12 0 -18 q4 6 0 18 Z\"/></g><g fill=\"#131A0C\"><circle cx=\"120\" cy=\"400\" r=\"13\"/><path d=\"M92 520 L96 432 Q98 414 120 410 Q142 414 144 432 L148 520 Z\"/><path d=\"M140 424 L178 380\" stroke=\"#131A0C\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M172 372 L190 356 L196 362 L178 380 Z\" fill=\"#131A0C\"/></g><path d=\"M96 400 q24 -22 48 0 l-4 -10 q-20 -14 -40 0 z\" fill=\"#D9C27A\"/><g fill=\"#1B2410\" opacity=\".92\"><circle cx=\"278\" cy=\"436\" r=\"10\"/><path d=\"M262 500 L264 458 Q266 446 278 444 Q290 446 292 458 L294 500 Z\"/></g><path d=\"M262 436 q0 -22 16 -22 q16 0 16 22 z\" fill=\"#C9A46A\"/><ellipse cx=\"278\" cy=\"436\" rx=\"16\" ry=\"4\" fill=\"#E0BE82\"/><path d=\"M8 600 q-6 -20 2 -34 q8 14 2 34 Z\" fill=\"#2A3A18\"/><path d=\"M34 600 q-6 -20 2 -34 q8 14 2 34 Z\" fill=\"#2A3A18\"/><path d=\"M60 600 q-6 -20 2 -34 q8 14 2 34 Z\" fill=\"#2A3A18\"/><path d=\"M86 600 q-6 -20 2 -34 q8 14 2 34 Z\" fill=\"#2A3A18\"/><path d=\"M112 600 q-6 -20 2 -34 q8 14 2 34 Z\" fill=\"#2A3A18\"/><path d=\"M138 600 q-6 -20 2 -34 q8 14 2 34 Z\" fill=\"#2A3A18\"/><path d=\"M164 600 q-6 -20 2 -34 q8 14 2 34 Z\" fill=\"#2A3A18\"/><path d=\"M190 600 q-6 -20 2 -34 q8 14 2 34 Z\" fill=\"#2A3A18\"/><path d=\"M216 600 q-6 -20 2 -34 q8 14 2 34 Z\" fill=\"#2A3A18\"/><path d=\"M242 600 q-6 -20 2 -34 q8 14 2 34 Z\" fill=\"#2A3A18\"/><path d=\"M268 600 q-6 -20 2 -34 q8 14 2 34 Z\" fill=\"#2A3A18\"/><path d=\"M294 600 q-6 -20 2 -34 q8 14 2 34 Z\" fill=\"#2A3A18\"/><path d=\"M320 600 q-6 -20 2 -34 q8 14 2 34 Z\" fill=\"#2A3A18\"/><path d=\"M346 600 q-6 -20 2 -34 q8 14 2 34 Z\" fill=\"#2A3A18\"/><path d=\"M372 600 q-6 -20 2 -34 q8 14 2 34 Z\" fill=\"#2A3A18\"/><g opacity=\"0.90\"><circle cx=\"60.0\" cy=\"535.3\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"64.5\" cy=\"538.6\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"62.8\" cy=\"543.8\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"57.2\" cy=\"543.8\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"55.5\" cy=\"538.6\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"60.0\" cy=\"540.0\" r=\"3.1\" fill=\"#D98F3A\"/></g><g opacity=\"0.90\"><circle cx=\"150.0\" cy=\"555.8\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"154.0\" cy=\"558.7\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"152.4\" cy=\"563.4\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"147.6\" cy=\"563.4\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"146.0\" cy=\"558.7\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"150.0\" cy=\"560.0\" r=\"2.7\" fill=\"#D98F3A\"/></g><g opacity=\"0.90\"><circle cx=\"300.0\" cy=\"531.3\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"304.5\" cy=\"534.6\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"302.8\" cy=\"539.8\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"297.2\" cy=\"539.8\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"295.5\" cy=\"534.6\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"300.0\" cy=\"536.0\" r=\"3.1\" fill=\"#D98F3A\"/></g><g opacity=\"0.90\"><circle cx=\"350.0\" cy=\"561.8\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"354.0\" cy=\"564.7\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"352.4\" cy=\"569.4\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"347.6\" cy=\"569.4\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"346.0\" cy=\"564.7\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"350.0\" cy=\"566.0\" r=\"2.7\" fill=\"#D98F3A\"/></g></svg>";
   var ILL = {"s1": "<svg viewBox=\"0 0 390 170\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"bb-a1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3A4A22\"/><stop offset=\"1\" stop-color=\"#151C0F\"/></linearGradient><radialGradient id=\"bb-a1g\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#F6EFA0\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#D9C27A\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"390\" height=\"170\" fill=\"url(#bb-a1)\"/><circle cx=\"320\" cy=\"40\" r=\"64\" fill=\"url(#bb-a1g)\"/><circle cx=\"320\" cy=\"40\" r=\"18\" fill=\"#F2E58A\" opacity=\".9\"/><path d=\"M0 96 Q90 70 190 86 Q280 66 390 90 L390 170 L0 170 Z\" fill=\"#33431F\"/><path d=\"M-10 104 q40 -8 80 0\" stroke=\"#9DB86A\" stroke-width=\"2.6\" fill=\"none\" opacity=\".55\" stroke-linecap=\"round\"/><path d=\"M60 104 q40 -8 80 0\" stroke=\"#9DB86A\" stroke-width=\"2.6\" fill=\"none\" opacity=\".55\" stroke-linecap=\"round\"/><path d=\"M130 104 q40 -8 80 0\" stroke=\"#9DB86A\" stroke-width=\"2.6\" fill=\"none\" opacity=\".55\" stroke-linecap=\"round\"/><path d=\"M200 104 q40 -8 80 0\" stroke=\"#9DB86A\" stroke-width=\"2.6\" fill=\"none\" opacity=\".55\" stroke-linecap=\"round\"/><path d=\"M270 104 q40 -8 80 0\" stroke=\"#9DB86A\" stroke-width=\"2.6\" fill=\"none\" opacity=\".55\" stroke-linecap=\"round\"/><path d=\"M340 104 q40 -8 80 0\" stroke=\"#9DB86A\" stroke-width=\"2.6\" fill=\"none\" opacity=\".55\" stroke-linecap=\"round\"/><path d=\"M0 120 Q100 108 200 118 Q300 108 390 118 L390 140 L0 140 Z\" fill=\"#8FAE6A\" opacity=\".22\"/><g fill=\"#7C9C4C\" opacity=\".85\"><path d=\"M6 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M26 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M46 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M66 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M86 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M106 126 q-4 -10 0 -15 q4 5 0 15 Z\"/></g><g fill=\"#7C9C4C\" opacity=\".85\"><path d=\"M90 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M110 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M130 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M150 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M170 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M190 126 q-4 -10 0 -15 q4 5 0 15 Z\"/></g><g fill=\"#7C9C4C\" opacity=\".85\"><path d=\"M180 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M200 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M220 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M240 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M260 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M280 126 q-4 -10 0 -15 q4 5 0 15 Z\"/></g><g fill=\"#7C9C4C\" opacity=\".85\"><path d=\"M270 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M290 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M310 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M330 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M350 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M370 126 q-4 -10 0 -15 q4 5 0 15 Z\"/></g><g fill=\"#7C9C4C\" opacity=\".85\"><path d=\"M350 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M370 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M390 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M410 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M430 126 q-4 -10 0 -15 q4 5 0 15 Z\"/><path d=\"M450 126 q-4 -10 0 -15 q4 5 0 15 Z\"/></g><g fill=\"#10170A\"><circle cx=\"86\" cy=\"108\" r=\"8\"/><path d=\"M40 138 Q60 122 110 124 Q134 124 140 138 Z\"/><circle cx=\"176\" cy=\"80\" r=\"10\"/><path d=\"M150 140 L154 96 Q156 84 176 82 Q196 84 198 96 L202 140 Z\"/><path d=\"M196 96 L230 70\" stroke=\"#10170A\" stroke-width=\"5\" stroke-linecap=\"round\"/></g><path d=\"M154 76 q22 -18 44 0 l-4 -8 q-18 -12 -36 0 z\" fill=\"#D9C27A\"/><rect x=\"0\" y=\"138\" width=\"390\" height=\"32\" fill=\"#182010\"/><g opacity=\"0.90\"><circle cx=\"30.0\" cy=\"145.3\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"34.5\" cy=\"148.6\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"32.8\" cy=\"153.8\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"27.2\" cy=\"153.8\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"25.5\" cy=\"148.6\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"30.0\" cy=\"150.0\" r=\"3.1\" fill=\"#D98F3A\"/></g><g opacity=\"0.90\"><circle cx=\"366.0\" cy=\"146.8\" r=\"5.5\" fill=\"#F2E58A\"/><circle cx=\"370.9\" cy=\"150.4\" r=\"5.5\" fill=\"#F2E58A\"/><circle cx=\"369.1\" cy=\"156.2\" r=\"5.5\" fill=\"#F2E58A\"/><circle cx=\"362.9\" cy=\"156.2\" r=\"5.5\" fill=\"#F2E58A\"/><circle cx=\"361.1\" cy=\"150.4\" r=\"5.5\" fill=\"#F2E58A\"/><circle cx=\"366.0\" cy=\"152.0\" r=\"3.4\" fill=\"#D98F3A\"/></g></svg>", "s2": "<svg viewBox=\"0 0 390 170\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"bb-a2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3C4C24\"/><stop offset=\"1\" stop-color=\"#151C0F\"/></linearGradient><radialGradient id=\"bb-a2g\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#F6EFA0\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#D9C27A\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"390\" height=\"170\" fill=\"url(#bb-a2)\"/><circle cx=\"66\" cy=\"40\" r=\"58\" fill=\"url(#bb-a2g)\"/><circle cx=\"66\" cy=\"40\" r=\"16\" fill=\"#F2E58A\" opacity=\".88\"/><path d=\"M0 90 Q90 62 190 80 Q280 58 390 86 L390 120 L0 120 Z\" fill=\"#2E3D1C\"/><rect x=\"0\" y=\"112\" width=\"390\" height=\"58\" fill=\"#3C4E22\"/><path d=\"M0 120 Q100 110 200 118 Q300 108 390 118 L390 136 L0 136 Z\" fill=\"#A9C27A\" opacity=\".2\"/><g fill=\"#8FAE5A\"><path d=\"M4 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M25 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M46 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M67 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M88 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M109 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M130 134 q-5 -18 0 -26 q5 8 0 26 Z\"/></g><g fill=\"#8FAE5A\"><path d=\"M84 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M105 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M126 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M147 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M168 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M189 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M210 134 q-5 -18 0 -26 q5 8 0 26 Z\"/></g><g fill=\"#8FAE5A\"><path d=\"M174 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M195 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M216 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M237 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M258 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M279 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M300 134 q-5 -18 0 -26 q5 8 0 26 Z\"/></g><g fill=\"#8FAE5A\"><path d=\"M258 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M279 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M300 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M321 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M342 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M363 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M384 134 q-5 -18 0 -26 q5 8 0 26 Z\"/></g><g fill=\"#8FAE5A\"><path d=\"M340 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M361 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M382 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M403 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M424 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M445 134 q-5 -18 0 -26 q5 8 0 26 Z\"/><path d=\"M466 134 q-5 -18 0 -26 q5 8 0 26 Z\"/></g><g><path d=\"M286 150 L300 74 L310 74 L302 150 Z\" fill=\"#6B5426\"/><path d=\"M302 150 L316 74 L326 74 L318 150 Z\" fill=\"#7A6230\"/><path d=\"M282 92 L322 92 M280 112 L320 112 M278 132 L318 132\" stroke=\"#5A4620\" stroke-width=\"3\"/></g><g><path d=\"M196 140 q2 -22 24 -22 q22 0 24 22 z\" fill=\"#C9A46A\"/><ellipse cx=\"220\" cy=\"118\" rx=\"24\" ry=\"5\" fill=\"#E0BE82\"/><g fill=\"#9DB86A\" opacity=\"1.00\"><circle cx=\"208.0\" cy=\"112.0\" r=\"5.0\"/><circle cx=\"220.0\" cy=\"108.0\" r=\"5.4\"/><circle cx=\"232.0\" cy=\"112.0\" r=\"5.0\"/></g></g><g fill=\"#11180A\"><circle cx=\"128\" cy=\"72\" r=\"10\"/><path d=\"M104 140 L108 88 Q110 76 128 74 Q146 76 148 88 L152 140 Z\"/><path d=\"M144 84 Q162 70 168 62\" fill=\"none\" stroke=\"#11180A\" stroke-width=\"6\" stroke-linecap=\"round\"/></g><path d=\"M108 66 q20 -16 40 0 l-4 -8 q-16 -10 -32 0 z\" fill=\"#D9C27A\"/><g opacity=\"0.90\"><circle cx=\"356.0\" cy=\"144.8\" r=\"5.5\" fill=\"#F2E58A\"/><circle cx=\"360.9\" cy=\"148.4\" r=\"5.5\" fill=\"#F2E58A\"/><circle cx=\"359.1\" cy=\"154.2\" r=\"5.5\" fill=\"#F2E58A\"/><circle cx=\"352.9\" cy=\"154.2\" r=\"5.5\" fill=\"#F2E58A\"/><circle cx=\"351.1\" cy=\"148.4\" r=\"5.5\" fill=\"#F2E58A\"/><circle cx=\"356.0\" cy=\"150.0\" r=\"3.4\" fill=\"#D98F3A\"/></g><g opacity=\"0.90\"><circle cx=\"36.0\" cy=\"147.3\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"40.5\" cy=\"150.6\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"38.8\" cy=\"155.8\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"33.2\" cy=\"155.8\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"31.5\" cy=\"150.6\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"36.0\" cy=\"152.0\" r=\"3.1\" fill=\"#D98F3A\"/></g></svg>", "s3": "<svg viewBox=\"0 0 390 170\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"bb-a3\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3B4B24\"/><stop offset=\"1\" stop-color=\"#141B0E\"/></linearGradient><radialGradient id=\"bb-a3g\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#F6EFA0\" stop-opacity=\".5\"/><stop offset=\"1\" stop-color=\"#D9C27A\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"390\" height=\"170\" fill=\"url(#bb-a3)\"/><circle cx=\"300\" cy=\"40\" r=\"62\" fill=\"url(#bb-a3g)\"/><path d=\"M0 100 Q90 72 190 88 Q280 70 390 94 L390 170 L0 170 Z\" fill=\"#2D3C1C\"/><rect x=\"0\" y=\"138\" width=\"390\" height=\"32\" fill=\"#161D0F\"/><g><path d=\"M214 74 L292 34 L370 74 Z\" fill=\"#3E4A26\"/><rect x=\"228\" y=\"74\" width=\"128\" height=\"66\" fill=\"#2A321A\"/><rect x=\"262\" y=\"90\" width=\"26\" height=\"50\" fill=\"#D9C27A\" opacity=\".5\"/></g><g stroke=\"#8A7238\" stroke-width=\"3\" opacity=\".9\"><line x1=\"70\" y1=\"60\" x2=\"70\" y2=\"150\"/><line x1=\"128\" y1=\"60\" x2=\"128\" y2=\"150\"/><line x1=\"66\" y1=\"74\" x2=\"132\" y2=\"74\"/><line x1=\"66\" y1=\"98\" x2=\"132\" y2=\"98\"/><line x1=\"66\" y1=\"122\" x2=\"132\" y2=\"122\"/><line x1=\"72\" y1=\"60\" x2=\"126\" y2=\"150\"/><line x1=\"126\" y1=\"60\" x2=\"72\" y2=\"150\"/></g><g><rect x=\"12\" y=\"112\" width=\"46\" height=\"30\" rx=\"3\" fill=\"#3A2F1A\"/><circle cx=\"28\" cy=\"106\" r=\"8\" fill=\"#8E7A4A\"/><ellipse cx=\"28\" cy=\"108\" rx=\"4\" ry=\"3\" fill=\"#5A4A26\"/><circle cx=\"44\" cy=\"106\" r=\"6\" fill=\"#7C6A40\"/></g><g fill=\"#10170A\"><circle cx=\"176\" cy=\"78\" r=\"10\"/><path d=\"M150 140 L154 94 Q156 82 176 80 Q196 82 198 94 L202 140 Z\"/><circle cx=\"240\" cy=\"84\" r=\"9\"/><path d=\"M222 140 L224 100 Q226 90 240 88 Q254 90 256 100 L258 140 Z\"/><circle cx=\"286\" cy=\"92\" r=\"8\"/><path d=\"M272 140 L274 106 Q276 98 286 96 Q296 98 298 106 L300 140 Z\"/></g><g stroke=\"#10170A\" stroke-width=\"4\" stroke-linecap=\"round\"><line x1=\"238\" y1=\"88\" x2=\"238\" y2=\"100\"/><line x1=\"232\" y1=\"92\" x2=\"244\" y2=\"92\"/></g><g opacity=\"0.90\"><circle cx=\"180.0\" cy=\"149.3\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"184.5\" cy=\"152.6\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"182.8\" cy=\"157.8\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"177.2\" cy=\"157.8\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"175.5\" cy=\"152.6\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"180.0\" cy=\"154.0\" r=\"3.1\" fill=\"#D98F3A\"/></g><g opacity=\"0.90\"><circle cx=\"368.0\" cy=\"147.3\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"372.5\" cy=\"150.6\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"370.8\" cy=\"155.8\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"365.2\" cy=\"155.8\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"363.5\" cy=\"150.6\" r=\"5.0\" fill=\"#F2E58A\"/><circle cx=\"368.0\" cy=\"152.0\" r=\"3.1\" fill=\"#D98F3A\"/></g></svg>", "s4": "<svg viewBox=\"0 0 390 170\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"bb-a4\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#435426\"/><stop offset=\"1\" stop-color=\"#18200F\"/></linearGradient><radialGradient id=\"bb-a4g\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#F6EFA0\" stop-opacity=\".6\"/><stop offset=\"1\" stop-color=\"#D9C27A\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"390\" height=\"170\" fill=\"url(#bb-a4)\"/><circle cx=\"310\" cy=\"38\" r=\"70\" fill=\"url(#bb-a4g)\"/><circle cx=\"310\" cy=\"38\" r=\"20\" fill=\"#F2E58A\" opacity=\".92\"/><path d=\"M0 110 Q80 56 170 88 Q260 46 390 96 L390 170 L0 170 Z\" fill=\"#33431F\"/><path d=\"M0 170 L0 128 Q90 102 180 118 Q280 98 390 122 L390 170 Z\" fill=\"#283618\"/><g opacity=\"0.95\"><circle cx=\"40.0\" cy=\"133.8\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"44.0\" cy=\"136.7\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"42.4\" cy=\"141.4\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"37.6\" cy=\"141.4\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"36.0\" cy=\"136.7\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"40.0\" cy=\"138.0\" r=\"2.7\" fill=\"#D98F3A\"/></g><g opacity=\"0.95\"><circle cx=\"84.0\" cy=\"120.4\" r=\"3.9\" fill=\"#E8A0C0\"/><circle cx=\"87.5\" cy=\"122.9\" r=\"3.9\" fill=\"#E8A0C0\"/><circle cx=\"86.1\" cy=\"126.9\" r=\"3.9\" fill=\"#E8A0C0\"/><circle cx=\"81.9\" cy=\"126.9\" r=\"3.9\" fill=\"#E8A0C0\"/><circle cx=\"80.5\" cy=\"122.9\" r=\"3.9\" fill=\"#E8A0C0\"/><circle cx=\"84.0\" cy=\"124.0\" r=\"2.4\" fill=\"#D98F3A\"/></g><g opacity=\"0.95\"><circle cx=\"128.0\" cy=\"135.8\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"132.0\" cy=\"138.7\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"130.4\" cy=\"143.4\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"125.6\" cy=\"143.4\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"124.0\" cy=\"138.7\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"128.0\" cy=\"140.0\" r=\"2.7\" fill=\"#D98F3A\"/></g><g opacity=\"0.95\"><circle cx=\"214.0\" cy=\"130.4\" r=\"3.9\" fill=\"#E8A0C0\"/><circle cx=\"217.5\" cy=\"132.9\" r=\"3.9\" fill=\"#E8A0C0\"/><circle cx=\"216.1\" cy=\"136.9\" r=\"3.9\" fill=\"#E8A0C0\"/><circle cx=\"211.9\" cy=\"136.9\" r=\"3.9\" fill=\"#E8A0C0\"/><circle cx=\"210.5\" cy=\"132.9\" r=\"3.9\" fill=\"#E8A0C0\"/><circle cx=\"214.0\" cy=\"134.0\" r=\"2.4\" fill=\"#D98F3A\"/></g><g opacity=\"0.95\"><circle cx=\"262.0\" cy=\"115.8\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"266.0\" cy=\"118.7\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"264.4\" cy=\"123.4\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"259.6\" cy=\"123.4\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"258.0\" cy=\"118.7\" r=\"4.4\" fill=\"#F2E58A\"/><circle cx=\"262.0\" cy=\"120.0\" r=\"2.7\" fill=\"#D98F3A\"/></g><g opacity=\"0.95\"><circle cx=\"352.0\" cy=\"128.4\" r=\"3.9\" fill=\"#E8A0C0\"/><circle cx=\"355.5\" cy=\"130.9\" r=\"3.9\" fill=\"#E8A0C0\"/><circle cx=\"354.1\" cy=\"134.9\" r=\"3.9\" fill=\"#E8A0C0\"/><circle cx=\"349.9\" cy=\"134.9\" r=\"3.9\" fill=\"#E8A0C0\"/><circle cx=\"348.5\" cy=\"130.9\" r=\"3.9\" fill=\"#E8A0C0\"/><circle cx=\"352.0\" cy=\"132.0\" r=\"2.4\" fill=\"#D98F3A\"/></g><g fill=\"#0F160A\"><circle cx=\"186\" cy=\"72\" r=\"11\"/><path d=\"M160 142 L164 90 Q166 78 186 76 Q206 78 208 90 L212 142 Z\"/><path d=\"M204 86 Q228 70 236 52\" fill=\"none\" stroke=\"#0F160A\" stroke-width=\"7\" stroke-linecap=\"round\"/></g><g fill=\"#0F160A\"><circle cx=\"300\" cy=\"140\" r=\"9\"/><path d=\"M276 164 Q290 148 316 150 Q336 152 340 168 Z\"/></g><path d=\"M208 100 Q236 94 250 104\" fill=\"none\" stroke=\"#D9C27A\" stroke-width=\"2.4\" opacity=\".7\"/><g fill=\"#F6EFA0\" opacity=\"0.60\" class=\"twinkle\"><circle cx=\"60.0\" cy=\"28.0\" r=\"2.0\"/><circle cx=\"120.0\" cy=\"44.0\" r=\"1.8\"/><circle cx=\"200.0\" cy=\"26.0\" r=\"2.0\"/><circle cx=\"350.0\" cy=\"62.0\" r=\"1.8\"/></g></svg>"};
   var SCENES = CFG.scenes, TYPES = CFG.types, ECHOES = CFG.echoes, CLOSING = CFG.closing;
   var CHECK1 = CFG.check1, CHECK2 = CFG.check2;
   var GAUGE_NAMES = CFG.gauges, GAUGE_START = CFG.start, COACH_LEAD = CFG.coachLead;
   var SAVE_KEY = CFG.key, TITLE = CFG.title;
+  var QUIZ = CFG.quiz || [];
+  var NARR_TEXT = CFG.narr || '';
 
   /* =========================================================
      상태와 도우미
      ========================================================= */
-  var state = { i: 0, choices: [], q1: '', q2: '', who: '', letter: '', gauge: { mask: GAUGE_START.mask, heart: GAUGE_START.heart } };
+  var state = { i: 0, choices: [], quiz: [], qi: 0, quizSkipped: false, q1: '', q2: '', who: '', letter: '', gauge: { mask: GAUGE_START.mask, heart: GAUGE_START.heart } };
 
   function $(s, r){ return (r || document).querySelector(s); }
   function $all(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -581,6 +651,7 @@ input,textarea{font:inherit;}
   }
 
   function go(id){
+    narrStop();
     $all('.screen').forEach(function(s){ s.classList.toggle('on', s.id === id); });
     window.scrollTo(0, 0);
     var sec = document.getElementById(id);
@@ -588,7 +659,7 @@ input,textarea{font:inherit;}
   }
 
   function resetState(){
-    state.i = 0; state.choices = [];
+    state.i = 0; state.choices = []; state.quiz = []; state.qi = 0; state.quizSkipped = false;
     state.q1 = ''; state.q2 = ''; state.who = ''; state.letter = '';
     state.gauge = { mask: GAUGE_START.mask, heart: GAUGE_START.heart };
   }
@@ -607,6 +678,114 @@ input,textarea{font:inherit;}
       if(p.say) return '<p class="say"><b>' + esc(p.say) + '</b>「' + esc(p.text) + '」</p>';
       return '<p>' + esc(p.text) + '</p>';
     }).join('');
+  }
+
+  /* =========================================================
+     읽어주기 — 원작 요약 MP3 재생 (실패하면 브라우저 한국어 음성)
+     ========================================================= */
+  var NARR = { audio: null, mode: '', gen: 0 };
+  var VOICE_KEY = CFG.key + '.voice';
+  var VOICE = 'f';
+  try{ var vSaved = localStorage.getItem(VOICE_KEY); if(vSaved === 'f' || vSaved === 'm') VOICE = vSaved; }catch(e){}
+
+  function narrSrc(){ return 'audio/' + VOICE + '/summary.mp3'; }
+
+  function narrSyncVoice(){
+    $all('.vbtn').forEach(function(b){
+      var on = b.getAttribute('data-voice') === VOICE;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function setVoice(v){
+    if(v !== 'f' && v !== 'm') return;
+    if(v === VOICE){ narrSyncVoice(); return; }
+    var wasPlaying = (NARR.mode === 'audio' || NARR.mode === 'speech');
+    VOICE = v;
+    try{ localStorage.setItem(VOICE_KEY, VOICE); }catch(e){}
+    narrSyncVoice();
+    if(wasPlaying){
+      narrPlay();
+      announce(VOICE === 'f' ? '여성 목소리로 바꿔 이어서 읽습니다' : '남성 목소리로 바꿔 이어서 읽습니다');
+    }
+  }
+
+  function narrSet(on){
+    var b = document.getElementById('btn-listen');
+    if(!b) return;
+    b.classList.toggle('playing', !!on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var ic = b.querySelector('.lic'); if(ic) ic.textContent = on ? '⏹' : '🔊';
+    var tx = b.querySelector('.ltxt'); if(tx) tx.textContent = on ? '멈추기' : '읽어주기';
+    b.setAttribute('aria-label', on ? '원작 요약 읽기를 멈춥니다' : '원작 요약을 읽어줍니다');
+  }
+
+  function narrStop(){
+    NARR.gen = (NARR.gen || 0) + 1;
+    if(NARR.audio){
+      try{ NARR.audio.onended = null; NARR.audio.onerror = null; NARR.audio.pause(); if(NARR.audio.currentTime) NARR.audio.currentTime = 0; }catch(e){}
+    }
+    if(NARR.mode === 'speech' && window.speechSynthesis){
+      try{ window.speechSynthesis.cancel(); }catch(e){}
+    }
+    NARR.mode = '';
+    narrSet(false);
+  }
+
+  function narrFallback(){
+    if(!('speechSynthesis' in window)){ narrStop(); return; }
+    var fg = NARR.gen;
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(NARR_TEXT);
+      u.lang = 'ko-KR'; u.rate = 0.92; u.pitch = 0.96;
+      var vs = window.speechSynthesis.getVoices() || [];
+      for(var k = 0; k < vs.length; k++){
+        if(String(vs[k].lang || '').toLowerCase().indexOf('ko') === 0){ u.voice = vs[k]; break; }
+      }
+      u.onend = function(){ if(NARR.mode === 'speech' && NARR.gen === fg) narrStop(); };
+      u.onerror = function(){ if(NARR.mode === 'speech' && NARR.gen === fg) narrStop(); };
+      NARR.mode = 'speech';
+      narrSet(true);
+      window.speechSynthesis.speak(u);
+    }catch(e){ narrStop(); }
+  }
+
+  function narrPlay(){
+    narrStop();
+    var g = NARR.gen;
+    NARR.mode = 'audio';
+    narrSet(true);
+    try{
+      if(!NARR.audio){ NARR.audio = new Audio(); NARR.audio.preload = 'auto'; }
+      var a = NARR.audio;
+      a.onended = function(){ if(NARR.mode === 'audio' && NARR.gen === g) narrStop(); };
+      a.onerror = function(){ if(NARR.mode === 'audio' && NARR.gen === g){ NARR.mode = ''; narrFallback(); } };
+      a.src = narrSrc();
+      a.currentTime = 0;
+      var p = a.play();
+      if(p && typeof p.then === 'function'){
+        p.then(function(){}).catch(function(){
+          if(NARR.mode === 'audio' && NARR.gen === g){ NARR.mode = ''; narrFallback(); }
+        });
+      }
+    }catch(e){ NARR.mode = ''; narrFallback(); }
+  }
+
+  function narrToggle(){
+    if(NARR.mode){ narrStop(); announce('읽어주기를 멈췄어요'); return; }
+    narrPlay();
+    announce('원작 요약 읽어주기를 시작합니다');
+  }
+
+  function setupListen(){
+    var b = document.getElementById('btn-listen');
+    if(b) b.addEventListener('click', narrToggle);
+    $all('.vbtn').forEach(function(vb){
+      vb.addEventListener('click', function(){ setVoice(vb.getAttribute('data-voice')); });
+    });
+    narrSyncVoice();
   }
 
   /* =========================================================
@@ -672,6 +851,7 @@ input,textarea{font:inherit;}
   }
 
   function onChoose(key){
+    narrStop();
     var i = state.i, sc = SCENES[i], opt = sc.choices[key];
     if(!opt || state.choices[i]) return;
     state.choices[i] = key;
@@ -711,7 +891,7 @@ input,textarea{font:inherit;}
       +   '</div>'
       +   '<div class="sheet-foot">'
       +     '<p class="sheet-gauge">마음의 두 갈래 · ' + esc(GAUGE_NAMES.mask) + ' <b class="' + (dm > 0 ? 'rose' : (dm < 0 ? 'down' : '')) + '">' + dmTxt + '</b> / ' + esc(GAUGE_NAMES.heart) + ' <b class="' + (dh > 0 ? 'up' : (dh < 0 ? 'down' : '')) + '">' + dhTxt + '</b></p>'
-      +     '<button class="btn primary" id="sheet-next" type="button">' + (isLast ? '오늘의 나에게 편지 쓰기 →' : '다음 장면으로 →') + '</button>'
+      +     '<button class="btn primary" id="sheet-next" type="button">' + (isLast ? '어휘·독해 퀴즈 풀기 →' : '다음 장면으로 →') + '</button>'
       +   '</div>'
       + '</div>';
     sheet.hidden = false;
@@ -737,10 +917,84 @@ input,textarea{font:inherit;}
       go('screen-scene');
       announce((state.i + 1) + '장면 ' + SCENES[state.i].title);
     } else {
-      renderReflect();
-      go('screen-reflect');
-      announce('오늘의 나에게 편지 쓰기');
+      state.qi = 0;
+      renderQuiz();
+      go('screen-quiz');
+      announce('어휘·독해 퀴즈 1번');
     }
+  }
+
+  /* =========================================================
+     어휘·독해 퀴즈 (3문항 · 즉시 해설 · 점수 집계)
+     ========================================================= */
+  function renderQuiz(){
+    var qi = state.qi, q = QUIZ[qi];
+    var answered = state.quiz[qi] !== undefined && state.quiz[qi] !== null;
+    var chosen = state.quiz[qi];
+    var optsHTML = q.opts.map(function(t, k){
+      var cls = 'opt';
+      if(answered){
+        if(k === q.ans) cls += ' correct';
+        else if(k === chosen) cls += ' wrong';
+        else cls += ' dim';
+      }
+      return '<button class="' + cls + '" type="button" data-opt="' + k + '"' + (answered ? ' disabled' : '') + '><span class="num" aria-hidden="true">' + (k + 1) + '</span><span>' + esc(t) + '</span></button>';
+    }).join('');
+    var explain = '';
+    if(answered){
+      explain = '<div class="q-explain" role="status">'
+        + '<p class="q-result ' + (chosen === q.ans ? 'ok' : 'no') + '">' + (chosen === q.ans ? '정답이에요!' : '아쉬워요. 정답은 ' + (q.ans + 1) + '번이에요.') + '</p>'
+        + '<p class="q-exp">' + esc(q.exp) + '</p></div>';
+    }
+    var nextLabel = qi < QUIZ.length - 1 ? '다음 문제 →' : '오늘의 나에게 편지 쓰기 →';
+    $('#screen-quiz').innerHTML = ''
+      + '<header class="topbar"><span class="topbar-label">마무리 독후 활동 · 어휘·독해 퀴즈</span><span class="topbar-right">' + (qi + 1) + ' / ' + QUIZ.length + '</span></header>'
+      + '<article class="q-card">'
+      +   '<p class="q-no">Q' + (qi + 1) + '</p>'
+      +   '<h2 class="q-text">' + esc(q.q) + '</h2>'
+      +   '<div class="opts" role="group" aria-label="보기">' + optsHTML + '</div>'
+      +   explain
+      + '</article>'
+      + '<button class="btn primary" id="btn-quiz-next" type="button" style="margin-top:14px"' + (answered ? '' : ' hidden') + '>' + nextLabel + '</button>'
+      + '<button class="btn text" id="btn-quiz-skip" type="button">건너뛰고 오늘의 나에게 편지 쓰기</button>';
+    if(!answered){
+      $all('#screen-quiz .opt').forEach(function(b){
+        b.addEventListener('click', function(){ answerQuiz(Number(b.getAttribute('data-opt'))); });
+      });
+    } else {
+      $('#btn-quiz-next').addEventListener('click', function(){
+        if(qi < QUIZ.length - 1){
+          state.qi += 1;
+          renderQuiz();
+          go('screen-quiz');
+          announce('어휘·독해 퀴즈 ' + (state.qi + 1) + '번');
+        } else {
+          toReflect();
+        }
+      });
+    }
+    $('#btn-quiz-skip').addEventListener('click', function(){
+      state.quizSkipped = true;
+      toReflect();
+    });
+  }
+
+  function answerQuiz(k){
+    var qi = state.qi;
+    if(state.quiz[qi] !== undefined && state.quiz[qi] !== null) return;
+    state.quiz[qi] = k;
+    state.quizSkipped = false;
+    renderQuiz();
+    var q = QUIZ[qi];
+    announce(k === q.ans ? '정답입니다.' : '아쉽습니다. 정답은 ' + (q.ans + 1) + '번입니다.');
+    var btn = $('#btn-quiz-next');
+    if(btn){ try{ btn.scrollIntoView({ behavior: 'smooth', block: 'center' }); }catch(e){} }
+  }
+
+  function toReflect(){
+    renderReflect();
+    go('screen-reflect');
+    announce('오늘의 나에게 편지 쓰기');
   }
 
   /* =========================================================
@@ -791,11 +1045,24 @@ input,textarea{font:inherit;}
   /* =========================================================
      결과 카드
      ========================================================= */
+  function quizScore(){
+    var sc = 0;
+    for(var qi = 0; qi < QUIZ.length; qi++){ if(state.quiz[qi] === QUIZ[qi].ans) sc += 1; }
+    return sc;
+  }
+
+  function quizLabel(){
+    var done = 0;
+    for(var qi = 0; qi < QUIZ.length; qi++){ if(state.quiz[qi] !== undefined && state.quiz[qi] !== null) done += 1; }
+    if(state.quizSkipped && done === 0) return '건너뜀';
+    return quizScore() + ' / ' + QUIZ.length;
+  }
+
   function evaluate(){
     var bCount = 0;
     state.choices.forEach(function(k){ if(k === 'B') bCount += 1; });
     var type = TYPES.filter(function(t){ return bCount >= t.min && bCount <= t.max; })[0] || TYPES[TYPES.length - 1];
-    return { bCount: bCount, type: type };
+    return { bCount: bCount, type: type, quizScore: quizScore() };
   }
 
   function checkLines(){
@@ -817,6 +1084,7 @@ input,textarea{font:inherit;}
     L.push('');
     L.push('▸ 나의 독서 성향: ' + r.type.name);
     L.push('  ' + r.type.desc);
+    L.push('▸ 어휘·독해 퀴즈: ' + quizLabel());
     L.push('▸ ' + GAUGE_NAMES.mask + ' ' + state.gauge.mask + ' · ' + GAUGE_NAMES.heart + ' ' + state.gauge.heart);
     L.push('');
     L.push('▸ 나에게 보내는 편지');
@@ -850,6 +1118,7 @@ input,textarea{font:inherit;}
     $('#rc-heart-name').textContent = GAUGE_NAMES.heart;
     $('#rc-type').textContent = r.type.name;
     $('#rc-type-desc').textContent = r.type.desc;
+    var rq = $('#rc-quiz'); if(rq) rq.textContent = quizLabel();
     $('#rc-mask').style.width = state.gauge.mask + '%';
     $('#rc-heart').style.width = state.gauge.heart + '%';
     $('#rc-mask-v').textContent = state.gauge.mask;
@@ -891,6 +1160,8 @@ input,textarea{font:inherit;}
       localStorage.setItem(SAVE_KEY, JSON.stringify({
         v: 1,
         choices: state.choices.slice(0, 4),
+        quiz: state.quiz.slice(0, QUIZ.length),
+        quizSkipped: !!state.quizSkipped,
         q1: state.q1 || '',
         q2: state.q2 || '',
         who: state.who || '',
@@ -955,6 +1226,7 @@ input,textarea{font:inherit;}
      ========================================================= */
   $('#hero-bg').innerHTML = HERO;
   buildChips();
+  setupListen();
 
   var lookBtn = $('#look-toggle');
   if(lookBtn){
@@ -973,6 +1245,8 @@ input,textarea{font:inherit;}
     if(!saved){ refreshContinueButton(); return; }
     resetState();
     state.choices = saved.choices.slice(0, 4);
+    state.quiz = Array.isArray(saved.quiz) ? saved.quiz.slice(0, QUIZ.length) : [];
+    state.quizSkipped = !!saved.quizSkipped;
     state.q1 = saved.q1 || ''; state.q2 = saved.q2 || '';
     state.who = saved.who || ''; state.letter = saved.letter || '';
     state.choices.forEach(function(k, i){
