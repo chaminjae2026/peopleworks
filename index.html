@@ -1235,6 +1235,63 @@
     .sol-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
     .sol-body h3 { font-size: 19px; }
   }
+
+  /* ============================================================
+     BOOKCLASS · 1분 동영상 안내 (홈 스크롤 흐름)
+     ============================================================ */
+  .bkclass {
+    padding: 74px 0 84px;
+    background:
+      radial-gradient(54% 62% at 100% 0%, rgba(231, 183, 110, 0.16) 0%, transparent 62%),
+      var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .bk-pilot {
+    display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+    padding: 7px 13px; border-radius: 14px; background: var(--bg-soft); border: 1px solid var(--line);
+    font-size: 13px; color: var(--ink-2); line-height: 1.45;
+  }
+  .bk-pilot b { color: var(--ink); font-weight: 800; }
+  .bk-pilot i { font-style: normal; padding: 2px 9px; border-radius: 999px; background: #E7B76E; color: #2B1C05; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+  .bk-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .bk-player {
+    border-radius: 22px; overflow: hidden; background: #0c1c36; aspect-ratio: 16 / 9;
+    border: 1px solid rgba(231, 183, 110, 0.42); box-shadow: var(--shadow-m);
+  }
+  .bk-player video { display: block; width: 100%; height: 100%; object-fit: contain; background: #0c1c36; }
+  .bk-side {
+    display: flex; flex-direction: column; gap: 12px; padding: 24px 24px 22px; border-radius: 22px;
+    background: linear-gradient(160deg, #0c1c36 0%, #16335f 100%); color: #fff;
+    box-shadow: var(--shadow-m);
+  }
+  .bk-tag {
+    align-self: flex-start; display: inline-flex; padding: 4px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 800; color: #E7B76E; letter-spacing: 0.01em;
+    border: 1px solid rgba(231, 183, 110, 0.5); background: rgba(231, 183, 110, 0.12);
+  }
+  .bk-list { display: flex; flex-direction: column; gap: 8px; }
+  .bk-list li { padding: 11px 14px 12px; border-radius: 13px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); }
+  .bk-list b { display: block; font-size: 15.5px; font-weight: 800; color: #F3D490; letter-spacing: -0.02em; line-height: 1.35; }
+  .bk-list span { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: #B9C8DF; line-height: 1.45; }
+  .bk-price { margin-top: 2px; font-size: 15.5px; font-weight: 700; color: #E9EFFA; }
+  .bk-price b { color: #F3D490; font-weight: 800; }
+  .bk-price em { font-style: normal; color: #F3D490; font-weight: 800; }
+  .bk-cls { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 13px; font-weight: 600; color: #B9C8DF; line-height: 1.45; }
+  .bk-cls b { color: #fff; font-weight: 800; }
+  .bk-badge { display: inline-flex; padding: 2px 9px; border-radius: 999px; background: #E7B76E; color: #2B1C05; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+  .bk-more {
+    margin-top: auto; width: 100%; height: 50px;
+    background: linear-gradient(180deg, #F6D9A4 0%, #E7B76E 100%); color: #2B1C05;
+    box-shadow: 0 14px 28px -16px rgba(231, 183, 110, 0.65);
+  }
+  .bk-more:hover { transform: translateY(-2px); filter: brightness(1.04); }
+  @media (max-width: 960px) {
+    .bkclass { padding: 52px 0 58px; }
+    .bk-grid { grid-template-columns: 1fr; gap: 16px; }
+    .bk-player { border-radius: 16px; }
+    .bk-side { border-radius: 18px; padding: 18px 18px 18px; gap: 10px; }
+    .bk-list b { font-size: 14.5px; }
+  }
 </style>
 <!-- GA4 G-RXY6JMJJJ0 — Google Analytics 4 (2026-12-27) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RXY6JMJJJ0"></script>
@@ -1424,6 +1481,44 @@
     </div>
   </div>
 </div>
+
+<!-- ============ BOOKCLASS · 1분 동영상 안내 ============ -->
+<section class="bkclass" id="bookclass" aria-labelledby="bookclassTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">BookClass · 1분 동영상 안내</p>
+        <h2 id="bookclassTitle">📚 피플원 북클래스 —<br />1분 동영상 안내</h2>
+      </div>
+      <p class="lead">
+        PDF를 내려받지 않아도 괜찮습니다. <b>스마트폰을 ‘10분 독서·어휘 놀이 도구’로 바꾸는</b> 우리 학원만의 독서 루틴을 1분 20초 영상으로 만나 보세요.
+        <span class="bk-pilot"><i>제1호 시범 운영</i><b>CLS에듀케이션</b>이 실제 쓰는 독서 프로그램입니다.</span>
+      </p>
+    </div>
+
+    <div class="bk-grid reveal">
+      <div class="bk-player">
+        <video controls playsinline preload="metadata" poster="./files/peopleone-bookclass-guide-poster.jpg" width="1280" height="720" aria-label="피플원 북클래스 1분 동영상 안내">
+          <source src="./files/peopleone-bookclass-guide.mp4" type="video/mp4" />
+          이 브라우저에서는 동영상을 재생할 수 없습니다. <a href="./files/peopleone-bookclass-guide.mp4">동영상 파일 내려받기</a>
+        </video>
+      </div>
+      <div class="bk-side">
+        <span class="bk-tag">핵심 3줄 요약</span>
+        <ul class="bk-list">
+          <li><b>로그인·설치 0%</b><span>카톡으로 받은 링크 하나면 바로 시작</span></li>
+          <li><b>학생 개인정보 수집 0%</b><span>이름·연락처·회원가입 없이 학원 정원 안에서</span></li>
+          <li><b>고전·근현대 10편 즉시 + 매월 2편</b><span>《운수 좋은 날》 [여·남] 낭독 · 어휘·독해 퀴즈</span></li>
+        </ul>
+        <p class="bk-price"><b>3명 무료 체험</b> · 10명 <em>월 21,000원</em>부터</p>
+        <p class="bk-cls"><span class="bk-badge">제1호 시범 운영</span> <b>CLS에듀케이션</b>이 실제 쓰는 독서 프로그램</p>
+        <a class="btn bk-more" href="./kukdok/">자세히 보기 · 요금 계산기
+          <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ============ SOLUTIONS · 사업분야 ============ -->
 <section class="sol" id="solutions" aria-labelledby="solutionsTitle">

@@ -359,5 +359,18 @@
     });
   }
 
+  /* 1분 동영상 안내문 버튼 → 부드럽게 스크롤 + 바로 재생 */
+  var videoJumpBtns = document.querySelectorAll('[data-video-jump]');
+  Array.prototype.forEach.call(videoJumpBtns, function (btn) {
+    btn.addEventListener('click', function () {
+      var vid = $('kd-guide-video');
+      var sec = $('video');
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (vid && vid.play) {
+        try { vid.play(); } catch (e) {}
+      }
+    });
+  });
+
   refresh();
 })();

@@ -494,3 +494,53 @@
   .apply-doc .ad-txt b { font-size: 12.5px; }
   .apply-doc .ad-txt small { font-size: 10.5px; }
 }
+
+/* ── 1분 동영상 안내문 섹션 ─────────────────────────────── */
+.kd-video-sec { padding-top: 46px; }
+.kd-video-sec .sec-head { margin-bottom: 20px; }
+.kd-video-pilot {
+  display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; padding: 2px 11px;
+  border-radius: 999px; background: var(--ivory); border: 1px solid rgba(231, 183, 110, 0.6);
+  color: #8A5A12; font-size: 12.5px; font-weight: 800; white-space: nowrap;
+}
+.kd-video-grid { display: grid; grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
+.kd-video-box {
+  position: relative; border-radius: 22px; overflow: hidden; background: #0c1c36;
+  border: 1px solid rgba(231, 183, 110, 0.4); box-shadow: 0 34px 64px -36px rgba(12, 28, 54, 0.6);
+  aspect-ratio: 16 / 9; align-self: start; width: 100%;
+}
+.kd-video-box video { display: block; width: 100%; height: 100%; object-fit: contain; background: #0c1c36; }
+.kd-video-side {
+  display: flex; flex-direction: column; gap: 11px; border-radius: 22px; padding: 22px 24px 22px;
+  background: linear-gradient(160deg, #0c1c36 0%, #16335f 100%); color: #fff;
+  box-shadow: 0 34px 64px -36px rgba(12, 28, 54, 0.6);
+}
+.kd-vs-tag {
+  align-self: flex-start; display: inline-flex; padding: 4px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 800; color: var(--gold-2);
+  border: 1px solid rgba(231, 183, 110, 0.5); background: rgba(231, 183, 110, 0.12);
+}
+.kd-vs-list { display: flex; flex-direction: column; gap: 8px; }
+.kd-vs-list li { padding: 10px 13px 11px; border-radius: 13px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); }
+.kd-vs-list b { display: block; font-size: 15px; font-weight: 800; color: var(--gold-2); letter-spacing: -0.02em; line-height: 1.35; }
+.kd-vs-list span { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 500; color: var(--on-navy-2); line-height: 1.45; }
+.kd-vs-price { margin-top: 2px; font-size: 15px; font-weight: 700; color: var(--on-navy); }
+.kd-vs-price b { color: var(--gold-2); font-weight: 800; }
+.kd-vs-price em { font-style: normal; color: var(--gold-2); font-weight: 800; }
+.kd-vs-cls { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--on-navy-2); line-height: 1.45; }
+.kd-vs-cls b { color: #fff; font-weight: 800; }
+.kd-vs-badge { display: inline-flex; padding: 2px 9px; border-radius: 999px; background: var(--gold-2); color: #2B1C05; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.kd-vs-cta { margin-top: auto; width: 100%; justify-content: center; }
+.kd-video-jump { cursor: pointer; }
+
+@media (max-width: 980px) {
+  .kd-video-grid { grid-template-columns: 1fr; gap: 16px; }
+  .kd-video-side { padding: 18px 18px 18px; }
+}
+@media (max-width: 760px) {
+  .kd-video-sec { padding-top: 34px; }
+  .kd-video-box { border-radius: 16px; }
+  .kd-video-side { border-radius: 18px; gap: 9px; }
+  .kd-video-pilot { margin-left: 0; margin-top: 4px; white-space: normal; }
+  .kd-vs-list b { font-size: 14px; }
+}
