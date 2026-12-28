@@ -61,13 +61,13 @@
   function renderCalc() {
     if (!range) return;
     if (trialMode) {
-      nLabel.textContent = '최대 3명 · 무료';
+      nLabel.textContent = '7일 · 무료';
       stdEl.textContent = '무료';
-      stdPerEl.textContent = '실전 학생 3명 · 이번 주부터 바로 사용';
+      stdPerEl.textContent = '7일 동안 자유롭게 체험';
       premEl.textContent = '—';
       premPerEl.textContent = '체험은 스탠다드 기준';
-      if (calcNote) calcNote.textContent = '체험(최대 3명)은 무료입니다. 마음에 들면 10명(월 21,000원)부터 정식 구독으로 시작합니다.';
-      if (calcApply) calcApply.textContent = '체험(3명 무료)으로 신청하기 →';
+      if (calcNote) calcNote.textContent = '7일 무료 체험입니다. 신청하시면 7일 전용 체험 링크를 보내 드립니다 (미결제 시 자동 종료 · 부담 0원). 마음에 들면 10명(월 21,000원)부터 정식 구독으로 시작합니다.';
+      if (calcApply) calcApply.textContent = '7일 무료 체험으로 신청하기 →';
       range.disabled = true;
       return;
     }
@@ -195,7 +195,7 @@
 
   function parseCount(sizeVal) {
     if (!sizeVal) return null;
-    if (sizeVal.indexOf('3명 이하') === 0) return 3;
+    if (sizeVal.indexOf('7일 무료 체험') === 0) return null;
     if (sizeVal.indexOf('이상') !== -1) return null;
     var m = sizeVal.match(/^(\d+)\s*명/);
     return m ? parseInt(m[1], 10) : null;
@@ -205,7 +205,7 @@
     var p = plan.value;
     var n = parseCount(size.value);
     if (p === 'trial') {
-      return { text: '무료 (체험 · 최대 3명)', kind: 'trial' };
+      return { text: '무료 (7일 무료 체험)', kind: 'trial' };
     }
     if ((p === 'standard' || p === 'premium') && n && n >= 5) {
       var m = Math.ceil(n / 5) * 5;
@@ -246,7 +246,7 @@
       if (!e) {
         feeEstimate.textContent = '학생 수를 고르면 알맞은 요금제와 예상 월 구독료가 자동으로 계산됩니다. 비워 두고 보내셔도 피플원에서 정리해 회신드립니다.';
       } else if (e.kind === 'trial') {
-        feeEstimate.innerHTML = '선택한 조건: <b>체험 · 최대 3명 · 무료</b> — 이번 주부터 실제 학생 3명과 바로 쓰실 수 있습니다.';
+        feeEstimate.innerHTML = '선택한 조건: <b>7일 무료 체험</b> — 신청하시면 7일 전용 체험 링크를 보내 드립니다 (미결제 시 자동 종료 · 부담 0원).';
       } else {
         var unit = e.kind === 'standard' ? '스탠다드' : '프리미엄';
         feeEstimate.innerHTML = '선택한 조건: <b>' + unit + ' ' + n2(e.amount) + '원/월</b> (부가세 별도) · 5명 단위로 늘어날 때마다 ' + (e.kind === 'standard' ? '+3,500원' : '+7,000원');
@@ -281,7 +281,7 @@
   }
 
   size.addEventListener('change', function () {
-    var isTrial = size.value.indexOf('3명 이하') === 0;
+    var isTrial = size.value.indexOf('7일 무료 체험') === 0;
     if (isTrial) {
       plan.value = 'trial';
       planTouched = false;
@@ -300,7 +300,7 @@
       plan.value = key;
       planTouched = true;
       if (key === 'trial') {
-        setSizeValue('3명 이하 (무료 체험)');
+        setSizeValue('7일 무료 체험');
       } else if (plan.value && !size.value) {
         setSizeValue('10명');
       }
@@ -322,7 +322,7 @@
     calcApply.addEventListener('click', function () {
       if (trialMode) {
         plan.value = 'trial';
-        setSizeValue('3명 이하 (무료 체험)');
+        setSizeValue('7일 무료 체험');
       } else {
         setSizeValue(calcN + '명');
         if (plan.value !== 'premium') plan.value = 'standard';
