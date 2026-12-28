@@ -479,6 +479,17 @@ body.admin-open{overflow:hidden}
 .btn-ws{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;padding:0 22px;width:min(100%,300px);margin-top:10px;background:#fff;border:1.5px solid rgba(16,26,47,.22);color:var(--ink);font-family:var(--sans);font-weight:700;font-size:14.5px;letter-spacing:.01em;transition:transform .12s ease, background .15s ease}
 .btn-ws:active{transform:scale(.975);background:#F4EFE3}
 .btn-ws.block{display:flex;width:100%;margin-top:0;border-radius:14px;margin-bottom:16px}
+.bank-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 2px 8px;font-size:11.5px;font-weight:700;color:var(--ink)}
+.bank-bar #bankStatus{flex:1 1 auto;min-width:0;line-height:1.35}
+.bank-reset{flex:0 0 auto;min-height:30px;padding:0 9px;border-radius:9px;border:1.5px solid rgba(16,26,47,.18);background:#fff;color:var(--muted);font-size:11px;font-weight:700;white-space:nowrap}
+.cnt-ctrl{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;margin-left:2px}
+.cnt-btn{min-width:34px;min-height:38px;padding:0 8px;border-radius:10px;border:1.5px solid rgba(16,26,47,.16);background:#fff;font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+.cnt-btn:active{transform:scale(.97);background:#F4EFE3}
+.cnt-input{width:40px;height:38px;padding:0;border-radius:10px;border:1.5px solid rgba(16,26,47,.16);background:#fff;text-align:center;font-family:var(--sans);font-size:13px;font-weight:800;color:var(--ink);outline:none}
+.cnt-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.18)}
+.cnt-max{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;margin-left:2px}
+.admin-ws-entry{padding:10px}
+.admin-ws-note{margin:6px 2px 0;font-size:11px;line-height:1.45;color:var(--muted)}
 .sheet-config{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 12px 10px}
 .cfg-row{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-top:1px solid rgba(16,26,47,.08)}
 .cfg-row:first-child{border-top:none;padding-top:0}
@@ -493,7 +504,7 @@ body.admin-open{overflow:hidden}
 .sheet-btn.gold{background:linear-gradient(180deg,#E6CD96,#C9A45C);border-color:transparent;color:#141E33}
 .sheet-btn.navy{background:var(--navy);border-color:var(--navy);color:var(--gold-2)}
 .sheet-btn.wide{grid-column:1 / -1}
-.sheet-meta{margin:13px 2px 6px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.sheet-meta{margin:13px 2px 6px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;font-size:11.5px;font-weight:700;color:var(--muted)}
 .sheet-meta span:last-child{color:var(--gold-ink);flex:0 0 auto}
 .sheet-paper{background:#fff;color:#000;border:1px solid #000;border-radius:3px;padding:15px 12px;box-shadow:0 10px 26px rgba(16,26,47,.16);overflow:hidden}
 .sheet-paper .sheet-doc{font-size:11.5px}
@@ -537,6 +548,8 @@ body.admin-open{overflow:hidden}
 .sd-a .kn{color:#444}
 .sd-a .akey{font-weight:700}
 .sd-a-foot{margin:8px 0 0;text-align:right;font-size:7.5px;color:#555}
+.sd-type{display:table;margin:4px auto 0;padding:1px 9px;border:1px solid #000;border-radius:2px;font-size:9px;font-weight:800;letter-spacing:.08em;line-height:1.5}
+.sd-key-type{margin:-3px 0 7px;text-align:center;font-size:8.5px;font-weight:800;letter-spacing:.08em}
 
 /* ===== PRINT ===== */
 #printArea{display:none}
@@ -569,6 +582,8 @@ body.admin-open{overflow:hidden}
   #printArea .sd-key-title{font-size:12.5pt;padding:3pt 0 2.5pt;margin-bottom:6pt}
   #printArea .sd-a{font-size:8.4pt;padding:1.6pt 0}
   #printArea .sd-a-foot{font-size:7.5pt;margin-top:6pt}
+  #printArea .sd-type{font-size:8.6pt;margin-top:3pt;padding:1pt 8pt}
+  #printArea .sd-key-type{font-size:8.2pt;margin-bottom:5pt}
 }
 
 @media (min-width:760px){
@@ -604,7 +619,6 @@ body.admin-open{overflow:hidden}
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </button>
       <button type="button" class="btn-quiz" id="btnQuizJump">⚡ 파트 퀴즈 바로 풀기</button>
-      <button type="button" class="btn-ws" id="btnWorksheetIntro">🖨️ 시험지 만들기</button>
 
       <nav class="hero-links" aria-label="CLS에듀케이션 둘러보기">
         <a class="link-pill" href="https://www.clsedu.co.kr/" target="_blank" rel="noopener"><span class="em" aria-hidden="true">🏠</span>CLS홈페이지 바로가기</a>
@@ -2490,7 +2504,6 @@ body.admin-open{overflow:hidden}
         <span class="score-chip" id="hubTotal">0 / 80</span>
       </div>
       <p class="sec-desc">파트를 고르면 그 파트의 문제 10문항(기본 확인 5 + 심화 5)으로 바로 이동해요. 지문을 읽지 않았어도 풀 수 있고, 정답을 고르면 바로 채점돼요.</p>
-      <button type="button" class="btn-ws block" id="btnWorksheetHub">🖨️ 흑백 A4 시험지 만들기</button>
       <div class="tq-comment" id="hubComment" hidden><span class="tq-comment-tag">윤동명 선생님 한마디</span><p></p></div>
       <div class="hub-list" id="hubList">
         <button type="button" class="hub-card js-hub" id="hubCard-1" data-part="1">
@@ -2706,12 +2719,13 @@ body.admin-open{overflow:hidden}
   <!-- ============ WORKSHEET (흑백 A4 시험지 · 정답지) ============ -->
   <section class="screen screen-paper" id="scr-worksheet" hidden>
     <div class="act-wrap">
-      <div class="brandbar"><span>CLS에듀케이션 × 피플원 북클래스</span><span class="step">시험지 생성</span></div>
+      <div class="brandbar"><span>CLS에듀케이션 × 피플원 북클래스</span><span class="step">선생님 전용</span></div>
       <div class="act-head">
         <div><span class="act-no">🖨️ 흑백 A4</span><h2 class="act-title">시험지 · 정답지<br>자동 만들기</h2></div>
         <span class="score-chip" id="wsCountChip">0문항</span>
       </div>
       <p class="sec-desc">범위와 문항 수를 고르면 흑백 A4 시험지가 바로 만들어져요. [🖨️ 인쇄 / PDF 저장]을 누르면 정답지·해설은 다음 장으로 넘어가요.</p>
+      <div class="bank-bar" id="wsBankBar"><span id="bankStatus">문제은행 80문항 · 남은 새 문제 80문항</span><button type="button" class="bank-reset" id="btnBankReset">이력 초기화</button></div>
       <div class="sheet-config" id="wsConfig">
         <div class="cfg-row"><span class="cfg-label">범위</span><div class="cfg-chips" id="cfgScope">
           <button type="button" class="cfg-chip" data-scope="1">1파트</button>
@@ -2728,9 +2742,12 @@ body.admin-open{overflow:hidden}
           <button type="button" class="cfg-chip on" data-scope="all">전체 8파트</button>
         </div></div>
         <div class="cfg-row"><span class="cfg-label">문항 수</span><div class="cfg-chips" id="cfgCount">
-          <button type="button" class="cfg-chip" data-count="10">10문항</button>
-          <button type="button" class="cfg-chip on" data-count="20">20문항</button>
+          <button type="button" class="cfg-chip on" data-count="10">10문항</button>
+          <button type="button" class="cfg-chip" data-count="15">15문항</button>
+          <button type="button" class="cfg-chip" data-count="20">20문항</button>
+          <button type="button" class="cfg-chip" data-count="30">30문항</button>
           <button type="button" class="cfg-chip" data-count="40">40문항</button>
+          <span class="cnt-ctrl"><button type="button" class="cnt-btn" id="wsCountMinus" aria-label="문항 수 줄이기">−</button><input class="cnt-input" id="wsCountInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="10" aria-label="문항 수 직접 입력"><button type="button" class="cnt-btn" id="wsCountPlus" aria-label="문항 수 늘리기">+</button><button type="button" class="cnt-btn" id="wsCountPlus5" aria-label="5문항 추가">+5</button><button type="button" class="cnt-btn" id="wsCountPlus10" aria-label="10문항 추가">+10</button><span class="cnt-max" id="wsCountMax">최대 80문항</span></span>
         </div></div>
         <div class="cfg-row"><span class="cfg-label">난이도</span><div class="cfg-chips" id="cfgLevel">
           <button type="button" class="cfg-chip" data-level="all">전체</button>
@@ -2741,14 +2758,14 @@ body.admin-open{overflow:hidden}
       </div>
       <div class="sheet-btns">
         <button type="button" class="sheet-btn gold" id="btnMakeSheet">📄 시험지 만들기</button>
-        <button type="button" class="sheet-btn" id="btnShuffleSheet">🔀 문제 섞기</button>
+        <button type="button" class="sheet-btn" id="btnShuffleSheet">🔀 다른 문제 뽑기</button>
         <button type="button" class="sheet-btn navy wide" id="btnPrintSheet">🖨️ 인쇄 / PDF 저장</button>
       </div>
       <div class="sheet-meta"><span id="sheetMeta">미리보기</span><span id="sheetMetaR"></span></div>
       <div class="sheet-paper"><div id="sheetPreview"></div></div>
       <div class="act-nav">
-        <button type="button" class="btn-ghost js-goto" data-to="intro">처음</button>
-        <button type="button" class="btn-next js-goto" data-to="quiz">파트 퀴즈 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+        <button type="button" class="btn-ghost js-goto" data-to="intro">처음으로</button>
+        <button type="button" class="btn-next" id="btnWsBackAdmin">선생님 관리 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
       </div>
     </div>
   </section>
@@ -2787,6 +2804,11 @@ body.admin-open{overflow:hidden}
       <button type="button" class="admin-x" id="editClose" aria-label="닫기">×</button>
     </div>
     <div class="admin-body">
+      <section class="admin-panel admin-ws-entry">
+        <button type="button" class="admin-btn gold" id="btnTeacherWorksheet">🖨️ 종이 시험지 만들기 (문제은행)</button>
+        <p class="admin-ws-note">뽑을 때마다 새 문제 · 새 보기 순서 · 흑백 A4 인쇄</p>
+      </section>
+
       <section class="admin-panel">
         <p class="step">오늘의 과제 범위</p>
         <div class="admin-presets grid" role="group" aria-label="과제 범위 프리셋">
@@ -2929,7 +2951,21 @@ body.admin-open{overflow:hidden}
     });
     if(name === 'outro') renderOutro();
     if(name === 'quiz') renderHub();
-    if(name === 'worksheet') renderWorksheet();
+    if(name === 'worksheet'){
+      if(!isUnlocked()){
+        wsPendingUnlock = true;
+        current = 'intro';
+        SCREENS.forEach(function(s){
+          var el = document.getElementById('scr-' + s);
+          if(!el) return;
+          if(s === 'intro'){ el.hidden = false; el.classList.add('on'); }
+          else { el.hidden = true; el.classList.remove('on'); }
+        });
+        openPinModal();
+        return;
+      }
+      renderWorksheet();
+    }
     try{ window.scrollTo(0, 0); }catch(e){}
   }
   function gotoPart(n, toQuiz){
@@ -3880,10 +3916,18 @@ body.admin-open{overflow:hidden}
   });
   PARTS.forEach(function(p){ setStage(p.num, store.get('gm.stage.' + p.num, '1') === '2' ? 2 : 1); });
 
-  /* ---------- 🖨️ 흑백 A4 시험지 · 정답지 생성 ---------- */
+  /* ---------- 🖨️ 흑백 A4 시험지 · 정답지 생성 (선생님 관리 전용 · 문제은행) ---------- */
   var CIRCLED = ['①', '②', '③', '④'];
-  var wsCfg = { scope: 'all', count: 20, level: 'all', key: true };
+  var wsCfg = { scope: 'all', count: 10, level: 'all', key: true };
   var wsSheet = null;
+  var wsPendingUnlock = false;
+  var WS_TYPE_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  var WS_K_SEQ = 'gm.ws.seq.v1';
+  var WS_K_CODE = 'gm.ws.code.v1';
+  var WS_K_USED = 'gm.bank.used';
+  var WS_K_PREV = 'gm.bank.prev';
+  /* 다른 보기의 '위치'를 가리키는 문구가 든 문항은 보기 순서를 그대로 둔다 (예: ㄱ·ㄴ, ①②, 위 내용, 옳은 것을 모두 고른 것) */
+  var WS_OPT_REF = /(위\s*(내용|글|보기|문장)|위의\s*(내용|글|보기)|앞의\s*(내용|글|보기)|보기\s*중|ㄱ\s*[,·]\s*ㄴ|[\u2460-\u2463]|[\u3260-\u3263]|모두\s*(고른|옳|해당|포함|정답|넣|들어)|(옳은|알맞은|적절한)\s*(것|것을|말|설명)(을|를)?\s*모두|고른\s*것|해당\s*없|(^|\s)없(다|음)(?=\s|$|[).,]))/;
   function escH(s){
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
@@ -3921,24 +3965,120 @@ body.admin-open{overflow:hidden}
     });
     return out;
   }
-  function buildWorksheet(shuffle){
+  function wsOptsCanShuffle(q){
+    for(var i = 0; i < q.opts.length; i++){ if(WS_OPT_REF.test(q.opts[i])) return false; }
+    return true;
+  }
+  function wsReadList(k){
+    try{ var a = JSON.parse(store.get(k, '[]')); return Object.prototype.toString.call(a) === '[object Array]' ? a : []; }catch(e){ return []; }
+  }
+  function wsWriteList(k, a){ store.set(k, JSON.stringify(a)); }
+  function wsNextType(){
+    var n = parseInt(store.get(WS_K_SEQ, '0'), 10); if(!(n >= 0)) n = 0;
+    store.set(WS_K_SEQ, String(n + 1));
+    return WS_TYPE_LETTERS.charAt(n % WS_TYPE_LETTERS.length) + '형';
+  }
+  function wsNextCode(){
+    var last = store.get(WS_K_CODE, ''), code = '';
+    for(var i = 0; i < 20; i++){
+      code = '#' + String(1000 + Math.floor(Math.random() * 9000));
+      if(code !== last) break;
+    }
+    store.set(WS_K_CODE, code);
+    return code;
+  }
+  /* 문제은행: gm.bank.used = 이미 출제한 문항 ID(오래된 것 → 최신 순) */
+  function wsBankStats(pool){
+    var used = wsReadList(WS_K_USED), set = {};
+    used.forEach(function(id){ set[id] = 1; });
+    var remain = 0;
+    pool.forEach(function(it){ if(!set[it.part + '-' + it.qi]) remain++; });
+    return { total: pool.length, remain: remain };
+  }
+  function wsPaintBank(){
+    var el = document.getElementById('bankStatus');
+    if(!el) return;
+    var st = wsBankStats(wsPool(wsCfg.scope, wsCfg.level));
+    el.textContent = '문제은행 ' + st.total + '문항 · 남은 새 문제 ' + st.remain + '문항';
+  }
+  function wsPoolSize(){ return wsPool(wsCfg.scope, wsCfg.level).length; }
+  function wsClampCount(){
+    var max = wsPoolSize(); if(max < 1) max = 1;
+    if(!(wsCfg.count >= 1)) wsCfg.count = 1;
+    if(wsCfg.count > max) wsCfg.count = max;
+    return max;
+  }
+  function buildWorksheet(){
     var pool = wsPool(wsCfg.scope, wsCfg.level);
     var want = Math.min(wsCfg.count, pool.length);
-    var picked;
-    if(shuffle){
-      picked = shuffleArr(pool.slice()).slice(0, want);
-    } else if(want >= pool.length){
-      picked = pool.slice();
-    } else {
-      picked = [];
-      for(var i = 0; i < want; i++) picked.push(pool[Math.floor(i * pool.length / want)]);
-    }
-    var items = picked.map(function(it, idx){
-      return { no: idx + 1, part: it.part, qi: it.qi, q: it.q, deep: it.deep };
+    var used = wsReadList(WS_K_USED), prev = wsReadList(WS_K_PREV);
+    var usedIdx = {}, prevSet = {}, poolIds = {};
+    used.forEach(function(id, i){ usedIdx[id] = i; });
+    prev.forEach(function(id){ prevSet[id] = 1; });
+    pool.forEach(function(it){ poolIds[it.part + '-' + it.qi] = 1; });
+    var fresh = [], old = [];
+    pool.forEach(function(it){
+      var id = it.part + '-' + it.qi;
+      if(usedIdx[id] === undefined) fresh.push(it); else old.push(it);
     });
+    var freshCount = fresh.length;
+    var cycleReset = false;
+    if(freshCount === 0 && pool.length > 0){
+      /* 한 바퀴 완주: 이 범위 풀의 출제 이력을 비우고 새 사이클을 시작한다. 직전 시험지 문항은 뒤로 밀어 중복을 피한다. */
+      cycleReset = true;
+      used = used.filter(function(id){ return !poolIds[id]; });
+      fresh = pool.filter(function(it){ return !prevSet[it.part + '-' + it.qi]; });
+      old = pool.filter(function(it){ return prevSet[it.part + '-' + it.qi]; });
+    }
+    /* 1순위: 아직 안 낸 새 문항을 무작위로. 부족하면 오래전에 출제한 문항부터 보충(직전 시험지 문항은 가장 최신이라 뒤로 밀림). */
+    var picked = shuffleArr(fresh.slice()).slice(0, want);
+    var recycled = 0;
+    if(picked.length < want){
+      if(!cycleReset){
+        old.sort(function(a, b){ return usedIdx[a.part + '-' + a.qi] - usedIdx[b.part + '-' + b.qi]; });
+      } else {
+        shuffleArr(old);
+      }
+      var fill = old.slice(0, want - picked.length);
+      recycled = fill.length;
+      picked = picked.concat(fill);
+    }
+    shuffleArr(picked);
+    var items = picked.map(function(it, idx){
+      var q = it.q, can = wsOptsCanShuffle(q), order = [0, 1, 2, 3];
+      if(can){
+        for(var t = 0; t < 4; t++){
+          shuffleArr(order);
+          if(order[0] !== 0 || order[1] !== 1 || order[2] !== 2 || order[3] !== 3) break;
+        }
+      }
+      var opts = order.map(function(oi){ return q.opts[oi]; });
+      var ans = order.indexOf(q.a);
+      var exp = String(q.exp == null ? '' : q.exp);
+      if(can){
+        exp = exp.replace(/[\u2460-\u2463]/g, function(ch){
+          var oi = CIRCLED.indexOf(ch), ni = order.indexOf(oi);
+          return ni < 0 ? ch : CIRCLED[ni];
+        });
+      }
+      return { no: idx + 1, part: it.part, qi: it.qi, id: it.part + '-' + it.qi, q: q, deep: it.deep,
+               opts: opts, ans: ans, exp: exp, optShuf: can };
+    });
+    var ids = items.map(function(it){ return it.id; });
+    var idSet = {}; ids.forEach(function(id){ idSet[id] = 1; });
+    var nextUsed = used.filter(function(id){ return !idSet[id]; });
+    ids.forEach(function(id){ nextUsed.push(id); });
+    wsWriteList(WS_K_USED, nextUsed);
+    wsWriteList(WS_K_PREV, ids);
+    var overlap = 0;
+    ids.forEach(function(id){ if(prevSet[id]) overlap++; });
+    var note = overlap === 0 ? '직전 중복 제외 출제' : ('직전과 ' + overlap + '문항 겹침');
     return {
       scope: wsCfg.scope, count: items.length, requested: wsCfg.count, poolSize: pool.length,
-      level: wsCfg.level, key: !!wsCfg.key, shuffled: !!shuffle,
+      level: wsCfg.level, key: !!wsCfg.key, shuffled: true,
+      type: wsNextType(), code: wsNextCode(), note: note, overlap: overlap,
+      freshCount: freshCount, newCount: items.length - recycled, recycled: recycled,
+      cycleReset: cycleReset,
       scopeLabel: wsScopeLabel(wsCfg.scope), levelLabel: wsLevelLabel(wsCfg.level), items: items
     };
   }
@@ -3947,6 +4087,7 @@ body.admin-open{overflow:hidden}
     h += '<header class="sd-head">';
     h += '<div class="sd-brand"><span>CLS EDUCATION × 피플원 북클래스</span><span>고등 국어 심화 · 《구운몽》</span></div>';
     h += '<h1 class="sd-title">《구운몽》 확인 평가 시험지</h1>';
+    h += '<p class="sd-type">' + escH(sh.type) + ' · ' + escH(sh.code) + '</p>';
     h += '<p class="sd-sub">【' + escH(sh.scopeLabel) + '】 · ' + sh.count + '문항 · ' + escH(sh.levelLabel) + ' · 1~2단계(현대어·원문)</p>';
     h += '<div class="sd-info">';
     h += '<span class="sd-field">학년 / 반 <i></i></span><span class="sd-field">이름 <i></i></span><span class="sd-field">날짜 <i></i></span><span class="sd-field score">점수 <i></i> / ' + sh.count + '</span>';
@@ -3962,7 +4103,7 @@ body.admin-open{overflow:hidden}
       if(q.box){
         h += '<div class="sd-box"><b>' + escH(q.box.title) + '</b>' + q.box.lines.map(function(t){ return '<p>' + escH(t) + '</p>'; }).join('') + '</div>';
       }
-      h += '<div class="sd-opts sd-opts-list">' + q.opts.map(function(o, oi){ return '<span><b class="onum">' + CIRCLED[oi] + '</b> ' + escH(o) + '</span>'; }).join('') + '</div>';
+      h += '<div class="sd-opts sd-opts-list">' + it.opts.map(function(o, oi){ return '<span><b class="onum">' + CIRCLED[oi] + '</b> ' + escH(o) + '</span>'; }).join('') + '</div>';
       h += '</div><span class="sd-ansbox">답</span></div></li>';
     });
     h += '</ol></section>';
@@ -3970,66 +4111,131 @@ body.admin-open{overflow:hidden}
       h += '<div class="sd-pgbreak"><span>정답 및 해설</span></div>';
       h += '<section class="sd-key">';
       h += '<h2 class="sd-key-title">정답 및 해설</h2>';
+      h += '<p class="sd-key-type">' + escH(sh.type) + ' · ' + escH(sh.code) + '</p>';
       h += '<ol class="sd-alist">';
       sh.items.forEach(function(it){
-        var q = it.q;
-        h += '<li class="sd-a"><span class="an">' + it.no + '.</span><span class="aa">' + CIRCLED[q.a] + '</span><span class="at"><span class="akey">' + escH(q.opts[q.a]) + '</span> — ' + escH(q.exp) + ' <span class="kn">[제' + it.part + '파트 · ' + (it.deep ? '심화' : '기본') + ']</span></span></li>';
+        h += '<li class="sd-a"><span class="an">' + it.no + '.</span><span class="aa">' + CIRCLED[it.ans] + '</span><span class="at"><span class="akey">' + escH(it.opts[it.ans]) + '</span> — ' + escH(it.exp) + ' <span class="kn">[제' + it.part + '파트 · ' + (it.deep ? '심화' : '기본') + ']</span></span></li>';
       });
       h += '</ol>';
-      h += '<p class="sd-a-foot">CLS EDUCATION × 피플원 북클래스 · 《구운몽》 확인 평가 시험지 · chaminjae.or.kr/peopleworks/cls-guunmong</p>';
+      h += '<p class="sd-a-foot">CLS EDUCATION × 피플원 북클래스 · 《구운몽》 확인 평가 시험지 · ' + escH(sh.type) + ' · ' + escH(sh.code) + ' · chaminjae.or.kr/peopleworks/cls-guunmong</p>';
       h += '</section>';
     }
     return '<div class="sheet-doc">' + h + '</div>';
   }
   function wsPaintChips(){
     $all('#cfgScope .cfg-chip').forEach(function(b){ var on = b.getAttribute('data-scope') === wsCfg.scope; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    $all('#cfgCount .cfg-chip').forEach(function(b){ var on = parseInt(b.getAttribute('data-count'), 10) === wsCfg.count; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     $all('#cfgLevel .cfg-chip').forEach(function(b){ var on = b.getAttribute('data-level') === wsCfg.level; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    var max = wsClampCount();
+    $all('#cfgCount .cfg-chip').forEach(function(b){ var on = parseInt(b.getAttribute('data-count'), 10) === wsCfg.count; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    var inp = document.getElementById('wsCountInput');
+    if(inp){ inp.value = String(wsCfg.count); inp.max = String(max); }
+    var mx = document.getElementById('wsCountMax');
+    if(mx) mx.textContent = '최대 ' + max + '문항';
     var ck = document.getElementById('wsKey'); if(ck) ck.checked = !!wsCfg.key;
+    wsPaintBank();
   }
   function renderWorksheet(){
     wsPaintChips();
-    if(!wsSheet) wsSheet = buildWorksheet(false);
+    if(!wsSheet) wsSheet = buildWorksheet();
+    wsPaintBank();
     var html = wsDocHTML(wsSheet);
     var pv = document.getElementById('sheetPreview'); if(pv) pv.innerHTML = html;
     var pa = document.getElementById('printArea'); if(pa) pa.innerHTML = html;
     var chip = document.getElementById('wsCountChip'); if(chip) chip.textContent = wsSheet.count + '문항';
     var meta = document.getElementById('sheetMeta');
     if(meta){
-      meta.textContent = '📄 A4 흑백 미리보기 · ' + wsSheet.count + '문항' + (wsSheet.count < wsSheet.requested ? ' (' + wsSheet.scopeLabel + ' ' + wsSheet.levelLabel + ' 문항이 ' + wsSheet.poolSize + '개라 최대 ' + wsSheet.count + '문항)' : '');
+      meta.textContent = '📄 ' + wsSheet.type + ' · ' + wsSheet.code + ' · ' + wsSheet.count + '문항 · ' + wsSheet.note;
     }
     var metaR = document.getElementById('sheetMetaR');
     if(metaR) metaR.textContent = wsSheet.key ? '정답 및 해설 포함' : '정답지 없음';
   }
-  function wsRebuild(shuffle, msg){
-    wsSheet = buildWorksheet(shuffle);
+  function wsRebuild(msg){
+    wsClampCount();
+    wsSheet = buildWorksheet();
     renderWorksheet();
-    if(msg) toast(msg);
+    var t = '';
+    if(wsSheet.cycleReset) t = wsSheet.poolSize + '문항이 한 바퀴 돌았어요. 자동으로 새 사이클을 시작했어요';
+    else if(wsSheet.recycled > 0) t = '새 문제 ' + wsSheet.newCount + '문항 + 오래된 문제 ' + wsSheet.recycled + '문항 보충';
+    else if(msg) t = msg + ' (' + wsSheet.type + ' · ' + wsSheet.code + ')';
+    if(t) toast(t);
+  }
+  function wsSetCount(n){
+    var max = wsPoolSize(); if(max < 1) max = 1;
+    var clamped = false;
+    if(!(n >= 1)) n = 1;
+    if(n > max){ n = max; clamped = true; }
+    if(clamped) toast('이 범위에서는 최대 ' + max + '문항까지 뽑을 수 있어요');
+    if(n === wsCfg.count){ wsPaintChips(); return; }
+    wsCfg.count = n;
+    wsRebuild();
   }
   $all('#cfgScope .cfg-chip').forEach(function(b){
-    b.addEventListener('click', function(){ wsCfg.scope = b.getAttribute('data-scope'); wsRebuild(false); });
+    b.addEventListener('click', function(){ wsCfg.scope = b.getAttribute('data-scope'); wsRebuild(); });
   });
   $all('#cfgCount .cfg-chip').forEach(function(b){
-    b.addEventListener('click', function(){ wsCfg.count = parseInt(b.getAttribute('data-count'), 10); wsRebuild(false); });
+    b.addEventListener('click', function(){ wsSetCount(parseInt(b.getAttribute('data-count'), 10)); });
   });
   $all('#cfgLevel .cfg-chip').forEach(function(b){
-    b.addEventListener('click', function(){ wsCfg.level = b.getAttribute('data-level'); wsRebuild(false); });
+    b.addEventListener('click', function(){ wsCfg.level = b.getAttribute('data-level'); wsRebuild(); });
   });
+  var wsCountInput = document.getElementById('wsCountInput');
+  if(wsCountInput){
+    wsCountInput.addEventListener('input', function(){ this.value = this.value.replace(/\D/g, '').slice(0, 2); });
+    var wsCommitCount = function(){
+      var v = parseInt(wsCountInput.value, 10);
+      if(!(v >= 1)) v = 1;
+      wsSetCount(v);
+      wsCountInput.value = String(wsCfg.count);
+    };
+    wsCountInput.addEventListener('change', wsCommitCount);
+    wsCountInput.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); wsCommitCount(); try{ this.blur(); }catch(err){} }
+    });
+  }
+  var wsCountMinus = document.getElementById('wsCountMinus');
+  if(wsCountMinus) wsCountMinus.addEventListener('click', function(){ wsSetCount(wsCfg.count - 1); });
+  var wsCountPlus = document.getElementById('wsCountPlus');
+  if(wsCountPlus) wsCountPlus.addEventListener('click', function(){ wsSetCount(wsCfg.count + 1); });
+  var wsCountPlus5 = document.getElementById('wsCountPlus5');
+  if(wsCountPlus5) wsCountPlus5.addEventListener('click', function(){ wsSetCount(wsCfg.count + 5); });
+  var wsCountPlus10 = document.getElementById('wsCountPlus10');
+  if(wsCountPlus10) wsCountPlus10.addEventListener('click', function(){ wsSetCount(wsCfg.count + 10); });
   var wsKeyEl = document.getElementById('wsKey');
-  if(wsKeyEl) wsKeyEl.addEventListener('change', function(){ wsCfg.key = wsKeyEl.checked; wsSheet = buildWorksheet(wsSheet ? wsSheet.shuffled : false); renderWorksheet(); });
+  if(wsKeyEl) wsKeyEl.addEventListener('change', function(){
+    wsCfg.key = wsKeyEl.checked;
+    if(wsSheet) wsSheet.key = wsCfg.key; else { wsClampCount(); wsSheet = buildWorksheet(); }
+    renderWorksheet();
+  });
   var btnMakeSheet = document.getElementById('btnMakeSheet');
-  if(btnMakeSheet) btnMakeSheet.addEventListener('click', function(){ wsRebuild(false, '시험지를 만들었어요 📄'); });
+  if(btnMakeSheet) btnMakeSheet.addEventListener('click', function(){ wsRebuild('새 시험지를 만들었어요 📄'); });
   var btnShuffleSheet = document.getElementById('btnShuffleSheet');
-  if(btnShuffleSheet) btnShuffleSheet.addEventListener('click', function(){ wsRebuild(true, '문제를 섞어 새 시험지를 만들었어요 🔀'); });
+  if(btnShuffleSheet) btnShuffleSheet.addEventListener('click', function(){ wsRebuild('새 시험지를 뽑았어요 🔀'); });
+  var btnBankReset = document.getElementById('btnBankReset');
+  if(btnBankReset) btnBankReset.addEventListener('click', function(){
+    wsWriteList(WS_K_USED, []); wsWriteList(WS_K_PREV, []);
+    wsPaintBank();
+    toast('문제은행 출제 이력을 초기화했어요');
+  });
   var btnPrintSheet = document.getElementById('btnPrintSheet');
   if(btnPrintSheet) btnPrintSheet.addEventListener('click', function(){
-    if(!wsSheet) wsSheet = buildWorksheet(false);
+    if(!wsSheet){ wsClampCount(); wsSheet = buildWorksheet(); }
     renderWorksheet();
     setTimeout(function(){ try{ window.print(); }catch(e){} }, 80);
   });
-  function openWorksheet(){ wsPaintChips(); show('worksheet'); }
-  var wsI = document.getElementById('btnWorksheetIntro'); if(wsI) wsI.addEventListener('click', openWorksheet);
-  var wsH = document.getElementById('btnWorksheetHub'); if(wsH) wsH.addEventListener('click', openWorksheet);
+  function wsEnterFromAdmin(){
+    wsPendingUnlock = false;
+    try{ closeEditModal(); }catch(e){}
+    try{ pinModal.hidden = true; adminSyncLock(); }catch(e){}
+    show('worksheet');
+  }
+  function wsBackToAdmin(){
+    show('intro');
+    openEditModal();
+  }
+  var btnWsEntry = document.getElementById('btnTeacherWorksheet');
+  if(btnWsEntry) btnWsEntry.addEventListener('click', wsEnterFromAdmin);
+  var btnWsBack = document.getElementById('btnWsBackAdmin');
+  if(btnWsBack) btnWsBack.addEventListener('click', wsBackToAdmin);
 
   /* ---------- 선생님 관리 (PIN + 과제 링크) ---------- */
   var TEACHER_PIN = '1234';
@@ -4210,7 +4416,7 @@ body.admin-open{overflow:hidden}
     $('#tePin').value = ''; $('#pinErr').hidden = true;
     setTimeout(function(){ try{ $('#tePin').focus(); }catch(e){} }, 60);
   }
-  function closePinModal(){ pinModal.hidden = true; adminSyncLock(); }
+  function closePinModal(){ pinModal.hidden = true; wsPendingUnlock = false; adminSyncLock(); }
   function openEditModal(){
     pinModal.hidden = true;
     editModal.hidden = false; adminSyncLock();
@@ -4221,6 +4427,7 @@ body.admin-open{overflow:hidden}
   function isUnlocked(){ try{ return sessionStorage.getItem(TEACHER_UNLOCK) === '1'; }catch(e){ return false; } }
   function markUnlocked(){ try{ sessionStorage.setItem(TEACHER_UNLOCK, '1'); }catch(e){} }
   function openTeacher(){
+    wsPendingUnlock = false;
     if(isUnlocked()) openEditModal();
     else openPinModal();
   }
@@ -4231,7 +4438,7 @@ body.admin-open{overflow:hidden}
   $('#editClose').addEventListener('click', closeEditModal);
   function tryPin(){
     var el = $('#tePin');
-    if(el.value === TEACHER_PIN){ markUnlocked(); openEditModal(); }
+    if(el.value === TEACHER_PIN){ markUnlocked(); if(wsPendingUnlock){ wsEnterFromAdmin(); } else openEditModal(); }
     else { $('#pinErr').hidden = false; el.value = ''; try{ el.focus(); }catch(e){} }
   }
   $('#tePin').addEventListener('input', function(){
