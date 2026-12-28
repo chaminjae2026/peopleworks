@@ -1877,32 +1877,22 @@ body.admin-open{overflow:hidden}
     toast('기본 발문으로 되돌렸어요');
   });
   function teShorten(url){
-    return fetch('https://da.gd/shorten?url=' + encodeURIComponent(url), { method: 'GET', cache: 'no-store' })
-      .then(function(r){
-        if(!r.ok) throw new Error('da.gd ' + r.status);
-        return r.text();
-      })
-      .then(function(t){
-        t = (t || '').trim();
-        if(!/^https:\/\/da\.gd\/[A-Za-z0-9]+$/.test(t)) throw new Error('bad da.gd');
-        return t;
-      })
-      .catch(function(){
-        return fetch('https://spoo.me/', {
-          method: 'POST',
-          headers: { 'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: 'url=' + encodeURIComponent(url)
-        }).then(function(r){
-          if(!r.ok) throw new Error('spoo.me ' + r.status);
-          return r.json();
-        }).then(function(j){
-          var u = j && j.short_url;
-          if(!u) throw new Error('no short_url');
-          return String(u).replace(/^http:\/\//, 'https://');
-        });
-      });
+    /* spoo.me: CORS 허용(*), 302 즉시 리다이렉트, 해시(#z=) 보존 확인됨 */
+    return fetch('https://spoo.me/', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: 'url=' + encodeURIComponent(url)
+    }).then(function(r){
+      if(!r.ok) throw new Error('spoo.me ' + r.status);
+      return r.json();
+    }).then(function(j){
+      var u = j && j.short_url;
+      if(!u || !/^https?:\/\/(www\.)?spoo\.me\/[A-Za-z0-9]+/.test(String(u))) throw new Error('bad short_url');
+      return String(u).replace(/^http:\/\//, 'https://');
+    });
   }
   $('#teShorten').addEventListener('click', function(){
+    if(teShort && !teShortBox.hidden){ copyWithToast(teShort, '짧은 링크를 복사했어요!'); return; }
     var btn = this;
     var start = teOutLink.value ? Promise.resolve({ link: teOutLink.value }) : teDoMake(false);
     start.then(function(b){
