@@ -350,6 +350,49 @@ input,textarea{font:inherit;}
 .twinkle{animation:twinkle 2.8s ease-in-out infinite alternate;}
 @keyframes twinkle{from{opacity:.35;} to{opacity:.95;}}
 
+
+/* ---------- 🎧 원작 요약 읽어주기 (타이틀) ---------- */
+.listen-card{margin-top:12px; display:flex; align-items:center; flex-wrap:wrap; gap:8px; border-radius:16px; border:1px solid var(--line); background:rgba(var(--cream-rgb),.055); padding:10px 11px;}
+.listen-ic{flex:0 0 auto; font-size:15px; line-height:1;}
+.listen-meta{flex:1 1 auto; min-width:96px; line-height:1.3;}
+.listen-title{font-size:13px; font-weight:800; color:var(--gold-2); letter-spacing:-.01em;}
+.listen-sub{font-size:10.5px; font-weight:600; color:var(--cream-mute); letter-spacing:-.01em; margin-top:1px; white-space:nowrap;}
+.voice-seg{flex:0 0 auto; margin-left:auto; display:inline-flex; align-items:center; height:30px; padding:2px; border-radius:999px; background:rgba(var(--cream-rgb),.07); border:1px solid var(--line); font-family:var(--sans);}
+.vbtn{appearance:none; -webkit-appearance:none; border:0; background:transparent; color:var(--cream-soft); font-family:inherit; font-size:12px; font-weight:800; line-height:1; letter-spacing:-.01em; height:24px; min-width:26px; padding:0 9px; border-radius:999px; cursor:pointer; white-space:nowrap; transition:background .18s ease, color .18s ease, box-shadow .18s ease, transform .12s ease;}
+.vbtn:active{transform:scale(.96);}
+.vbtn.on{background:linear-gradient(180deg,var(--btn-a) 0%,var(--btn-b) 100%); color:var(--btn-ink); box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 2px 6px var(--btn-glow);}
+.vbtn:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+.vdiv{flex:0 0 auto; width:1px; height:12px; background:var(--line); margin:0 1px;}
+.listen{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:38px; padding:7px 13px 7px 10px; border-radius:999px; background:linear-gradient(180deg,var(--btn-a) 0%,var(--btn-b) 100%); border:1px solid var(--btn-a); color:var(--btn-ink); font-family:var(--sans); font-size:13px; font-weight:800; letter-spacing:-.01em; line-height:1.2; white-space:nowrap; box-shadow:0 6px 14px var(--btn-glow), inset 0 1px 0 rgba(255,255,255,.4); transition:filter .18s ease, transform .12s ease, box-shadow .18s ease;}
+.listen:hover{filter:brightness(1.04);}
+.listen:active{transform:scale(.97);}
+.listen.playing{background:var(--terra); border-color:var(--terra); color:var(--terra-ink); box-shadow:0 6px 16px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.18);}
+.listen .lic{font-size:13px; line-height:1; display:inline-block;}
+.listen.playing .lic{animation:listenPulse 1.1s ease-in-out infinite;}
+@keyframes listenPulse{0%,100%{transform:scale(1); opacity:.9;} 50%{transform:scale(1.14); opacity:1;}}
+.listen:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+
+/* ---------- 어휘·독해 퀴즈 ---------- */
+.q-card{background:linear-gradient(180deg,var(--paper-a) 0%,var(--paper-b) 100%); color:var(--paper-ink); border-radius:18px; padding:16px 16px 14px; box-shadow:0 14px 34px rgba(0,0,0,.36);}
+.q-no{font-size:12px; font-weight:800; letter-spacing:.14em; color:var(--brown-2);}
+.q-text{font-family:var(--serif); font-size:17.5px; font-weight:800; line-height:1.52; color:var(--paper-ink); margin-top:5px; letter-spacing:-.01em;}
+.opts{display:flex; flex-direction:column; gap:8px; margin-top:12px;}
+.opt{width:100%; display:flex; align-items:flex-start; gap:10px; text-align:left; padding:11px 12px; min-height:52px; border-radius:13px; border:1.5px solid var(--paper-line); background:rgba(255,255,255,.42); color:var(--paper-ink); font-size:14.5px; font-weight:600; line-height:1.5; transition:background .15s ease, border-color .15s ease, transform .12s ease, opacity .2s ease;}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.72); border-color:var(--paper-line-strong);}
+.opt:active:not(:disabled){transform:scale(.99);}
+.opt .num{flex:0 0 24px; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; border:1.5px solid var(--paper-line-strong); font-size:12.5px; font-weight:800; color:var(--brown); background:var(--paper-a);}
+.opt.correct{border-color:#2F6B45; background:#E2F2E4;}
+.opt.correct .num{background:#2F6B45; border-color:#2F6B45; color:#fff;}
+.opt.wrong{border-color:var(--red); background:#F8E3DD;}
+.opt.wrong .num{background:var(--red); border-color:var(--red); color:#fff;}
+.opt.dim{opacity:.5;}
+.q-explain{margin-top:12px; padding:11px 12px; border-radius:12px; background:rgba(var(--brown-rgb),.10); border-left:3px solid var(--brown-2);}
+.q-result{font-family:var(--sans); font-size:13px; font-weight:800; margin-bottom:4px;}
+.q-result.ok{color:#2F6B45;}
+.q-result.no{color:#A33A2C;}
+.q-explain p.q-exp{font-family:var(--serif); font-size:14.5px; line-height:1.75; color:var(--paper-ink-2); font-weight:500;}
+.rc-quiz{margin-top:6px; font-family:var(--serif); font-size:15px; line-height:1.6; font-weight:800; color:var(--paper-ink); background:rgba(var(--brown-rgb),.10); border-left:3px solid var(--brown-2); border-radius:0 10px 10px 0; padding:8px 12px;}
+
 /* 작은 화면·짧은 화면 */
 @media (max-height: 690px){
   .title-inner{padding-top:calc(100dvh - 380px);}
@@ -416,7 +459,7 @@ input,textarea{font:inherit;}
       <ul class="facts" aria-label="안내">
         <li>약 3~5분</li>
         <li>선택 4번</li>
-        <li>정답 없음</li>
+        <li>어휘·독해 퀴즈 3문항</li>
       </ul>
       <button class="btn primary" id="btn-start" type="button">조용히 읽어 보기</button>
       <button class="btn ghost" id="btn-continue" type="button" hidden>지난번 내 편지 카드 보기</button>
@@ -438,13 +481,34 @@ input,textarea{font:inherit;}
           </div>
         </div>
       </div>
-      <p class="fineprint">《심청전》의 장면을 성인의 마음으로 다시 읽는 5분 마음 산책. 시험도, 정답도 없습니다.</p>
+
+      <!-- ===== 🎧 원작 요약 읽어주기 ([여|남]) ===== -->
+      <div class="listen-card" id="listen-card" aria-label="원작 요약 읽어주기">
+        <span class="listen-ic" aria-hidden="true">🎧</span>
+        <div class="listen-meta">
+          <p class="listen-title">원작 요약 읽어주기</p>
+          <p class="listen-sub">약 43초 · 여·남 목소리</p>
+        </div>
+        <div class="voice-seg" role="group" aria-label="읽어주는 목소리 선택">
+          <button class="vbtn on" type="button" data-voice="f" aria-pressed="true" aria-label="여성 목소리로 듣기">여</button>
+          <span class="vdiv" aria-hidden="true"></span>
+          <button class="vbtn" type="button" data-voice="m" aria-pressed="false" aria-label="남성 목소리로 듣기">남</button>
+        </div>
+        <button class="listen" id="btn-listen" type="button" aria-pressed="false" aria-label="원작 요약을 읽어줍니다">
+          <span class="lic" aria-hidden="true">🔊</span><span class="ltxt">읽어주기</span>
+        </button>
+      </div>
+
+      <p class="fineprint">《심청전》의 장면을 성인의 마음으로 다시 읽는 5분 마음 산책. 선택에 정답은 없고, 마무리에서 어휘·독해 퀴즈로 가볍게 되새깁니다.</p>
       <p class="maker"><a href="https://chaminjae.or.kr/peopleworks/" target="_blank" rel="noopener noreferrer">제작 · 주식회사 피플원</a></p>
     </div>
   </section>
 
   <!-- ===== 장면 ===== -->
   <section class="screen" id="screen-scene" tabindex="-1" aria-label="이야기 장면"></section>
+
+  <!-- ===== 어휘·독해 퀴즈 ===== -->
+  <section class="screen" id="screen-quiz" tabindex="-1" aria-label="어휘·독해 퀴즈"></section>
 
   <!-- ===== 마음 성찰 (편지) ===== -->
   <section class="screen" id="screen-reflect" tabindex="-1" aria-labelledby="reflect-title">
@@ -521,6 +585,10 @@ input,textarea{font:inherit;}
         <ul class="rc-check" id="rc-check"></ul>
       </div>
       <div class="rc-block">
+        <p class="rc-label">어휘·독해 퀴즈</p>
+        <p class="rc-quiz" id="rc-quiz"></p>
+      </div>
+      <div class="rc-block">
         <p class="rc-label">나의 한 줄 편지</p>
         <p class="rc-thought" id="rc-thought"></p>
       </div>
@@ -556,18 +624,20 @@ input,textarea{font:inherit;}
 (function(){
   'use strict';
 
-  var CFG = {"key": "classic.simcheong.v1", "title": "심청전", "author": "작자 미상", "year": "조선 후기", "genre": "고전 소설", "start": {"mask": 46, "heart": 42}, "gauges": {"mask": "떠안은 책임", "heart": "나를 돌보는 마음"}, "coachLead": "당신이 그렇게 고른 마음, 충분히 이해해요.", "scenes": [{"title": "삼백 석의 약속 — 눈먼 아버지의 소원", "place": "황주 골목 · 심봉사의 집", "illus": "s1", "story": [{"text": "심봉사는 눈이 멀어 아내를 잃고, 딸 심청의 손에 이끌려 살았다. 심청은 품을 팔고 밥을 빌어 아버지를 봉양했다. “아버지는 날만 믿고 나는 아버지만 믿더니”라는 말이 그들의 전부였다."}, {"text": "어느 날 심봉사가 구렁텅이에 빠져 몽운사 화주승에게 구차하게 살아난다. 스님이 말한다. “공양미 삼백 석을 부처님께 올리고 지성으로 불공하면 정녕이 눈 떠서 완인이 되오리이다.”"}, {"text": "심봉사는 “눈 뜬다”는 말에 혹해 “그러면 삼백 석을 적어 가시요” 하고 덜컥 빚을 적어 버린다. 그러나 집에는 한 되의 쌀도 없다."}, {"say": "심청", "text": "부모 근심은 곧 자식의 근심이라. 이 일을 어찌하오리까."}, {"text": "심봉사는 “네 알어 쓸 데 없다”며 고개를 돌린다."}], "prompt": "아버지의 덜컥 적은 삼백 석, 그 빚 앞에 선 심청, 나라면?", "choices": {"A": {"text": "“제가 어떻게든 해 보겠습니다” — 빚을 내 몸으로 떠안는다", "headline": "돌보는 마음이 먼저인 효녀", "quote": {"who": "원작", "text": "부모 근심은 곳 자식의 근심이라."}, "coach": "심청은 태어나자마자 어머니를 잃고, 아버지의 눈과 밥을 자기 몫으로 떠안고 자랐어요. “내가 안 하면 누가 하랴” 하는 마음은 책임감이자 사랑이지요. 다만 그 사랑이 너무 무거워지면, 정작 나를 돌보는 자리가 비어 버립니다.", "question": "요즘 나는 “내가 안 하면 안 돼” 하며 혼자 떠안고 있는 일이 무엇인가요?", "d": {"mask": 12, "heart": 5}, "summary": "“제가 어떻게든 하겠습니다” 하고 떠안았다"}, "B": {"text": "“아버지, 저도 함께 방법을 찾아요” — 나누어 안는다", "headline": "책임을 나누면 사랑은 더 오래간다", "quote": {"who": "원작", "text": "아버지는 날만 믿고 나는 아버지만 미더 대소사를 의논터니…"}, "coach": "원작의 심청은 결국 모든 것을 혼자 감당했어요. 하지만 “함께 찾자”고 말하는 것은 효심이 부족해서가 아닙니다. 책임을 나누면 사랑은 더 오래 갑니다. 혼자 지는 무게는 언젠가 나를 눌러 버리니까요.", "question": "오늘 누군가에게 “같이 해 보자”고 나누어 안을 수 있는 일은 무엇인가요?", "d": {"mask": -10, "heart": 14}, "summary": "아버지와 함께 방법을 찾기로 했다"}}}, {"title": "뱃사람들의 말 — 몸을 팔아야 한다는 소문", "place": "남경 선창 · 인당수 앞", "illus": "s2", "story": [{"text": "마침 남경의 뱃사람들이 큰 배를 띄우려 한다. 인당수는 물이 험해 “제숙으로 제하면 무변대해를 무사히 건널 수 있다”며 산 사람을 제물로 바친다고 했다. 사람들은 십만금을 걸고 제물이 될 처녀를 찾는다."}, {"text": "소문을 들은 심청은 선창으로 간다. 어느 한 사람도 나서지 않는데, 자기 하나면 아버지의 눈을 뜨게 할 수 있다는 생각이 들었기 때문이다."}, {"text": "뱃사람들은 그런 심청을 보며 말린다. “어린 것이 어찌…” 그러나 심청은 사당에 하직을 고하고, 두 손을 모아 하늘에 빈다."}, {"say": "심청", "text": "불초녀손 심청이는 아비 눈 뜨기를 위하여 인당수 제숙으로 몸을 팔아가오매, 조종행화를 이로써 끊게 되오니 불승영모하나이다."}, {"text": "배가 인당수에 이르자 바람이 일고 물결이 산처럼 일어난다."}], "prompt": "목숨을 바쳐 아버지의 눈을 뜨게 할 수 있다면, 나라면?", "choices": {"A": {"text": "“제가 가겠습니다” — 내 몸을 제물로 바친다", "headline": "모든 것을 걸고 나서는 마음", "quote": {"who": "원작", "text": "고양미 삼백 석을 부처님께 올리고 지성으로 불공하면 정녕이 눈 떠서 완인이 되오리이다."}, "coach": "심청의 선택은 숭고하지만, 어른이 된 우리가 그 이야기를 볼 때는 마음이 아픕니다. 자기 삶을 통째로 내어놓는 사랑은 아름답지만, 동시에 “나는 소중하지 않은가” 하는 질문을 남기지요. 책임과 자기 돌봄 사이에서, 지금의 나는 어디에 서 있나요?", "question": "요즘 나는 어떤 책임감 때문에 “내 몸”을 제물처럼 쓰고 있나요?", "d": {"mask": 14, "heart": 4}, "summary": "“제가 가겠습니다” 하고 제물이 되기로 했다"}, "B": {"text": "“이 몸이 아버지의 눈이 되겠지만, 나도 살아서 돌아올 길을 구합니다”", "headline": "사랑과 책임 사이에서 나를 빼놓지 않기", "quote": {"who": "원작", "text": "지성이면 감천이라 하오니 공양미는 자연이 얻사오리다."}, "coach": "원작의 심청은 인당수에 몸을 던진 뒤 연꽃이 되어 돌아왔어요. 그 이야기가 아름다운 건, 자기 비움 끝에 기적처럼 다시 살아났기 때문이지요. 현실의 우리는 기적을 기다릴 수 없으니, “나를 지키면서 책임을 다할 길”을 함께 묻는 것이 오늘의 숙제입니다.", "question": "책임을 다하면서도 나를 지킬 수 있는 길을 하나만 찾아본다면 무엇일까요?", "d": {"mask": -11, "heart": 15}, "summary": "나를 지키면서 책임질 길을 함께 구했다"}}}, {"title": "연꽃 속에서 — 다시 살아난 몸", "place": "인당수 · 용궁 · 연못", "illus": "s3", "story": [{"text": "물에 몸을 던진 심청을, 옥황상제의 옥녀들이 내려와 연꽃 속에 감싸 용왕께 데려간다. 용왕은 그를 친히 맞아 “네 효성은 천하에 드물다”며 환대한다."}, {"text": "용궁에서 심청은 혼자 떠안지 않아도 되는 시간을 처음 겪는다. 누군가가 나를 위해 상을 차려 주고, 아끼는 말을 건네 주는 곳이었다."}, {"text": "다시 바다로 올려 보내질 때, 그는 큰 연꽃 속에 단정히 앉아 있었다. “이 몸은 이제 다시 살아난 나의 것이다.” 그 생각이 마음을 스치자 이상하게도 눈물이 났다."}, {"text": "연꽃은 남경의 연못에 흘러 장승상 부인의 손에 닿는다. 꽃이 열리며 심청이 그 안에서 나오니, 세상에 다시없는 미인이었다."}], "prompt": "다시 살아난 몸, 이제 무엇을 하며 살 것인가 — 나라면?", "choices": {"A": {"text": "“아버지의 눈부터…” — 돌아오자마자 다시 책임을 찾는다", "headline": "돌아온 첫 숨이마저 남을 향할 때", "quote": {"who": "원작", "text": "불초녀손 심청이는 아비 눈 뜨기를 위하여 인당수 제숙으로 몸을 팔아가오매…"}, "coach": "심청은 연꽃에서 나오자마자 그리던 아버지를 찾았어요. 그 마음이 얼마나 곧고 아름다운지 몰라요. 다만 “나를 돌보는 마음”을 한 번도 연습하지 않고 남을 향해 서면, 다시 그 무게에 짓눌리기 쉽습니다. 먼저 나를 살핀 뒤에 남을 챙겨도 따뜻한 효심은 변하지 않아요.", "question": "오늘 “나를 돌보는 일”을 아버지·가족·일보다 뒤로 미루고 있는 것은 무엇인가요?", "d": {"mask": 13, "heart": 5}, "summary": "돌아오자마자 다시 책임을 찾았다"}, "B": {"text": "“고마워요, 이제 나부터 잘 살아 볼게요” — 나를 먼저 안아 준다", "headline": "나를 돌보는 마음도 효심이다", "quote": {"who": "원작", "text": "심황후의 어진 일홈 천추의 유전이라."}, "coach": "연꽃이 되어 돌아온 것은 “네가 다시 살아도 된다”는 하늘의 대답이었어요. 나를 돌보는 것은 이기적인 게 아닙니다. 내가 나를 소중히 여길 때, 그 마음으로 남도 더 오래 사랑할 수 있지요.", "question": "오늘 나에게 해 줄 수 있는 “고마워, 잘 살아 봐” 같은 한마디는 무엇인가요?", "d": {"mask": -14, "heart": 18}, "summary": "“이제 나부터 잘 살아 볼게요” 하고 나를 안아 주었다"}}}, {"title": "맹인 잔치 — 아버지를 다시 만나다", "place": "남경 장승상 댁 · 맹인 잔치", "illus": "s4", "story": [{"text": "장승상 부인은 심청을 딸로 삼고, 심청은 부인에게 청한다. “천하의 맹인을 다 모아 잔치를 베풀어 주소서. 그 가운데 제 아버지가 계실지도 모릅니다.”"}, {"text": "잔치는 열렸고, 심청은 사람들 틈에서 더듬어 아버지를 찾는다. “아버지!” 부르는 소리에 심봉사는 손을 더듬다 그제야 딸을 알아본다."}, {"text": "“내 눈이… 보인다.” 심봉사가 눈을 뜨니, 정녕 그의 앞에 연꽃처럼 고운 딸이 서 있다. 부녀는 얼싸안고 기쁨의 눈물을 흘린다."}, {"text": "그해 황제가 심청의 효성을 기려 그를 황후로 삼고, 심봉사는 남평왕으로 봉해진다. “심황후의 어진 일홈 천추의 유전이라.” 그러나 심청은 황후가 된 뒤에도 잊지 않았다. 그를 살려 준 연꽃의 은혜와, 아직 눈 못 뜬 이들이 있다는 것을."}], "prompt": "아버지의 눈이 열리고 모든 것이 이루어진 그 순간, 나라면?", "choices": {"A": {"text": "“이제야 다 되었다” — 그동안 내 몫을 참았으니, 이제 편히 누린다", "headline": "다 이루고 난 뒤에 남는 물음", "quote": {"who": "심봉사", "text": "너를 팔아 눈을 뜬들 무엇을 보고 눈을 뜨리."}, "coach": "심청은 만고의 효녀로 기억됩니다. 그러나 그 이름 뒤에는 눈물로 참아 온 시간이 겹쳐 있어요. 모든 것을 이룬 뒤에 “이제는 내 몫을 누려도 되겠지” 하고 멈춰 서 보는 것도, 오래 참은 사람에게 꼭 필요한 쉼입니다.", "question": "그동안 참아 온 내가, 이제 “누려도 된다”고 허락해 줄 쉼은 무엇인가요?", "d": {"mask": 11, "heart": 7}, "summary": "“이제야 다 되었다” 하고 누리기로 했다"}, "B": {"text": "“고마워요. 그리고 이제는 나를 위해 살겠습니다”", "headline": "효녀라는 이름을 넘어, 심청으로 산다", "quote": {"who": "원작", "text": "심황후의 어진 일홈 천추의 유전이라."}, "coach": "원작은 심청을 “어진 이름 천추에 전하는” 황후로 남겼어요. 그 이름이 아름다울수록, 나는 그에게 “심청아, 네가 좋은 게 뭐야?” 하고 한 번 물어 보고 싶어집니다. 책임을 다한 사람이 이제 자기 마음의 목소리로 살아갈 때, 효는 더 오래 빛납니다.", "question": "오늘 나는 내 이름으로 무엇을 하고 싶었나요?", "d": {"mask": -15, "heart": 17}, "summary": "“이제는 나를 위해 살겠습니다” 하고 말했다"}}}], "types": [{"min": 0, "max": 1, "name": "묵묵히 떠안는 사람", "desc": "어디선가 “내가 안 하면 안 돼” 하고 먼저 나서는 사람이에요. 그 책임감이 가족과 주변을 지탱해 왔지요. 다만 오늘은 그 무게의 일부를 내려놓고, 나를 먼저 물어보세요.", "letter": ["사랑하는 나에게,", "“내가 안 하면 안 돼” 하며 먼저 나섰던 당신.", "그 책임감이 많은 사람을 지탱해 왔습니다.", "오늘은 그 무게를 잠시 내려놓고, 나를 먼저 물어보세요."]}, {"min": 2, "max": 2, "name": "책임과 나 사이의 사람", "desc": "떠안아야 할 일과 나를 돌봐야 할 일 사이에서 균형을 배우는 사람이에요. 그 사이에서 “같이 할 방법”을 묻는 눈이 자랐습니다.", "letter": ["사랑하는 나에게,", "떠안는 것과 내려놓는 것 사이에서 길을 찾은 당신.", "나누어 안는 그 한 걸음이 사랑을 오래 하게 합니다.", "오늘은 그 균형을 스스로 안아 주세요."]}, {"min": 3, "max": 3, "name": "나를 돌보는 효녀·효자", "desc": "책임을 다하면서도 “나도 소중하다”는 것을 잊지 않는 사람이에요. 나를 돌보는 마음은 이기심이 아니라, 사랑을 오래 하는 힘입니다.", "letter": ["사랑하는 나에게,", "책임 앞에서도 나를 빼놓지 않은 오늘의 당신.", "나를 돌보는 그 마음이 더 오래 사랑하게 합니다.", "오늘은 그 마음을 충분히 칭찬해 주세요."]}, {"min": 4, "max": 4, "name": "연꽃처럼 다시 피는 사람", "desc": "모든 것을 잃은 곳에서도 다시 살아 돌아와, 책임과 자기 사랑을 함께 안을 줄 아는 사람이에요. 연꽃처럼, 당신은 물 위로 다시 피었습니다.", "letter": ["사랑하는 나에게,", "연꽃처럼 물 위로 다시 피어난 당신.", "“이제는 나를 위해 살겠습니다” 그 말이 참 잘 어울립니다.", "오늘의 꽃을 오래 피워 두세요."]}], "echoes": [{"tag": "삼백 석", "text": "돌보는 마음은 귀하지만, 그 마음이 나를 지우게 두면 오래가지 못합니다."}, {"tag": "연꽃", "text": "버림받은 곳에서도 다시 살아날 수 있다는 것, 그것이 이 이야기의 가장 따뜻한 대답이에요."}, {"tag": "나를 돌보기", "text": "나를 돌보는 것은 이기적인 게 아니에요. 사랑을 오래 하기 위한 숨 고르기입니다."}], "closing": "《심청전》은 눈먼 아버지를 위해 스스로 제물이 된 딸이 연꽃이 되어 돌아와 아버지의 눈을 열어 주는 이야기예요. 효를 넘어 오늘의 우리에게 묻습니다. 사랑하는 사람을 위해 내 어디까지 내어놓고 있느냐고, 그리고 그 안에서 나는 나를 돌보고 있느냐고.", "check1": {"q": "요즘 내가 “내가 안 하면 안 돼” 하며 떠안고 있는 책임은?", "tag": "책임", "line": "요즘 내가 떠안은 책임", "empty": "요즘 내가 떠안은 책임 — 오늘은 가만히 들여다보았어요", "opts": ["가족을 혼자 챙기는 일", "일을 혼자 다 떠안는 일", "남의 기분을 맞춰 주는 일", "아무에게도 말 못 하는 무거운 마음", "도움을 청하지 못하고 참는 일"]}, "check2": {"q": "오늘 나를 돌보기 위해 나에게 건네고 싶은 한마디는?", "tag": "한마디", "empty": "나에게 건넬 한마디 — 아직 마음속에 담아 두었어요", "whoLabel": "그 사람은", "whoPlaceholder": "예: 나 자신, 식구, 오래 참아 온 나", "opts": ["“고마워, 수고했어”", "“오늘은 쉬어도 돼”", "“도와달라고 해도 돼”", "“나도 소중해”", "“잘 살아 보자”"]}, "shareExpand": "이 작품은 핵심 장면 4컷 버전입니다. 수업용 심화 학습 시 전체 줄거리 요약과 추가 장면·회차별 활동으로 확장할 수 있습니다."};
+  var CFG = {"key": "classic.simcheong.v1", "title": "심청전", "author": "작자 미상", "year": "조선 후기", "genre": "고전 소설", "start": {"mask": 46, "heart": 42}, "gauges": {"mask": "떠안은 책임", "heart": "나를 돌보는 마음"}, "coachLead": "당신이 그렇게 고른 마음, 충분히 이해해요.", "scenes": [{"title": "삼백 석의 약속 — 눈먼 아버지의 소원", "place": "황주 골목 · 심봉사의 집", "illus": "s1", "story": [{"text": "심봉사는 눈이 멀어 아내를 잃고, 딸 심청의 손에 이끌려 살았다. 심청은 품을 팔고 밥을 빌어 아버지를 봉양했다. “아버지는 날만 믿고 나는 아버지만 믿더니”라는 말이 그들의 전부였다."}, {"text": "어느 날 심봉사가 구렁텅이에 빠져 몽운사 화주승에게 구차하게 살아난다. 스님이 말한다. “공양미 삼백 석을 부처님께 올리고 지성으로 불공하면 정녕이 눈 떠서 완인이 되오리이다.”"}, {"text": "심봉사는 “눈 뜬다”는 말에 혹해 “그러면 삼백 석을 적어 가시요” 하고 덜컥 빚을 적어 버린다. 그러나 집에는 한 되의 쌀도 없다."}, {"say": "심청", "text": "부모 근심은 곧 자식의 근심이라. 이 일을 어찌하오리까."}, {"text": "심봉사는 “네 알어 쓸 데 없다”며 고개를 돌린다."}], "prompt": "아버지의 덜컥 적은 삼백 석, 그 빚 앞에 선 심청, 나라면?", "choices": {"A": {"text": "“제가 어떻게든 해 보겠습니다” — 빚을 내 몸으로 떠안는다", "headline": "돌보는 마음이 먼저인 효녀", "quote": {"who": "원작", "text": "부모 근심은 곳 자식의 근심이라."}, "coach": "심청은 태어나자마자 어머니를 잃고, 아버지의 눈과 밥을 자기 몫으로 떠안고 자랐어요. “내가 안 하면 누가 하랴” 하는 마음은 책임감이자 사랑이지요. 다만 그 사랑이 너무 무거워지면, 정작 나를 돌보는 자리가 비어 버립니다.", "question": "요즘 나는 “내가 안 하면 안 돼” 하며 혼자 떠안고 있는 일이 무엇인가요?", "d": {"mask": 12, "heart": 5}, "summary": "“제가 어떻게든 하겠습니다” 하고 떠안았다"}, "B": {"text": "“아버지, 저도 함께 방법을 찾아요” — 나누어 안는다", "headline": "책임을 나누면 사랑은 더 오래간다", "quote": {"who": "원작", "text": "아버지는 날만 믿고 나는 아버지만 미더 대소사를 의논터니…"}, "coach": "원작의 심청은 결국 모든 것을 혼자 감당했어요. 하지만 “함께 찾자”고 말하는 것은 효심이 부족해서가 아닙니다. 책임을 나누면 사랑은 더 오래 갑니다. 혼자 지는 무게는 언젠가 나를 눌러 버리니까요.", "question": "오늘 누군가에게 “같이 해 보자”고 나누어 안을 수 있는 일은 무엇인가요?", "d": {"mask": -10, "heart": 14}, "summary": "아버지와 함께 방법을 찾기로 했다"}}}, {"title": "뱃사람들의 말 — 몸을 팔아야 한다는 소문", "place": "남경 선창 · 인당수 앞", "illus": "s2", "story": [{"text": "마침 남경의 뱃사람들이 큰 배를 띄우려 한다. 인당수는 물이 험해 “제숙으로 제하면 무변대해를 무사히 건널 수 있다”며 산 사람을 제물로 바친다고 했다. 사람들은 십만금을 걸고 제물이 될 처녀를 찾는다."}, {"text": "소문을 들은 심청은 선창으로 간다. 어느 한 사람도 나서지 않는데, 자기 하나면 아버지의 눈을 뜨게 할 수 있다는 생각이 들었기 때문이다."}, {"text": "뱃사람들은 그런 심청을 보며 말린다. “어린 것이 어찌…” 그러나 심청은 사당에 하직을 고하고, 두 손을 모아 하늘에 빈다."}, {"say": "심청", "text": "불초녀손 심청이는 아비 눈 뜨기를 위하여 인당수 제숙으로 몸을 팔아가오매, 조종행화를 이로써 끊게 되오니 불승영모하나이다."}, {"text": "배가 인당수에 이르자 바람이 일고 물결이 산처럼 일어난다."}], "prompt": "목숨을 바쳐 아버지의 눈을 뜨게 할 수 있다면, 나라면?", "choices": {"A": {"text": "“제가 가겠습니다” — 내 몸을 제물로 바친다", "headline": "모든 것을 걸고 나서는 마음", "quote": {"who": "원작", "text": "고양미 삼백 석을 부처님께 올리고 지성으로 불공하면 정녕이 눈 떠서 완인이 되오리이다."}, "coach": "심청의 선택은 숭고하지만, 어른이 된 우리가 그 이야기를 볼 때는 마음이 아픕니다. 자기 삶을 통째로 내어놓는 사랑은 아름답지만, 동시에 “나는 소중하지 않은가” 하는 질문을 남기지요. 책임과 자기 돌봄 사이에서, 지금의 나는 어디에 서 있나요?", "question": "요즘 나는 어떤 책임감 때문에 “내 몸”을 제물처럼 쓰고 있나요?", "d": {"mask": 14, "heart": 4}, "summary": "“제가 가겠습니다” 하고 제물이 되기로 했다"}, "B": {"text": "“이 몸이 아버지의 눈이 되겠지만, 나도 살아서 돌아올 길을 구합니다”", "headline": "사랑과 책임 사이에서 나를 빼놓지 않기", "quote": {"who": "원작", "text": "지성이면 감천이라 하오니 공양미는 자연이 얻사오리다."}, "coach": "원작의 심청은 인당수에 몸을 던진 뒤 연꽃이 되어 돌아왔어요. 그 이야기가 아름다운 건, 자기 비움 끝에 기적처럼 다시 살아났기 때문이지요. 현실의 우리는 기적을 기다릴 수 없으니, “나를 지키면서 책임을 다할 길”을 함께 묻는 것이 오늘의 숙제입니다.", "question": "책임을 다하면서도 나를 지킬 수 있는 길을 하나만 찾아본다면 무엇일까요?", "d": {"mask": -11, "heart": 15}, "summary": "나를 지키면서 책임질 길을 함께 구했다"}}}, {"title": "연꽃 속에서 — 다시 살아난 몸", "place": "인당수 · 용궁 · 연못", "illus": "s3", "story": [{"text": "물에 몸을 던진 심청을, 옥황상제의 옥녀들이 내려와 연꽃 속에 감싸 용왕께 데려간다. 용왕은 그를 친히 맞아 “네 효성은 천하에 드물다”며 환대한다."}, {"text": "용궁에서 심청은 혼자 떠안지 않아도 되는 시간을 처음 겪는다. 누군가가 나를 위해 상을 차려 주고, 아끼는 말을 건네 주는 곳이었다."}, {"text": "다시 바다로 올려 보내질 때, 그는 큰 연꽃 속에 단정히 앉아 있었다. “이 몸은 이제 다시 살아난 나의 것이다.” 그 생각이 마음을 스치자 이상하게도 눈물이 났다."}, {"text": "연꽃은 남경의 연못에 흘러 장승상 부인의 손에 닿는다. 꽃이 열리며 심청이 그 안에서 나오니, 세상에 다시없는 미인이었다."}], "prompt": "다시 살아난 몸, 이제 무엇을 하며 살 것인가 — 나라면?", "choices": {"A": {"text": "“아버지의 눈부터…” — 돌아오자마자 다시 책임을 찾는다", "headline": "돌아온 첫 숨이마저 남을 향할 때", "quote": {"who": "원작", "text": "불초녀손 심청이는 아비 눈 뜨기를 위하여 인당수 제숙으로 몸을 팔아가오매…"}, "coach": "심청은 연꽃에서 나오자마자 그리던 아버지를 찾았어요. 그 마음이 얼마나 곧고 아름다운지 몰라요. 다만 “나를 돌보는 마음”을 한 번도 연습하지 않고 남을 향해 서면, 다시 그 무게에 짓눌리기 쉽습니다. 먼저 나를 살핀 뒤에 남을 챙겨도 따뜻한 효심은 변하지 않아요.", "question": "오늘 “나를 돌보는 일”을 아버지·가족·일보다 뒤로 미루고 있는 것은 무엇인가요?", "d": {"mask": 13, "heart": 5}, "summary": "돌아오자마자 다시 책임을 찾았다"}, "B": {"text": "“고마워요, 이제 나부터 잘 살아 볼게요” — 나를 먼저 안아 준다", "headline": "나를 돌보는 마음도 효심이다", "quote": {"who": "원작", "text": "심황후의 어진 일홈 천추의 유전이라."}, "coach": "연꽃이 되어 돌아온 것은 “네가 다시 살아도 된다”는 하늘의 대답이었어요. 나를 돌보는 것은 이기적인 게 아닙니다. 내가 나를 소중히 여길 때, 그 마음으로 남도 더 오래 사랑할 수 있지요.", "question": "오늘 나에게 해 줄 수 있는 “고마워, 잘 살아 봐” 같은 한마디는 무엇인가요?", "d": {"mask": -14, "heart": 18}, "summary": "“이제 나부터 잘 살아 볼게요” 하고 나를 안아 주었다"}}}, {"title": "맹인 잔치 — 아버지를 다시 만나다", "place": "남경 장승상 댁 · 맹인 잔치", "illus": "s4", "story": [{"text": "장승상 부인은 심청을 딸로 삼고, 심청은 부인에게 청한다. “천하의 맹인을 다 모아 잔치를 베풀어 주소서. 그 가운데 제 아버지가 계실지도 모릅니다.”"}, {"text": "잔치는 열렸고, 심청은 사람들 틈에서 더듬어 아버지를 찾는다. “아버지!” 부르는 소리에 심봉사는 손을 더듬다 그제야 딸을 알아본다."}, {"text": "“내 눈이… 보인다.” 심봉사가 눈을 뜨니, 정녕 그의 앞에 연꽃처럼 고운 딸이 서 있다. 부녀는 얼싸안고 기쁨의 눈물을 흘린다."}, {"text": "그해 황제가 심청의 효성을 기려 그를 황후로 삼고, 심봉사는 남평왕으로 봉해진다. “심황후의 어진 일홈 천추의 유전이라.” 그러나 심청은 황후가 된 뒤에도 잊지 않았다. 그를 살려 준 연꽃의 은혜와, 아직 눈 못 뜬 이들이 있다는 것을."}], "prompt": "아버지의 눈이 열리고 모든 것이 이루어진 그 순간, 나라면?", "choices": {"A": {"text": "“이제야 다 되었다” — 그동안 내 몫을 참았으니, 이제 편히 누린다", "headline": "다 이루고 난 뒤에 남는 물음", "quote": {"who": "심봉사", "text": "너를 팔아 눈을 뜬들 무엇을 보고 눈을 뜨리."}, "coach": "심청은 만고의 효녀로 기억됩니다. 그러나 그 이름 뒤에는 눈물로 참아 온 시간이 겹쳐 있어요. 모든 것을 이룬 뒤에 “이제는 내 몫을 누려도 되겠지” 하고 멈춰 서 보는 것도, 오래 참은 사람에게 꼭 필요한 쉼입니다.", "question": "그동안 참아 온 내가, 이제 “누려도 된다”고 허락해 줄 쉼은 무엇인가요?", "d": {"mask": 11, "heart": 7}, "summary": "“이제야 다 되었다” 하고 누리기로 했다"}, "B": {"text": "“고마워요. 그리고 이제는 나를 위해 살겠습니다”", "headline": "효녀라는 이름을 넘어, 심청으로 산다", "quote": {"who": "원작", "text": "심황후의 어진 일홈 천추의 유전이라."}, "coach": "원작은 심청을 “어진 이름 천추에 전하는” 황후로 남겼어요. 그 이름이 아름다울수록, 나는 그에게 “심청아, 네가 좋은 게 뭐야?” 하고 한 번 물어 보고 싶어집니다. 책임을 다한 사람이 이제 자기 마음의 목소리로 살아갈 때, 효는 더 오래 빛납니다.", "question": "오늘 나는 내 이름으로 무엇을 하고 싶었나요?", "d": {"mask": -15, "heart": 17}, "summary": "“이제는 나를 위해 살겠습니다” 하고 말했다"}}}], "types": [{"min": 0, "max": 1, "name": "묵묵히 떠안는 사람", "desc": "어디선가 “내가 안 하면 안 돼” 하고 먼저 나서는 사람이에요. 그 책임감이 가족과 주변을 지탱해 왔지요. 다만 오늘은 그 무게의 일부를 내려놓고, 나를 먼저 물어보세요.", "letter": ["사랑하는 나에게,", "“내가 안 하면 안 돼” 하며 먼저 나섰던 당신.", "그 책임감이 많은 사람을 지탱해 왔습니다.", "오늘은 그 무게를 잠시 내려놓고, 나를 먼저 물어보세요."]}, {"min": 2, "max": 2, "name": "책임과 나 사이의 사람", "desc": "떠안아야 할 일과 나를 돌봐야 할 일 사이에서 균형을 배우는 사람이에요. 그 사이에서 “같이 할 방법”을 묻는 눈이 자랐습니다.", "letter": ["사랑하는 나에게,", "떠안는 것과 내려놓는 것 사이에서 길을 찾은 당신.", "나누어 안는 그 한 걸음이 사랑을 오래 하게 합니다.", "오늘은 그 균형을 스스로 안아 주세요."]}, {"min": 3, "max": 3, "name": "나를 돌보는 효녀·효자", "desc": "책임을 다하면서도 “나도 소중하다”는 것을 잊지 않는 사람이에요. 나를 돌보는 마음은 이기심이 아니라, 사랑을 오래 하는 힘입니다.", "letter": ["사랑하는 나에게,", "책임 앞에서도 나를 빼놓지 않은 오늘의 당신.", "나를 돌보는 그 마음이 더 오래 사랑하게 합니다.", "오늘은 그 마음을 충분히 칭찬해 주세요."]}, {"min": 4, "max": 4, "name": "연꽃처럼 다시 피는 사람", "desc": "모든 것을 잃은 곳에서도 다시 살아 돌아와, 책임과 자기 사랑을 함께 안을 줄 아는 사람이에요. 연꽃처럼, 당신은 물 위로 다시 피었습니다.", "letter": ["사랑하는 나에게,", "연꽃처럼 물 위로 다시 피어난 당신.", "“이제는 나를 위해 살겠습니다” 그 말이 참 잘 어울립니다.", "오늘의 꽃을 오래 피워 두세요."]}], "echoes": [{"tag": "삼백 석", "text": "돌보는 마음은 귀하지만, 그 마음이 나를 지우게 두면 오래가지 못합니다."}, {"tag": "연꽃", "text": "버림받은 곳에서도 다시 살아날 수 있다는 것, 그것이 이 이야기의 가장 따뜻한 대답이에요."}, {"tag": "나를 돌보기", "text": "나를 돌보는 것은 이기적인 게 아니에요. 사랑을 오래 하기 위한 숨 고르기입니다."}], "closing": "《심청전》은 눈먼 아버지를 위해 스스로 제물이 된 딸이 연꽃이 되어 돌아와 아버지의 눈을 열어 주는 이야기예요. 효를 넘어 오늘의 우리에게 묻습니다. 사랑하는 사람을 위해 내 어디까지 내어놓고 있느냐고, 그리고 그 안에서 나는 나를 돌보고 있느냐고.", "check1": {"q": "요즘 내가 “내가 안 하면 안 돼” 하며 떠안고 있는 책임은?", "tag": "책임", "line": "요즘 내가 떠안은 책임", "empty": "요즘 내가 떠안은 책임 — 오늘은 가만히 들여다보았어요", "opts": ["가족을 혼자 챙기는 일", "일을 혼자 다 떠안는 일", "남의 기분을 맞춰 주는 일", "아무에게도 말 못 하는 무거운 마음", "도움을 청하지 못하고 참는 일"]}, "check2": {"q": "오늘 나를 돌보기 위해 나에게 건네고 싶은 한마디는?", "tag": "한마디", "empty": "나에게 건넬 한마디 — 아직 마음속에 담아 두었어요", "whoLabel": "그 사람은", "whoPlaceholder": "예: 나 자신, 식구, 오래 참아 온 나", "opts": ["“고마워, 수고했어”", "“오늘은 쉬어도 돼”", "“도와달라고 해도 돼”", "“나도 소중해”", "“잘 살아 보자”"]}, "shareExpand": "이 작품은 핵심 장면 4컷 버전입니다. 수업용 심화 학습 시 전체 줄거리 요약과 추가 장면·회차별 활동으로 확장할 수 있습니다.", "narr": "작자 미상의 심청전입니다. 조선 후기 판소리계 소설입니다. 눈먼 심봉사를 모시고 사는 심청은 아버지가 몽운사 화주승의 말에 속아 공양미 삼백 석의 빚을 적은 것을 알고, 남경 뱃사람들이 인당수 제물로 산 사람을 구한다는 소문을 듣고 스스로 제물이 됩니다. 인당수에 몸을 던진 그는 옥녀들의 도움으로 용궁에 이르러 환대받고, 큰 연꽃 속에 담겨 바다로 돌아와 남경 연못에 흘러 장승상 부인의 딸이 됩니다. 맹인 잔치를 베풀어 아버지를 다시 만나자 심봉사의 눈이 열리고, 심청은 황후가 되어 아버지는 남평왕으로 봉해집니다.", "quiz": [{"q": "‘공양미 삼백 석’에서 ‘공양미’의 뜻으로 알맞은 것은?", "opts": ["부처님께 올리는 쌀", "제사에 쓰는 술", "장터에서 파는 쌀", "뱃사공들에게 주는 삯"], "ans": 0, "exp": "정답은 ①이에요. 공양미는 부처님께 공양으로 올리는 쌀이에요. 화주승은 공양미 삼백 석을 올리면 심봉사의 눈이 뜰 것이라 했지요."}, {"q": "심청이 인당수 제물로 몸을 판 까닭으로 가장 알맞은 것은?", "opts": ["뱃사람들이 준 십만금이 탐이 나서", "자기 하나면 아버지의 눈을 뜨게 할 수 있다고 생각해서", "장승상 부인에게 팔려고", "용왕의 딸이 되고 싶어서"], "ans": 1, "exp": "정답은 ②예요. 심청은 자기 하나면 아버지의 눈을 뜨게 할 수 있다는 생각으로 선창에 갔어요. 사당에 하직을 고하고 하늘에 빌며 인당수 제숙으로 몸을 팔았지요."}, {"q": "다시 살아나 장승상 부인의 딸이 된 심청이 가장 먼저 청한 일은?", "opts": ["아버지를 높은 벼슬에 오르게 해 주소서", "천하의 맹인을 모아 잔치를 베풀어 주소서", "인당수의 뱃사람들을 벌해 주소서", "고향 황주로 돌아가게 해 주소서"], "ans": 1, "exp": "정답은 ②예요. 심청은 “천하의 맹인을 다 모아 잔치를 베풀어 주소서. 그 가운데 제 아버지가 계실지도 모릅니다”라고 청했어요. 다시 살아난 뒤에도 먼저 아버지를 찾은 효심이 드러나는 대목입니다."}]};
   var HERO = "<svg viewBox=\"0 0 390 844\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"sc-hsky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1A3254\"/><stop offset=\".55\" stop-color=\"#10203A\"/><stop offset=\"1\" stop-color=\"#0A1220\"/></linearGradient><radialGradient id=\"sc-hglow\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#FBDDE4\" stop-opacity=\".55\"/><stop offset=\".5\" stop-color=\"#3F6BA8\" stop-opacity=\".24\"/><stop offset=\"1\" stop-color=\"#3F6BA8\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"sc-hlotus\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#F7C4D2\" stop-opacity=\".6\"/><stop offset=\".55\" stop-color=\"#D97A96\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#D97A96\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"390\" height=\"844\" fill=\"url(#sc-hsky)\"/><circle class=\"glow-breathe\" cx=\"120\" cy=\"116\" r=\"180\" fill=\"url(#sc-hglow)\"/><circle cx=\"120\" cy=\"116\" r=\"44\" fill=\"#FBDDE4\" opacity=\".92\"/><path d=\"M0 310 Q100 290 200 310 Q300 290 390 310 L390 560 L0 560 Z\" fill=\"#16335C\"/><g stroke=\"#6E9AD4\" stroke-width=\"2\" opacity=\".4\" fill=\"none\"><path d=\"M0 334 q26 -10 52 0 t52 0 t52 0 t52 0 t52 0 t52 0 t52 0 t52 0\"/><path d=\"M0 364 q26 -10 52 0 t52 0 t52 0 t52 0 t52 0 t52 0 t52 0 t52 0\"/><path d=\"M0 398 q26 -10 52 0 t52 0 t52 0 t52 0 t52 0 t52 0 t52 0 t52 0\"/></g><g fill=\"#FBDDE4\" opacity=\".45\"><ellipse cx=\"120\" cy=\"336\" rx=\"24\" ry=\"4\"/><ellipse cx=\"120\" cy=\"360\" rx=\"36\" ry=\"4.4\"/><ellipse cx=\"120\" cy=\"390\" rx=\"18\" ry=\"3.4\"/></g><path d=\"M280 400 Q300 330 350 344 Q384 352 390 400 Z\" fill=\"#0E1A30\"/><path d=\"M300 360 Q330 344 356 358\" fill=\"none\" stroke=\"#3A5A8C\" stroke-width=\"1.4\" opacity=\".6\"/><ellipse class=\"glow-breathe\" cx=\"190\" cy=\"470\" rx=\"150\" ry=\"120\" fill=\"url(#sc-hlotus)\"/><g><ellipse cx=\"190.0\" cy=\"460.0\" rx=\"18\" ry=\"44\" fill=\"#F2B8C4\" opacity=\".92\" transform=\"rotate(-52 190 490)\"/><ellipse cx=\"190.0\" cy=\"460.0\" rx=\"18\" ry=\"44\" fill=\"#E39AAC\" opacity=\".92\" transform=\"rotate(-26 190 490)\"/><ellipse cx=\"190.0\" cy=\"456.0\" rx=\"18\" ry=\"44\" fill=\"#F2B8C4\" opacity=\".92\" transform=\"rotate(0 190 490)\"/><ellipse cx=\"190.0\" cy=\"460.0\" rx=\"18\" ry=\"44\" fill=\"#E39AAC\" opacity=\".92\" transform=\"rotate(26 190 490)\"/><ellipse cx=\"190.0\" cy=\"460.0\" rx=\"18\" ry=\"44\" fill=\"#F2B8C4\" opacity=\".92\" transform=\"rotate(52 190 490)\"/><ellipse cx=\"190.0\" cy=\"472.0\" rx=\"18\" ry=\"44\" fill=\"#E39AAC\" opacity=\".92\" transform=\"rotate(-72 190 490)\"/><ellipse cx=\"190.0\" cy=\"472.0\" rx=\"18\" ry=\"44\" fill=\"#F2B8C4\" opacity=\".92\" transform=\"rotate(72 190 490)\"/></g><ellipse cx=\"190\" cy=\"486\" rx=\"20\" ry=\"14\" fill=\"#FBDDE4\"/><ellipse cx=\"190\" cy=\"486\" rx=\"9\" ry=\"7\" fill=\"#E39AAC\"/><ellipse cx=\"70\" cy=\"520\" rx=\"46\" ry=\"12\" fill=\"#2A6E68\" opacity=\".7\"/><ellipse cx=\"310\" cy=\"530\" rx=\"40\" ry=\"11\" fill=\"#2A6E68\" opacity=\".65\"/><g fill=\"none\" stroke=\"#8FB4E6\" stroke-width=\"1.4\" opacity=\".5\"><ellipse cx=\"190\" cy=\"540\" rx=\"90\" ry=\"12\"/><ellipse cx=\"190\" cy=\"540\" rx=\"140\" ry=\"20\"/></g><rect x=\"0\" y=\"560\" width=\"390\" height=\"284\" fill=\"#0B1322\"/><g fill=\"#FBDDE4\" opacity=\"0.55\" class=\"twinkle\"><circle cx=\"40.0\" cy=\"60.0\" r=\"2.0\"/><circle cx=\"190.0\" cy=\"40.0\" r=\"1.8\"/><circle cx=\"270.0\" cy=\"90.0\" r=\"2.0\"/><circle cx=\"340.0\" cy=\"50.0\" r=\"1.8\"/><circle cx=\"70.0\" cy=\"220.0\" r=\"1.6\"/><circle cx=\"320.0\" cy=\"240.0\" r=\"1.6\"/><circle cx=\"240.0\" cy=\"180.0\" r=\"1.6\"/></g></svg>";
   var ILL = {"s1": "<svg viewBox=\"0 0 390 170\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"sc-a1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1B3357\"/><stop offset=\"1\" stop-color=\"#0B1424\"/></linearGradient><radialGradient id=\"sc-a1g\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#FBDDE4\" stop-opacity=\".5\"/><stop offset=\"1\" stop-color=\"#3F6BA8\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"390\" height=\"170\" fill=\"url(#sc-a1)\"/><circle cx=\"310\" cy=\"40\" r=\"64\" fill=\"url(#sc-a1g)\"/><circle cx=\"310\" cy=\"40\" r=\"18\" fill=\"#FBDDE4\" opacity=\".8\"/><path d=\"M0 108 Q90 78 190 94 Q280 74 390 98 L390 170 L0 170 Z\" fill=\"#12223C\"/><g><path d=\"M26 78 L108 36 L190 78 Z\" fill=\"#22406A\"/><rect x=\"44\" y=\"78\" width=\"128\" height=\"70\" fill=\"#162C4C\"/><rect x=\"90\" y=\"92\" width=\"28\" height=\"46\" fill=\"#F2B8C4\" opacity=\".35\"/></g><g fill=\"#081220\"><circle cx=\"252\" cy=\"74\" r=\"11\"/><path d=\"M228 142 L232 90 Q234 78 252 76 Q270 78 272 90 L276 142 Z\"/><path d=\"M270 96 L300 136\" stroke=\"#081220\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"304\" cy=\"92\" r=\"9\"/><path d=\"M290 142 L292 102 Q294 94 304 92 Q314 94 316 102 L318 142 Z\"/></g><path d=\"M266 100 Q282 104 292 108\" fill=\"none\" stroke=\"#081220\" stroke-width=\"6\" stroke-linecap=\"round\"/><g stroke=\"#F2B8C4\" stroke-width=\"1.4\" opacity=\".5\"><path d=\"M246 68 q8 -6 16 0\"/></g><rect x=\"0\" y=\"142\" width=\"390\" height=\"28\" fill=\"#0C1729\"/><g opacity=\"0.85\"><circle cx=\"24.0\" cy=\"147.8\" r=\"4.4\" fill=\"#F2B8C4\"/><circle cx=\"28.0\" cy=\"150.7\" r=\"4.4\" fill=\"#F2B8C4\"/><circle cx=\"26.4\" cy=\"155.4\" r=\"4.4\" fill=\"#F2B8C4\"/><circle cx=\"21.6\" cy=\"155.4\" r=\"4.4\" fill=\"#F2B8C4\"/><circle cx=\"20.0\" cy=\"150.7\" r=\"4.4\" fill=\"#F2B8C4\"/><circle cx=\"24.0\" cy=\"152.0\" r=\"2.7\" fill=\"#FBDDE4\"/></g><g opacity=\"0.85\"><circle cx=\"368.0\" cy=\"149.3\" r=\"5.0\" fill=\"#E39AAC\"/><circle cx=\"372.5\" cy=\"152.6\" r=\"5.0\" fill=\"#E39AAC\"/><circle cx=\"370.8\" cy=\"157.8\" r=\"5.0\" fill=\"#E39AAC\"/><circle cx=\"365.2\" cy=\"157.8\" r=\"5.0\" fill=\"#E39AAC\"/><circle cx=\"363.5\" cy=\"152.6\" r=\"5.0\" fill=\"#E39AAC\"/><circle cx=\"368.0\" cy=\"154.0\" r=\"3.1\" fill=\"#FBDDE4\"/></g></svg>", "s2": "<svg viewBox=\"0 0 390 170\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"sc-a2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#193153\"/><stop offset=\"1\" stop-color=\"#0A1322\"/></linearGradient><radialGradient id=\"sc-a2g\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#FBDDE4\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#3F6BA8\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"390\" height=\"170\" fill=\"url(#sc-a2)\"/><circle cx=\"300\" cy=\"38\" r=\"62\" fill=\"url(#sc-a2g)\"/><path d=\"M0 96 Q40 70 80 96 Q120 60 160 96 Q200 70 240 96 Q280 58 320 96 Q356 74 390 96 L390 170 L0 170 Z\" fill=\"#16335C\"/><path d=\"M0 126 Q40 100 80 126 Q120 92 160 126 Q200 100 240 126 Q280 92 320 126 Q356 104 390 126 L390 170 L0 170 Z\" fill=\"#102544\"/><g stroke=\"#8FB4E6\" stroke-width=\"1.5\" opacity=\".5\" fill=\"none\"><path d=\"M0 104 q40 -14 80 0 M120 104 q40 -22 80 0 M240 104 q40 -26 80 0\"/></g><path d=\"M40 170 L120 110 L360 110 L390 150 L390 170 Z\" fill=\"#0C1A2E\"/><path d=\"M120 110 L360 110\" stroke=\"#F2B8C4\" stroke-width=\"1.6\" opacity=\".5\"/><rect x=\"150\" y=\"64\" width=\"14\" height=\"46\" fill=\"#081220\"/><path d=\"M150 68 L214 72 L206 104 L150 104 Z\" fill=\"#F2B8C4\" opacity=\".28\"/><g fill=\"#07101C\"><circle cx=\"126\" cy=\"72\" r=\"9\"/><path d=\"M112 110 L114 84 Q116 78 126 76 Q136 78 138 84 L140 110 Z\"/></g><path d=\"M118 84 Q126 78 134 84\" fill=\"none\" stroke=\"#FBDDE4\" stroke-width=\"1.4\" opacity=\".7\"/><path d=\"M112 76 q14 -12 28 0\" fill=\"none\" stroke=\"#FBDDE4\" stroke-width=\"1.2\" opacity=\".4\"/><g fill=\"#0A1526\"><circle cx=\"316\" cy=\"82\" r=\"8\"/><path d=\"M302 110 L304 92 Q306 86 316 84 Q326 86 328 92 L330 110 Z\"/><circle cx=\"352\" cy=\"86\" r=\"8\"/><path d=\"M338 110 L340 96 Q342 90 352 88 Q362 90 364 96 L366 110 Z\"/></g><g fill=\"#FBDDE4\" opacity=\"0.50\" class=\"twinkle\"><circle cx=\"40.0\" cy=\"30.0\" r=\"1.8\"/><circle cx=\"120.0\" cy=\"20.0\" r=\"1.6\"/><circle cx=\"210.0\" cy=\"34.0\" r=\"1.8\"/><circle cx=\"360.0\" cy=\"24.0\" r=\"1.6\"/></g></svg>", "s3": "<svg viewBox=\"0 0 390 170\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"sc-a3\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1C3558\"/><stop offset=\"1\" stop-color=\"#0B1424\"/></linearGradient><radialGradient id=\"sc-a3g\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#F7C4D2\" stop-opacity=\".65\"/><stop offset=\".55\" stop-color=\"#D97A96\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#D97A96\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"390\" height=\"170\" fill=\"url(#sc-a3)\"/><ellipse class=\"glow-breathe\" cx=\"195\" cy=\"92\" rx=\"170\" ry=\"96\" fill=\"url(#sc-a3g)\"/><ellipse cx=\"195\" cy=\"150\" rx=\"200\" ry=\"40\" fill=\"#14305A\"/><g fill=\"none\" stroke=\"#8FB4E6\" stroke-width=\"1.4\" opacity=\".45\"><ellipse cx=\"195\" cy=\"140\" rx=\"110\" ry=\"16\"/><ellipse cx=\"195\" cy=\"140\" rx=\"160\" ry=\"26\"/></g><ellipse cx=\"195.0\" cy=\"60.0\" rx=\"22\" ry=\"56\" fill=\"#F2B8C4\" opacity=\".95\" transform=\"rotate(-64 195 104)\"/><ellipse cx=\"195.0\" cy=\"58.0\" rx=\"22\" ry=\"56\" fill=\"#E39AAC\" opacity=\".95\" transform=\"rotate(-40 195 104)\"/><ellipse cx=\"195.0\" cy=\"54.0\" rx=\"22\" ry=\"56\" fill=\"#F2B8C4\" opacity=\".95\" transform=\"rotate(-18 195 104)\"/><ellipse cx=\"195.0\" cy=\"52.0\" rx=\"22\" ry=\"56\" fill=\"#E39AAC\" opacity=\".95\" transform=\"rotate(0 195 104)\"/><ellipse cx=\"195.0\" cy=\"54.0\" rx=\"22\" ry=\"56\" fill=\"#F2B8C4\" opacity=\".95\" transform=\"rotate(18 195 104)\"/><ellipse cx=\"195.0\" cy=\"58.0\" rx=\"22\" ry=\"56\" fill=\"#E39AAC\" opacity=\".95\" transform=\"rotate(40 195 104)\"/><ellipse cx=\"195.0\" cy=\"60.0\" rx=\"22\" ry=\"56\" fill=\"#F2B8C4\" opacity=\".95\" transform=\"rotate(64 195 104)\"/><ellipse cx=\"195.0\" cy=\"74.0\" rx=\"22\" ry=\"56\" fill=\"#E39AAC\" opacity=\".95\" transform=\"rotate(-84 195 104)\"/><ellipse cx=\"195.0\" cy=\"74.0\" rx=\"22\" ry=\"56\" fill=\"#F2B8C4\" opacity=\".95\" transform=\"rotate(84 195 104)\"/><ellipse cx=\"195\" cy=\"104\" rx=\"26\" ry=\"20\" fill=\"#FBDDE4\"/><g fill=\"#2A1830\" opacity=\".9\"><circle cx=\"195\" cy=\"82\" r=\"11\"/><path d=\"M177 112 Q177 94 195 90 Q213 94 213 112 Z\"/></g><path d=\"M186 78 q9 -8 18 0\" fill=\"none\" stroke=\"#F2B8C4\" stroke-width=\"1.4\"/><ellipse cx=\"66\" cy=\"140\" rx=\"40\" ry=\"10\" fill=\"#2A6E68\" opacity=\".8\"/><ellipse cx=\"326\" cy=\"146\" rx=\"38\" ry=\"10\" fill=\"#2A6E68\" opacity=\".75\"/><ellipse class=\"petal\" cx=\"90\" cy=\"50\" rx=\"7\" ry=\"3.4\" fill=\"#F2B8C4\" opacity=\".8\" transform=\"rotate(-30 90 50)\"/><ellipse class=\"petal\" cx=\"300\" cy=\"60\" rx=\"7\" ry=\"3.4\" fill=\"#F2B8C4\" opacity=\".8\" transform=\"rotate(24 300 60)\"/><ellipse class=\"petal\" cx=\"50\" cy=\"96\" rx=\"7\" ry=\"3.4\" fill=\"#F2B8C4\" opacity=\".8\" transform=\"rotate(18 50 96)\"/><ellipse class=\"petal\" cx=\"340\" cy=\"104\" rx=\"7\" ry=\"3.4\" fill=\"#F2B8C4\" opacity=\".8\" transform=\"rotate(-22 340 104)\"/><ellipse class=\"petal\" cx=\"140\" cy=\"28\" rx=\"7\" ry=\"3.4\" fill=\"#F2B8C4\" opacity=\".8\" transform=\"rotate(40 140 28)\"/><ellipse class=\"petal\" cx=\"250\" cy=\"30\" rx=\"7\" ry=\"3.4\" fill=\"#F2B8C4\" opacity=\".8\" transform=\"rotate(-36 250 30)\"/></svg>", "s4": "<svg viewBox=\"0 0 390 170\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"sc-a4\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1E375C\"/><stop offset=\"1\" stop-color=\"#0A1323\"/></linearGradient><radialGradient id=\"sc-a4g\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#F7C4D2\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#D97A96\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"390\" height=\"170\" fill=\"url(#sc-a4)\"/><rect x=\"0\" y=\"132\" width=\"390\" height=\"38\" fill=\"#0B1526\"/><line x1=\"48\" y1=\"0\" x2=\"48\" y2=\"18\" stroke=\"#0A1422\" stroke-width=\"2\"/><ellipse cx=\"48\" cy=\"30\" rx=\"11\" ry=\"15\" fill=\"#F2B8C4\" opacity=\".9\"/><ellipse class=\"glow-breathe\" cx=\"48\" cy=\"30\" rx=\"34\" ry=\"34\" fill=\"url(#sc-a4g)\"/><line x1=\"124\" y1=\"0\" x2=\"124\" y2=\"18\" stroke=\"#0A1422\" stroke-width=\"2\"/><ellipse cx=\"124\" cy=\"30\" rx=\"11\" ry=\"15\" fill=\"#F2B8C4\" opacity=\".9\"/><ellipse class=\"glow-breathe\" cx=\"124\" cy=\"30\" rx=\"34\" ry=\"34\" fill=\"url(#sc-a4g)\"/><line x1=\"266\" y1=\"0\" x2=\"266\" y2=\"18\" stroke=\"#0A1422\" stroke-width=\"2\"/><ellipse cx=\"266\" cy=\"30\" rx=\"11\" ry=\"15\" fill=\"#F2B8C4\" opacity=\".9\"/><ellipse class=\"glow-breathe\" cx=\"266\" cy=\"30\" rx=\"34\" ry=\"34\" fill=\"url(#sc-a4g)\"/><line x1=\"342\" y1=\"0\" x2=\"342\" y2=\"18\" stroke=\"#0A1422\" stroke-width=\"2\"/><ellipse cx=\"342\" cy=\"30\" rx=\"11\" ry=\"15\" fill=\"#F2B8C4\" opacity=\".9\"/><ellipse class=\"glow-breathe\" cx=\"342\" cy=\"30\" rx=\"34\" ry=\"34\" fill=\"url(#sc-a4g)\"/><g fill=\"#0A1526\"><circle cx=\"24\" cy=\"100\" r=\"8\"/><path d=\"M10 136 Q24 112 38 112 Q24 112 38 136 Z\"/><circle cx=\"70\" cy=\"106\" r=\"8\"/><path d=\"M56 136 Q70 112 84 112 Q70 112 84 136 Z\"/><circle cx=\"320\" cy=\"102\" r=\"8\"/><path d=\"M306 136 Q320 112 334 112 Q320 112 334 136 Z\"/><circle cx=\"362\" cy=\"108\" r=\"8\"/><path d=\"M348 136 Q362 112 376 112 Q362 112 376 136 Z\"/></g><ellipse class=\"glow-breathe\" cx=\"196\" cy=\"90\" rx=\"96\" ry=\"80\" fill=\"url(#sc-a4g)\"/><g fill=\"#071020\"><circle cx=\"170\" cy=\"78\" r=\"12\"/><path d=\"M144 140 L148 94 Q152 84 170 82 Q186 86 186 100 L184 140 Z\"/><circle cx=\"222\" cy=\"74\" r=\"11\"/><path d=\"M196 140 L200 92 Q204 82 222 80 Q240 82 244 92 L248 140 Z\"/></g><path d=\"M186 96 Q204 88 214 86\" fill=\"none\" stroke=\"#071020\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M160 98 Q186 86 200 90\" fill=\"none\" stroke=\"#071020\" stroke-width=\"7\" stroke-linecap=\"round\"/><g opacity=\"0.90\"><circle cx=\"30.0\" cy=\"145.3\" r=\"5.0\" fill=\"#F2B8C4\"/><circle cx=\"34.5\" cy=\"148.6\" r=\"5.0\" fill=\"#F2B8C4\"/><circle cx=\"32.8\" cy=\"153.8\" r=\"5.0\" fill=\"#F2B8C4\"/><circle cx=\"27.2\" cy=\"153.8\" r=\"5.0\" fill=\"#F2B8C4\"/><circle cx=\"25.5\" cy=\"148.6\" r=\"5.0\" fill=\"#F2B8C4\"/><circle cx=\"30.0\" cy=\"150.0\" r=\"3.1\" fill=\"#FBDDE4\"/></g><g opacity=\"0.90\"><circle cx=\"360.0\" cy=\"147.3\" r=\"5.0\" fill=\"#E39AAC\"/><circle cx=\"364.5\" cy=\"150.6\" r=\"5.0\" fill=\"#E39AAC\"/><circle cx=\"362.8\" cy=\"155.8\" r=\"5.0\" fill=\"#E39AAC\"/><circle cx=\"357.2\" cy=\"155.8\" r=\"5.0\" fill=\"#E39AAC\"/><circle cx=\"355.5\" cy=\"150.6\" r=\"5.0\" fill=\"#E39AAC\"/><circle cx=\"360.0\" cy=\"152.0\" r=\"3.1\" fill=\"#FBDDE4\"/></g></svg>"};
   var SCENES = CFG.scenes, TYPES = CFG.types, ECHOES = CFG.echoes, CLOSING = CFG.closing;
   var CHECK1 = CFG.check1, CHECK2 = CFG.check2;
   var GAUGE_NAMES = CFG.gauges, GAUGE_START = CFG.start, COACH_LEAD = CFG.coachLead;
   var SAVE_KEY = CFG.key, TITLE = CFG.title;
+  var QUIZ = CFG.quiz || [];
+  var NARR_TEXT = CFG.narr || '';
 
   /* =========================================================
      상태와 도우미
      ========================================================= */
-  var state = { i: 0, choices: [], q1: '', q2: '', who: '', letter: '', gauge: { mask: GAUGE_START.mask, heart: GAUGE_START.heart } };
+  var state = { i: 0, choices: [], quiz: [], qi: 0, quizSkipped: false, q1: '', q2: '', who: '', letter: '', gauge: { mask: GAUGE_START.mask, heart: GAUGE_START.heart } };
 
   function $(s, r){ return (r || document).querySelector(s); }
   function $all(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -581,6 +651,7 @@ input,textarea{font:inherit;}
   }
 
   function go(id){
+    narrStop();
     $all('.screen').forEach(function(s){ s.classList.toggle('on', s.id === id); });
     window.scrollTo(0, 0);
     var sec = document.getElementById(id);
@@ -588,7 +659,7 @@ input,textarea{font:inherit;}
   }
 
   function resetState(){
-    state.i = 0; state.choices = [];
+    state.i = 0; state.choices = []; state.quiz = []; state.qi = 0; state.quizSkipped = false;
     state.q1 = ''; state.q2 = ''; state.who = ''; state.letter = '';
     state.gauge = { mask: GAUGE_START.mask, heart: GAUGE_START.heart };
   }
@@ -607,6 +678,114 @@ input,textarea{font:inherit;}
       if(p.say) return '<p class="say"><b>' + esc(p.say) + '</b>「' + esc(p.text) + '」</p>';
       return '<p>' + esc(p.text) + '</p>';
     }).join('');
+  }
+
+  /* =========================================================
+     읽어주기 — 원작 요약 MP3 재생 (실패하면 브라우저 한국어 음성)
+     ========================================================= */
+  var NARR = { audio: null, mode: '', gen: 0 };
+  var VOICE_KEY = CFG.key + '.voice';
+  var VOICE = 'f';
+  try{ var vSaved = localStorage.getItem(VOICE_KEY); if(vSaved === 'f' || vSaved === 'm') VOICE = vSaved; }catch(e){}
+
+  function narrSrc(){ return 'audio/' + VOICE + '/summary.mp3'; }
+
+  function narrSyncVoice(){
+    $all('.vbtn').forEach(function(b){
+      var on = b.getAttribute('data-voice') === VOICE;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function setVoice(v){
+    if(v !== 'f' && v !== 'm') return;
+    if(v === VOICE){ narrSyncVoice(); return; }
+    var wasPlaying = (NARR.mode === 'audio' || NARR.mode === 'speech');
+    VOICE = v;
+    try{ localStorage.setItem(VOICE_KEY, VOICE); }catch(e){}
+    narrSyncVoice();
+    if(wasPlaying){
+      narrPlay();
+      announce(VOICE === 'f' ? '여성 목소리로 바꿔 이어서 읽습니다' : '남성 목소리로 바꿔 이어서 읽습니다');
+    }
+  }
+
+  function narrSet(on){
+    var b = document.getElementById('btn-listen');
+    if(!b) return;
+    b.classList.toggle('playing', !!on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var ic = b.querySelector('.lic'); if(ic) ic.textContent = on ? '⏹' : '🔊';
+    var tx = b.querySelector('.ltxt'); if(tx) tx.textContent = on ? '멈추기' : '읽어주기';
+    b.setAttribute('aria-label', on ? '원작 요약 읽기를 멈춥니다' : '원작 요약을 읽어줍니다');
+  }
+
+  function narrStop(){
+    NARR.gen = (NARR.gen || 0) + 1;
+    if(NARR.audio){
+      try{ NARR.audio.onended = null; NARR.audio.onerror = null; NARR.audio.pause(); if(NARR.audio.currentTime) NARR.audio.currentTime = 0; }catch(e){}
+    }
+    if(NARR.mode === 'speech' && window.speechSynthesis){
+      try{ window.speechSynthesis.cancel(); }catch(e){}
+    }
+    NARR.mode = '';
+    narrSet(false);
+  }
+
+  function narrFallback(){
+    if(!('speechSynthesis' in window)){ narrStop(); return; }
+    var fg = NARR.gen;
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(NARR_TEXT);
+      u.lang = 'ko-KR'; u.rate = 0.92; u.pitch = 0.96;
+      var vs = window.speechSynthesis.getVoices() || [];
+      for(var k = 0; k < vs.length; k++){
+        if(String(vs[k].lang || '').toLowerCase().indexOf('ko') === 0){ u.voice = vs[k]; break; }
+      }
+      u.onend = function(){ if(NARR.mode === 'speech' && NARR.gen === fg) narrStop(); };
+      u.onerror = function(){ if(NARR.mode === 'speech' && NARR.gen === fg) narrStop(); };
+      NARR.mode = 'speech';
+      narrSet(true);
+      window.speechSynthesis.speak(u);
+    }catch(e){ narrStop(); }
+  }
+
+  function narrPlay(){
+    narrStop();
+    var g = NARR.gen;
+    NARR.mode = 'audio';
+    narrSet(true);
+    try{
+      if(!NARR.audio){ NARR.audio = new Audio(); NARR.audio.preload = 'auto'; }
+      var a = NARR.audio;
+      a.onended = function(){ if(NARR.mode === 'audio' && NARR.gen === g) narrStop(); };
+      a.onerror = function(){ if(NARR.mode === 'audio' && NARR.gen === g){ NARR.mode = ''; narrFallback(); } };
+      a.src = narrSrc();
+      a.currentTime = 0;
+      var p = a.play();
+      if(p && typeof p.then === 'function'){
+        p.then(function(){}).catch(function(){
+          if(NARR.mode === 'audio' && NARR.gen === g){ NARR.mode = ''; narrFallback(); }
+        });
+      }
+    }catch(e){ NARR.mode = ''; narrFallback(); }
+  }
+
+  function narrToggle(){
+    if(NARR.mode){ narrStop(); announce('읽어주기를 멈췄어요'); return; }
+    narrPlay();
+    announce('원작 요약 읽어주기를 시작합니다');
+  }
+
+  function setupListen(){
+    var b = document.getElementById('btn-listen');
+    if(b) b.addEventListener('click', narrToggle);
+    $all('.vbtn').forEach(function(vb){
+      vb.addEventListener('click', function(){ setVoice(vb.getAttribute('data-voice')); });
+    });
+    narrSyncVoice();
   }
 
   /* =========================================================
@@ -672,6 +851,7 @@ input,textarea{font:inherit;}
   }
 
   function onChoose(key){
+    narrStop();
     var i = state.i, sc = SCENES[i], opt = sc.choices[key];
     if(!opt || state.choices[i]) return;
     state.choices[i] = key;
@@ -711,7 +891,7 @@ input,textarea{font:inherit;}
       +   '</div>'
       +   '<div class="sheet-foot">'
       +     '<p class="sheet-gauge">마음의 두 갈래 · ' + esc(GAUGE_NAMES.mask) + ' <b class="' + (dm > 0 ? 'rose' : (dm < 0 ? 'down' : '')) + '">' + dmTxt + '</b> / ' + esc(GAUGE_NAMES.heart) + ' <b class="' + (dh > 0 ? 'up' : (dh < 0 ? 'down' : '')) + '">' + dhTxt + '</b></p>'
-      +     '<button class="btn primary" id="sheet-next" type="button">' + (isLast ? '오늘의 나에게 편지 쓰기 →' : '다음 장면으로 →') + '</button>'
+      +     '<button class="btn primary" id="sheet-next" type="button">' + (isLast ? '어휘·독해 퀴즈 풀기 →' : '다음 장면으로 →') + '</button>'
       +   '</div>'
       + '</div>';
     sheet.hidden = false;
@@ -737,10 +917,84 @@ input,textarea{font:inherit;}
       go('screen-scene');
       announce((state.i + 1) + '장면 ' + SCENES[state.i].title);
     } else {
-      renderReflect();
-      go('screen-reflect');
-      announce('오늘의 나에게 편지 쓰기');
+      state.qi = 0;
+      renderQuiz();
+      go('screen-quiz');
+      announce('어휘·독해 퀴즈 1번');
     }
+  }
+
+  /* =========================================================
+     어휘·독해 퀴즈 (3문항 · 즉시 해설 · 점수 집계)
+     ========================================================= */
+  function renderQuiz(){
+    var qi = state.qi, q = QUIZ[qi];
+    var answered = state.quiz[qi] !== undefined && state.quiz[qi] !== null;
+    var chosen = state.quiz[qi];
+    var optsHTML = q.opts.map(function(t, k){
+      var cls = 'opt';
+      if(answered){
+        if(k === q.ans) cls += ' correct';
+        else if(k === chosen) cls += ' wrong';
+        else cls += ' dim';
+      }
+      return '<button class="' + cls + '" type="button" data-opt="' + k + '"' + (answered ? ' disabled' : '') + '><span class="num" aria-hidden="true">' + (k + 1) + '</span><span>' + esc(t) + '</span></button>';
+    }).join('');
+    var explain = '';
+    if(answered){
+      explain = '<div class="q-explain" role="status">'
+        + '<p class="q-result ' + (chosen === q.ans ? 'ok' : 'no') + '">' + (chosen === q.ans ? '정답이에요!' : '아쉬워요. 정답은 ' + (q.ans + 1) + '번이에요.') + '</p>'
+        + '<p class="q-exp">' + esc(q.exp) + '</p></div>';
+    }
+    var nextLabel = qi < QUIZ.length - 1 ? '다음 문제 →' : '오늘의 나에게 편지 쓰기 →';
+    $('#screen-quiz').innerHTML = ''
+      + '<header class="topbar"><span class="topbar-label">마무리 독후 활동 · 어휘·독해 퀴즈</span><span class="topbar-right">' + (qi + 1) + ' / ' + QUIZ.length + '</span></header>'
+      + '<article class="q-card">'
+      +   '<p class="q-no">Q' + (qi + 1) + '</p>'
+      +   '<h2 class="q-text">' + esc(q.q) + '</h2>'
+      +   '<div class="opts" role="group" aria-label="보기">' + optsHTML + '</div>'
+      +   explain
+      + '</article>'
+      + '<button class="btn primary" id="btn-quiz-next" type="button" style="margin-top:14px"' + (answered ? '' : ' hidden') + '>' + nextLabel + '</button>'
+      + '<button class="btn text" id="btn-quiz-skip" type="button">건너뛰고 오늘의 나에게 편지 쓰기</button>';
+    if(!answered){
+      $all('#screen-quiz .opt').forEach(function(b){
+        b.addEventListener('click', function(){ answerQuiz(Number(b.getAttribute('data-opt'))); });
+      });
+    } else {
+      $('#btn-quiz-next').addEventListener('click', function(){
+        if(qi < QUIZ.length - 1){
+          state.qi += 1;
+          renderQuiz();
+          go('screen-quiz');
+          announce('어휘·독해 퀴즈 ' + (state.qi + 1) + '번');
+        } else {
+          toReflect();
+        }
+      });
+    }
+    $('#btn-quiz-skip').addEventListener('click', function(){
+      state.quizSkipped = true;
+      toReflect();
+    });
+  }
+
+  function answerQuiz(k){
+    var qi = state.qi;
+    if(state.quiz[qi] !== undefined && state.quiz[qi] !== null) return;
+    state.quiz[qi] = k;
+    state.quizSkipped = false;
+    renderQuiz();
+    var q = QUIZ[qi];
+    announce(k === q.ans ? '정답입니다.' : '아쉽습니다. 정답은 ' + (q.ans + 1) + '번입니다.');
+    var btn = $('#btn-quiz-next');
+    if(btn){ try{ btn.scrollIntoView({ behavior: 'smooth', block: 'center' }); }catch(e){} }
+  }
+
+  function toReflect(){
+    renderReflect();
+    go('screen-reflect');
+    announce('오늘의 나에게 편지 쓰기');
   }
 
   /* =========================================================
@@ -791,11 +1045,24 @@ input,textarea{font:inherit;}
   /* =========================================================
      결과 카드
      ========================================================= */
+  function quizScore(){
+    var sc = 0;
+    for(var qi = 0; qi < QUIZ.length; qi++){ if(state.quiz[qi] === QUIZ[qi].ans) sc += 1; }
+    return sc;
+  }
+
+  function quizLabel(){
+    var done = 0;
+    for(var qi = 0; qi < QUIZ.length; qi++){ if(state.quiz[qi] !== undefined && state.quiz[qi] !== null) done += 1; }
+    if(state.quizSkipped && done === 0) return '건너뜀';
+    return quizScore() + ' / ' + QUIZ.length;
+  }
+
   function evaluate(){
     var bCount = 0;
     state.choices.forEach(function(k){ if(k === 'B') bCount += 1; });
     var type = TYPES.filter(function(t){ return bCount >= t.min && bCount <= t.max; })[0] || TYPES[TYPES.length - 1];
-    return { bCount: bCount, type: type };
+    return { bCount: bCount, type: type, quizScore: quizScore() };
   }
 
   function checkLines(){
@@ -817,6 +1084,7 @@ input,textarea{font:inherit;}
     L.push('');
     L.push('▸ 나의 독서 성향: ' + r.type.name);
     L.push('  ' + r.type.desc);
+    L.push('▸ 어휘·독해 퀴즈: ' + quizLabel());
     L.push('▸ ' + GAUGE_NAMES.mask + ' ' + state.gauge.mask + ' · ' + GAUGE_NAMES.heart + ' ' + state.gauge.heart);
     L.push('');
     L.push('▸ 나에게 보내는 편지');
@@ -850,6 +1118,7 @@ input,textarea{font:inherit;}
     $('#rc-heart-name').textContent = GAUGE_NAMES.heart;
     $('#rc-type').textContent = r.type.name;
     $('#rc-type-desc').textContent = r.type.desc;
+    var rq = $('#rc-quiz'); if(rq) rq.textContent = quizLabel();
     $('#rc-mask').style.width = state.gauge.mask + '%';
     $('#rc-heart').style.width = state.gauge.heart + '%';
     $('#rc-mask-v').textContent = state.gauge.mask;
@@ -891,6 +1160,8 @@ input,textarea{font:inherit;}
       localStorage.setItem(SAVE_KEY, JSON.stringify({
         v: 1,
         choices: state.choices.slice(0, 4),
+        quiz: state.quiz.slice(0, QUIZ.length),
+        quizSkipped: !!state.quizSkipped,
         q1: state.q1 || '',
         q2: state.q2 || '',
         who: state.who || '',
@@ -955,6 +1226,7 @@ input,textarea{font:inherit;}
      ========================================================= */
   $('#hero-bg').innerHTML = HERO;
   buildChips();
+  setupListen();
 
   var lookBtn = $('#look-toggle');
   if(lookBtn){
@@ -973,6 +1245,8 @@ input,textarea{font:inherit;}
     if(!saved){ refreshContinueButton(); return; }
     resetState();
     state.choices = saved.choices.slice(0, 4);
+    state.quiz = Array.isArray(saved.quiz) ? saved.quiz.slice(0, QUIZ.length) : [];
+    state.quizSkipped = !!saved.quizSkipped;
     state.q1 = saved.q1 || ''; state.q2 = saved.q2 || '';
     state.who = saved.who || ''; state.letter = saved.letter || '';
     state.choices.forEach(function(k, i){
