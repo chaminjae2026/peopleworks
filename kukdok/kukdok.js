@@ -1,7 +1,8 @@
 /* ============================================================
-   피플원 북클래스(BookClass) 라이브 판매 페이지 — v3 (확정 요금제)
-   · 5명 단위 요금 계산기 (스탠다드 14,000 + 700×n / 프리미엄 14,000 + 1,400×n)
-   · 일반학원 수익 시뮬레이션 계산기
+   피플원 북클래스(BookClass) 라이브 판매 페이지 — v4 (확정 3단 요금제)
+   · 5명 단위 요금 계산기
+     스탠다드 14,000 + 700×n / 프리미엄 14,000 + 1,400×n / 통합형 MAX 14,000 + 2,100×n
+   · 일반학원 수익 시뮬레이션 계산기 (3단 요금제 선택)
    · 도입 신청 동선 (외부 접수 사이트 0%): 학원명 / 성함 / 연락처 / 학생 수 / 희망 요금제
      → ① 전화(tel:) ② 이메일(mailto: 제목·본문 자동) ③ 카톡·문자용 문구 복사
    ============================================================ */
@@ -13,6 +14,13 @@
   var BASE = 14000;
   var STD_PER = 700;
   var PREM_PER = 1400;
+  var MAX_PER = 2100;
+
+  var PLAN = {
+    standard: { name: '스탠다드', per: STD_PER, step: 3500 },
+    premium: { name: '프리미엄', per: PREM_PER, step: 7000 },
+    max: { name: '통합형 MAX', per: MAX_PER, step: 10500 }
+  };
 
   function $(id) { return document.getElementById(id); }
   function n2(n) { return Math.round(n).toLocaleString('ko-KR'); }
@@ -51,12 +59,27 @@
   var nLabel = $('calc-n-label');
   var stdEl = $('calc-std'), stdPerEl = $('calc-std-per');
   var premEl = $('calc-prem'), premPerEl = $('calc-prem-per');
+  var maxEl = $('calc-max'), maxPerEl = $('calc-max-per');
   var calcNote = $('calc-note');
   var calcTrial = $('calc-trial');
   var calcApply = $('calc-apply');
   var quickBtns = document.querySelectorAll('[data-calc-n]');
+  var planBtns = document.querySelectorAll('[data-calc-plan]');
+  var resEls = document.querySelectorAll('[data-calc-res]');
   var trialMode = false;
   var calcN = 30;
+  var calcPlan = 'standard';
+
+  function syncPlanUI() {
+    Array.prototype.forEach.call(planBtns, function (b) {
+      var on = !trialMode && b.getAttribute('data-calc-plan') === calcPlan;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(resEls, function (el) {
+      el.classList.toggle('is-on', !trialMode && el.getAttribute('data-calc-res') === calcPlan);
+    });
+  }
 
   function renderCalc() {
     if (!range) return;
@@ -66,9 +89,12 @@
       stdPerEl.textContent = '7일 동안 자유롭게 체험';
       premEl.textContent = '—';
       premPerEl.textContent = '체험은 스탠다드 기준';
-      if (calcNote) calcNote.textContent = '7일 무료 체험입니다. 신청하시면 7일 전용 체험 링크를 보내 드립니다 (미결제 시 자동 종료 · 부담 0원). 마음에 들면 10명(월 21,000원)부터 정식 구독으로 시작합니다.';
+      if (maxEl) maxEl.textContent = '—';
+      if (maxPerEl) maxPerEl.textContent = '체험은 스탠다드 기준';
+      if (calcNote) calcNote.textContent = '7일 무료 체험입니다. 신청하시면 7일 전용 체험 링크를 보내 드립니다 (미결제 시 자동 종료 · 부담 0원). 마음에 들면 10명(스탠다드 월 21,000원)부터 정식 구독으로 시작합니다.';
       if (calcApply) calcApply.textContent = '7일 무료 체험으로 신청하기 →';
       range.disabled = true;
+      syncPlanUI();
       return;
     }
     range.disabled = false;
@@ -76,12 +102,19 @@
     nLabel.textContent = calcN + '명';
     var s = BASE + STD_PER * calcN;
     var p = BASE + PREM_PER * calcN;
+    var x = BASE + MAX_PER * calcN;
     stdEl.textContent = '월 ' + won(s);
     stdPerEl.textContent = '1인당 월 ' + won(s / calcN);
     premEl.textContent = '월 ' + won(p);
     premPerEl.textContent = '1인당 월 ' + won(p / calcN);
-    if (calcNote) calcNote.textContent = '기본 14,000원 + 1인당 요금 · 5명이 늘 때마다 스탠다드 +3,500원 / 프리미엄 +7,000원 · 부가세(VAT) 별도';
-    if (calcApply) calcApply.textContent = calcN + '명 조건으로 신청하기 →';
+    if (maxEl) maxEl.textContent = '월 ' + won(x);
+    if (maxPerEl) maxPerEl.textContent = '1인당 월 ' + won(x / calcN);
+    if (calcNote) calcNote.textContent = '기본 14,000원 + 1인당 요금 · 5명이 늘 때마다 스탠다드 +3,500원 / 프리미엄 +7,000원 / 통합형 MAX +10,500원 · 부가세(VAT) 별도';
+    if (calcApply) {
+      var pn = PLAN[calcPlan] ? PLAN[calcPlan].name : '';
+      calcApply.textContent = (calcPlan === 'standard' ? '' : pn + ' · ') + calcN + '명 조건으로 신청하기 →';
+    }
+    syncPlanUI();
   }
 
   function setTrial(on) {
@@ -92,6 +125,15 @@
   }
   function clearQuick() {
     Array.prototype.forEach.call(quickBtns, function (b) { b.classList.remove('is-on'); });
+  }
+  function selectCalcPlan(key) {
+    if (!PLAN[key]) return;
+    calcPlan = key;
+    if (trialMode) {
+      trialMode = false;
+      if (calcTrial) { calcTrial.setAttribute('aria-pressed', 'false'); calcTrial.classList.remove('is-on'); }
+    }
+    renderCalc();
   }
 
   if (range) {
@@ -111,6 +153,16 @@
         renderCalc();
       });
     });
+    Array.prototype.forEach.call(planBtns, function (b) {
+      b.addEventListener('click', function () {
+        selectCalcPlan(b.getAttribute('data-calc-plan'));
+      });
+    });
+    Array.prototype.forEach.call(resEls, function (el) {
+      el.addEventListener('click', function () {
+        selectCalcPlan(el.getAttribute('data-calc-res'));
+      });
+    });
     if (calcTrial) {
       calcTrial.addEventListener('click', function () {
         clearQuick();
@@ -123,6 +175,11 @@
   /* ───────────── 2) 일반학원 수익 시뮬레이션 계산기 ───────────── */
   var pfN = $('pf-n'), pfFee = $('pf-fee');
   var pfCost = $('pf-cost'), pfProfit = $('pf-profit'), pfBe = $('pf-be');
+  var pfCostLabel = $('pf-cost-label');
+  var pfPlanBtns = document.querySelectorAll('[data-pf-plan]');
+  var pfNQuick = document.querySelectorAll('[data-pf-n]');
+  var pfFeeQuick = document.querySelectorAll('[data-pf-fee]');
+  var pfPlan = 'standard';
 
   function renderProfit() {
     if (!pfN || !pfFee || !pfCost) return;
@@ -130,30 +187,61 @@
     var fee = parseFloat(pfFee.value);
     if (isNaN(n) || n < 0) n = 0;
     if (isNaN(fee) || fee < 0) fee = 0;
+    var meta = PLAN[pfPlan] || PLAN.standard;
     var cost;
-    if (n <= 3) {
+    if (n <= 0) {
       cost = 0;
     } else {
       var m = Math.ceil(n / 5) * 5;
       if (m < 10) m = 10;
-      cost = BASE + STD_PER * m;
+      cost = BASE + meta.per * m;
     }
     var profit = n * fee - cost;
-    pfCost.textContent = cost === 0 ? '무료 체험' : won(cost);
+    if (pfCostLabel) pfCostLabel.textContent = '학원 월 원가 (' + meta.name + ')';
+    pfCost.textContent = n <= 0 ? '—' : won(cost);
     pfProfit.textContent = (profit < 0 ? '-' : '') + won(Math.abs(profit));
     pfProfit.classList.toggle('is-minus', profit < 0);
-    if (fee <= 0) {
+    if (fee <= 0 || n <= 0) {
       pfBe.textContent = '—';
-    } else if (cost === 0) {
-      pfBe.textContent = '무료 체험';
     } else {
       pfBe.textContent = Math.ceil(cost / fee) + '명';
     }
+    Array.prototype.forEach.call(pfPlanBtns, function (b) {
+      var on = b.getAttribute('data-pf-plan') === pfPlan;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(pfNQuick, function (b) {
+      b.classList.toggle('is-on', parseFloat(b.getAttribute('data-pf-n')) === n);
+    });
+    Array.prototype.forEach.call(pfFeeQuick, function (b) {
+      b.classList.toggle('is-on', parseFloat(b.getAttribute('data-pf-fee')) === fee);
+    });
   }
   if (pfN && pfFee) {
     [pfN, pfFee].forEach(function (el) {
       el.addEventListener('input', renderProfit);
       el.addEventListener('change', renderProfit);
+    });
+    Array.prototype.forEach.call(pfPlanBtns, function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-pf-plan');
+        if (!PLAN[k]) return;
+        pfPlan = k;
+        renderProfit();
+      });
+    });
+    Array.prototype.forEach.call(pfNQuick, function (b) {
+      b.addEventListener('click', function () {
+        pfN.value = b.getAttribute('data-pf-n');
+        renderProfit();
+      });
+    });
+    Array.prototype.forEach.call(pfFeeQuick, function (b) {
+      b.addEventListener('click', function () {
+        pfFee.value = b.getAttribute('data-pf-fee');
+        renderProfit();
+      });
     });
     renderProfit();
   }
@@ -207,10 +295,10 @@
     if (p === 'trial') {
       return { text: '무료 (7일 무료 체험)', kind: 'trial' };
     }
-    if ((p === 'standard' || p === 'premium') && n && n >= 5) {
+    if (PLAN[p] && n && n >= 5) {
       var m = Math.ceil(n / 5) * 5;
       if (m < 10) m = 10;
-      var amt = BASE + (p === 'standard' ? STD_PER : PREM_PER) * m;
+      var amt = BASE + PLAN[p].per * m;
       return { text: '월 ' + won(amt) + ' (부가세 별도 · ' + m + '명 기준)', kind: p, amount: amt };
     }
     return null;
@@ -248,8 +336,8 @@
       } else if (e.kind === 'trial') {
         feeEstimate.innerHTML = '선택한 조건: <b>7일 무료 체험</b> — 신청하시면 7일 전용 체험 링크를 보내 드립니다 (미결제 시 자동 종료 · 부담 0원).';
       } else {
-        var unit = e.kind === 'standard' ? '스탠다드' : '프리미엄';
-        feeEstimate.innerHTML = '선택한 조건: <b>' + unit + ' ' + n2(e.amount) + '원/월</b> (부가세 별도) · 5명 단위로 늘어날 때마다 ' + (e.kind === 'standard' ? '+3,500원' : '+7,000원');
+        var meta = PLAN[e.kind];
+        feeEstimate.innerHTML = '선택한 조건: <b>' + meta.name + ' ' + n2(e.amount) + '원/월</b> (부가세 별도) · 5명 단위로 늘어날 때마다 +' + n2(meta.step) + '원';
       }
     }
   }
@@ -286,7 +374,7 @@
       plan.value = 'trial';
       planTouched = false;
       resetPickButtons();
-    } else if (!planTouched && size.value && size.value !== '아직 미정' && plan.value !== 'premium') {
+    } else if (!planTouched && size.value && size.value !== '아직 미정' && plan.value !== 'premium' && plan.value !== 'max') {
       plan.value = 'standard';
     }
     refresh();
@@ -323,11 +411,12 @@
       if (trialMode) {
         plan.value = 'trial';
         setSizeValue('7일 무료 체험');
+        planTouched = false;
       } else {
         setSizeValue(calcN + '명');
-        if (plan.value !== 'premium') plan.value = 'standard';
+        plan.value = calcPlan;
+        planTouched = (calcPlan === 'premium' || calcPlan === 'max');
       }
-      planTouched = false;
       resetPickButtons();
       refresh();
       var apply = $('apply');

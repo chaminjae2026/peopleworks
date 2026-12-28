@@ -544,3 +544,193 @@
   .kd-video-pilot { margin-left: 0; margin-top: 4px; white-space: normal; }
   .kd-vs-list b { font-size: 14px; }
 }
+
+/* ============================================================
+   v4 additions (2026-12-28) — 3단 요금제 (스탠다드 · 프리미엄 · 통합형 MAX)
+   ============================================================ */
+
+/* 7일 무료 체험 가로 배너 */
+.kd-trial-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin-bottom: 22px; padding: 14px 18px; border-radius: 18px;
+  background: linear-gradient(135deg, #FFF9EC 0%, #FCEFCF 100%);
+  border: 1.5px solid #E7B76E;
+  box-shadow: 0 18px 36px -30px rgba(138, 90, 20, 0.5);
+}
+.kd-tb-txt { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.kd-tb-ico { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: var(--navy-1); font-size: 20px; line-height: 1; }
+.kd-tb-txt > div { min-width: 0; }
+.kd-tb-txt b { display: block; font-size: 15.5px; font-weight: 800; color: var(--navy-1); letter-spacing: -0.02em; line-height: 1.3; }
+.kd-tb-txt b em { font-style: normal; font-size: 12.5px; font-weight: 800; color: #8A5A14; margin-left: 6px; }
+.kd-tb-txt span:not(.kd-tb-ico) { display: block; margin-top: 2px; font-size: 12.5px; color: #5A4A2E; line-height: 1.5; }
+.kd-trial-cta {
+  flex: none; width: auto; margin-top: 0; min-height: 44px; padding: 0 18px;
+  border-radius: 13px; border: 0;
+  background: linear-gradient(180deg, #5B86FF 0%, #2C5BFF 100%); color: #FFFFFF;
+  font-size: 13.5px; font-weight: 800; white-space: nowrap;
+}
+.kd-trial-cta:hover { transform: translateY(-1px); filter: brightness(1.04); }
+.kd-trial-cta.is-picked { background: var(--navy-1); color: var(--gold-2); }
+
+/* 3단 요금 카드 — 5명 단위 예시 3칸 */
+.price-grid.kd-tiers { margin-top: 4px; }
+.kd-tier-prices {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  margin-top: 12px;
+}
+.kd-tier-prices li {
+  border-radius: 11px; padding: 8px 4px 7px; text-align: center;
+  background: var(--ivory); border: 1px solid var(--line);
+}
+.kd-tier-prices span { display: block; font-size: 10.5px; font-weight: 750; color: var(--muted); line-height: 1.2; }
+.kd-tier-prices b { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 800; color: var(--navy-1); letter-spacing: -0.03em; line-height: 1.25; white-space: nowrap; }
+
+/* 통합형 MAX 카드 */
+.price.is-max {
+  border-color: #22344F;
+  background:
+    radial-gradient(70% 60% at 100% 0%, rgba(231, 183, 110, 0.2) 0%, transparent 62%),
+    linear-gradient(170deg, #12233E 0%, #0B1528 78%);
+  box-shadow: 0 28px 54px -30px rgba(11, 21, 40, 0.7);
+  color: var(--on-navy);
+}
+.price.is-max h3 { color: #FFFFFF; }
+.price.is-max .who { color: var(--on-navy-2); }
+.price.is-max .amt { color: #FFFFFF; }
+.price.is-max .amt small { color: var(--on-navy-2); }
+.price.is-max .year { color: var(--on-navy-2); }
+.price.is-max .year b { color: var(--gold-2); }
+.price.is-max .kd-tier-prices li { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.13); }
+.price.is-max .kd-tier-prices span { color: var(--on-navy-2); }
+.price.is-max .kd-tier-prices b { color: var(--gold-2); }
+.price.is-max .kd-day { background: rgba(231, 183, 110, 0.16); color: var(--gold-2); border: 1px solid rgba(231, 183, 110, 0.5); }
+.price.is-max .kd-stu { color: #FFFFFF; }
+.price.is-max .kd-stu b { color: var(--gold-2); }
+.price.is-max .kd-stu span { color: var(--on-navy-2); }
+.price.is-max p.desc { color: var(--on-navy-2); }
+.price.is-max .price-cta { background: linear-gradient(180deg, #F6D9A4 0%, #E7B76E 100%); border-color: transparent; color: #2B1C05; }
+.price.is-max .price-cta:hover { filter: brightness(1.04); }
+.price.is-max .price-cta.is-picked { background: #FFFFFF; border-color: #FFFFFF; color: var(--navy-1); }
+
+.kd-max-box {
+  margin-top: 12px; padding: 12px 13px 11px; border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(231, 183, 110, 0.45);
+}
+.kd-max-box b { display: block; font-size: 13px; font-weight: 800; color: var(--gold-2); letter-spacing: -0.02em; line-height: 1.45; }
+.kd-max-box p { margin-top: 5px; font-size: 12.5px; line-height: 1.6; color: var(--on-navy); }
+.kd-max-box p b { display: inline; font-size: inherit; color: #FFFFFF; font-weight: 800; }
+.kd-max-cmp { margin-top: 7px !important; padding-top: 7px; border-top: 1px dashed rgba(231, 183, 110, 0.35); color: var(--gold-2) !important; font-weight: 750; }
+.kd-max-cmp b { color: var(--gold-2) !important; font-weight: 800; }
+
+/* 클래스카드 MAX 비교 바 */
+.cmp-bar.kd-vs-classcard { margin-top: 16px; }
+.cmp-bar.kd-vs-classcard .is-win b em { color: #8A5A14; font-weight: 800; }
+
+/* 요금 계산기 — 요금제 토글 + 3단 결과 */
+.kc-plans { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.kc-plan {
+  display: inline-flex; align-items: center; gap: 5px; height: 38px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--ivory); color: var(--ink-2);
+  font-size: 13px; font-weight: 800; letter-spacing: -0.01em;
+  transition: background .2s, border-color .2s, color .2s, transform .15s;
+}
+.kc-plan small { font-size: 11px; font-weight: 700; opacity: .8; }
+.kc-plan:hover { border-color: var(--part); }
+.kc-plan.is-on { background: var(--navy-1); border-color: var(--navy-1); color: var(--gold-2); }
+.kc-plan.is-max { border-color: rgba(231, 183, 110, 0.75); }
+.kc-plan.is-max.is-on { background: linear-gradient(170deg, #12233E 0%, #0B1528 100%); border-color: var(--gold); color: var(--gold-2); }
+.kc-out { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kc-res {
+  display: block; width: 100%; text-align: left; font: inherit; color: inherit;
+  cursor: pointer; -webkit-appearance: none; appearance: none;
+  transition: border-color .2s, box-shadow .2s, transform .15s;
+}
+.kc-res:hover { transform: translateY(-1px); }
+.kc-res.is-std.is-on { box-shadow: 0 0 0 2px var(--part-ink); }
+.kc-res.is-prem.is-on { box-shadow: 0 0 0 2px #C99136; }
+.kc-res.is-max {
+  border-color: var(--navy-1);
+  background: linear-gradient(170deg, #12233E 0%, #0B1528 100%);
+}
+.kc-res.is-max small { color: var(--gold-2); }
+.kc-res.is-max b { color: #FFFFFF; }
+.kc-res.is-max span { color: var(--on-navy-2); }
+.kc-res.is-max.is-on { box-shadow: 0 0 0 2px var(--gold); }
+
+/* 수익 시뮬레이션 — 요금제 토글 + 3단 예시 표 */
+.kp-plans { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.kp-plan {
+  display: inline-flex; align-items: center; height: 34px; padding: 0 13px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--ivory); color: var(--ink-2);
+  font-size: 12.5px; font-weight: 800; transition: background .2s, border-color .2s, color .2s;
+}
+.kp-plan:hover { border-color: var(--part); }
+.kp-plan.is-on { background: var(--navy-1); border-color: var(--navy-1); color: var(--gold-2); }
+.kp-plan.is-max { border-color: rgba(231, 183, 110, 0.75); }
+.kp-plan.is-max.is-on { background: var(--navy-1); border-color: var(--gold); color: var(--gold-2); }
+.kp-table thead th small { display: block; margin-top: 2px; font-size: 10px; font-weight: 650; color: var(--muted); }
+.kp-table thead th.is-hl small { color: var(--part-ink); opacity: .85; }
+.kp-table td small { display: block; font-size: 10.5px; font-weight: 650; color: var(--muted); line-height: 1.35; }
+.kp-table td b { display: block; margin-top: 1px; font-size: 13.5px; font-weight: 800; color: var(--navy-1); letter-spacing: -0.02em; line-height: 1.3; }
+.kp-table td.is-hl b { color: var(--part-ink); }
+.kp-table td.is-hl small { color: var(--part-ink); opacity: .8; }
+
+/* 요금표 — 통합형 MAX 열 */
+.kd-ptable thead th.is-max { background: linear-gradient(180deg, #12233E 0%, #0B1528 100%); color: var(--gold-2); }
+.kd-ptable thead th.is-max small { color: var(--on-navy-2); }
+.kd-ptable td.is-max { background: #F2F5FB; }
+.kd-ptable td.is-max b { color: #0B1528; }
+.kd-ptable tr.is-free td.is-max b { color: #A79D8C; }
+.kd-ptable { min-width: 760px; }
+
+@media (max-width: 760px) {
+  .kd-trial-bar { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px 14px; border-radius: 16px; }
+  .kd-tb-ico { width: 38px; height: 38px; font-size: 18px; border-radius: 11px; }
+  .kd-tb-txt b { font-size: 14.5px; }
+  .kd-trial-cta { width: 100%; }
+  .kc-plans { gap: 6px; }
+  .kc-plan { height: 36px; padding: 0 11px; font-size: 12px; }
+  .kc-plan small { font-size: 10px; }
+  .kc-out { grid-template-columns: 1fr; }
+  .kd-tier-prices b { font-size: 11.5px; }
+  .kd-ptable { min-width: 0; }
+  .kd-ptable th, .kd-ptable td { padding: 8px 5px; font-size: 10.5px; }
+  .kd-ptable thead th { font-size: 11px; }
+  .kd-ptable thead th small { font-size: 9px; }
+  .kd-ptable td b { font-size: 11.5px; }
+  .kd-ptable td small { font-size: 9.5px; }
+  .kd-ptable tr.is-free td.is-std b, .kd-ptable tr.is-hot td b { font-size: 12px; }
+  .kp-plans { gap: 6px; }
+  .kp-plan { height: 32px; padding: 0 11px; font-size: 11.5px; }
+  .kp-table thead th small { font-size: 9px; }
+  .kp-table td small { font-size: 9.5px; }
+  .kp-table td b { font-size: 11.5px; }
+}
+
+/* 수익 시뮬레이션 — 자주 쓰는 학생 수·콘텐츠비 빠른 버튼 */
+.kp-quick-wrap { display: grid; gap: 7px; margin-top: 10px; }
+.kp-quick { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.kp-quick > span { flex: none; min-width: 52px; font-size: 11.5px; font-weight: 750; color: var(--muted); }
+.kp-quick button {
+  height: 30px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--ivory); color: var(--ink-2); font-size: 11.5px; font-weight: 750;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.kp-quick button:hover { border-color: var(--part); }
+.kp-quick button.is-on { background: var(--navy-1); border-color: var(--navy-1); color: var(--gold-2); }
+
+@media (max-width: 760px) {
+  .kp-quick > span { min-width: 46px; font-size: 11px; }
+  .kp-quick button { height: 28px; padding: 0 10px; font-size: 11px; }
+}
+
+/* 모바일 3단 수익 예시 표 — 4열이 카드 안에 딱 맞도록 압축 */
+@media (max-width: 760px) {
+  .kp-table th, .kp-table td { padding: 7px 4px; font-size: 10px; }
+  .kp-table thead th { font-size: 10px; line-height: 1.3; }
+  .kp-table thead th small { font-size: 8.5px; }
+  .kp-table tbody th { font-size: 11px; }
+  .kp-table td b { font-size: 11px; }
+  .kp-table td small { font-size: 8.5px; }
+  .kp-table td.is-hl { font-size: 11px; }
+}
