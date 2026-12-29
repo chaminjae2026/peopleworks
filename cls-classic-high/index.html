@@ -468,6 +468,68 @@ svg{display:block}
 .note-doc .voc-lab{background:#fff;border:1px solid #555;color:#000;font-size:.64em;border-radius:3px;padding:0 4px}
 .note-doc .voc-ex q{color:#000}
 
+/* ===== 핵심 개념 · 요약노트 — 고급 고전 3종 전용 ===== */
+.note-doc .rule-grid{grid-template-columns:1fr 1fr;gap:5px}
+.note-doc .rule-card{padding:6px 8px}
+.note-doc .rule-han,.note-doc .rule-card.alt .rule-han{display:inline-block;padding:1px 5px;border-radius:3px;background:#fff;border:1px solid #000;color:#000;font-family:var(--sans);font-size:.66em;font-weight:800;letter-spacing:.05em}
+.note-doc .rule-card h4{margin:3px 0 0;font-size:.83em;color:#000}
+.note-doc .rule-q{margin:3px 0 0;font-size:.72em;font-weight:700;line-height:1.55;color:#000}
+.note-doc .rule-card p.rule-d{margin:2px 0 0;font-size:.7em;line-height:1.5;color:#111}
+.note-doc .g-list{gap:4px}
+.note-doc .g-list li{padding:5px 7px;background:#fff;border:1px solid #555;border-radius:4px;break-inside:avoid;page-break-inside:avoid}
+.note-doc .g-list h4{gap:5px;font-size:.82em;color:#000}
+.note-doc .g-list h4 span{padding:0 4px;border-radius:3px;background:#fff;border:1px solid #000;color:#000;font-family:var(--sans);font-size:.66em;font-weight:800;letter-spacing:.04em}
+.note-doc .g-list p{margin:3px 0 0;font-size:.73em;line-height:1.5;color:#111}
+.note-doc .g-ex{margin-top:3px;padding:3px 6px;border-radius:4px;background:#fff;border:1px solid #555;font-size:.73em;line-height:1.6;color:#000}
+.note-doc .stanza b{flex:0 0 34px;font-size:.71em;color:#000}
+.note-doc .stanza.lbl b{flex:0 0 64px}
+.note-doc .stanza span{font-size:.73em}
+.note-doc .chips-grid{grid-template-columns:1fr 1fr;gap:5px}
+.note-doc .exp-card{padding:5px 7px;border-radius:4px}
+.note-doc .exp-card b{font-size:.8em}
+.note-doc .exp-card span{margin-top:1px;font-size:.71em;line-height:1.5;color:#111}
+.note-doc .author-card{margin-top:8px;background:#fff;border:1px solid #000;border-radius:4px;color:#000;box-shadow:none}
+.note-doc .author-card h3{margin:0 0 4px;font-size:.82em;color:#000}
+.note-doc .author-card p{font-size:.74em;line-height:1.55;color:#111}
+.note-doc .author-card p+p{margin-top:4px}
+.note-doc .tx-card{margin-top:5px;border:1px solid #555;border-radius:4px;box-shadow:none;overflow:hidden;break-inside:auto;page-break-inside:auto}
+.note-doc .sec-head,.note-doc .sub-h{break-after:avoid;page-break-after:avoid}
+.note-doc .tx-item{border-top:1px dotted #999;break-inside:avoid;page-break-inside:avoid}
+.note-doc .tx-item:first-child{border-top:none}
+.note-doc .tx-head{gap:5px;padding:5px 8px 0}
+.note-doc .tx-no{display:inline-block;min-width:0;height:auto;padding:0 5px;border-radius:3px;background:#fff;border:1px solid #000;color:#000;font-family:var(--sans);font-size:.66em;font-weight:800}
+.note-doc .tx-name{font-size:.8em;color:#000}
+.note-doc .tx-orig{margin:4px 8px 0;padding:4px 7px;border-radius:4px;background:#fff;border:1px solid #555;border-left:2.5px solid #000;font-size:.82em;line-height:1.7;color:#000}
+.note-doc .tx-orig .tx-lab{margin-bottom:1px;font-family:var(--sans);font-size:.6em;font-weight:800;color:#000}
+.note-doc .tx-modern{margin:4px 8px 0;padding:4px 7px;border-radius:4px;background:#fff;border:1px solid #555;border-left:2.5px solid #000;font-size:.74em;line-height:1.55;color:#111}
+.note-doc .tx-modern .tx-lab{margin-bottom:1px;font-family:var(--sans);font-size:.6em;font-weight:800;color:#000}
+.note-doc .tx-point{margin:4px 8px 6px;padding-left:7px;border-left:2px solid #000;font-size:.69em;line-height:1.5;color:#111}
+
+/* ===== 내 생각 쓰기 · 우리 반 독서 문집 ===== */
+.thought-wrap{padding-top:10px;padding-bottom:6px}
+.thought-card{padding:17px 16px 15px}
+.thought-title{margin:4px 0 0;font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.35;color:var(--ink)}
+.thought-lead{margin:7px 0 0;font-size:12.5px;line-height:1.66;color:var(--ink-2)}
+.thought-opt{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:700;color:var(--gold-ink)}
+.thought-lab{display:block;margin:12px 0 0;font-size:11.5px;font-weight:700;color:var(--muted)}
+.thought-input{display:block;width:100%;margin:6px 0 0;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-family:var(--sans);font-size:13px;line-height:1.75;color:var(--ink);resize:vertical;min-height:104px;outline:none}
+.thought-input::placeholder{color:var(--muted);opacity:.8}
+.thought-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.18)}
+.thought-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin-top:10px}
+.thought-saved{font-size:11px;font-weight:700;color:var(--ok)}
+.thought-saved:empty{display:none}
+.thought-link{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:10px;border:1px solid rgba(16,26,47,.16);background:var(--paper);font-size:12px;font-weight:700;color:var(--navy);text-decoration:none}
+.thought-link:active{background:var(--paper-2)}
+
+/* 인쇄용 요약노트 — 내 생각 쓰기 칸 */
+.note-doc .note-thought{margin-top:14px;padding:8px 9px 7px;border:1px solid #000;border-radius:4px;break-inside:avoid;page-break-inside:avoid}
+.note-doc .note-thought-title{margin:0;font-family:var(--serif);font-size:.86em;font-weight:700;line-height:1.4;color:#000}
+.note-doc .note-thought-desc{margin:2px 0 0;font-size:.68em;line-height:1.5;color:#222}
+.note-doc .note-thought-lab{margin:6px 0 0;font-size:.7em;font-weight:800;color:#000}
+.note-doc .note-thought-lines{margin:3px 0 0}
+.note-doc .note-thought-lines span{display:block;border-bottom:1px solid #000;height:15px}
+.note-doc .note-thought-contact{margin:4px 0 0;font-size:.64em;font-weight:700;color:#222}
+
 /* ===== 인쇄 ===== */
 #printArea{display:none}
 .print-wm{display:none}
@@ -525,6 +587,7 @@ svg{display:block}
   #printArea .note-doc{font-size:9.4pt;line-height:1.5}
   #printArea .note-doc .note-sec + .note-sec{padding-top:0;border-top:none}
   #printArea .note-both .note-non{break-before:page;page-break-before:always}
+  #printArea .note-doc .note-sec + .note-sec{break-before:page;page-break-before:always;margin-top:0}
 }
 
 /* ================= PIN 모달 · 토스트 ================= */
@@ -543,7 +606,7 @@ svg{display:block}
 .pin-ok{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:14px;border-radius:13px;font-size:14.5px;font-weight:700;border:none;background:linear-gradient(180deg,#E6CD96 0%,#C9A45C 100%);color:#141E33;box-shadow:0 10px 22px rgba(201,164,92,.26)}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:95;transform:translate(-50%,12px);opacity:0;pointer-events:none;max-width:calc(100% - 32px);padding:11px 16px;border-radius:12px;background:rgba(16,26,47,.94);color:#FBF7EE;font-size:12.5px;font-weight:700;text-align:center;line-height:1.45;transition:opacity .2s ease,transform .2s ease}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-body.admin-on > .top, body.admin-on > main, body.admin-on > .foot{display:none}
+body.admin-on > .top, body.admin-on > main, body.admin-on > .foot, body.admin-on > .thought-wrap{display:none}
 
 /* ================= 넓은 화면 ================= */
 @media (min-width:560px){
@@ -964,6 +1027,23 @@ body.admin-on > .top, body.admin-on > main, body.admin-on > .foot{display:none}
   </div>
 </main>
 
+<!-- ================= 내 생각 쓰기 · 우리 반 독서 문집 ================= -->
+<section class="wrap thought-wrap" id="my-thought" aria-labelledby="thoughtTitle">
+  <div class="card thought-card">
+    <header>
+      <span class="sec-kicker">내 생각 쓰기</span>
+      <h2 class="thought-title" id="thoughtTitle">📘 내 생각 쓰기 · 우리 반 독서 문집</h2>
+      <p class="thought-lead">학생들의 독후 활동·자기 생각 글을 모아 학원·반 이름으로 정식 종이책·전자책 문집을 제작합니다. <br><span class="thought-opt">(추가 옵션 · 별도 견적 · 협력: 도서출판 피플)</span></p>
+    </header>
+    <label class="thought-lab" for="thoughtInput">오늘 읽은 글에서 기억에 남는 한 줄, 내 생각을 자유롭게 적어 보세요.</label>
+    <textarea id="thoughtInput" class="thought-input" rows="4" maxlength="2000" placeholder="예: 훈민정음의 ‘자주’ 정신이 가장 인상 깊었다. 우리 말을 지키려는 마음이…"></textarea>
+    <div class="thought-foot">
+      <span class="thought-saved" id="thoughtSaved" aria-live="polite"></span>
+      <a class="thought-link" href="../bookclass-guide/">제작 문의: 070-8064-2844</a>
+    </div>
+  </div>
+</section>
+
 <!-- ================= 푸터 ================= -->
 <footer class="foot">
   <div class="wrap">
@@ -1026,6 +1106,7 @@ body.admin-on > .top, body.admin-on > main, body.admin-on > .foot{display:none}
             <button type="button" class="cfg-chip" data-mode="exam_key" aria-pressed="false">시험지 + 정답</button>
             <button type="button" class="cfg-chip on" data-mode="exam_key_exp" aria-pressed="true">시험지 + 정답 + 해설</button>
             <button type="button" class="cfg-chip" data-mode="key_exp" aria-pressed="false">정답 + 해설</button>
+            <button type="button" class="cfg-chip" data-mode="note" aria-pressed="false">📘 핵심 개념·요약노트</button>
           </div>
         </div>
       </section>
@@ -1390,8 +1471,8 @@ var WS_K_SEQ = 'cch.classic.ws.seq.v1';
 var WS_K_CODE = 'cch.classic.ws.code.v1';
 var WS_K_MODE = 'cch.classic.ws.mode.v1';
 var WS_K_ACADEMY = 'cch.classic.ws.academy.v1';
-var MODES = ['exam','exam_key','exam_key_exp','key_exp'];
-var MODE_LABEL = { exam:'시험지만', exam_key:'시험지 + 정답', exam_key_exp:'시험지 + 정답 + 해설', key_exp:'정답 + 해설' };
+var MODES = ['exam','exam_key','exam_key_exp','key_exp','note'];
+var MODE_LABEL = { exam:'시험지만', exam_key:'시험지 + 정답', exam_key_exp:'시험지 + 정답 + 해설', key_exp:'정답 + 해설', note:'📘 핵심 개념·요약노트' };
 function wsCleanAcademy(s){ return String(s == null ? '' : s).replace(/[<>\r\n\t]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24); }
 function wsCleanMode(m){ return MODES.indexOf(m) >= 0 ? m : 'exam_key_exp'; }
 var WS = { scope: 'all', count: 10, mode: wsCleanMode(LS.get(WS_K_MODE, 'exam_key_exp')), academy: wsCleanAcademy(LS.get(WS_K_ACADEMY, '')), sheet: null };
@@ -1680,6 +1761,61 @@ function wsDocHTML(sh){
     '<p class="sd-warn">' + WARN + '</p></footer>';
   return '<div class="sheet-doc">' + h + '</div>';
 }
+function wsNoteArticle(id, kicker){
+  var el = document.getElementById(id); if(!el) return '';
+  var c = el.cloneNode(true);
+  c.removeAttribute('id');
+  var rm = c.querySelectorAll('.voc-quiz, .old-note');
+  for(var i = rm.length - 1; i >= 0; i--){ if(rm[i].parentNode) rm[i].parentNode.removeChild(rm[i]); }
+  if(id.indexOf('-vocab') >= 0){
+    var ss = c.querySelectorAll('.sec-sub');
+    for(var k = ss.length - 1; k >= 0; k--){ if(ss[k].parentNode) ss[k].parentNode.removeChild(ss[k]); }
+  }
+  var ids = c.querySelectorAll('[id]');
+  for(var j = 0; j < ids.length; j++) ids[j].removeAttribute('id');
+  var ks = c.querySelector('.sec-kicker');
+  if(ks && kicker) ks.textContent = kicker;
+  return c.outerHTML;
+}
+var WS_NOTE_WORKS = [
+  { sub: 'hun', cls: 'note-hun' },
+  { sub: 'yong', cls: 'note-yong' },
+  { sub: 'dok', cls: 'note-dok' }
+];
+function wsThoughtPrintHTML(){
+  var h = '<section class="note-thought">';
+  h += '<p class="note-thought-title">📘 내 생각 쓰기 · 우리 반 독서 문집</p>';
+  h += '<p class="note-thought-desc">학생들의 독후 활동·자기 생각 글을 모아 학원·반 이름으로 정식 종이책·전자책 문집을 제작합니다. (추가 옵션 · 별도 견적 · 협력: 도서출판 피플)</p>';
+  h += '<p class="note-thought-lab">내 생각 한 줄 정리</p>';
+  h += '<div class="note-thought-lines"><span></span><span></span><span></span><span></span></div>';
+  h += '<p class="note-thought-contact">제작 문의: 070-8064-2844 · chaminjae.or.kr/peopleworks/bookclass-guide/</p>';
+  h += '</section>';
+  return h;
+}
+function wsNoteDocHTML(sh){
+  var scope = sh.scope || WS.scope;
+  var works = WS_NOTE_WORKS.filter(function(w){ return scope === 'all' || scope === w.sub; });
+  var h = '';
+  h += '<header class="sd-head">';
+  h += '<div class="sd-brand"><span>피플원 내신자료 · 고전문학 고급</span><span>핵심 개념 · 요약노트</span></div>';
+  h += '<h1 class="sd-title">고전문학 고급 핵심 고전 3종 — 핵심 개념 · 요약노트</h1>';
+  h += '<p class="sd-type">' + escH(sh.type) + ' · ' + escH(sh.code) + '</p>';
+  h += '<p class="sd-sub">【' + escH(sh.scopeLabel) + '】 원문·현대어 대조 + 핵심 개념 + 어휘 ' + (works.length * 10) + '</p>';
+  h += '</header>';
+  h += '<div class="note-body">';
+  works.forEach(function(w){
+    h += '<section class="note-sec ' + w.cls + '">';
+    h += wsNoteArticle(w.sub + '-text', '01 · 원문 · 현대어 대조');
+    h += wsNoteArticle(w.sub + '-core', '핵심 개념');
+    h += wsNoteArticle(w.sub + '-vocab', '02 · 어휘 10단어');
+    h += '</section>';
+  });
+  h += '</div>';
+  h += wsThoughtPrintHTML();
+  h += '<footer class="sd-foot"><div class="sdf-row"><span>' + FOOT + '</span><span>' + escH(wsAcademyLine(sh)) + '</span></div>' +
+    '<p class="sd-warn">' + WARN + '</p></footer>';
+  return '<div class="sheet-doc note-doc">' + h + '</div>';
+}
 function wsPaintChips(){
   $all('#cfgScope .cfg-chip').forEach(function(b){
     var on = b.getAttribute('data-scope') === WS.scope;
@@ -1706,7 +1842,7 @@ function renderWorksheet(){
   wsPaintChips();
   if(!WS.sheet) WS.sheet = buildWorksheet();
   wsPaintBank();
-  var html = wsDocHTML(WS.sheet);
+  var html = wsCleanMode(WS.sheet.mode) === 'note' ? wsNoteDocHTML(WS.sheet) : wsDocHTML(WS.sheet);
   var wm = wsWmText(WS.sheet);
   var pv = document.getElementById('sheetPreview');
   if(pv) pv.innerHTML = '<div class="wm-layer" aria-hidden="true"><div class="wm-in">' + wsWmTilesHTML(wm, 24) + '</div></div>' + html;
@@ -1832,6 +1968,22 @@ SUBS.forEach(function(sub){ renderVocab(sub); bindVocab(sub); renderQuiz(sub); }
       if(el) el.scrollIntoView();
     }, 80);
   }
+})();
+
+/* ================= 내 생각 쓰기 · 우리 반 독서 문집 ================= */
+(function initThought(){
+  var el = document.getElementById('thoughtInput'); if(!el) return;
+  var K = 'cch.classic.thought.v1', tag = document.getElementById('thoughtSaved'), timer = null;
+  var saved = LS.get(K, '');
+  if(saved) el.value = saved;
+  el.addEventListener('input', function(){
+    LS.set(K, el.value);
+    if(tag){
+      tag.textContent = '이 기기에 저장되었어요';
+      if(timer) clearTimeout(timer);
+      timer = setTimeout(function(){ tag.textContent = ''; }, 1500);
+    }
+  });
 })();
 
 /* 테스트용 핸들 */
