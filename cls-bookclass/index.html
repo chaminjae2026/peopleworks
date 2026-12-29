@@ -133,6 +133,8 @@ button{font-family:inherit;cursor:pointer}
 .c-title{font-family:var(--serif);font-size:18px;font-weight:700;color:#FBF7EE;letter-spacing:-.005em;line-height:1.32}
 .c-tag{display:inline-block;margin-left:2px;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--gold-2);border:1px solid rgba(201,164,92,.5);border-radius:999px;padding:2px 7px 1px;vertical-align:2px;background:rgba(201,164,92,.1);line-height:1.35;white-space:nowrap}
 .c-tag.lv-high{color:#141E33;background:linear-gradient(180deg,#E6CD96 0%,#C9A45C 100%);border-color:transparent;font-weight:800}
+.c-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.c-tags .c-tag{margin-left:0}
 .c-meta{font-size:12px;line-height:1.45;color:rgba(228,203,147,.86);letter-spacing:.01em}
 .c-flag{align-self:flex-start;margin-top:4px;display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;letter-spacing:.02em;
   line-height:1.3;color:var(--gold-2);border:1px solid rgba(201,164,92,.45);border-radius:999px;padding:4px 8px 3px;background:rgba(201,164,92,.08)}
@@ -266,9 +268,9 @@ button{font-family:inherit;cursor:pointer}
     </header>
 
     <div class="catbar" role="group" aria-label="4대 카테고리 선택">
-      <button type="button" class="cat-tab cat-all is-on" data-tab="all" aria-pressed="true"><span class="cat-name">전체</span><span class="cnt">20개</span></button>
+      <button type="button" class="cat-tab cat-all is-on" data-tab="all" aria-pressed="true"><span class="cat-name">전체</span><span class="cnt">39개</span></button>
       <button type="button" class="cat-tab" data-tab="novel" aria-pressed="false"><span class="cat-name">1. 고전·근대소설</span><span class="cnt">11편</span></button>
-      <button type="button" class="cat-tab" data-tab="poetry" aria-pressed="false"><span class="cat-name">2. 시(詩)</span><span class="cnt">1편</span></button>
+      <button type="button" class="cat-tab" data-tab="poetry" aria-pressed="false"><span class="cat-name">2. 시(詩)</span><span class="cnt">20편</span></button>
       <button type="button" class="cat-tab" data-tab="grammar" aria-pressed="false"><span class="cat-name">3. 문법</span><span class="cnt">6호</span></button>
       <button type="button" class="cat-tab" data-tab="vocab" aria-pressed="false"><span class="cat-name">4. 어휘</span><span class="cnt">2종</span></button>
     </div>
@@ -389,19 +391,20 @@ button{font-family:inherit;cursor:pointer}
       </section>
 
       <section class="group" id="grpPoetry" data-cat="poetry" data-unit="편" aria-labelledby="ghPoetry">
-        <h2 class="group-head" id="ghPoetry"><span class="gh-ico" aria-hidden="true">🪶</span>2. 시(詩)<span class="gh-count">1편</span></h2>
+        <h2 class="group-head" id="ghPoetry"><span class="gh-ico" aria-hidden="true">🪶</span>2. 시(詩)<span class="gh-count">20편</span></h2>
         <div class="cards" id="poetryCards">
-        <a class="card card-feat" data-group="poetry" data-level="mid" data-title="윤동주 《서시》 · 김소월 《진달래꽃》" href="../cls-poetry/">
-          <span class="c-no" aria-hidden="true">시 1</span>
+        <a class="card card-feat" data-group="poetry" data-level="mid high" data-count="20" data-count-mid="10" data-count-high="10" data-title="한국 대표 시 20선" href="../cls-poetry/">
+          <span class="c-no" aria-hidden="true">시 20</span>
           <span class="c-body">
-            <span class="c-title">윤동주 《서시》 · <br>김소월 《진달래꽃》 <span class="c-tag">중급</span></span>
-            <span class="c-meta">시(詩) 감상 1호 · 2편 · 낭독 4트랙</span>
-            <span class="c-flag">수채화 삽화 · 시어 풀이 · 실전 퀴즈</span>
+            <span class="c-title">한국 대표 시 20선</span>
+            <span class="c-tags"><span class="c-tag">중급 10편</span><span class="c-tag lv-high">고급 10편</span></span>
+            <span class="c-meta">서시 · 진달래꽃 · 고전 시조</span>
+            <span class="c-flag">낭독 22트랙 · 퀴즈 100문항 · 수채화 삽화</span>
           </span>
           <span class="c-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
         </a>
         </div>
-        <p class="group-empty" hidden>고급 시 준비 중</p>
+        <p class="group-empty" hidden>이 난이도 시 준비 중</p>
       </section>
 
       <section class="group" id="grpGrammar" data-cat="grammar" data-unit="호" aria-labelledby="ghGrammar">
@@ -553,12 +556,12 @@ button{font-family:inherit;cursor:pointer}
       <button type="button" class="plan-opt" data-plan-opt="lit" aria-pressed="false">
         <span class="po-top">📚 문학 플랜</span>
         <span class="po-sub">스탠다드 · 프리미엄</span>
-        <span class="po-state">중급 10편 + 시(詩) 열림</span>
+        <span class="po-state">중급 10편 + 시(詩) 20편 열림</span>
       </button>
       <button type="button" class="plan-opt" data-plan-opt="max" aria-pressed="false">
         <span class="po-top">👑 통합형 MAX</span>
         <span class="po-sub">문학 + 문법 + 어휘 전체</span>
-        <span class="po-state">20개 콘텐츠 모두 열림</span>
+        <span class="po-state">39개 콘텐츠 모두 열림</span>
       </button>
     </div>
     <div class="share-box">
@@ -676,9 +679,6 @@ button{font-family:inherit;cursor:pointer}
     });
     shareUrl.value = SHARE_BASE + '?plan=' + next;
     sharePlanTag.textContent = next === 'max' ? '통합형 MAX' : '문학 플랜';
-    if(opts && opts.save){
-      try{ localStorage.setItem(STORE_KEY, next); }catch(e){}
-    }
     if(opts && opts.syncUrl){
       try{
         var u = new URL(location.href);
@@ -688,15 +688,27 @@ button{font-family:inherit;cursor:pointer}
     }
   }
 
+  /* 주소에 ?plan=lit 이 명시된 경우에만 문학 플랜(잠금)으로 연다.
+     ?plan=max · plan 파라미터가 없는 기본 링크는 늘 통합형 MAX(전체 열림).
+     예전에 브라우저에 남은 clsBookclassPlan 저장값은 읽지 않고 지운다. */
   function readInitialPlan(){
-    var q = null;
-    try{ q = new URLSearchParams(location.search).get('plan'); }catch(e){}
-    if(q === 'lit' || q === 'max') return q;
-    try{
-      var saved = localStorage.getItem(STORE_KEY);
-      if(saved === 'lit' || saved === 'max') return saved;
-    }catch(e){}
-    return 'max';
+    var q = '';
+    try{ q = new URLSearchParams(location.search).get('plan') || ''; }catch(e){}
+    try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+    return (q === 'lit') ? 'lit' : 'max';
+  }
+
+  function cardTotal(card){
+    var n = parseInt(card.getAttribute('data-count') || '', 10);
+    return isNaN(n) ? 1 : n;
+  }
+  function cardLevels(card){
+    return (card.getAttribute('data-level') || '').split(/\s+/);
+  }
+  function cardLevelCount(card, level){
+    if(cardLevels(card).indexOf(level) === -1) return 0;
+    var n = parseInt(card.getAttribute('data-count-' + level) || '', 10);
+    return isNaN(n) ? cardTotal(card) : n;
   }
 
   /* ---------------- 4대 카테고리 + 난이도 필터 ---------------- */
@@ -713,10 +725,11 @@ button{font-family:inherit;cursor:pointer}
     levelBar.hidden = false;
     var meta = CAT_META[state.tab] || { levels: ['중급', '고급'] };
     var cards = $all('.card', sec);
-    var counts = { all: cards.length, mid: 0, high: 0 };
+    var counts = { all: 0, mid: 0, high: 0 };
     cards.forEach(function(c){
-      var lv = c.getAttribute('data-level');
-      if(lv === 'mid' || lv === 'high') counts[lv]++;
+      counts.all += cardTotal(c);
+      counts.mid += cardLevelCount(c, 'mid');
+      counts.high += cardLevelCount(c, 'high');
     });
     levelBtns.forEach(function(btn){
       var key = btn.getAttribute('data-level');
@@ -739,9 +752,9 @@ button{font-family:inherit;cursor:pointer}
       var cards = $all('.card', sec);
       var shown = 0;
       cards.forEach(function(c){
-        var ok = (useLevel === 'all') || (c.getAttribute('data-level') === useLevel);
+        var ok = (useLevel === 'all') || (cardLevels(c).indexOf(useLevel) !== -1);
         c.hidden = !ok;
-        if(ok) shown++;
+        if(ok) shown += (useLevel === 'all') ? cardTotal(c) : cardLevelCount(c, useLevel);
       });
       var cnt = $('.gh-count', sec);
       if(cnt) cnt.textContent = shown + (sec.getAttribute('data-unit') || '편');
@@ -872,7 +885,7 @@ button{font-family:inherit;cursor:pointer}
     btn.addEventListener('click', function(){
       var next = btn.getAttribute('data-plan-opt');
       if(next === state.plan) return;
-      applyPlan(next, { save: true, syncUrl: true });
+      applyPlan(next, { syncUrl: true });
       toast(next === 'max' ? '통합형 MAX' : '문학 플랜');
     });
   });
