@@ -133,21 +133,6 @@
 /* ── 가치 비교 ─────────────────────────────────────────── */
 .compare-col li b { color: var(--navy-1); font-weight: 800; }
 .compare-col.is-new li b { color: var(--gold-2); }
-.cmp-bar {
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
-  margin-top: 14px; padding: 16px 18px; border-radius: 20px;
-  background: var(--paper); border: 1px solid var(--line);
-}
-.cmp-bar > div { min-width: 0; }
-.cmp-bar small { display: block; font-size: 12px; font-weight: 750; color: var(--muted); }
-.cmp-bar b { display: block; margin-top: 2px; font-size: clamp(20px, 2.6vw, 28px); font-weight: 800; letter-spacing: -0.04em; color: var(--navy-1); line-height: 1.2; }
-.cmp-bar b em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 0; margin-left: 4px; }
-.cmp-bar .is-win { text-align: right; }
-.cmp-bar .is-win b { color: var(--part-ink); }
-.cmp-vs {
-  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
-  background: var(--navy-1); color: var(--gold-2); font-size: 12px; font-weight: 800; letter-spacing: 0.02em;
-}
 
 /* ── 요금표 ────────────────────────────────────────────── */
 .price .amt small { font-size: 13px; }
@@ -303,9 +288,6 @@
   .road-step b { font-size: 21px; }
   .road-step.is-gold b { font-size: 17px; }
   .included ul { grid-template-columns: 1fr; gap: 9px; }
-  .cmp-bar { grid-template-columns: 1fr; gap: 8px; text-align: left; padding: 14px 14px; }
-  .cmp-bar .is-win { text-align: left; }
-  .cmp-vs { width: 34px; height: 34px; font-size: 11px; }
   .fld-grid { grid-template-columns: 1fr; gap: 10px; }
   .apply-card, .apply-actions { padding: 18px 16px 16px; border-radius: 18px; }
   .kd-other .other-chips { grid-template-columns: 1fr; }
@@ -619,12 +601,6 @@
 .kd-max-box b { display: block; font-size: 13px; font-weight: 800; color: var(--gold-2); letter-spacing: -0.02em; line-height: 1.45; }
 .kd-max-box p { margin-top: 5px; font-size: 12.5px; line-height: 1.6; color: var(--on-navy); }
 .kd-max-box p b { display: inline; font-size: inherit; color: #FFFFFF; font-weight: 800; }
-.kd-max-cmp { margin-top: 7px !important; padding-top: 7px; border-top: 1px dashed rgba(231, 183, 110, 0.35); color: var(--gold-2) !important; font-weight: 750; }
-.kd-max-cmp b { color: var(--gold-2) !important; font-weight: 800; }
-
-/* 클래스카드 MAX 비교 바 */
-.cmp-bar.kd-vs-classcard { margin-top: 16px; }
-.cmp-bar.kd-vs-classcard .is-win b em { color: #8A5A14; font-weight: 800; }
 
 /* 요금 계산기 — 요금제 토글 + 3단 결과 */
 .kc-plans { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
