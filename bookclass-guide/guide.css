@@ -237,6 +237,11 @@ body.bg-page {
   margin-top: 9px; padding: 9px 11px; border-radius: 12px;
   background: #0f1f3d; color: #f3dca8; font-size: 11.5px; font-weight: 750; line-height: 1.35;
 }
+.bg-req-tag {
+  display: flex; align-items: center; justify-content: center; height: 32px; margin-top: 7px;
+  border-radius: 11px; background: #fffdf8; border: 1px dashed #d2b06a;
+  color: #7e5a1b; font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em;
+}
 .bg-move b { color: #fff; font-weight: 800; }
 .bg-move em { font-style: normal; white-space: nowrap; font-weight: 800; color: #e3c88f; }
 
@@ -444,6 +449,37 @@ body.bg-page {
 }
 .bg-steps li:last-child .bg-step-arrow { display: none; }
 
+/* ── 06 · 독서 수행평가 대비 · 맞춤 발문 요청 ─────────── */
+.bg-er-h2 em { white-space: nowrap; }
+.bg-er-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bg-er-steps p a {
+  color: var(--gold-ink); font-weight: 800;
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.bg-er-foot {
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 10px;
+  margin-top: 14px;
+}
+.bg-er-example {
+  display: flex; flex-direction: column; justify-content: center; gap: 3px;
+  border-radius: 14px; padding: 12px 14px;
+  background: #0f1f3d; color: #fff;
+}
+.bg-er-tag {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #e3c88f;
+}
+.bg-er-example p { font-size: 12.5px; font-weight: 750; line-height: 1.5; color: #fff; }
+.bg-er-safe {
+  margin: 0; border-radius: 14px; padding: 12px 14px;
+  background: #eaf3df; border: 1px solid #bcd4a1;
+  font-size: 12.5px; line-height: 1.6; color: #3f5a24;
+}
+.bg-er-safe b {
+  display: inline-block; margin-right: 4px; padding: 1px 6px; border-radius: 5px;
+  background: #3f5a24; color: #f3f8ea; font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em;
+  vertical-align: 1px; white-space: nowrap;
+}
+
 /* ── 마무리 CTA ────────────────────────────────────────── */
 .bg-cta { padding: 42px 0 30px; }
 .bg-cta-box {
@@ -501,6 +537,8 @@ body.bg-page {
   .bg-plans { grid-template-columns: 1fr; }
   .bg-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bg-steps .bg-step-arrow { display: none; }
+  .bg-er-steps { grid-template-columns: 1fr; }
+  .bg-er-foot { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .bg-hero { padding: 32px 0 40px; }
