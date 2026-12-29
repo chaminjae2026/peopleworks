@@ -245,7 +245,20 @@ button{font-family:inherit;cursor:pointer}
 .admin-price .ap-main{margin:4px 0 0;font-size:13.5px;font-weight:700;color:var(--gold-2);line-height:1.4}
 .admin-price .ap-main small{font-weight:600;font-size:11px;color:rgba(248,244,236,.7)}
 .admin-price .ap-ex{margin:4px 0 0;font-size:11.5px;color:rgba(248,244,236,.8);line-height:1.45}
-@media (prefers-reduced-motion:reduce){.card,.link-pill,.tab{transition:none}}
+/* ---------- A4 시험지 문제은행 바로 뽑기 ---------- */
+.ws-pick{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(16,26,47,.2)}
+.ws-head{margin:0;font-size:12.5px;font-weight:800;letter-spacing:.01em;color:var(--ink);line-height:1.4}
+.ws-sub{margin:3px 0 9px;font-size:11px;line-height:1.45;color:var(--muted)}
+.ws-list{display:grid;gap:7px}
+.ws-item{display:flex;align-items:center;gap:10px;min-height:52px;padding:9px 10px;border-radius:13px;background:#fff;border:1.5px solid rgba(16,26,47,.16);color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:border-color .15s ease,box-shadow .15s ease,transform .12s ease}
+.ws-item:active{transform:scale(.985);border-color:var(--gold);box-shadow:0 6px 14px rgba(201,164,92,.18)}
+.ws-item:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ws-ico{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--navy);color:var(--gold-2);font-size:15px;line-height:1}
+.ws-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ws-txt b{font-size:13px;font-weight:700;line-height:1.3;letter-spacing:-.01em;word-break:keep-all}
+.ws-txt small{font-size:11px;line-height:1.35;color:var(--muted);word-break:keep-all}
+.ws-go{flex:none;font-size:14px;font-weight:800;line-height:1;color:var(--gold-ink)}
+@media (prefers-reduced-motion:reduce){.card,.link-pill,.tab,.ws-item{transition:none}}
 </style>
 </head>
 <body data-plan="max">
@@ -568,6 +581,32 @@ button{font-family:inherit;cursor:pointer}
       <p class="share-label">학생용 허브 링크 <span id="sharePlanTag">통합형 MAX</span></p>
       <textarea id="shareUrl" readonly rows="2" aria-label="학생용 허브 링크"></textarea>
       <button type="button" class="admin-btn gold sm" id="btnCopyShare">🔗 링크 복사</button>
+    </div>
+    <div class="ws-pick" role="group" aria-labelledby="wsPickHead">
+      <p class="ws-head" id="wsPickHead">📄 A4 시험지 문제은행 바로 뽑기</p>
+      <p class="ws-sub">선생님용 · 누르면 해당 시험지 페이지로 바로 이동해요</p>
+      <div class="ws-list">
+        <a class="ws-item" href="../cls-naeshin-hg1/">
+          <span class="ws-ico" aria-hidden="true">📝</span>
+          <span class="ws-txt"><b>고1 공통국어 내신 변형</b><small>40문항 · 문학 + 비문학</small></span>
+          <span class="ws-go" aria-hidden="true">→</span>
+        </a>
+        <a class="ws-item" href="../cls-guunmong/?teacher=1">
+          <span class="ws-ico" aria-hidden="true">📖</span>
+          <span class="ws-txt"><b>《구운몽》 고등 심화</b><small>80문항 · 1~2단계 8파트</small></span>
+          <span class="ws-go" aria-hidden="true">→</span>
+        </a>
+        <a class="ws-item" href="../cls-poetry/?teacher=1">
+          <span class="ws-ico" aria-hidden="true">🪶</span>
+          <span class="ws-txt"><b>한국 대표 시 20선</b><small>110문항 · 중급 10편 + 고급 10편</small></span>
+          <span class="ws-go" aria-hidden="true">→</span>
+        </a>
+        <a class="ws-item" href="../cls-vocab/?teacher=1">
+          <span class="ws-ico" aria-hidden="true">🔤</span>
+          <span class="ws-txt"><b>중·고등 국어 어휘</b><small>120단어 무작위 출제</small></span>
+          <span class="ws-go" aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
     <div class="admin-price">
       <p class="ap-kicker">👑 요금제별 인원 구간 요금 <small>(부가세 별도)</small></p>
