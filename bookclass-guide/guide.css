@@ -65,6 +65,16 @@ body.bg-page {
   color: #f5e8c8;
   line-height: 1.45;
 }
+.bg-tagline em { font-style: normal; color: #e3c88f; white-space: nowrap; }
+.bg-trial {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  color: #c4bba8;
+  line-height: 1.5;
+}
+.bg-trial b { color: #f3dca8; font-weight: 800; }
 .bg-hero .hero-lead { margin-top: 12px; max-width: 50ch; }
 .bg-hero-tel {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
@@ -566,6 +576,7 @@ body.bg-page {
   .bg-hero { padding: 32px 0 40px; }
   .bg-hero h1 { font-size: clamp(29px, 7.8vw, 34px); }
   .bg-tagline { font-size: 15.5px; }
+  .bg-trial { font-size: 12.5px; }
   .bg-board { border-radius: 20px; padding: 16px 14px 13px; }
   .bg-sec { padding: 44px 0 6px; }
   .bg-sec + .bg-sec { padding-top: 30px; }
