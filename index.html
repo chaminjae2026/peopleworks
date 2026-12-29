@@ -1299,6 +1299,41 @@
     .bk-side { border-radius: 18px; padding: 18px 18px 18px; gap: 10px; }
     .bk-list b { font-size: 14.5px; }
   }
+
+  /* ============================================================
+     BOOKCLASS · 홍보·도입 안내 코너 카드 (→ ./bookclass-guide/)
+     ============================================================ */
+  .bkguide-card {
+    display: flex; align-items: center; gap: 18px;
+    margin-top: 22px; padding: 20px 22px; border-radius: 22px;
+    background: linear-gradient(120deg, #0c1c36 0%, #16335f 100%); color: #fff;
+    border: 1px solid rgba(231, 183, 110, 0.42); box-shadow: var(--shadow-m);
+    transition: transform .18s ease, box-shadow .2s ease;
+  }
+  .bkguide-card:hover { transform: translateY(-2px); box-shadow: 0 30px 60px -30px rgba(11, 19, 34, 0.55); }
+  .bkguide-ico {
+    flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 17px;
+    background: linear-gradient(180deg, #F6D9A4 0%, #E7B76E 100%); font-size: 28px;
+  }
+  .bkguide-txt { flex: 1 1 auto; min-width: 0; display: block; }
+  .bkguide-kicker { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; color: #E7B76E; }
+  .bkguide-title { display: block; margin-top: 3px; font-size: clamp(19px, 2.2vw, 24px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.3; color: #fff; }
+  .bkguide-sub { display: block; margin-top: 4px; font-size: 13.5px; font-weight: 600; color: #B9C8DF; line-height: 1.5; }
+  .bkguide-go {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: 46px; padding: 0 20px; border-radius: 999px; white-space: nowrap;
+    background: linear-gradient(180deg, #F6D9A4 0%, #E7B76E 100%); color: #2B1C05;
+    font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em;
+    box-shadow: 0 14px 28px -16px rgba(231, 183, 110, 0.65);
+  }
+  @media (max-width: 760px) {
+    .bkguide-card { flex-wrap: wrap; gap: 12px 14px; padding: 16px 15px 15px; border-radius: 18px; }
+    .bkguide-ico { width: 46px; height: 46px; border-radius: 13px; font-size: 22px; }
+    .bkguide-txt { flex-basis: calc(100% - 60px); }
+    .bkguide-title { font-size: 17.5px; }
+    .bkguide-sub { font-size: 12.5px; }
+    .bkguide-go { width: 100%; height: 46px; }
+  }
 </style>
 <!-- GA4 G-RXY6JMJJJ0 — Google Analytics 4 (2026-12-27) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RXY6JMJJJ0"></script>
@@ -1525,6 +1560,17 @@
         </a>
       </div>
     </div>
+
+    <!-- 📘 북클래스 홍보·도입 안내 (→ ./bookclass-guide/) -->
+    <a class="bkguide-card reveal" id="bkguide" href="./bookclass-guide/" aria-labelledby="bkguideTitle">
+      <span class="bkguide-ico" aria-hidden="true">📘</span>
+      <span class="bkguide-txt">
+        <span class="bkguide-kicker">BookClass · 홍보·도입 안내</span>
+        <b class="bkguide-title" id="bkguideTitle">📘 북클래스 홍보·도입 안내</b>
+        <span class="bkguide-sub">국어 수업·숙제·시험지까지 한 번에 — 선생님·학생 화면, 4대 영역, 3단 요금제, 활용법 4단계</span>
+      </span>
+      <span class="bkguide-go">바로 보기 <span aria-hidden="true">→</span></span>
+    </a>
   </div>
 </section>
 
