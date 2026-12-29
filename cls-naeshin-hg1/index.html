@@ -276,6 +276,7 @@ svg{display:block}
 .foot-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .foot-link,.foot-btn{min-height:42px;padding:0 13px;border-radius:10px;border:1px solid rgba(228,203,147,.3);background:rgba(248,244,236,.05);color:var(--gold-2);font-size:12px;font-weight:700}
 .foot-link:active,.foot-btn:active{background:rgba(228,203,147,.14)}
+.foot-law{margin:14px 0 0;font-size:12px;line-height:1.65;font-weight:700;color:rgba(248,244,236,.82);letter-spacing:.01em}
 .foot-copy{margin:18px 0 0;padding-top:14px;border-top:1px solid rgba(228,203,147,.16);font-size:10.5px;color:rgba(248,244,236,.5);letter-spacing:.01em}
 
 /* ================= 선생님 관리 · 시험지 ================= */
@@ -312,7 +313,7 @@ svg{display:block}
 .sheet-tip{margin:10px 2px 0;font-size:11px;line-height:1.5;color:var(--muted)}
 
 /* ===== 시험지 문서 (미리보기 + 인쇄) ===== */
-.sheet-doc{color:#000;background:#fff;font-family:var(--sans);word-break:keep-all;overflow-wrap:anywhere;line-height:1.55}
+.sheet-doc{position:relative;color:#000;background:#fff;font-family:var(--sans);word-break:keep-all;overflow-wrap:anywhere;line-height:1.55}
 .sd-head{border-bottom:2px solid #000;padding-bottom:7px;margin-bottom:9px}
 .sd-brand{display:flex;justify-content:space-between;gap:8px;font-size:8px;font-weight:700;letter-spacing:.06em;color:#000}
 .sd-title{margin:5px 0 0;text-align:center;font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.02em;line-height:1.3}
@@ -362,16 +363,136 @@ svg{display:block}
 .sd-a .akey{font-weight:700}
 .sd-a-foot{margin:8px 0 0;text-align:right;font-size:7.5px;color:#555}
 .sd-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:5px;border-top:1.5px solid #000;font-size:7.8px;font-weight:700;color:#000}
+.cfg-input{flex:1 1 auto;min-width:0;width:100%;height:40px;border-radius:10px;border:1.5px solid rgba(16,26,47,.16);background:#fff;padding:0 11px;font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--ink);outline:none}
+.cfg-input::placeholder{color:var(--muted);font-weight:600}
+.cfg-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.18)}
+.cfg-academy{align-items:center}
+.cfg-academy .cfg-label{flex:0 0 auto;padding-top:0;white-space:nowrap}
+.cfg-academy .cfg-label em{font-style:normal;font-weight:700;color:var(--muted);font-size:10.5px}
+.sd-wm{display:none}
+.sheet-paper .sd-wm{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.sheet-paper .sd-wm span{position:absolute;left:-15%;width:130%;text-align:center;transform:rotate(-28deg);font-size:16px;font-weight:800;letter-spacing:.04em;color:#000;opacity:.06;white-space:nowrap;line-height:1}
+.sheet-paper .sd-wm span:nth-child(1){top:8%}
+.sheet-paper .sd-wm span:nth-child(2){top:34%}
+.sheet-paper .sd-wm span:nth-child(3){top:60%}
+.sheet-paper .sd-wm span:nth-child(4){top:86%}
+.sd-law{margin:10px 0 0;font-size:8px;line-height:1.5;font-weight:800;color:#111;letter-spacing:-.01em;text-align:center}
+.sd-ans-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 10px;margin:7px 0 0;padding:0;list-style:none}
+.sd-ans-cell{display:flex;align-items:baseline;gap:4px;border-bottom:1px dotted #aaa;padding:2.5px 0;font-size:9.5px;font-weight:700;line-height:1.35;color:#000}
+.sd-ans-cell .qn{flex:0 0 auto;min-width:15px;font-weight:800}
+.sd-ans-cell .qv{flex:1 1 auto;min-width:0;word-break:break-all}
+.sd-quick-note{margin:7px 0 0;font-size:8px;font-weight:700;line-height:1.5;color:#222}
+.sd-mode-key .sd-key{margin-top:4px}
+.cfg-mode .cfg-chip{font-size:11.5px;padding:0 9px;min-height:36px}
+
+/* ===== 핵심 개념 · 요약노트 (A4) ===== */
+.note-doc{font-size:11.5px}
+.note-doc .note-sec{margin-top:12px}
+.note-doc .note-sec + .note-sec{margin-top:18px;padding-top:12px;border-top:1px dashed #888}
+.note-doc .sec{margin-top:0}
+.note-doc .sec + .sec{margin-top:14px}
+.note-doc .sec-head{margin:0 0 7px;padding-bottom:5px;border-bottom:1.5px solid #000}
+.note-doc .sec-kicker{display:inline-block;font-size:.74em;font-weight:800;letter-spacing:.1em;color:#000}
+.note-doc .sec-title{margin:2px 0 0;font-family:var(--serif);font-size:1.22em;font-weight:700;line-height:1.35;color:#000}
+.note-doc .sec-sub{margin:3px 0 0;font-size:.75em;color:#333;line-height:1.5}
+.note-doc .sub-h{margin:11px 0 5px;font-family:var(--serif);font-size:.91em;font-weight:700;color:#000;gap:2px 6px}
+.note-doc .sub-h em{font-size:.73em;color:#333}
+.note-doc .card,.note-doc .stanza,.note-doc .flow li,.note-doc .trap-list li,.note-doc .voc{background:#fff;color:#000;border:1px solid #555;border-radius:4px;box-shadow:none}
+.note-doc .info-card,.note-doc .contrast-card,.note-doc .topic-card,.note-doc .passage-card,.note-doc .author-card,.note-doc .exp-card,.note-doc .key-card,.note-doc .ego-card{padding:7px 9px}
+.note-doc .card,.note-doc .stanza,.note-doc .voc,.note-doc .flow li,.note-doc .trap-list li{break-inside:avoid;page-break-inside:avoid}
+.note-doc .info-grid{padding:0;margin:0}
+.note-doc .info-grid>div{display:flex;gap:8px;padding:4px 0;border-top:1px dotted #999}
+.note-doc .info-grid>div:first-child{border-top:none}
+.note-doc .info-grid dt{flex:0 0 52px;font-size:.71em;font-weight:800;color:#000;padding-top:1px}
+.note-doc .info-grid dd{font-size:.77em;line-height:1.5;color:#111}
+.note-doc .two-col{grid-template-columns:1fr 1fr;gap:6px}
+.note-doc .three-col{grid-template-columns:repeat(3,1fr);gap:6px}
+.note-doc .chips-grid{gap:5px}
+.note-doc .ego-card{border-left:2.5px solid #000;border-radius:4px}
+.note-doc .ego-card.alt{border-left-color:#000}
+.note-doc .ego-tag{display:inline-block;padding:1px 6px;border-radius:3px;background:#fff;border:1px solid #000;color:#000;font-size:.7em;font-weight:800}
+.note-doc .ego-quote{margin:4px 0 0;font-size:.77em;line-height:1.5;color:#000}
+.note-doc .ego-desc{margin:3px 0 0;font-size:.73em;line-height:1.5;color:#111}
+.note-doc .ct-row{gap:5px}
+.note-doc .ct-cell{background:#fff;border:1px solid #555;border-radius:4px;padding:5px 7px}
+.note-doc .ct-cell:nth-of-type(2){background:#fff}
+.note-doc .ct-cell b{font-size:.82em;color:#000}
+.note-doc .ct-cell span{font-size:.71em;color:#111}
+.note-doc .ct-cell em{font-size:.7em;color:#000}
+.note-doc .ct-vs{font-size:.7em;color:#000}
+.note-doc .timeline{margin-top:5px;padding-top:5px;border-top:1px dotted #999;font-size:.7em;color:#111}
+.note-doc .timeline small{font-size:.64em;color:#333}
+.note-doc .timeline i{color:#000}
+.note-doc .flow{gap:4px}
+.note-doc .flow li{padding:5px 7px;border-radius:4px;gap:6px}
+.note-doc .flow li b{background:#fff;border:1px solid #000;color:#000;border-radius:3px;padding:1px 5px;font-size:.7em}
+.note-doc .flow li:nth-child(4) b{background:#fff;color:#000}
+.note-doc .flow li span{font-size:.75em;color:#111}
+.note-doc .stanza{border-radius:4px}
+.note-doc .stanza li{padding:4px 8px;gap:6px;border-top:1px dotted #999}
+.note-doc .stanza b{flex:0 0 24px;font-size:.71em;color:#000}
+.note-doc .stanza span{font-size:.75em;line-height:1.5;color:#111}
+.note-doc .exp-card b{font-size:.78em;color:#000}
+.note-doc .exp-card span{font-size:.73em;color:#111}
+.note-doc .author-card{background:#fff;border:1px solid #000;color:#000}
+.note-doc .author-card h3{font-size:.82em;color:#000;margin:0 0 4px}
+.note-doc .author-card p{font-size:.75em;line-height:1.55;color:#111}
+.note-doc .topic-card{border-left:2.5px solid #000}
+.note-doc .topic-tag{background:#fff;border:1px solid #000;color:#000;font-size:.7em;border-radius:3px;padding:1px 5px}
+.note-doc .topic-card p{font-size:.82em;color:#000;margin:4px 0 0;line-height:1.5}
+.note-doc .key-no{font-size:.7em;color:#000}
+.note-doc .key-card h4{font-size:.83em;margin:0}
+.note-doc .key-card p{font-size:.73em;line-height:1.5;color:#111;margin:3px 0 0}
+.note-doc .key-card p b{color:#000}
+.note-doc .passage-card p{font-size:.75em;line-height:1.62;color:#111}
+.note-doc .passage-title{font-size:.87em;margin:0 0 4px;color:#000}
+.note-doc .pnum{background:#fff;border:1px solid #555;color:#000;font-size:.66em;border-radius:3px;padding:0 4px}
+.note-doc .st-box{padding:6px 8px;background:#fff;border:1px solid #555;border-radius:4px}
+.note-doc .st-box:nth-child(5){background:#fff;border-color:#000}
+.note-doc .st-tag{background:#fff;border:1px solid #000;color:#000;font-size:.7em;border-radius:3px;padding:1px 5px}
+.note-doc .st-box h4{margin:3px 0 2px;font-size:.82em;color:#000}
+.note-doc .st-box ul{font-size:.73em;line-height:1.5;color:#111;padding-left:14px}
+.note-doc .st-arrow{color:#000;font-size:.78em;padding:1px 0}
+.note-doc .trap-list{gap:4px}
+.note-doc .trap-list li{padding:5px 7px;border-radius:4px;gap:6px}
+.note-doc .trap-list li::before{flex:0 0 15px;height:15px;background:#fff;border:1px solid #000;color:#000;font-size:.66em}
+.note-doc .trap-list b{font-size:.77em;color:#000}
+.note-doc .trap-list span{font-size:.71em;color:#111;margin-top:0}
+.note-doc .voc-list{gap:4px}
+.note-doc .voc{padding:5px 8px;border-radius:4px}
+.note-doc .voc-head{gap:5px}
+.note-doc .voc-no{width:17px;height:17px;border-radius:3px;background:#fff;border:1px solid #000;color:#000;font-size:.66em}
+.note-doc .voc-w{font-size:.87em;color:#000}
+.note-doc .voc-m,.note-doc .voc-ex{margin:2px 0 0;font-size:.73em;line-height:1.5;color:#111}
+.note-doc .voc-lab{background:#fff;border:1px solid #555;color:#000;font-size:.64em;border-radius:3px;padding:0 4px}
+.note-doc .voc-ex q{color:#000}
 
 /* ===== 인쇄 ===== */
 #printArea{display:none}
+.print-wm{display:none}
 .print-foot{display:none}
 @media print{
   @page{size:A4;margin:13mm 12.5mm 17mm}
   html,body{background:#fff!important;color:#000!important;min-height:0!important}
   body > *:not(#printArea){display:none!important}
   #printArea{display:block!important;padding:0;margin:0;background:#fff;color:#000}
-  #printArea .print-foot{display:flex;justify-content:space-between;gap:8px;position:fixed;left:0;right:0;bottom:0;border-top:1px solid #000;padding-top:1.5pt;font-size:7.4pt;font-weight:700;color:#000;background:#fff}
+  #printArea .print-wm{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+  #printArea .print-wm span{position:absolute;left:-22%;width:144%;text-align:center;transform:rotate(-28deg);font-size:15pt;font-weight:800;letter-spacing:.04em;color:#000;opacity:.06;white-space:nowrap;line-height:1}
+  #printArea .print-wm span:nth-child(1){top:10%}
+  #printArea .print-wm span:nth-child(2){top:43%}
+  #printArea .print-wm span:nth-child(3){top:76%}
+  #printArea .print-wm .pw-hide{display:none}
+  #printArea .sd-wm{display:none!important}
+  #printArea .sd-law{display:none!important}
+  #printArea .print-tbl{display:table;width:100%;border-collapse:collapse}
+  #printArea .print-tbl>tbody>tr>td,#printArea .print-tbl>tfoot>tr>td{padding:0;border:none;vertical-align:top}
+  #printArea .print-foot{display:block;position:static;border-top:1px solid #000;padding-top:1.5pt;font-size:7.4pt;font-weight:700;color:#000;background:#fff;line-height:1.4}
+  #printArea .print-foot .pf-law{display:block;font-size:7.4pt;font-weight:800;letter-spacing:-.01em;margin-bottom:.8pt}
+  #printArea .print-foot .pf-row{display:block}
+  #printArea .sd-ans-grid{gap:2pt 8pt;margin-top:6pt}
+  #printArea .sd-ans-cell{font-size:8.8pt;padding:1.8pt 0}
+  #printArea .sd-quick-note{font-size:7.4pt;margin-top:5pt}
+  #printArea .sd-mode-key .sd-key{break-before:auto;page-break-before:auto;margin-top:0}
   #printArea .sheet-doc{font-size:9.8pt;line-height:1.5;padding:0;margin:0;max-width:none}
   #printArea .sd-head{padding-bottom:5pt;margin-bottom:6pt;border-bottom-width:1.5pt}
   #printArea .sd-brand{font-size:8pt}
@@ -402,6 +523,10 @@ svg{display:block}
   #printArea .sd-type{font-size:8.6pt;margin-top:3pt;padding:1pt 8pt}
   #printArea .sd-key-type{font-size:8.2pt;margin-bottom:5pt}
   #printArea .sd-foot{display:none!important}
+  #printArea .sd-a-foot{display:none!important}
+  #printArea .note-doc{font-size:9.4pt;line-height:1.5}
+  #printArea .note-doc .note-sec + .note-sec{padding-top:0;border-top:none}
+  #printArea .note-both .note-non{break-before:page;page-break-before:always}
 }
 
 /* ================= PIN 모달 · 토스트 ================= */
@@ -704,6 +829,7 @@ body.admin-on > .top, body.admin-on > main, body.admin-on > .foot{display:none}
       <button type="button" class="foot-btn" id="btnAdminFoot">🔒 선생님 관리</button>
     </div>
     <p class="foot-meta">주식회사 피플원 · chaminjae.or.kr/peopleworks/cls-naeshin-hg1/</p>
+    <p class="foot-law">※ 본 자료의 무단 복제·캡처·재배포·타 학원 공유는 저작권법 위반이며, 적발 시 민·형사상 법적 책임을 묻습니다.</p>
     <p class="foot-copy">© 주식회사 피플원 · 피플원 내신자료</p>
   </div>
 </footer>
@@ -719,6 +845,9 @@ body.admin-on > .top, body.admin-on > main, body.admin-on > .foot{display:none}
   <div class="av-body">
     <div class="av-wrap">
       <section class="ws-config" aria-label="시험지 설정">
+        <div class="cfg-row cfg-academy"><label class="cfg-label" for="wsAcademy">학원명 <em>(워터마크용)</em></label>
+          <div class="cfg-chips"><input type="text" class="cfg-input" id="wsAcademy" maxlength="24" autocomplete="off" placeholder="예: ○○국어학원" aria-label="학원명 (워터마크용)"></div>
+        </div>
         <div class="cfg-row"><span class="cfg-label">범위</span>
           <div class="cfg-chips" id="cfgScope" role="group" aria-label="범위">
             <button type="button" class="cfg-chip on" data-scope="all" aria-pressed="true">통합</button>
@@ -733,7 +862,15 @@ body.admin-on > .top, body.admin-on > main, body.admin-on > .foot{display:none}
             <button type="button" class="cfg-chip" data-count="20" aria-pressed="false">20문항</button>
           </div>
         </div>
-        <label class="cfg-check" for="wsKey"><input type="checkbox" id="wsKey" checked> 정답지 · 해설 포함 (마지막 장)</label>
+        <div class="cfg-row"><span class="cfg-label">출력 구성</span>
+          <div class="cfg-chips cfg-mode" id="cfgMode" role="group" aria-label="출력 구성">
+            <button type="button" class="cfg-chip" data-mode="exam" aria-pressed="false">시험지만</button>
+            <button type="button" class="cfg-chip" data-mode="exam_ans" aria-pressed="false">시험지 + 정답</button>
+            <button type="button" class="cfg-chip on" data-mode="full" aria-pressed="true">시험지 + 정답 + 해설</button>
+            <button type="button" class="cfg-chip" data-mode="key" aria-pressed="false">정답 + 해설</button>
+            <button type="button" class="cfg-chip" data-mode="note" aria-pressed="false">📘 핵심 개념·요약노트</button>
+          </div>
+        </div>
       </section>
       <div class="bank-bar">
         <span id="bankStatus">문제은행 40문항 · 남은 새 문제 40문항</span>
@@ -2057,15 +2194,27 @@ pinInput.addEventListener('input', function(){
 pinModal.addEventListener('click', function(e){ if(e.target === pinModal) closePin(); });
 
 /* ================= A4 흑백 시험지 · 문제은행 ================= */
-var WS = { scope: 'all', count: 10, key: true, sheet: null };
+var WS = { scope: 'all', count: 10, mode: 'full', sheet: null, academy: '' };
+var WS_MODE_LABEL = { exam: '시험지만', exam_ans: '시험지 + 정답', full: '시험지 + 정답 + 해설', key: '정답 + 해설', note: '📘 핵심 개념·요약노트' };
+function wsModeLabel(m){ return WS_MODE_LABEL[m] || WS_MODE_LABEL.full; }
 var WS_K_USED = 'hg1.naeshin.ws.used.v1';
 var WS_K_PREV = 'hg1.naeshin.ws.prev.v1';
 var WS_K_SEQ = 'hg1.naeshin.ws.seq.v1';
 var WS_K_CODE = 'hg1.naeshin.ws.code.v1';
+var WS_K_ACADEMY = 'hg1.naeshin.ws.academy.v1';
+var WS_LAW = '※ 본 자료의 무단 복제·캡처·재배포·타 학원 공유는 저작권법 위반이며, 적발 시 민·형사상 법적 책임을 묻습니다.';
+try{ WS.academy = String(LS.get(WS_K_ACADEMY, '') || '').replace(/\s+/g, ' ').trim().slice(0, 24); }catch(e){}
 var WS_TYPE_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 var WS_OPT_REF = /(위\s*(내용|글|보기|문장)|앞의\s*(내용|글|보기)|보기\s*중|ㄱ\s*[,·]\s*ㄴ|[①-⑤]|모두\s*(고른|옳|해당|포함|정답|넣|들어)|고른\s*것|해당\s*없)/;
 
 function escH(s){ return esc(s); }
+function wsAcadName(){ var a = String(WS.academy || '').replace(/\s+/g, ' ').trim(); return a || '피플원 정품'; }
+function wsFootMain(sh){ return '피플원 내신자료 · ' + wsAcadName() + ' · ' + sh.type + ' · ' + sh.code + ' · 주식회사 피플원'; }
+function wsWmText(sh){ return '피플원 내신자료 · ' + wsAcadName() + ' · ' + sh.type + ' · ' + sh.code; }
+function wsWmSpans(sh, n){ var t = escH(wsWmText(sh)), out = ''; for(var i = 0; i < n; i++) out += '<span>' + t + '</span>'; return out; }
+function wsPrintHead(sh){ return '<div class="print-wm" aria-hidden="true">' + wsWmSpans(sh, 3) + '</div>'; }
+function wsPrintFoot(sh){ return '<div class="print-foot"><span class="pf-law">' + escH(WS_LAW) + '</span><span class="pf-row">' + escH(wsFootMain(sh)) + '</span></div>'; }
+function wsPrintArea(sh, html){ return wsPrintHead(sh) + '<table class="print-tbl"><tfoot><tr><td>' + wsPrintFoot(sh) + '</td></tr></tfoot><tbody><tr><td>' + html + '</td></tr></tbody></table>'; }
 function shuffleArr(a){
   for(var i = a.length - 1; i > 0; i--){
     var j = Math.floor(Math.random() * (i + 1));
@@ -2204,7 +2353,7 @@ function buildWorksheet(){
   var items = picks.map(function(q, idx){ return buildWsItem(q, idx + 1); });
   return {
     scope: WS.scope, count: items.length, requested: WS.count, poolSize: poolSizeSum,
-    key: !!WS.key, type: wsNextType(), code: wsNextCode(),
+    mode: WS.mode, type: wsNextType(), code: wsNextCode(),
     overlap: overlap, recycled: recycled, newCount: newCount, items: items,
     note: overlap === 0 ? '직전 중복 제외 출제' : ('직전과 ' + overlap + '문항 겹침'),
     scopeLabel: wsScopeLabel(WS.scope)
@@ -2246,15 +2395,16 @@ function wsKeyItemHTML(it){
 }
 function wsDocHTML(sh){
   var h = '';
+  var showQ = sh.mode !== 'key', showQuick = sh.mode === 'exam_ans', showKey = (sh.mode === 'full' || sh.mode === 'key');
   h += '<header class="sd-head">';
   h += '<div class="sd-brand"><span>피플원 내신자료 · 고1 공통국어</span><span>문학 + 비문학 내신 변형</span></div>';
   h += '<h1 class="sd-title">고1 공통국어 내신 변형 시험지</h1>';
   h += '<p class="sd-type">' + escH(sh.type) + ' · ' + escH(sh.code) + '</p>';
   h += '<p class="sd-sub">【' + escH(sh.scopeLabel) + '】 ' + sh.count + '문항 · 문항당 5점 / ' + (sh.count * 5) + '점</p>';
-  h += '<div class="sd-info"><span class="sd-field">학년 / 반 <i></i></span><span class="sd-field">이름 <i></i></span><span class="sd-field">날짜 <i></i></span><span class="sd-field score">점수 <i></i> / ' + (sh.count * 5) + '</span></div>';
+  if(showQ) h += '<div class="sd-info"><span class="sd-field">학년 / 반 <i></i></span><span class="sd-field">이름 <i></i></span><span class="sd-field">날짜 <i></i></span><span class="sd-field score">점수 <i></i> / ' + (sh.count * 5) + '</span></div>';
   h += '</header>';
-  var lit = sh.items.filter(function(it){ return it.sub === 'lit'; });
-  var non = sh.items.filter(function(it){ return it.sub === 'non'; });
+  var lit = showQ ? sh.items.filter(function(it){ return it.sub === 'lit'; }) : [];
+  var non = showQ ? sh.items.filter(function(it){ return it.sub === 'non'; }) : [];
   if(lit.length){
     h += '<section class="sd-sec">';
     h += '<h2 class="sd-sec-title">[문학] 윤동주, 〈쉽게 씌어진 시〉 — 문항 ' + lit[0].no + '~' + lit[lit.length - 1].no + '</h2>';
@@ -2272,19 +2422,64 @@ function wsDocHTML(sh){
     non.forEach(function(it){ h += wsItemHTML(it); });
     h += '</ol></section>';
   }
-  if(sh.key){
-    h += '<div class="sd-pgbreak"><span>정답 및 해설</span></div>';
+  if(showQuick){
+    var hasShort = false;
+    h += '<div class="sd-pgbreak"><span>빠른 정답표</span></div>';
+    h += '<section class="sd-key sd-quick">';
+    h += '<h2 class="sd-key-title">빠른 정답표</h2>';
+    h += '<p class="sd-key-type">' + escH(sh.type) + ' · ' + escH(sh.code) + ' · ' + escH(sh.scopeLabel) + ' · ' + sh.count + '문항</p>';
+    h += '<div class="sd-ans-grid">';
+    sh.items.forEach(function(it){
+      var a;
+      if(it.kind === 'short'){ hasShort = true; a = '서술형'; }
+      else if(it.kind === 'ox'){ a = it.ans === 0 ? '○' : '✕'; }
+      else { a = CIRC[it.ans]; }
+      h += '<span class="sd-ans-cell"><b class="qn">' + it.no + '.</b><span class="qv">' + escH(a) + '</span></span>';
+    });
+    h += '</div>';
+    if(hasShort) h += '<p class="sd-quick-note">※ 서술형 문항의 모범답안·채점 기준은 ‘시험지 + 정답 + 해설’ 출력에 포함됩니다.</p>';
+    h += '</section>';
+  }
+  if(showKey){
+    if(showQ) h += '<div class="sd-pgbreak"><span>정답 및 해설</span></div>';
     h += '<section class="sd-key">';
     h += '<h2 class="sd-key-title">정답 및 해설</h2>';
     h += '<p class="sd-key-type">' + escH(sh.type) + ' · ' + escH(sh.code) + ' · ' + escH(sh.scopeLabel) + '</p>';
     h += '<ol class="sd-alist">';
     sh.items.forEach(function(it){ h += wsKeyItemHTML(it); });
     h += '</ol>';
-    h += '<p class="sd-a-foot">피플원 내신자료 · 주식회사 피플원 · chaminjae.or.kr/peopleworks/cls-naeshin-hg1/ · ' + escH(sh.type) + ' · ' + escH(sh.code) + '</p>';
+    h += '<p class="sd-a-foot">' + escH(wsFootMain(sh)) + ' · chaminjae.or.kr/peopleworks/cls-naeshin-hg1/</p>';
     h += '</section>';
   }
-  h += '<footer class="sd-foot"><span>피플원 내신자료 · 주식회사 피플원</span><span>고1 공통국어 내신 변형 · ' + escH(sh.type) + ' · ' + escH(sh.code) + ' · chaminjae.or.kr/peopleworks/cls-naeshin-hg1/</span></footer>';
-  return '<div class="sheet-doc">' + h + '</div>';
+  h += '<p class="sd-law">' + escH(WS_LAW) + '</p>';
+  h += '<footer class="sd-foot"><span>' + escH(wsFootMain(sh)) + '</span><span>chaminjae.or.kr/peopleworks/cls-naeshin-hg1/</span></footer>';
+  return '<div class="sheet-doc' + (sh.mode === 'key' ? ' sd-mode-key' : '') + '"><div class="sd-wm" aria-hidden="true">' + wsWmSpans(sh, 4) + '</div>' + h + '</div>';
+}
+function wsNoteArticle(id){
+  var el = document.getElementById(id); if(!el) return '';
+  var c = el.cloneNode(true);
+  var rm = c.querySelectorAll('.voc-quiz');
+  for(var i = rm.length - 1; i >= 0; i--){ if(rm[i].parentNode) rm[i].parentNode.removeChild(rm[i]); }
+  if(id.indexOf('vocab') >= 0){ var ss = c.querySelectorAll('.sec-sub'); for(var k = ss.length - 1; k >= 0; k--){ if(ss[k].parentNode) ss[k].parentNode.removeChild(ss[k]); } }
+  var ids = c.querySelectorAll('[id]');
+  for(var j = 0; j < ids.length; j++) ids[j].removeAttribute('id');
+  return c.innerHTML;
+}
+function wsNoteDocHTML(sh){
+  var h = '';
+  h += '<header class="sd-head">';
+  h += '<div class="sd-brand"><span>피플원 내신자료 · 고1 공통국어</span><span>핵심 개념 · 요약노트</span></div>';
+  h += '<h1 class="sd-title">고1 공통국어 핵심 개념 · 요약노트</h1>';
+  h += '<p class="sd-type">' + escH(sh.type) + ' · ' + escH(sh.code) + '</p>';
+  h += '<p class="sd-sub">【' + escH(sh.scopeLabel) + '】 핵심 개념 + 핵심 어휘</p>';
+  h += '</header>';
+  h += '<div class="note-body' + (WS.scope === 'all' ? ' note-both' : '') + '">';
+  if(WS.scope !== 'non') h += '<section class="note-sec note-lit">' + wsNoteArticle('lit-concept') + wsNoteArticle('lit-vocab') + '</section>';
+  if(WS.scope !== 'lit') h += '<section class="note-sec note-non">' + wsNoteArticle('non-concept') + wsNoteArticle('non-vocab') + '</section>';
+  h += '</div>';
+  h += '<p class="sd-law">' + escH(WS_LAW) + '</p>';
+  h += '<footer class="sd-foot"><span>' + escH(wsFootMain(sh)) + '</span><span>chaminjae.or.kr/peopleworks/cls-naeshin-hg1/</span></footer>';
+  return '<div class="sheet-doc note-doc"><div class="sd-wm" aria-hidden="true">' + wsWmSpans(sh, 4) + '</div>' + h + '</div>';
 }
 function wsPaintChips(){
   $all('#cfgScope .cfg-chip').forEach(function(b){
@@ -2295,7 +2490,10 @@ function wsPaintChips(){
     var on = parseInt(b.getAttribute('data-count'), 10) === WS.count;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
-  var ck = document.getElementById('wsKey'); if(ck) ck.checked = !!WS.key;
+  $all('#cfgMode .cfg-chip').forEach(function(b){
+    var on = b.getAttribute('data-mode') === WS.mode;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
   wsPaintBank();
 }
 function wsPaintBank(){
@@ -2309,17 +2507,16 @@ function renderWorksheet(){
   wsPaintChips();
   if(!WS.sheet) WS.sheet = buildWorksheet();
   wsPaintBank();
-  var html = wsDocHTML(WS.sheet);
+  var html = WS.sheet.mode === 'note' ? wsNoteDocHTML(WS.sheet) : wsDocHTML(WS.sheet);
   var pv = document.getElementById('sheetPreview'); if(pv) pv.innerHTML = html;
   var pa = document.getElementById('printArea');
   if(pa){
-    pa.innerHTML = '<div class="print-foot"><span>피플원 내신자료 · 주식회사 피플원</span><span>고1 공통국어 내신 변형 시험지 · ' +
-      escH(WS.sheet.type) + ' · ' + escH(WS.sheet.code) + ' · chaminjae.or.kr/peopleworks/cls-naeshin-hg1/</span></div>' + html;
+    pa.innerHTML = wsPrintArea(WS.sheet, html);
   }
   var meta = document.getElementById('sheetMeta');
   if(meta) meta.textContent = '📄 ' + WS.sheet.type + ' · ' + WS.sheet.code + ' · ' + WS.sheet.count + '문항 · ' + WS.sheet.note;
   var metaR = document.getElementById('sheetMetaR');
-  if(metaR) metaR.textContent = WS.sheet.key ? '정답 및 해설 포함' : '정답지 없음';
+  if(metaR) metaR.textContent = wsModeLabel(WS.sheet.mode);
 }
 function wsRebuild(msg){
   WS.sheet = buildWorksheet();
@@ -2354,12 +2551,27 @@ $all('#cfgCount .cfg-chip').forEach(function(b){
     wsRebuild(n + '문항으로 바꿨어요');
   });
 });
-var wsKeyEl = document.getElementById('wsKey');
-if(wsKeyEl) wsKeyEl.addEventListener('change', function(){
-  WS.key = !!wsKeyEl.checked;
-  if(WS.sheet) WS.sheet.key = WS.key; else WS.sheet = buildWorksheet();
-  renderWorksheet();
+$all('#cfgMode .cfg-chip').forEach(function(b){
+  b.addEventListener('click', function(){
+    var m = b.getAttribute('data-mode');
+    if(!WS_MODE_LABEL[m] || m === WS.mode) return;
+    WS.mode = m;
+    if(WS.sheet) WS.sheet.mode = m; else WS.sheet = buildWorksheet();
+    renderWorksheet();
+  });
 });
+var wsAcadEl = document.getElementById('wsAcademy');
+if(wsAcadEl){
+  wsAcadEl.value = WS.academy;
+  wsAcadEl.addEventListener('input', function(){
+    var v = wsAcadEl.value.replace(/\s+/g, ' ').trim().slice(0, 24);
+    WS.academy = v;
+    LS.set(WS_K_ACADEMY, v);
+    if(!WS.sheet) WS.sheet = buildWorksheet();
+    renderWorksheet();
+  });
+  wsAcadEl.addEventListener('blur', function(){ wsAcadEl.value = WS.academy; });
+}
 document.getElementById('btnMakeSheet').addEventListener('click', function(){ wsRebuild('새 시험지를 만들었어요 📄'); });
 document.getElementById('btnShuffleSheet').addEventListener('click', function(){ wsRebuild('다른 문제로 새 시험지를 뽑았어요 🔀'); });
 document.getElementById('btnBankReset').addEventListener('click', function(){

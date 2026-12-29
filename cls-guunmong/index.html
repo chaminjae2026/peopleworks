@@ -244,6 +244,7 @@ a{color:inherit}
 .site-foot .foot-brand{margin:0;font-size:15px;font-weight:700;letter-spacing:.02em;color:var(--gold-2)}
 .site-foot .foot-brand a{text-decoration:none;color:inherit;border-bottom:1px solid rgba(228,203,147,.45);padding-bottom:1px}
 .site-foot .foot-sub{margin:7px 0 0;font-size:12.5px;color:rgba(248,244,236,.72);letter-spacing:.05em}
+.site-foot .foot-law{margin:12px auto 0;max-width:460px;font-size:11.5px;line-height:1.65;font-weight:700;color:rgba(248,244,236,.84);letter-spacing:.01em;word-break:keep-all}
 .site-foot .foot-note{margin:16px auto 0;max-width:420px;font-size:11px;line-height:1.7;color:rgba(248,244,236,.45)}
 .foot-restart{margin-top:18px;background:transparent;border:1px solid rgba(201,164,92,.5);color:var(--gold-2);border-radius:999px;min-height:44px;padding:0 18px;font-size:13px;font-weight:700;letter-spacing:.02em}
 .site-foot .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
@@ -510,7 +511,7 @@ body.admin-open{overflow:hidden}
 .sheet-paper .sheet-doc{font-size:11.5px}
 
 /* ===== SHEET DOC (preview + print) ===== */
-.sheet-doc{color:#000;background:#fff;font-family:var(--sans);word-break:keep-all;overflow-wrap:anywhere;line-height:1.55}
+.sheet-doc{position:relative;color:#000;background:#fff;font-family:var(--sans);word-break:keep-all;overflow-wrap:anywhere;line-height:1.55}
 .sd-head{border-bottom:2px solid #000;padding-bottom:7px;margin-bottom:9px}
 .sd-brand{display:flex;justify-content:space-between;gap:8px;font-size:8px;font-weight:700;letter-spacing:.06em;color:#000}
 .sd-title{margin:5px 0 0;text-align:center;font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.02em;line-height:1.3}
@@ -548,17 +549,58 @@ body.admin-open{overflow:hidden}
 .sd-a .kn{color:#444}
 .sd-a .akey{font-weight:700}
 .sd-a-foot{margin:8px 0 0;text-align:right;font-size:7.5px;color:#555}
+.cfg-input{flex:1 1 auto;min-width:0;width:100%;height:40px;border-radius:10px;border:1.5px solid rgba(16,26,47,.16);background:#fff;padding:0 11px;font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--ink);outline:none}
+.cfg-input::placeholder{color:var(--muted);font-weight:600}
+.cfg-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.18)}
+.cfg-academy{align-items:center}
+.cfg-academy .cfg-label{flex:0 0 auto;padding-top:0;white-space:nowrap}
+.cfg-academy .cfg-label em{font-style:normal;font-weight:700;color:var(--muted);font-size:10.5px}
+.cfg-mode .cfg-chip{font-size:11.5px;padding:0 9px;min-height:36px}
+.sd-wm{display:none}
+.sheet-paper .sd-wm{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.sheet-paper .sd-wm span{position:absolute;left:-15%;width:130%;text-align:center;transform:rotate(-28deg);font-size:16px;font-weight:800;letter-spacing:.04em;color:#000;opacity:.06;white-space:nowrap;line-height:1}
+.sheet-paper .sd-wm span:nth-child(1){top:8%}
+.sheet-paper .sd-wm span:nth-child(2){top:34%}
+.sheet-paper .sd-wm span:nth-child(3){top:60%}
+.sheet-paper .sd-wm span:nth-child(4){top:86%}
+.sd-law{margin:10px 0 0;font-size:8px;line-height:1.5;font-weight:800;color:#111;letter-spacing:-.01em;text-align:center}
+.sd-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:5px;border-top:1.5px solid #000;font-size:7.8px;font-weight:700;color:#000}
+.sd-ans-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 10px;margin:7px 0 0;padding:0;list-style:none}
+.sd-ans-cell{display:flex;align-items:baseline;gap:4px;border-bottom:1px dotted #aaa;padding:2.5px 0;font-size:9.5px;font-weight:700;line-height:1.35;color:#000}
+.sd-ans-cell .qn{flex:0 0 auto;min-width:15px;font-weight:800}
+.sd-ans-cell .qv{flex:1 1 auto;min-width:0;word-break:break-all}
+.sd-quick-note{margin:7px 0 0;font-size:8px;font-weight:700;line-height:1.5;color:#222}
+.sd-mode-key .sd-key{margin-top:4px}
 .sd-type{display:table;margin:4px auto 0;padding:1px 9px;border:1px solid #000;border-radius:2px;font-size:9px;font-weight:800;letter-spacing:.08em;line-height:1.5}
 .sd-key-type{margin:-3px 0 7px;text-align:center;font-size:8.5px;font-weight:800;letter-spacing:.08em}
 
 /* ===== PRINT ===== */
 #printArea{display:none}
+.print-wm{display:none}
 
 @media print{
   @page{size:A4;margin:12mm 12.5mm 14mm}
   html,body{background:#fff!important;color:#000!important;min-height:0!important}
   body > *:not(#printArea){display:none!important}
   #printArea{display:block!important;padding:0;margin:0;background:#fff;color:#000}
+  #printArea .print-wm{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+  #printArea .print-wm span{position:absolute;left:-22%;width:144%;text-align:center;transform:rotate(-28deg);font-size:15pt;font-weight:800;letter-spacing:.04em;color:#000;opacity:.06;white-space:nowrap;line-height:1}
+  #printArea .print-wm span:nth-child(1){top:10%}
+  #printArea .print-wm span:nth-child(2){top:43%}
+  #printArea .print-wm span:nth-child(3){top:76%}
+  #printArea .sd-wm{display:none!important}
+  #printArea .sd-law{display:none!important}
+  #printArea .sd-foot{display:none!important}
+  #printArea .sd-a-foot{display:none!important}
+  #printArea .print-tbl{display:table;width:100%;border-collapse:collapse}
+  #printArea .print-tbl>tbody>tr>td,#printArea .print-tbl>tfoot>tr>td{padding:0;border:none;vertical-align:top}
+  #printArea .print-foot{display:block;position:static;border-top:1px solid #000;padding-top:1.5pt;font-size:7.4pt;font-weight:700;color:#000;background:#fff;line-height:1.4}
+  #printArea .print-foot .pf-law{display:block;font-size:7.4pt;font-weight:800;letter-spacing:-.01em;margin-bottom:.8pt}
+  #printArea .print-foot .pf-row{display:block}
+  #printArea .sd-ans-grid{gap:2pt 8pt;margin-top:6pt}
+  #printArea .sd-ans-cell{font-size:8.8pt;padding:1.8pt 0}
+  #printArea .sd-quick-note{font-size:7.4pt;margin-top:5pt}
+  #printArea .sd-mode-key .sd-key{break-before:auto;page-break-before:auto;margin-top:0}
   #printArea .sheet-doc{font-size:9.8pt;line-height:1.5;padding:0;margin:0;max-width:none}
   #printArea .sd-head{padding-bottom:5pt;margin-bottom:6pt;border-bottom-width:1.5pt}
   #printArea .sd-brand{font-size:8pt}
@@ -2703,6 +2745,7 @@ body.admin-open{overflow:hidden}
       <footer class="site-foot">
         <p class="foot-brand">CLS에듀케이션 · <a href="tel:02-493-8899">02-493-8899</a></p>
         <p class="foot-sub">피플원 북클래스 · 고등 국어 심화 《구운몽》</p>
+        <p class="foot-law">※ 본 자료의 무단 복제·캡처·재배포·타 학원 공유는 저작권법 위반이며, 적발 시 민·형사상 법적 책임을 묻습니다.</p>
         <nav class="foot-links" aria-label="CLS에듀케이션 둘러보기">
           <a class="link-pill" href="https://www.clsedu.co.kr/" target="_blank" rel="noopener"><span class="em" aria-hidden="true">🏠</span>CLS홈페이지 바로가기</a>
           <a class="link-pill" href="https://blog.naver.com/clsjn" target="_blank" rel="noopener"><span class="em" aria-hidden="true">📝</span>CLS블로그 바로가기</a>
@@ -2727,6 +2770,7 @@ body.admin-open{overflow:hidden}
       <p class="sec-desc">범위와 문항 수를 고르면 흑백 A4 시험지가 바로 만들어져요. [🖨️ 인쇄 / PDF 저장]을 누르면 정답지·해설은 다음 장으로 넘어가요.</p>
       <div class="bank-bar" id="wsBankBar"><span id="bankStatus">문제은행 80문항 · 남은 새 문제 80문항</span><button type="button" class="bank-reset" id="btnBankReset">이력 초기화</button></div>
       <div class="sheet-config" id="wsConfig">
+        <div class="cfg-row cfg-academy"><label class="cfg-label" for="wsAcademy">학원명 <em>(워터마크용)</em></label><div class="cfg-chips"><input type="text" class="cfg-input" id="wsAcademy" maxlength="24" autocomplete="off" placeholder="예: ○○국어학원" aria-label="학원명 (워터마크용)"></div></div>
         <div class="cfg-row"><span class="cfg-label">범위</span><div class="cfg-chips" id="cfgScope">
           <button type="button" class="cfg-chip" data-scope="1">1파트</button>
           <button type="button" class="cfg-chip" data-scope="2">2파트</button>
@@ -2754,7 +2798,12 @@ body.admin-open{overflow:hidden}
           <button type="button" class="cfg-chip" data-level="basic">기본 확인</button>
           <button type="button" class="cfg-chip" data-level="deep">심화(수능·내신)</button>
         </div></div>
-        <label class="cfg-check" for="wsKey"><input type="checkbox" id="wsKey" checked> 정답지·해설 포함 (마지막 장)</label>
+        <div class="cfg-row"><span class="cfg-label">출력 구성</span><div class="cfg-chips cfg-mode" id="cfgMode" role="group" aria-label="출력 구성">
+          <button type="button" class="cfg-chip" data-mode="exam" aria-pressed="false">시험지만</button>
+          <button type="button" class="cfg-chip" data-mode="exam_ans" aria-pressed="false">시험지 + 정답</button>
+          <button type="button" class="cfg-chip on" data-mode="full" aria-pressed="true">시험지 + 정답 + 해설</button>
+          <button type="button" class="cfg-chip" data-mode="key" aria-pressed="false">정답 + 해설</button>
+        </div></div>
       </div>
       <div class="sheet-btns">
         <button type="button" class="sheet-btn gold" id="btnMakeSheet">📄 시험지 만들기</button>
@@ -3918,7 +3967,7 @@ body.admin-open{overflow:hidden}
 
   /* ---------- 🖨️ 흑백 A4 시험지 · 정답지 생성 (선생님 관리 전용 · 문제은행) ---------- */
   var CIRCLED = ['①', '②', '③', '④'];
-  var wsCfg = { scope: 'all', count: 10, level: 'all', key: true };
+  var wsCfg = { scope: 'all', count: 10, level: 'all', mode: 'full' };
   var wsSheet = null;
   var wsPendingUnlock = false;
   var WS_TYPE_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -3926,6 +3975,18 @@ body.admin-open{overflow:hidden}
   var WS_K_CODE = 'gm.ws.code.v1';
   var WS_K_USED = 'gm.bank.used';
   var WS_K_PREV = 'gm.bank.prev';
+  var WS_K_ACADEMY = 'gm.ws.academy.v1';
+  var WS_LAW = '※ 본 자료의 무단 복제·캡처·재배포·타 학원 공유는 저작권법 위반이며, 적발 시 민·형사상 법적 책임을 묻습니다.';
+  var WS_MODE_LABEL = { exam: '시험지만', exam_ans: '시험지 + 정답', full: '시험지 + 정답 + 해설', key: '정답 + 해설' };
+  var wsAcademy = String(store.get(WS_K_ACADEMY, '') || '').replace(/\s+/g, ' ').trim().slice(0, 24);
+  function wsAcadName(){ var a = String(wsAcademy || '').replace(/\s+/g, ' ').trim(); return a || '피플원 정품'; }
+  function wsFootMain(sh){ return '피플원 내신자료 · ' + wsAcadName() + ' · ' + sh.type + ' · ' + sh.code + ' · 주식회사 피플원'; }
+  function wsWmText(sh){ return '피플원 내신자료 · ' + wsAcadName() + ' · ' + sh.type + ' · ' + sh.code; }
+  function wsWmSpans(sh, n){ var t = escH(wsWmText(sh)), out = ''; for(var i = 0; i < n; i++) out += '<span>' + t + '</span>'; return out; }
+  function wsPrintHead(sh){ return '<div class="print-wm" aria-hidden="true">' + wsWmSpans(sh, 3) + '</div>'; }
+  function wsPrintFoot(sh){ return '<div class="print-foot"><span class="pf-law">' + escH(WS_LAW) + '</span><span class="pf-row">' + escH(wsFootMain(sh)) + '</span></div>'; }
+  function wsPrintArea(sh, html){ return wsPrintHead(sh) + '<table class="print-tbl"><tfoot><tr><td>' + wsPrintFoot(sh) + '</td></tr></tfoot><tbody><tr><td>' + html + '</td></tr></tbody></table>'; }
+  function wsModeLabel(m){ return WS_MODE_LABEL[m] || WS_MODE_LABEL.full; }
   /* 다른 보기의 '위치'를 가리키는 문구가 든 문항은 보기 순서를 그대로 둔다 (예: ㄱ·ㄴ, ①②, 위 내용, 옳은 것을 모두 고른 것) */
   var WS_OPT_REF = /(위\s*(내용|글|보기|문장)|위의\s*(내용|글|보기)|앞의\s*(내용|글|보기)|보기\s*중|ㄱ\s*[,·]\s*ㄴ|[\u2460-\u2463]|[\u3260-\u3263]|모두\s*(고른|옳|해당|포함|정답|넣|들어)|(옳은|알맞은|적절한)\s*(것|것을|말|설명)(을|를)?\s*모두|고른\s*것|해당\s*없|(^|\s)없(다|음)(?=\s|$|[).,]))/;
   function escH(s){
@@ -4075,7 +4136,7 @@ body.admin-open{overflow:hidden}
     var note = overlap === 0 ? '직전 중복 제외 출제' : ('직전과 ' + overlap + '문항 겹침');
     return {
       scope: wsCfg.scope, count: items.length, requested: wsCfg.count, poolSize: pool.length,
-      level: wsCfg.level, key: !!wsCfg.key, shuffled: true,
+      level: wsCfg.level, mode: wsCfg.mode, shuffled: true,
       type: wsNextType(), code: wsNextCode(), note: note, overlap: overlap,
       freshCount: freshCount, newCount: items.length - recycled, recycled: recycled,
       cycleReset: cycleReset,
@@ -4084,14 +4145,17 @@ body.admin-open{overflow:hidden}
   }
   function wsDocHTML(sh){
     var h = '';
+    var showQ = sh.mode !== 'key', showQuick = sh.mode === 'exam_ans', showKey = (sh.mode === 'full' || sh.mode === 'key');
     h += '<header class="sd-head">';
     h += '<div class="sd-brand"><span>CLS EDUCATION × 피플원 북클래스</span><span>고등 국어 심화 · 《구운몽》</span></div>';
     h += '<h1 class="sd-title">《구운몽》 확인 평가 시험지</h1>';
     h += '<p class="sd-type">' + escH(sh.type) + ' · ' + escH(sh.code) + '</p>';
     h += '<p class="sd-sub">【' + escH(sh.scopeLabel) + '】 · ' + sh.count + '문항 · ' + escH(sh.levelLabel) + ' · 1~2단계(현대어·원문)</p>';
-    h += '<div class="sd-info">';
+    if(showQ){ h += '<div class="sd-info">';
     h += '<span class="sd-field">학년 / 반 <i></i></span><span class="sd-field">이름 <i></i></span><span class="sd-field">날짜 <i></i></span><span class="sd-field score">점수 <i></i> / ' + sh.count + '</span>';
-    h += '</div></header>';
+    h += '</div>'; }
+    h += '</header>';
+    if(showQ){
     h += '<section class="sd-sec">';
     h += '<h2 class="sd-sec-title">[' + (sh.count ? 1 : 0) + '~' + sh.count + '] 다음 문제를 읽고, 알맞은 답을 ①~④에서 고르시오. (문항당 5점)</h2>';
     h += '<ol class="sd-qlist">';
@@ -4107,8 +4171,18 @@ body.admin-open{overflow:hidden}
       h += '</div><span class="sd-ansbox">답</span></div></li>';
     });
     h += '</ol></section>';
-    if(sh.key){
-      h += '<div class="sd-pgbreak"><span>정답 및 해설</span></div>';
+    }
+    if(showQuick){
+      h += '<div class="sd-pgbreak"><span>빠른 정답표</span></div>';
+      h += '<section class="sd-key sd-quick">';
+      h += '<h2 class="sd-key-title">빠른 정답표</h2>';
+      h += '<p class="sd-key-type">' + escH(sh.type) + ' · ' + escH(sh.code) + ' · ' + escH(sh.scopeLabel) + ' · ' + sh.count + '문항</p>';
+      h += '<div class="sd-ans-grid">';
+      sh.items.forEach(function(it){ h += '<span class="sd-ans-cell"><b class="qn">' + it.no + '.</b><span class="qv">' + escH(CIRCLED[it.ans]) + '</span></span>'; });
+      h += '</div></section>';
+    }
+    if(showKey){
+      if(showQ) h += '<div class="sd-pgbreak"><span>정답 및 해설</span></div>';
       h += '<section class="sd-key">';
       h += '<h2 class="sd-key-title">정답 및 해설</h2>';
       h += '<p class="sd-key-type">' + escH(sh.type) + ' · ' + escH(sh.code) + '</p>';
@@ -4117,10 +4191,12 @@ body.admin-open{overflow:hidden}
         h += '<li class="sd-a"><span class="an">' + it.no + '.</span><span class="aa">' + CIRCLED[it.ans] + '</span><span class="at"><span class="akey">' + escH(it.opts[it.ans]) + '</span> — ' + escH(it.exp) + ' <span class="kn">[제' + it.part + '파트 · ' + (it.deep ? '심화' : '기본') + ']</span></span></li>';
       });
       h += '</ol>';
-      h += '<p class="sd-a-foot">CLS EDUCATION × 피플원 북클래스 · 《구운몽》 확인 평가 시험지 · ' + escH(sh.type) + ' · ' + escH(sh.code) + ' · chaminjae.or.kr/peopleworks/cls-guunmong</p>';
+      h += '<p class="sd-a-foot">' + escH(wsFootMain(sh)) + ' · chaminjae.or.kr/peopleworks/cls-guunmong</p>';
       h += '</section>';
     }
-    return '<div class="sheet-doc">' + h + '</div>';
+    h += '<p class="sd-law">' + escH(WS_LAW) + '</p>';
+    h += '<footer class="sd-foot"><span>' + escH(wsFootMain(sh)) + '</span><span>chaminjae.or.kr/peopleworks/cls-guunmong</span></footer>';
+    return '<div class="sheet-doc' + (sh.mode === 'key' ? ' sd-mode-key' : '') + '"><div class="sd-wm" aria-hidden="true">' + wsWmSpans(sh, 4) + '</div>' + h + '</div>';
   }
   function wsPaintChips(){
     $all('#cfgScope .cfg-chip').forEach(function(b){ var on = b.getAttribute('data-scope') === wsCfg.scope; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
@@ -4131,7 +4207,7 @@ body.admin-open{overflow:hidden}
     if(inp){ inp.value = String(wsCfg.count); inp.max = String(max); }
     var mx = document.getElementById('wsCountMax');
     if(mx) mx.textContent = '최대 ' + max + '문항';
-    var ck = document.getElementById('wsKey'); if(ck) ck.checked = !!wsCfg.key;
+    $all('#cfgMode .cfg-chip').forEach(function(b){ var on = b.getAttribute('data-mode') === wsCfg.mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     wsPaintBank();
   }
   function renderWorksheet(){
@@ -4140,14 +4216,14 @@ body.admin-open{overflow:hidden}
     wsPaintBank();
     var html = wsDocHTML(wsSheet);
     var pv = document.getElementById('sheetPreview'); if(pv) pv.innerHTML = html;
-    var pa = document.getElementById('printArea'); if(pa) pa.innerHTML = html;
+    var pa = document.getElementById('printArea'); if(pa) pa.innerHTML = wsPrintArea(wsSheet, html);
     var chip = document.getElementById('wsCountChip'); if(chip) chip.textContent = wsSheet.count + '문항';
     var meta = document.getElementById('sheetMeta');
     if(meta){
       meta.textContent = '📄 ' + wsSheet.type + ' · ' + wsSheet.code + ' · ' + wsSheet.count + '문항 · ' + wsSheet.note;
     }
     var metaR = document.getElementById('sheetMetaR');
-    if(metaR) metaR.textContent = wsSheet.key ? '정답 및 해설 포함' : '정답지 없음';
+    if(metaR) metaR.textContent = wsModeLabel(wsSheet.mode);
   }
   function wsRebuild(msg){
     wsClampCount();
@@ -4200,12 +4276,27 @@ body.admin-open{overflow:hidden}
   if(wsCountPlus5) wsCountPlus5.addEventListener('click', function(){ wsSetCount(wsCfg.count + 5); });
   var wsCountPlus10 = document.getElementById('wsCountPlus10');
   if(wsCountPlus10) wsCountPlus10.addEventListener('click', function(){ wsSetCount(wsCfg.count + 10); });
-  var wsKeyEl = document.getElementById('wsKey');
-  if(wsKeyEl) wsKeyEl.addEventListener('change', function(){
-    wsCfg.key = wsKeyEl.checked;
-    if(wsSheet) wsSheet.key = wsCfg.key; else { wsClampCount(); wsSheet = buildWorksheet(); }
-    renderWorksheet();
+  $all('#cfgMode .cfg-chip').forEach(function(b){
+    b.addEventListener('click', function(){
+      var m = b.getAttribute('data-mode');
+      if(!WS_MODE_LABEL[m] || m === wsCfg.mode) return;
+      wsCfg.mode = m;
+      if(wsSheet) wsSheet.mode = m; else { wsClampCount(); wsSheet = buildWorksheet(); }
+      renderWorksheet();
+    });
   });
+  var wsAcadEl = document.getElementById('wsAcademy');
+  if(wsAcadEl){
+    wsAcadEl.value = wsAcademy;
+    wsAcadEl.addEventListener('input', function(){
+      var v = wsAcadEl.value.replace(/\s+/g, ' ').trim().slice(0, 24);
+      wsAcademy = v;
+      store.set(WS_K_ACADEMY, v);
+      if(!wsSheet){ wsClampCount(); wsSheet = buildWorksheet(); }
+      renderWorksheet();
+    });
+    wsAcadEl.addEventListener('blur', function(){ wsAcadEl.value = wsAcademy; });
+  }
   var btnMakeSheet = document.getElementById('btnMakeSheet');
   if(btnMakeSheet) btnMakeSheet.addEventListener('click', function(){ wsRebuild('새 시험지를 만들었어요 📄'); });
   var btnShuffleSheet = document.getElementById('btnShuffleSheet');
