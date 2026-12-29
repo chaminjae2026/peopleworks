@@ -549,21 +549,21 @@ svg{display:block}
 .print-wm{display:none}
 .print-foot{display:none}
 @media print{
-  @page{size:A4;margin:13mm 12.5mm 22mm}
+  @page{size:A4 portrait;margin:14mm 16mm 18mm 16mm}
   html,body{background:#fff!important;color:#000!important;min-height:0!important}
   body > *:not(#printArea){display:none!important}
-  #printArea{display:block!important;padding:0;margin:0;background:#fff;color:#000}
-  #printArea .print-wm{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
-  #printArea .print-wm span{position:absolute;left:-22%;width:144%;text-align:center;transform:rotate(-28deg);font-size:15pt;font-weight:800;letter-spacing:.04em;color:#000;opacity:.04;white-space:nowrap;line-height:1}
+  #printArea{display:block!important;padding:0;margin:0 auto!important;width:100%!important;max-width:178mm!important;box-sizing:border-box!important;background:#fff;color:#000}
+  #printArea .print-wm{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printArea .print-wm span{position:absolute;left:-22%;width:144%;text-align:center;transform:rotate(-28deg);font-size:15pt;font-weight:600;letter-spacing:.04em;color:#e2e2e2!important;opacity:1!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;white-space:nowrap;line-height:1}
   #printArea .print-wm span:nth-child(1){top:10%}
   #printArea .print-wm span:nth-child(2){top:43%}
   #printArea .print-wm span:nth-child(3){top:76%}
   #printArea .print-wm .pw-hide{display:none}
   #printArea .sd-wm{display:none!important}
   #printArea .sd-law{display:none!important}
-  #printArea .print-foot{display:block;position:fixed;left:0;right:0;bottom:0;z-index:6;border-top:1px solid #000;padding-top:1.5pt;font-size:7.4pt;font-weight:700;color:#000;background:#fff;line-height:1.4}
+  #printArea .print-foot{display:block;position:fixed;left:0;right:0;bottom:0;z-index:6;border-top:1px solid #000;padding:1.5pt 4mm 0 0;box-sizing:border-box;font-size:7.4pt;font-weight:700;color:#000;background:#fff;line-height:1.4}
   #printArea .print-foot .pf-law{display:block;font-size:7.4pt;font-weight:800;letter-spacing:-.01em;margin-bottom:.8pt}
-  #printArea .print-foot .pf-row{display:block}
+  #printArea .print-foot .pf-row{display:block;white-space:normal;overflow-wrap:anywhere}
   #printArea .sd-ans-grid{gap:2pt 8pt;margin-top:6pt}
   #printArea .sd-ans-cell{font-size:8.8pt;padding:1.8pt 0}
   #printArea .sd-quick-note{font-size:7.4pt;margin-top:5pt}
@@ -700,6 +700,9 @@ body.admin-on > .top, body.admin-on > main, body.admin-on > .foot, body.admin-on
 #wsAcademy{flex:1 1 auto;min-width:0;height:42px;padding:0 11px;border-radius:10px;border:1.5px solid rgba(16,26,47,.16);background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--ink);outline:none}
 #wsAcademy:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.18)}
 #wsAcademy::placeholder{color:#9aa1ad;font-weight:600}
+#wsTel{flex:1 1 auto;min-width:0;height:42px;padding:0 11px;border-radius:10px;border:1.5px solid rgba(16,26,47,.16);background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--ink);outline:none}
+#wsTel:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.18)}
+#wsTel::placeholder{color:#9aa1ad;font-weight:600}
 .cfg-mini{flex:none;height:42px;padding:0 11px;border-radius:10px;border:1.5px solid rgba(16,26,47,.16);background:#fff;font-size:12px;font-weight:700;color:var(--muted)}
 
 /* 워터마크 (미리보기 + 인쇄) */
@@ -726,8 +729,6 @@ body.admin-on > .top, body.admin-on > main, body.admin-on > .foot, body.admin-on
 .sheet-paper .sd-ansgrid li span{font-size:14px}
 
 @media print{
-  #printArea .print-wm{display:grid;position:fixed;inset:-18%;z-index:5;grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;justify-items:center;align-items:center;transform:rotate(-28deg);pointer-events:none;overflow:hidden}
-  #printArea .print-wm span{font-family:var(--sans);font-size:10.5pt;font-weight:800;letter-spacing:.02em;color:#000;opacity:.04;white-space:nowrap}
   #printArea .sd-key.sd-key-top{break-before:auto;page-break-before:auto}
   #printArea .sd-key.sd-key-quick{margin-top:0}
   #printArea .print-foot{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:1.4pt;padding-top:2pt;font-size:7pt}
@@ -1098,6 +1099,11 @@ body.admin-on > .top, body.admin-on > main, body.admin-on > .foot, body.admin-on
             <button type="button" class="acad-lock-btn reg" id="wsAcademyLockBtn">등록(잠금)</button>
             <button type="button" class="acad-lock-btn hq" id="wsAcademyHqBtn" hidden>피플원 변경</button>
             <p class="acad-lock-msg" id="wsAcademyLockMsg" hidden></p>
+          </div>
+        </div>
+        <div class="cfg-row cfg-academy"><label class="cfg-label" for="wsTel">학원 연락처</label>
+          <div class="cfg-inputwrap acad-lock-wrap" id="wsTelWrap">
+            <input id="wsTel" type="text" maxlength="20" placeholder="예: 02-493-8899" autocomplete="off" aria-label="학원 연락처">
           </div>
         </div>
         <div class="cfg-row"><span class="cfg-label">범위</span>
@@ -1499,11 +1505,13 @@ var WS_K_SEQ = 'cch.classic.ws.seq.v1';
 var WS_K_CODE = 'cch.classic.ws.code.v1';
 var WS_K_MODE = 'cch.classic.ws.mode.v1';
 var WS_K_ACADEMY = 'cch.classic.ws.academy.v1';
+var WS_K_TEL = 'cch.classic.ws.tel.v1';
 var MODES = ['exam','exam_key','exam_key_exp','key_exp','note'];
 var MODE_LABEL = { exam:'시험지만', exam_key:'시험지 + 정답', exam_key_exp:'시험지 + 정답 + 해설', key_exp:'정답 + 해설', note:'📘 핵심 개념·요약노트' };
 function wsCleanAcademy(s){ return String(s == null ? '' : s).replace(/[<>\r\n\t]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24); }
+function wsCleanTel(s){ return String(s == null ? '' : s).replace(/[<>\r\n\t]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20); }
 function wsCleanMode(m){ return MODES.indexOf(m) >= 0 ? m : 'exam_key_exp'; }
-var WS = { scope: 'all', count: 10, mode: wsCleanMode(LS.get(WS_K_MODE, 'exam_key_exp')), academy: wsCleanAcademy(LS.get(WS_K_ACADEMY, '')), sheet: null };
+var WS = { scope: 'all', count: 10, mode: wsCleanMode(LS.get(WS_K_MODE, 'exam_key_exp')), academy: wsCleanAcademy(LS.get(WS_K_ACADEMY, '')), tel: wsCleanTel(LS.get(WS_K_TEL, '')), sheet: null };
 var HQ_PIN = '79' + '42';
 var wsAcadEdit = false;
 function wsAcadLocked(){ return !!wsCleanAcademy(WS.academy) && !wsAcadEdit; }
@@ -1530,6 +1538,8 @@ function wsAcadPaint(){
     msg.hidden = !locked;
     msg.textContent = locked ? ('🔒 ' + wsCleanAcademy(WS.academy) + ' · 변경은 피플원 본사 문의 070-8064-2844') : '';
   }
+  var telEl = document.getElementById('wsTel');
+  if(telEl && document.activeElement !== telEl) telEl.value = wsCleanTel(WS.tel);
 }
 function wsAcadRegister(){
   var el = document.getElementById('wsAcademy');
@@ -1549,18 +1559,34 @@ function wsAcadRegister(){
   return true;
 }
 function wsAcadFromUrl(){
+  var changed = false;
   var m = /[?&]academy=([^&#]*)/.exec(location.search || '');
-  if(!m) return false;
-  var raw = m[1];
-  try{ raw = decodeURIComponent(raw.replace(/\+/g, ' ')); }catch(e){}
-  var v = wsCleanAcademy(raw);
-  if(!v) return false;
-  WS.academy = v;
-  wsAcadEdit = false;
-  try{ LS.set(WS_K_ACADEMY, v); }catch(e){}
+  if(m){
+    var raw = m[1];
+    try{ raw = decodeURIComponent(raw.replace(/\+/g, ' ')); }catch(e){}
+    var v = wsCleanAcademy(raw);
+    if(v){
+      WS.academy = v;
+      wsAcadEdit = false;
+      try{ LS.set(WS_K_ACADEMY, v); }catch(e){}
+      changed = true;
+    }
+  }
+  var mt = /[?&]tel=([^&#]*)/.exec(location.search || '');
+  if(mt){
+    var rawT = mt[1];
+    try{ rawT = decodeURIComponent(rawT.replace(/\+/g, ' ')); }catch(e){}
+    var vt = wsCleanTel(rawT);
+    if(vt){
+      WS.tel = vt;
+      try{ LS.set(WS_K_TEL, vt); }catch(e){}
+      changed = true;
+    }
+  }
+  if(!changed) return false;
   try{
     if(window.history && history.replaceState){
-      var keep = (location.search || '').replace(/^\?/, '').split('&').filter(function(p){ return p && !/^academy(=|$)/.test(p); });
+      var keep = (location.search || '').replace(/^\?/, '').split('&').filter(function(p){ return p && !/^academy(=|$)/.test(p) && !/^tel(=|$)/.test(p); });
       history.replaceState(null, '', location.pathname + (keep.length ? '?' + keep.join('&') : '') + (location.hash || ''));
     }
   }catch(e){}
@@ -1786,7 +1812,8 @@ function wsWmTilesHTML(text, n){
 }
 function wsAcademyLine(sh){
   var a = wsCleanAcademy(WS.academy) || '피플원 정품';
-  return a + ' · ' + sh.type + ' · ' + sh.code;
+  var t = wsCleanTel(WS.tel);
+  return a + (t ? ' · ' + t : '') + ' · ' + sh.type + ' · ' + sh.code;
 }
 function wsQuickAnsItemHTML(it){
   var sym = it.kind === 'ox' ? (it.ans === 0 ? '○' : '✕') : CIRC[it.ans];
@@ -1938,7 +1965,7 @@ function renderWorksheet(){
   if(pv) pv.innerHTML = '<div class="wm-layer" aria-hidden="true"><div class="wm-in">' + wsWmTilesHTML(wm, 24) + '</div></div>' + html;
   var pa = document.getElementById('printArea');
   if(pa){
-    pa.innerHTML = '<div class="print-wm" aria-hidden="true">' + wsWmTilesHTML(wm, 72) + '</div>' +
+    pa.innerHTML = '<div class="print-wm" aria-hidden="true">' + wsWmTilesHTML(wm, 3) + '</div>' +
       '<div class="print-foot"><div class="pf-top"><span>' + FOOT + '</span><span>' + escH(wsAcademyLine(WS.sheet)) + '</span></div>' +
       '<div class="pf-warn">' + WARN + '</div></div>' + html;
   }
@@ -1959,6 +1986,7 @@ function openAdmin(){
   document.body.classList.add('lock', 'admin-on');
   WS.mode = wsCleanMode(LS.get(WS_K_MODE, WS.mode));
   if(!wsAcadEdit) WS.academy = wsCleanAcademy(LS.get(WS_K_ACADEMY, '') || WS.academy || '');
+  WS.tel = wsCleanTel(LS.get(WS_K_TEL, '') || WS.tel || '');
   if(wsAcademyEl) wsAcademyEl.value = WS.academy;
   wsAcadPaint();
   if(!WS.sheet) WS.sheet = buildWorksheet();
@@ -2019,6 +2047,20 @@ if(wsAcademyEl){
   });
   wsAcademyEl.addEventListener('input', function(){
     if(wsAcadLocked()) wsAcademyEl.value = wsCleanAcademy(WS.academy);
+  });
+}
+var wsTelEl = document.getElementById('wsTel');
+if(wsTelEl){
+  wsTelEl.addEventListener('input', function(){
+    WS.tel = wsCleanTel(wsTelEl.value);
+    try{ LS.set(WS_K_TEL, WS.tel); }catch(e){}
+    if(WS.sheet) renderWorksheet();
+  });
+  wsTelEl.addEventListener('change', function(){
+    WS.tel = wsCleanTel(wsTelEl.value);
+    wsTelEl.value = WS.tel;
+    try{ LS.set(WS_K_TEL, WS.tel); }catch(e){}
+    if(WS.sheet) renderWorksheet();
   });
 }
 var wsAcadLockBtn = document.getElementById('wsAcademyLockBtn');
