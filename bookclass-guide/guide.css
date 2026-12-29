@@ -440,6 +440,99 @@ body.bg-page {
 .bg-price-cta { display: flex; justify-content: center; margin-top: 14px; }
 .bg-price-cta .btn { min-height: 46px; padding: 0 20px; font-size: 14px; }
 
+/* ── 이용 방식 2가지 중 선택 — 트랙 A · 트랙 B ─────────── */
+.bg-tracks {
+  margin-top: 22px; border-radius: 24px; padding: 20px 18px 18px;
+  background: var(--paper); border: 1px solid var(--line);
+  box-shadow: 0 24px 48px -38px rgba(15, 31, 61, 0.32);
+}
+.bg-tracks-head h3 {
+  margin-top: 5px; font-size: clamp(18px, 2.4vw, 24px); font-weight: 800;
+  letter-spacing: -0.04em; color: var(--navy-1); line-height: 1.3;
+}
+.bg-tracks-head h3 em { font-style: normal; color: var(--gold-ink); }
+.bg-track-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.bg-track {
+  display: flex; flex-direction: column; min-width: 0;
+  border-radius: 18px; padding: 16px 15px 15px;
+  background: #f8f3e8; border: 1px solid var(--line);
+}
+.bg-track.is-b {
+  background: #fdf8ea; border: 1.5px solid #c8a45c;
+  box-shadow: 0 22px 38px -30px rgba(140, 100, 30, 0.55);
+}
+.bg-track-rec {
+  display: inline-flex; align-self: flex-start; align-items: center; height: 24px; padding: 0 9px;
+  border-radius: 999px; background: #0f1f3d; color: #f3dca8;
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.01em;
+}
+.bg-track.is-b .bg-track-rec { background: #c8a45c; color: #2b1c05; }
+.bg-track h4 {
+  margin-top: 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.035em;
+  color: var(--navy-1); line-height: 1.35;
+}
+.bg-track-tag {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 7px; margin-right: 3px;
+  border-radius: 6px; background: #0f1f3d; color: #e3c88f;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.02em; vertical-align: 2px; white-space: nowrap;
+}
+.bg-track-sub { margin-top: 3px; font-size: 12px; font-weight: 750; color: var(--gold-ink); letter-spacing: -0.01em; }
+.bg-track-price {
+  margin-top: 10px; padding: 10px 11px; border-radius: 12px;
+  background: #fffdf8; border: 1px solid #ebdfc3; line-height: 1.45;
+}
+.bg-track.is-b .bg-track-price { background: #fff; border-color: #e2c98d; }
+.bg-track-price b {
+  display: block; font-size: 16.5px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy-1);
+  overflow-wrap: anywhere;
+}
+.bg-track-price span { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 650; color: var(--muted); line-height: 1.5; }
+.bg-track-block { margin-top: 11px; }
+.bg-track-block > b {
+  display: inline-flex; align-items: center; height: 21px; padding: 0 7px; border-radius: 6px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em;
+}
+.bg-track-block.is-in > b { background: #eaf3df; color: #3f5a24; }
+.bg-track-block.is-out > b { background: #efe9db; color: #7c7262; }
+.bg-track-block ul { display: grid; gap: 5px; margin-top: 7px; }
+.bg-track-block li { position: relative; padding-left: 15px; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+.bg-track-block.is-in li::before { content: "✓"; position: absolute; left: 0; top: 0; color: #4d7a2e; font-weight: 800; font-size: 11px; }
+.bg-track-block.is-out li::before { content: "–"; position: absolute; left: 2px; top: 0; color: #a0947e; font-weight: 800; }
+.bg-track-block.is-out li { color: #7c7262; font-weight: 650; }
+.bg-track-block li b { color: var(--navy-1); font-weight: 800; }
+.bg-modes { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.bg-modes code {
+  font-family: inherit; font-size: 11px; font-weight: 750; color: var(--gold-ink);
+  background: #f8f0dd; border: 1px solid #ead9b5; border-radius: 6px; padding: 1px 5px; white-space: nowrap;
+}
+.bg-beta {
+  display: inline-flex; align-items: center; height: 20px; padding: 0 6px; margin-left: 2px;
+  border-radius: 999px; background: #fbf0d8; border: 1px solid #e0c98f;
+  color: #8a5a14; font-size: 10px; font-weight: 800; white-space: nowrap; vertical-align: 1px;
+}
+.bg-track-guide {
+  margin-top: 13px; padding: 11px 13px; border-radius: 12px;
+  background: #0f1f3d; color: #efe2c2; font-size: 12.5px; line-height: 1.6; font-weight: 650;
+}
+.bg-track-guide b { color: #fff; font-weight: 800; }
+.bg-track-guide-tag {
+  display: inline-flex; align-items: center; height: 20px; padding: 0 7px; margin-right: 6px;
+  border-radius: 5px; background: #c8a45c; color: #2b1c05;
+  font-size: 10px; font-weight: 800; letter-spacing: 0.04em; vertical-align: 1px; white-space: nowrap;
+}
+.bg-track-common { margin-top: 8px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.bg-track-common b { color: var(--navy-1); font-weight: 800; }
+.bg-plans-cap {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px;
+  margin-top: 22px; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy-1);
+}
+.bg-plans-cap b {
+  display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px;
+  background: #0f1f3d; color: #e3c88f; font-size: 11.5px; font-weight: 800; letter-spacing: 0.01em;
+}
+.bg-plans-cap span { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.bg-plans-cap + .bg-plans { margin-top: 10px; }
+
 /* ── 05 · 활용법 4단계 ─────────────────────────────────── */
 .bg-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 24px; counter-reset: none; }
 .bg-steps li {
@@ -588,6 +681,14 @@ body.bg-page {
   .bg-vs .is-k { font-size: 11px; width: 60px; }
   .bg-vs .is-h { font-size: 11px; }
   .bg-steps { grid-template-columns: 1fr; }
+  .bg-tracks { margin-top: 16px; border-radius: 20px; padding: 16px 13px 14px; }
+  .bg-track-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+  .bg-track { border-radius: 16px; padding: 14px 13px 13px; }
+  .bg-track h4 { font-size: 16px; }
+  .bg-track-price b { font-size: 15.5px; }
+  .bg-track-guide { font-size: 12px; }
+  .bg-track-common { font-size: 11.5px; }
+  .bg-plans-cap { margin-top: 18px; font-size: 12.5px; }
   .bg-cmp { margin-top: 20px; border-radius: 20px; padding: 16px 13px 13px; }
   .bg-cmp-table { display: block; border: 0; border-radius: 0; margin-top: 10px; }
   .bg-cmp-table thead { display: none; }
