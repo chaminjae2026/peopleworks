@@ -425,6 +425,8 @@ body.bg-page {
   margin-top: 14px; text-align: center; font-size: 12.5px; color: var(--muted); line-height: 1.6;
 }
 .bg-price-note b { color: var(--navy-1); font-weight: 800; }
+.bg-price-add { margin-top: 6px; }
+.bg-price-add a { color: var(--gold-ink); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
 .bg-price-cta { display: flex; justify-content: center; margin-top: 14px; }
 .bg-price-cta .btn { min-height: 46px; padding: 0 20px; font-size: 14px; }
 
@@ -451,6 +453,13 @@ body.bg-page {
 
 /* ── 06 · 독서 수행평가 대비 · 맞춤 발문 요청 ─────────── */
 .bg-er-h2 em { white-space: nowrap; }
+.bg-er-price {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  margin-top: 10px; padding: 7px 13px; border-radius: 999px;
+  background: #fbf3e0; border: 1px solid #e2c98d;
+  font-size: 12.5px; font-weight: 750; color: #5a4a28; line-height: 1.4;
+}
+.bg-er-price b { font-size: 14px; font-weight: 800; color: var(--navy-1); letter-spacing: -0.02em; }
 .bg-er-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .bg-er-steps p a {
   color: var(--gold-ink); font-weight: 800;
@@ -529,6 +538,18 @@ body.bg-page {
   font-size: 12.5px; line-height: 1.6; color: #5a4a28;
 }
 .bg-cmp-tip b { color: var(--navy-1); font-weight: 800; }
+.bg-plan-mini { margin-top: 8px; font-size: 11px; line-height: 1.5; font-weight: 700; color: var(--gold-ink); }
+.bg-plan-mini b { color: var(--navy-1); font-weight: 800; }
+
+/* ── 대상 · 컨셉 확장 ─────────────────────────────────── */
+.bg-concept { margin-top: 18px; }
+.bg-concept-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.bg-concept-card { border-radius: 16px; padding: 15px 15px 14px; background: #f8f3e8; border: 1px solid var(--line); min-width: 0; }
+.bg-concept-card.is-gold { background: #fdf8ea; border-color: #e2c98d; }
+.bg-concept-ico { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); font-size: 17px; }
+.bg-concept-card h4 { margin-top: 8px; font-size: 15px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy-1); }
+.bg-concept-card p { margin-top: 6px; font-size: 12.5px; line-height: 1.65; color: var(--ink-2); }
+.bg-concept-card p b { color: var(--navy-1); font-weight: 800; }
 
 /* ── 반응형 ────────────────────────────────────────────── */
 @media (max-width: 980px) {
@@ -539,6 +560,7 @@ body.bg-page {
   .bg-steps .bg-step-arrow { display: none; }
   .bg-er-steps { grid-template-columns: 1fr; }
   .bg-er-foot { grid-template-columns: 1fr; }
+  .bg-concept-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .bg-hero { padding: 32px 0 40px; }

@@ -342,6 +342,13 @@
 }
 .kc-quick button:hover { border-color: var(--part); }
 .kc-quick button.is-on { background: var(--navy-1); border-color: var(--navy-1); color: var(--gold-2); }
+.kc-intro-warn {
+  margin: 12px 0 0; padding: 10px 12px; border-radius: 12px;
+  background: #fff7e0; border: 1px solid #e7b76e;
+  font-size: 12.5px; font-weight: 700; line-height: 1.55; color: #5a3c05;
+}
+.kc-intro-warn b { color: var(--navy-1); font-weight: 800; }
+.kc-plan:disabled, .kc-res:disabled { opacity: .42; cursor: not-allowed; }
 .kc-out { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
 .kc-res { border-radius: 16px; padding: 14px 16px 14px; border: 1px solid var(--line); background: var(--paper); min-width: 0; }
 .kc-res.is-std { border-color: rgba(110, 155, 255, 0.45); background: var(--part-soft); }
@@ -557,9 +564,12 @@
 /* 3단 요금 카드 — 5명 단위 예시 3칸 */
 .price-grid.kd-tiers { margin-top: 4px; }
 .kd-tier-prices {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 6px;
   margin-top: 12px;
 }
+.kd-tier-prices.is-five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.kd-tier-prices.is-five span { font-size: 9.5px; white-space: nowrap; }
+.kd-tier-prices.is-five b { font-size: 11px; }
 .kd-tier-prices li {
   border-radius: 11px; padding: 8px 4px 7px; text-align: center;
   background: var(--ivory); border: 1px solid var(--line);
@@ -669,6 +679,8 @@
   .kc-plan small { font-size: 10px; }
   .kc-out { grid-template-columns: 1fr; }
   .kd-tier-prices b { font-size: 11.5px; }
+  .kd-tier-prices.is-five b { font-size: 10px; }
+  .kd-tier-prices.is-five span { font-size: 9px; }
   .kd-ptable { min-width: 0; }
   .kd-ptable th, .kd-ptable td { padding: 8px 5px; font-size: 10.5px; }
   .kd-ptable thead th { font-size: 11px; }
