@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#0B1528" />
+<title>단톡방 읽씹과 오해 — 그의 마음 되어 보기 | 주식회사 피플원 창작 공감 스토리</title>
+<meta name="description" content="‘1’만 남기고 답이 없는 단톡방. 6장면을 고르며 친구의 속마음 말풍선과 따뜻한 한 걸음 생각을 만나는 창작 공감 스토리. 점수·로그인·저장 없음." />
+<link rel="canonical" href="https://chaminjae.or.kr/peopleworks/story/group-chat/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="주식회사 피플원 · 인성교육원" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="💬 단톡방 읽씹과 오해 — 그의 마음 되어 보기" />
+<meta property="og:description" content="‘1’만 남기고 답이 없는 단톡방. 6장면을 고르며 친구의 속마음 말풍선과 따뜻한 한 걸음 생각을 만나는 창작 공감 스토리. 점수·로그인·저장 없음." />
+<meta property="og:url" content="https://chaminjae.or.kr/peopleworks/story/group-chat/" />
+<meta property="og:image" content="https://chaminjae.or.kr/peopleworks/solutions/images/thumb_character.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="💬 단톡방 읽씹과 오해 — 그의 마음 되어 보기" />
+<meta name="twitter:description" content="‘1’만 남기고 답이 없는 단톡방. 6장면을 고르며 친구의 속마음 말풍선과 따뜻한 한 걸음 생각을 만나는 창작 공감 스토리. 점수·로그인·저장 없음." />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<!-- GA4 G-RXY6JMJJJ0 — Google Analytics 4 (2026-12-27) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RXY6JMJJJ0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RXY6JMJJJ0');
+</script>
+<style>
+/* ============================================================
+   창작 공감 스토리 · 그의 마음 되어 보기 (2026-12-31)
+   차분하고 따뜻한 크림·아이보리 바탕에 네이비·골드,
+   은은한 포인트 색(친구 관계=블루 / 팀 갈등=세이지)
+   ============================================================ */
+:root{
+  --navy:#0B1528; --navy-2:#12233E; --ivory:#FBF7EE; --ivory-2:#F4ECDC; --paper:#FFFDF8;
+  --ink:#1E1B16; --ink-2:#4A4237; --muted:#7C7262; --line:#E8DFCC;
+  --gold:#E7B76E; --gold-2:#F3D59F; --gold-ink:#8A5A14;
+  --sage:#8FAF6B; --sage-ink:#3F5A24; --sage-soft:#EEF4E3;
+  --accent:#5B86B0; --accent-ink:#2C4F70; --accent-soft:#EAF2F9; --accent-2:#A9C6E0; --accent-glow:rgba(91,134,176,.30);
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
+}
+body.t-team{ --accent:#7A9E62; --accent-ink:#3F5A24; --accent-soft:#EEF4E3; --accent-2:#B9CF9B; --accent-glow:rgba(122,158,98,.28); }
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{
+  margin:0;font-family:var(--sans);color:var(--ink);line-height:1.68;letter-spacing:-.012em;
+  word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background:
+    radial-gradient(60% 38% at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 70%),
+    radial-gradient(52% 40% at 0% 100%, rgba(231,183,110,.14) 0%, transparent 70%),
+    var(--ivory);
+  min-height:100dvh;overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+}
+h1,h2,h3,p,ul,ol,li{margin:0;}
+ul,ol{list-style:none;padding:0;}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation;}
+:where(a,button):focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:10px;}
+
+/* ── 상단 바 ─────────────────────────────────────────── */
+.tbar{max-width:600px;margin:0 auto;padding:14px 16px 4px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.tbar .brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--navy);font-size:15px;letter-spacing:-.04em;}
+.tbar .brand svg{width:26px;height:26px;flex:none;}
+.tbar .brand em{font-style:normal;font-size:9px;font-weight:700;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;}
+.tbar .back{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:12px;font-weight:750;color:var(--ink-2);white-space:nowrap;}
+
+.app{max-width:600px;margin:0 auto;padding:8px 16px calc(34px + env(safe-area-inset-bottom));}
+
+/* ── 화면 전환 ───────────────────────────────────────── */
+.screen{display:none;}
+.screen.on{display:block;animation:screenIn .38s ease both;}
+@keyframes screenIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+/* ── 제목 화면 ───────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:32px 24px 28px;
+  background:
+    radial-gradient(72% 86% at 100% 0%, var(--accent-glow) 0%, transparent 64%),
+    radial-gradient(58% 70% at 0% 100%, rgba(231,183,110,.18) 0%, transparent 66%),
+    linear-gradient(170deg, var(--navy-2) 0%, var(--navy) 72%);
+  color:#F7F1E4;box-shadow:0 30px 60px -40px rgba(11,21,40,.8);}
+.hero::after{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.07);border-radius:20px;pointer-events:none;}
+.hero-kicker{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.05em;color:var(--gold-2);}
+.hero-kicker i{width:7px;height:7px;border-radius:50%;background:var(--accent-2);display:inline-block;}
+.hero-emoji{position:relative;z-index:1;margin-top:18px;display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.09);font-size:30px;line-height:1;}
+.hero h1{position:relative;z-index:1;margin-top:14px;font-size:clamp(28px,7.6vw,36px);line-height:1.22;font-weight:800;letter-spacing:-.045em;color:#FFFFFF;}
+.hero-sub{position:relative;z-index:1;margin-top:6px;font-size:16px;font-weight:750;color:var(--gold-2);letter-spacing:-.02em;}
+.hero-chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;}
+.hero-chips li{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);font-size:12px;font-weight:700;color:#C9C0AE;white-space:nowrap;}
+
+.intro-card{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 20px 20px;box-shadow:0 18px 40px -34px rgba(30,27,22,.35);}
+.intro-card .lead{font-size:15.5px;color:var(--ink-2);line-height:1.78;}
+.how{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.how li{display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-size:12.5px;font-weight:750;}
+
+/* ── 버튼 ─────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:54px;padding:12px 18px;border-radius:16px;font-size:16px;font-weight:800;letter-spacing:-.02em;text-align:center;line-height:1.3;transition:transform .12s ease,filter .15s ease,background .2s,border-color .2s,color .2s;}
+.btn:active{transform:translateY(1px) scale(.995);}
+.btn.primary{background:linear-gradient(180deg,#F6D9A4 0%,#E7B76E 100%);color:#2B1C05;box-shadow:0 14px 28px -14px rgba(231,183,110,.65);}
+.btn.primary:hover{filter:brightness(1.03);}
+.btn.line{background:var(--paper);border:1.5px solid var(--line);color:var(--navy);}
+.btn.line:hover{border-color:var(--navy);}
+.btn.ghost{background:var(--accent-soft);border:1.5px solid color-mix(in srgb,var(--accent) 32%,transparent);color:var(--accent-ink);}
+.btn.ghost:hover{border-color:var(--accent);}
+.btn .ar{font-weight:800;line-height:1;}
+.intro-card .btn.primary{margin-top:18px;}
+.fine{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.6;text-align:center;}
+
+/* ── 장면 화면 ───────────────────────────────────────── */
+.progress{display:flex;align-items:center;gap:10px;margin-top:6px;}
+.pbar{flex:1;height:6px;border-radius:999px;background:var(--ivory-2);overflow:hidden;}
+.pbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent-2),var(--accent));transition:width .35s ease;}
+.ptext{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:0;white-space:nowrap;}
+.place-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;}
+.who-badge{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:999px;font-size:12px;font-weight:800;background:var(--accent-soft);color:var(--accent-ink);}
+.who-badge.is-him{background:var(--navy);color:var(--gold-2);}
+.place{font-size:12.5px;font-weight:700;color:var(--muted);}
+.scene-title{margin-top:12px;font-size:clamp(22px,6vw,28px);line-height:1.32;font-weight:800;letter-spacing:-.04em;color:var(--navy);}
+.story{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px 18px;display:grid;gap:12px;box-shadow:0 18px 40px -34px rgba(30,27,22,.35);}
+.story p{font-size:15.5px;line-height:1.8;color:var(--ink-2);}
+
+/* 단톡방 말풍선 */
+.chat{display:grid;gap:8px;padding:2px 0;}
+.chat-row{display:flex;flex-direction:column;align-items:flex-start;gap:3px;}
+.chat-row.me{align-items:flex-end;}
+.chat-who{font-size:11.5px;font-weight:700;color:var(--muted);padding:0 4px;}
+.chat-bubble{max-width:84%;padding:10px 14px;border-radius:16px;background:var(--ivory-2);color:var(--ink);font-size:14.5px;line-height:1.55;border-top-left-radius:5px;}
+.chat-row.me .chat-bubble{background:var(--accent-soft);color:var(--accent-ink);border-top-left-radius:16px;border-top-right-radius:5px;}
+.chat-read{font-size:11px;font-weight:800;color:var(--gold-ink);padding:0 4px;letter-spacing:0;}
+
+.prompt{margin-top:20px;font-size:16.5px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.45;}
+.options{display:grid;gap:10px;margin-top:12px;}
+.opt{position:relative;display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:15px 15px;border-radius:18px;background:var(--paper);border:1.5px solid var(--line);box-shadow:0 12px 26px -24px rgba(30,27,22,.4);transition:border-color .2s,background .2s,transform .12s,opacity .25s;}
+.opt:hover{border-color:var(--accent-2);}
+.opt:active{transform:scale(.995);}
+.opt .tag{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-size:12.5px;font-weight:800;margin-top:1px;}
+.opt .txt{flex:1;font-size:15px;font-weight:700;line-height:1.55;color:var(--ink);letter-spacing:-.02em;}
+.opt.is-chosen{border-color:var(--accent);background:var(--accent-soft);}
+.opt.is-chosen .tag{background:var(--accent);color:#FFFFFF;}
+.opt.is-dim{opacity:.4;}
+.opt[disabled]{cursor:default;}
+
+.feedback{margin-top:16px;display:grid;gap:12px;animation:screenIn .32s ease both;}
+.feedback[hidden]{display:none;}
+.bubble-head{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--accent-ink);margin-bottom:9px;}
+.bubble{position:relative;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:18px;padding:15px 16px;color:var(--navy);}
+.bubble::before{content:"";position:absolute;top:-8px;left:22px;width:15px;height:15px;background:var(--accent-soft);border-left:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-top:1px solid color-mix(in srgb,var(--accent) 30%,transparent);transform:rotate(45deg);}
+.bubble p{font-size:15px;line-height:1.7;font-weight:650;letter-spacing:-.015em;}
+.step-box{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--sage);border-radius:16px;padding:16px 16px 15px;}
+.step-head{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--sage-ink);margin-bottom:6px;}
+.step-box p{font-size:14.5px;line-height:1.78;color:var(--ink-2);}
+.feedback .btn.primary{margin-top:2px;}
+
+/* ── 엔딩 화면 ───────────────────────────────────────── */
+.end-head{text-align:center;padding:18px 6px 4px;}
+.end-kicker{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 13px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-size:12.5px;font-weight:800;}
+.end-head h2{margin-top:14px;font-size:clamp(26px,7vw,34px);font-weight:800;letter-spacing:-.045em;color:var(--navy);line-height:1.25;}
+.end-head p{margin-top:8px;font-size:14.5px;color:var(--ink-2);line-height:1.7;}
+.recap{margin-top:20px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px 16px 16px;box-shadow:0 18px 40px -34px rgba(30,27,22,.35);}
+.recap h3{font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.02em;}
+.recap ol{margin-top:10px;display:grid;gap:8px;}
+.recap li{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:14px;background:var(--ivory);border:1px solid var(--ivory-2);}
+.recap .rn{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--navy);color:var(--gold-2);font-size:11.5px;font-weight:800;}
+.recap .rt{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.42;}
+.recap .rk{flex:none;max-width:46%;text-align:right;font-size:12px;font-weight:800;color:var(--accent-ink);background:var(--accent-soft);padding:4px 9px;border-radius:999px;line-height:1.35;}
+.ask{margin-top:12px;display:grid;gap:10px;}
+.ask-item{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;}
+.ask-item span{font-size:11.5px;font-weight:800;color:var(--accent-ink);letter-spacing:.02em;}
+.ask-item p{margin-top:6px;font-size:15px;font-weight:750;color:var(--navy);line-height:1.55;letter-spacing:-.02em;}
+.cheer{margin-top:12px;text-align:center;padding:18px 16px;border-radius:18px;background:linear-gradient(180deg,#FFFBF1 0%,#FFFDF8 100%);border:1px solid var(--gold);font-size:14.5px;font-weight:700;color:#5A4527;line-height:1.72;}
+.end-actions{margin-top:18px;display:grid;gap:10px;}
+
+.foot{margin-top:26px;text-align:center;font-size:12px;color:var(--muted);line-height:1.75;}
+.foot b{color:var(--ink-2);font-weight:750;}
+.foot a{color:var(--accent-ink);font-weight:700;}
+
+@media (max-width:380px){
+  .hero{padding:28px 20px 24px;}
+  .intro-card{padding:20px 16px 18px;}
+  .story{padding:18px 15px;}
+  .opt{padding:14px 13px;gap:10px;}
+  .opt .txt{font-size:14.5px;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .screen.on,.feedback{animation:none;}
+  .opt,.btn,.pbar i{transition:none;}
+}
+</style>
+</head>
+<body class="t-chat">
+<header class="tbar">
+  <a class="brand" href="../../" aria-label="피플원 홈페이지로 이동">
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <circle cx="17" cy="19" r="11" stroke="#0B1528" stroke-width="2.2"/>
+      <circle cx="31" cy="19" r="11" stroke="#0B1528" stroke-width="2.2" opacity="0.55"/>
+      <circle cx="24" cy="30" r="11" stroke="#0B1528" stroke-width="2.2" opacity="0.3"/>
+      <circle cx="24" cy="22.5" r="2.6" fill="#E7B76E"/>
+    </svg>
+    <span>피플원 <em>PeopleOne</em></span>
+  </a>
+  <a class="back" href="../../solutions/character/#story">← 인성교육원 창작 스토리</a>
+</header>
+
+<main class="app">
+
+  <!-- ── 제목 화면 ─────────────────────────────────────── -->
+  <section class="screen on" id="screen-title">
+    <div class="hero">
+      <span class="hero-kicker"><i></i>창작 공감 스토리 · 친구 관계</span>
+      <div class="hero-emoji" aria-hidden="true">💬</div>
+      <h1>단톡방 읽씹과 오해</h1>
+      <p class="hero-sub">그의 마음 되어 보기</p>
+      <ul class="hero-chips">
+        <li>중·고등</li>
+        <li>친구 관계</li>
+        <li>약 3~4분</li>
+        <li>6장면</li>
+      </ul>
+    </div>
+
+    <div class="intro-card">
+      <p class="lead">‘1’만 남기고 답이 없는 단톡방. 기다리는 쪽도, 답을 못 하는 쪽도 마음이 바빠요. 내 마음과 그 친구의 마음을 한 번씩 되어 보며, 이야기를 이어 가요.</p>
+      <ul class="how">
+        <li>💭 속마음 말풍선</li>
+        <li>🌿 한 걸음 생각</li>
+        <li>점수 없음</li>
+      </ul>
+      <button class="btn primary" id="btn-start" type="button">이야기 시작하기 <span class="ar" aria-hidden="true">→</span></button>
+      <p class="fine">이름·연락처를 묻지 않아요. 고른 내용은 이 화면 안에서만 쓰이고, 어디에도 저장·전송되지 않아요.</p>
+    </div>
+  </section>
+
+  <!-- ── 장면 화면 ─────────────────────────────────────── -->
+  <section class="screen" id="screen-scene" aria-live="polite">
+    <div class="progress">
+      <span class="pbar"><i id="pfill"></i></span>
+      <span class="ptext" id="ptext">1 / 6</span>
+    </div>
+    <div class="place-row">
+      <span class="who-badge" id="whoBadge">내 자리</span>
+      <span class="place" id="place"></span>
+    </div>
+    <h2 class="scene-title" id="sceneTitle"></h2>
+    <div class="story" id="story"></div>
+    <p class="prompt" id="prompt"></p>
+    <div class="options" id="options"></div>
+
+    <div class="feedback" id="feedback" hidden>
+      <div class="bubble-wrap">
+        <div class="bubble-head"><span aria-hidden="true">💭</span><b id="bubbleWho"></b></div>
+        <div class="bubble"><p id="bubbleText"></p></div>
+      </div>
+      <div class="step-box">
+        <div class="step-head"><span aria-hidden="true">🌿</span><b>한 걸음 생각</b></div>
+        <p id="stepText"></p>
+      </div>
+      <button class="btn primary" id="btn-next" type="button">다음 장면으로 <span class="ar" aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <!-- ── 엔딩 화면 ─────────────────────────────────────── -->
+  <section class="screen" id="screen-end">
+    <div class="end-head">
+      <span class="end-kicker" id="endKicker">오늘의 마무리</span>
+      <h2 id="endTitle">오늘 내가 걸어 본 마음</h2>
+      <p id="endDesc"></p>
+    </div>
+    <div class="recap">
+      <h3 id="recapHead">내가 고른 장면들</h3>
+      <ol id="recapList"></ol>
+    </div>
+    <div class="ask">
+      <div class="ask-item">
+        <span id="q1label"></span>
+        <p id="q1"></p>
+      </div>
+      <div class="ask-item">
+        <span id="q2label"></span>
+        <p id="q2"></p>
+      </div>
+    </div>
+    <p class="cheer" id="endCheer"></p>
+    <div class="end-actions">
+      <button class="btn primary" id="btn-restart" type="button">다시 해 보기</button>
+      <a class="btn line" href="../team-project/">다른 창작 스토리 <span class="ar" aria-hidden="true">→</span> <span class="other-title">📚 모둠 과제와 조용한 친구</span></a>
+      <a class="btn ghost" href="../../solutions/character/#story">인성교육원 페이지로</a>
+    </div>
+    <p class="fine" id="endFine"></p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <b>주식회사 피플원</b> · 인성교육원 · 창작 공감 스토리<br />
+  <a href="../../solutions/character/#story">인성교육원 체험 페이지</a> · <a href="../../">피플원 홈페이지</a>
+</footer>
+
+<script>
+var STORY = {"slug": "group-chat", "title": "단톡방 읽씹과 오해", "scenes": [{"who": "내 자리", "him": false, "place": "집 · 저녁 9시 40분", "title": "‘1’은 남았는데, 답이 없다", "story": ["오늘도 단톡방은 아침에 잠깐 시끌벅적하다가, 저녁이 되니 조용해졌어요.", "나는 아까 점심때 올린 사진 한 장을 다시 열어 봤어요. 그 아래 있던 ‘1’은 깔끔하게 사라져 있었어요. 누군가는 봤다는 뜻이잖아요. 그런데 대답은 없어요.", {"chat": [{"who": "나", "side": "me", "text": "ㅋㅋㅋㅋ 이거 봐", "read": "1"}, {"who": "나", "side": "me", "text": "토요일에 같이 놀 사람?", "read": "1"}]}, "한 시간 전에 올린 말 옆에도 ‘1’만 덩그러니 남은 채, 단톡방은 조용해요."], "prompt": "읽은 건 분명한데 답이 없을 때, 나는?", "bubbleWho": "읽고 답이 없는 친구의 속마음", "choices": {"A": {"text": "바쁜가 보지 뭐 — 내 할 일을 하다 잠든다", "keyword": "조용히 기다림", "bubble": "“나한테 화난 걸까…? 아니야, 내일 설명하면 되겠지.”", "thought": "그 친구는 아직 내 서운함을 모를 수 있어요. 답이 없다는 건 ‘싫다’는 뜻이 아니라, 아직 무슨 일인지 모른다는 뜻일 수도 있어요."}, "B": {"text": "점점 ‘나는 무시당하는 건가?’ 하는 생각이 든다", "keyword": "혼자 상상함", "bubble": "“설마 나 때문에 이러는 건가? 에이, 설마…”", "thought": "답이 없다는 사실 하나에, ‘무시당했다’는 이야기를 내가 덧붙였어요. 그 친구가 어떤 하루를 보내는 중인지는 아직 모르잖아요."}, "C": {"text": "‘나 뭐 잘못했어?’ 하고 바로 메시지를 보낸다", "keyword": "먼저 물어봄", "bubble": "“어… 뭐라고 답해야 하지? 지금은 답할 힘이 없는데…”", "thought": "먼저 묻는 건 용기 있는 일이에요. 다만 그 질문은 상대에게 ‘빨리 해명해야 해’라는 부담이 될 수도 있어요. 서운함을 묻기 전에, 상대의 하루가 먼저 궁금해지면 더 좋아요."}}}, {"who": "내 자리", "him": false, "place": "다음 날 아침 · 등굣길", "title": "‘온라인’인데, 또 조용하다", "story": ["아침에 눈을 뜨자마자 단톡방을 열었어요. 밤사이 새 메시지는 없어요.", "그런데 목록 옆에서 그 친구 이름이 잠깐 반짝였어요. ‘온라인’이었다가, 곧 사라졌어요.", "보고도 답을 안 하는 걸까요. 가슴 한쪽이 자꾸 옥죄어요."], "prompt": "머릿속 이야기가 커질 때, 나는?", "bubbleWho": "읽고 답이 없는 친구의 속마음", "choices": {"A": {"text": "아무 일 없는 척하고, 하루 종일 알림을 자꾸 확인한다", "keyword": "알림 확인", "bubble": "“…나 뭐라고 해야 하지.” (핸드폰을 내려놓는다)", "thought": "확인할수록 마음은 오히려 지쳐요. 알림을 몇 번 확인했는지는 두 사람 사이의 사실이 아니에요. 내 하루를 조금 내 편으로 챙겨 주세요."}, "B": {"text": "또 메시지를 보낸다 — ‘답 좀 해 줘, 나 불안해’", "keyword": "재촉 메시지", "bubble": "“불안하게 만든 건 나구나… 빨리 뭐라도 보내야 하는데.”", "thought": "내 마음을 솔직하게 말한 건 나쁘지 않아요. 다만 그 친구도 무언가에 막혀 있다면, 메시지가 하나 더 늘어날수록 더 숨고 싶어질 수 있어요."}, "C": {"text": "‘나 모르는 무슨 일이 있나 보다’ 하고, 내 하루를 챙긴다", "keyword": "내 하루 챙김", "bubble": "“오늘은 정말 답을 못 하겠다… 미안해.”", "thought": "상상의 끝을 ‘무시’가 아니라 ‘모르는 일’로 열어 둔 거예요. 모르는 건 모르는 채로 두는 게, 사실 제일 어려운 공감이랍니다."}}}, {"who": "내 자리", "him": false, "place": "학교 복도 · 사물함 앞", "title": "복도에서 그 친구와 마주쳤다", "story": ["사물함 앞에서 그 친구와 마주쳤어요. 오늘따라 눈 밑이 어두워 보여요. 인사도 짧게, 마음이 어딘가 다른 곳에 있어 보여요.", "단톡방에서 기다렸던 말들이 목까지 올라와요."], "prompt": "이 순간, 나는 뭐라고 말할까?", "bubbleWho": "그 친구의 속마음", "choices": {"A": {"text": "“야, 어제 메시지 읽고 답도 안 하냐?”", "keyword": "돌려 말한 서운함", "bubble": "“역시 화났구나… 지금은 뭐라고 해야 할지 모르겠어.”", "thought": "서운한 마음을 숨기지 않고 말한 거예요. 솔직해서 나쁘지 않아요. 그런데 그 한마디는 친구의 입을 먼저 닫히게 할 수 있어요."}, "B": {"text": "“어제 답이 없어서 좀 서운했어. 근데 무슨 일 있었어?”", "keyword": "내 마음 + 질문", "bubble": "“서운했구나… 물어봐 주니까 좀 숨이 쉬어져.”", "thought": "내 마음을 ‘너는 왜’가 아니라 ‘나는 서운했다’로 말했어요. 그리고 먼저 상대의 하루를 묻지요. 그 한 문장이 두 사람 사이의 문을 열어요."}, "C": {"text": "“왜 그러는지는 모르겠지만, 너 많이 피곤해 보여.”", "keyword": "그냥 바라봄", "bubble": "“어… 내가 그렇게 티가 났나. 조금 다행이다.”", "thought": "질문을 잠시 내려놓고 있는 그대로의 친구를 봐 주었어요. 다만 내 서운함은 아직 말하지 못했지요. 나중에 편한 때 꺼내도 괜찮아요."}}}, {"who": "그 친구의 자리", "him": true, "place": "어제 저녁 · 그 친구의 방", "title": "이제, 그 친구의 자리로", "story": ["시점을 바꿔 볼게요. 지금 나는 ‘읽고 답이 없는 친구’예요.", "어제 저녁, 현관문을 열자 집 안이 숨 막히게 조용했어요. 며칠째 엄마 아빠가 차가운 말만 주고받았거든요.", "방문을 닫고 이불 속으로 들어갔어요. 핸드폰이 울려요. 단톡방에 친구가 웃긴 사진을 올렸어요. 나는 한참 들여다보다가, ‘1’만 남겨 두고 전원을 껐어요.", "다음 날 아침 핸드폰을 켜니 메시지가 쌓여 있어요. 답을 해야 하는데… 무슨 말부터 해야 할까요."], "prompt": "지금 나(그 친구)는, 어떻게 할까?", "bubbleWho": "그 친구의 속마음", "choices": {"A": {"text": "아무 일 없던 척 ‘ㅋㅋㅋㅋ 미안 늦었어’ 하고 보낸다", "keyword": "괜찮은 척", "bubble": "“웃긴 척하면 괜찮아 보이겠지… 근데 왠지 마음이 무거워.”", "thought": "괜찮은 척하는 건 어른도 힘든 일이에요. 그 친구도 나처럼, ‘서운하게 하고 싶지 않은 마음’에 애쓰고 있을 수 있어요."}, "B": {"text": "솔직하게 ‘어제 집에 좀 안 좋은 일이 있었어. 답 못 해서 미안’이라고 쓴다", "keyword": "솔직하게 말함", "bubble": "“이렇게 말해도 될까… 그래도 이게 진짜 내 마음이야.”", "thought": "힘든 일을 꺼내 보이는 건 큰 용기예요. 길게 설명하지 못해도 ‘지금 좀 힘들어’라는 한마디면 충분해요."}, "C": {"text": "핸드폰을 내려놓고, 오늘은 아무에게도 말하지 않는다", "keyword": "혼자 삼킴", "bubble": "“말해 봤자 뭐 하지… 아무도 이해 못 할 거야.”", "thought": "말하고 싶지 않은 날도 있어요. 그 마음도 충분히 이해해요. 다만 혼자 다 짊어지지 않아도 된다는 걸 기억해 주면 좋겠어요."}}}, {"who": "그 친구의 자리", "him": true, "place": "그 친구의 방 · 아침 7시 50분", "title": "답장을 쓰다가, 지우기를 반복한다", "story": ["‘어제 그거…’까지 쓰고 지워요. ‘나 지금 좀 힘들어’까지 쓰고 또 지워요.", "보내면 친구가 또 물을 거예요. 왜 그랬냐고. 설명할 자신이 없어요.", "입력창이 깜빡이고 있어요. 손가락이 멈췄어요."], "prompt": "마지막으로, 그 친구의 마음으로 선택해요.", "bubbleWho": "그 친구의 속마음", "choices": {"A": {"text": "‘오늘 점심에 잠깐 얘기할 수 있어?’ 하고 짧게 보낸다", "keyword": "얼굴 보고 이야기", "bubble": "“길게 설명 못 해도 괜찮지… 얼굴 보고 말하면 좀 나을지도.”", "thought": "설명할 자신이 없을 때는 문을 살짝만 열어 두면 돼요. 답을 기다리는 친구도, 답을 못 하는 그 친구도 사실 같은 마음이었어요."}, "B": {"text": "‘미안, 어제 너무 지쳐서 핸드폰을 못 봤어’라고만 보낸다", "keyword": "짧게 미안", "bubble": "“이게 제일 정직한 대답 같아.”", "thought": "짧아도 진심은 전해져요. 중요한 건 지어낸 이유가 아니라, 그 친구의 지금 마음이에요."}, "C": {"text": "또 지우고, 오늘은 그냥 조용히 지낸다", "keyword": "오늘은 조용히", "bubble": "“내일은 꼭 말해야지… 내일은.”", "thought": "미루는 것도 마음이 지쳤다는 신호예요. 이야기할 용기가 날 때, 그 문은 닫히지 않고 열려 있답니다."}}}, {"who": "내 자리", "him": false, "place": "점심시간 · 건물 옆 벤치", "title": "다시 내 자리로 — 건네는 한마디", "story": ["다시 내가 되어요. 점심시간, 그 친구가 먼저 와서 옆자리에 앉아요. 어제보다 한 뼘 가까워진 느낌이에요.", "친구가 작게 말해요. “어제… 진짜 미안.”"], "prompt": "그 친구에게 첫마디를 건네요.", "bubbleWho": "그 친구의 속마음", "choices": {"A": {"text": "“괜찮아. 다음엔 바쁘면 ‘나중에’ 한 글자만 남겨 줘.”", "keyword": "부탁으로 말함", "bubble": "“그래, 다음엔 꼭 그렇게 할게. 좋아하는 법을 배운 기분이야.”", "thought": "부탁을 ‘너는 왜’가 아니라 ‘다음엔 이렇게’로 말했어요. 관계는 탓을 나누는 자리가 아니라, 다음을 같이 만드는 자리예요."}, "B": {"text": "“어제 나 진짜 서운했거든? 근데 이제 괜찮아. 얘기해 줘서 고마워.”", "keyword": "솔직 + 고마움", "bubble": "“솔직하게 말해 줘서 고마워. 나도 말할 용기가 났어.”", "thought": "서운함과 고마움을 같이 말했어요. 두 마음이 함께 있어도 괜찮아요. 오히려 그게 진짜 마음이지요."}, "C": {"text": "“됐어, 됐어. 다음엔 그러지 마.” 하고 웃어 넘긴다", "keyword": "웃어 넘김", "bubble": "“다행이다… 근데 왠지 조금 서운한 걸.”", "thought": "웃어 넘기는 건 어른스러워 보이지만, 내 마음도 한 번쯤 들여다봐 주세요. 화해는 참는 것보다, 서로 마음을 맞춰 보는 거예요."}}}], "ending": {"kicker": "오늘의 마무리", "title": "오늘 내가 걸어 본 마음", "desc": "어떤 선택도 맞고 틀림은 없었어요. 오늘 고른 자리들이 모여, 이 마음 지도가 되었어요.", "recapHead": "내가 고른 장면들", "q1label": "스스로에게 묻는 질문 1", "q1": "지금 내 곁의 누군가는 ‘겉으로 보이는 모습’ 뒤에 어떤 하루를 보내고 있을까요?", "q2label": "스스로에게 묻는 질문 2", "q2": "다음에 답이 없을 때, 나는 어떤 한마디를 건네고 싶나요?", "cheer": "답이 없는 침묵도, 그 안의 사정도 — 둘 다 살펴볼 수 있는 사람이 바로 오늘이에요.", "fine": "이 체험은 이름·연락처를 묻지 않고, 고른 내용을 어디에도 저장·전송하지 않아요."}};
+(function () {
+  'use strict';
+  var S = STORY;
+  var sceneIdx = 0;
+  var picks = [];
+  var answered = false;
+  function $(id) { return document.getElementById(id); }
+  var screens = { title: $('screen-title'), scene: $('screen-scene'), end: $('screen-end') };
+
+  function show(name) {
+    Object.keys(screens).forEach(function (k) { screens[k].classList.toggle('on', k === name); });
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function renderStory(sc) {
+    var story = $('story');
+    story.innerHTML = '';
+    sc.story.forEach(function (block) {
+      if (typeof block === 'string') {
+        story.appendChild(el('p', null, block));
+        return;
+      }
+      if (block.chat && block.chat.length) {
+        var wrap = el('div', 'chat');
+        block.chat.forEach(function (c) {
+          var row = el('div', 'chat-row' + (c.side === 'me' ? ' me' : ''));
+          if (c.who) row.appendChild(el('span', 'chat-who', c.who));
+          row.appendChild(el('span', 'chat-bubble', c.text));
+          if (c.read) row.appendChild(el('span', 'chat-read', c.read));
+          wrap.appendChild(row);
+        });
+        story.appendChild(wrap);
+      }
+    });
+  }
+
+  function renderScene() {
+    answered = false;
+    var sc = S.scenes[sceneIdx];
+    $('pfill').style.width = Math.round(((sceneIdx + 1) / S.scenes.length) * 100) + '%';
+    $('ptext').textContent = '장면 ' + (sceneIdx + 1) + ' / ' + S.scenes.length;
+    var who = $('whoBadge');
+    who.textContent = (sc.him ? '💭 ' : '') + sc.who;
+    who.classList.toggle('is-him', !!sc.him);
+    $('place').textContent = sc.place || '';
+    $('sceneTitle').textContent = sc.title;
+    renderStory(sc);
+    $('prompt').textContent = sc.prompt;
+
+    var opts = $('options');
+    opts.innerHTML = '';
+    Object.keys(sc.choices).forEach(function (k) {
+      var ch = sc.choices[k];
+      var btn = el('button', 'opt');
+      btn.type = 'button';
+      btn.setAttribute('data-key', k);
+      btn.appendChild(el('span', 'tag', k));
+      btn.appendChild(el('span', 'txt', ch.text));
+      btn.addEventListener('click', function () { choose(k, btn); });
+      opts.appendChild(btn);
+    });
+
+    $('feedback').hidden = true;
+    $('bubbleWho').textContent = '';
+    $('bubbleText').textContent = '';
+    $('stepText').textContent = '';
+    $('btn-next').innerHTML = (sceneIdx === S.scenes.length - 1 ? '오늘의 마음 마무리 보기' : '다음 장면으로') + ' <span class="ar" aria-hidden="true">→</span>';
+    show('scene');
+    window.scrollTo(0, 0);
+  }
+
+  function choose(k, btn) {
+    if (answered) return;
+    answered = true;
+    var sc = S.scenes[sceneIdx];
+    var ch = sc.choices[k];
+    picks[sceneIdx] = { idx: sceneIdx, title: sc.title, keyword: ch.keyword, key: k };
+    var all = $('options').querySelectorAll('.opt');
+    Array.prototype.forEach.call(all, function (b) {
+      b.disabled = true;
+      if (b === btn) b.classList.add('is-chosen');
+      else b.classList.add('is-dim');
+    });
+    $('bubbleWho').textContent = sc.bubbleWho || '상대방의 속마음';
+    $('bubbleText').textContent = ch.bubble;
+    $('stepText').textContent = ch.thought;
+    var fb = $('feedback');
+    fb.hidden = false;
+    fb.style.animation = 'none';
+    void fb.offsetWidth;
+    fb.style.animation = '';
+    window.setTimeout(function () {
+      try { fb.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { fb.scrollIntoView(); }
+    }, 80);
+  }
+
+  function renderEnd() {
+    var E = S.ending;
+    $('endKicker').textContent = E.kicker;
+    $('endTitle').textContent = E.title;
+    $('endDesc').textContent = E.desc;
+    $('recapHead').textContent = E.recapHead;
+    $('q1label').textContent = E.q1label;
+    $('q1').textContent = E.q1;
+    $('q2label').textContent = E.q2label;
+    $('q2').textContent = E.q2;
+    $('endCheer').textContent = E.cheer;
+    $('endFine').textContent = E.fine;
+
+    var list = $('recapList');
+    list.innerHTML = '';
+    picks.forEach(function (pk, i) {
+      if (!pk) return;
+      var li = document.createElement('li');
+      li.appendChild(el('span', 'rn', String(i + 1)));
+      li.appendChild(el('span', 'rt', pk.title));
+      li.appendChild(el('span', 'rk', pk.keyword));
+      list.appendChild(li);
+    });
+    show('end');
+    window.scrollTo(0, 0);
+  }
+
+  $('btn-start').addEventListener('click', function () { sceneIdx = 0; picks = []; renderScene(); });
+  $('btn-restart').addEventListener('click', function () { sceneIdx = 0; picks = []; renderScene(); });
+  $('btn-next').addEventListener('click', function () {
+    if (sceneIdx < S.scenes.length - 1) { sceneIdx++; renderScene(); }
+    else { renderEnd(); }
+  });
+})();
+</script>
+</body>
+</html>
