@@ -194,6 +194,19 @@ main{display:flex;flex-direction:column;gap:14px;padding:14px 14px 4px}
 .dempty .de{font-size:26px;line-height:1.2}
 .dempty p{margin:6px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.7}
 .dnote{margin:11px 0 0;font-size:11.5px;color:var(--ink3);line-height:1.6}
+/* zip export */
+.dcthumb{display:block;width:100%;max-width:230px;height:auto;max-height:160px;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-top:9px;background:var(--paper)}
+.zipbox{margin-top:15px}
+.zipbtn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:56px;border:0;border-radius:16px;padding:12px 14px;font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.35;color:#fff;background:linear-gradient(135deg,var(--accent) 0%,var(--accent-deep) 100%);transition:transform .1s,opacity .15s}
+.zipbtn:active{transform:scale(.985)}
+.zipbtn[disabled]{opacity:.62}
+.zipnote{margin:9px 2px 0;font-size:11.8px;color:var(--ink2);line-height:1.62;text-align:center}
+.zipst{margin:9px 0 0;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:700;line-height:1.55;background:var(--accent-soft);color:var(--accent-deep)}
+.zipst.ok{background:var(--ok-bg);color:#1B5A3B}
+.zipst.warn{background:var(--warn-bg);color:var(--warn)}
+.dcthumb{max-width:190px;max-height:130px}
+.zipbtn{background:linear-gradient(135deg,#6C8A70 0%,#48664F 100%);box-shadow:inset 0 0 0 1px rgba(201,143,85,.42),0 6px 16px rgba(90,70,40,.24)}
+.zipnote b{color:var(--heart-deep);font-weight:800;white-space:nowrap}
 
 /* offer */
 .offerhead .eyebrow{display:inline-block;margin:0 0 8px;font-size:12px;font-weight:800;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:5px 12px}
@@ -296,6 +309,8 @@ const DATA = {"key": "peopleone_adult_diary_v1", "modeShort": {"learn": "에세�
   'use strict';
   const D = DATA;
   const KEY = D.key;
+  const LEVEL = '일반';
+  const ZIP_COLORS = { bg:'#FBF6EC', paper:'#FFFDF8', ink:'#33271C', ink2:'#685747', accent:'#48664F', soft:'#E8F0E5', line:'#E8DAC3' };
   const GOAL = 6;
   const CIRC = ['①','②','③','④','⑤','⑥'];
   const app = document.getElementById('app');
@@ -318,6 +333,8 @@ const DATA = {"key": "peopleone_adult_diary_v1", "modeShort": {"learn": "에세�
   let lastSaved = {};
   let saveBtnTimer = null;
   let prodType = D.prodTypes[0].id;
+  let zipStatus = null;
+  let zipBusy = false;
 
   function curKey(){ return state.work + ':' + state.mode; }
   function getDraft(){ const k = curKey(); if(!drafts[k]) drafts[k] = { text:'', title:'', photo:null }; return drafts[k]; }
@@ -326,16 +343,22 @@ const DATA = {"key": "peopleone_adult_diary_v1", "modeShort": {"learn": "에세�
   function curData(){ return curWork()[state.mode]; }
 
   /* ---------- diary storage ---------- */
+  function cleanPhotoData(v){
+    if(typeof v !== 'string') return '';
+    const s = v.trim();
+    return /^data:image\/[a-z0-9.+-]+;base64,/i.test(s) ? s : '';
+  }
   function cleanRec(it){
     if(!it || typeof it !== 'object') return null;
     if(!it.id || !it.text) return null;
+    const pd = cleanPhotoData(it.photoData || it.photoUrl || it.photoSrc || it.dataUrl);
     return {
       id: String(it.id), at: String(it.at || ''), workKey: String(it.workKey || ''),
       workTitle: String(it.workTitle || ''), kind: String(it.kind || ''),
       mode: String(it.mode || 'learn'), modeLabel: String(it.modeLabel || ''),
       actLabel: String(it.actLabel || ''), text: String(it.text || ''),
-      bookTitle: String(it.bookTitle || ''), photo: !!it.photo,
-      photoName: String(it.photoName || ''), progress: String(it.progress || '')
+      bookTitle: String(it.bookTitle || ''), photo: !!(it.photo || pd),
+      photoName: String(it.photoName || ''), photoData: pd, progress: String(it.progress || '')
     };
   }
   function loadDiary(){
@@ -493,7 +516,7 @@ const DATA = {"key": "peopleone_adult_diary_v1", "modeShort": {"learn": "에세�
         '<input type="file" id="photoInput" class="srfile" accept="image/*" aria-label="사진 파일 선택">' +
         '<label for="photoInput" class="photobtn">🖼 사진 한 장 붙이기 (선택)</label>' +
         '<div id="photoSlot">' + photoSlotHtml(dr) + '</div>' +
-        '<p class="photonote">사진은 이 기기에서 미리 보기만 하고 어디에도 전송하지 않아요. 기록장에는 ‘사진 1장 첨부’ 표시만 남아요.</p>' +
+        '<p class="photonote">사진은 이 기기 안에만 저장되고 어디에도 자동 전송되지 않아요. 기록장의 📦 버튼으로 직접 내보낼 때만 책 제작 파일에 함께 담겨요.</p>' +
       '</div>' +
       '<button type="button" class="btn primary" id="saveToday" data-act="save"><span id="saveBtnIc" aria-hidden="true">💾</span><span id="saveBtnLb">오늘 기록 저장하기</span></button>' +
       '<div class="banner" id="saveBanner" role="status" aria-live="polite" hidden></div>';
@@ -505,13 +528,47 @@ const DATA = {"key": "peopleone_adult_diary_v1", "modeShort": {"learn": "에세�
     if(ta){ ta.value = d.text; }
     updateCount(); hideBanner(); softResetSave();
   }
+  function compressPhoto(file){
+    return new Promise(function(resolve){
+      let settled = false;
+      const done = function(v){ if(!settled){ settled = true; resolve(typeof v === 'string' ? v : ''); } };
+      const fromSrc = function(src){
+        const img = new Image();
+        img.onload = function(){
+          try {
+            const MAX = 1000;
+            let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+            if(!w || !h){ done(''); return; }
+            const sc = Math.min(1, MAX / Math.max(w, h));
+            w = Math.max(1, Math.round(w * sc)); h = Math.max(1, Math.round(h * sc));
+            const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+            const cx = cv.getContext('2d');
+            cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, w, h);
+            cx.drawImage(img, 0, 0, w, h);
+            const data = cv.toDataURL('image/jpeg', 0.72);
+            done(/^data:image\/jpeg;base64,/.test(data) ? data : '');
+          } catch(err){ done(''); }
+        };
+        img.onerror = function(){ done(''); };
+        img.src = src;
+      };
+      try {
+        const fr = new FileReader();
+        fr.onload = function(){ fromSrc(String(fr.result || '')); };
+        fr.onerror = function(){ done(''); };
+        fr.readAsDataURL(file);
+      } catch(err){ done(''); }
+    });
+  }
   function onPhotoChange(e){
     const f = e.target.files && e.target.files[0];
     if(!f) return;
     if(!/^image\//.test(f.type || '')){ showBanner('warn', '사진 파일(이미지)만 붙일 수 있어요.'); e.target.value = ''; return; }
     const d = getDraft();
     if(d.photo && d.photo.url){ try{ URL.revokeObjectURL(d.photo.url); }catch(err){} }
-    d.photo = { url: URL.createObjectURL(f), name: f.name || '사진' };
+    const ph = { url: URL.createObjectURL(f), name: f.name || '사진', dataUrl: '', pending: null };
+    d.photo = ph;
+    ph.pending = compressPhoto(f).then(function(dataUrl){ if(typeof dataUrl === 'string' && dataUrl) ph.dataUrl = dataUrl; return ph.dataUrl; }).catch(function(){ return ''; });
     const slot = document.getElementById('photoSlot');
     if(slot) slot.innerHTML = photoSlotHtml(d);
     e.target.value = '';
@@ -525,7 +582,12 @@ const DATA = {"key": "peopleone_adult_diary_v1", "modeShort": {"learn": "에세�
     if(slot) slot.innerHTML = '';
     softResetSave();
   }
-  function saveToday(){
+  async function saveToday(){
+    const startKey = curKey();
+    if(getDraft().photo && getDraft().photo.pending && !getDraft().photo.dataUrl){
+      try { await getDraft().photo.pending; } catch(err){}
+    }
+    if(curKey() !== startKey) return;
     const d = getDraft(), w = curWork(), M = state.mode, dat = curData();
     const text = (d.text || '').replace(/\r\n/g, '\n').trim();
     if(text.length < 10){
@@ -546,11 +608,18 @@ const DATA = {"key": "peopleone_adult_diary_v1", "modeShort": {"learn": "에세�
       at: stampNow(), workKey: state.work, workTitle: w.title, kind: w.kind,
       mode: M, modeLabel: D.modeShort[M], actLabel: dat.act.label,
       text: text, bookTitle: (d.title || '').trim(),
-      photo: !!(d.photo && d.photo.url), photoName: d.photo ? d.photo.name : '',
+      photo: !!(d.photo && (d.photo.url || d.photo.dataUrl)), photoName: d.photo ? d.photo.name : '',
+      photoData: (d.photo && d.photo.dataUrl) ? d.photo.dataUrl : '',
       progress: doneCnt + '/' + qsLen
     };
     diaryDB.push(rec);
-    const r = persistDiary();
+    let r = persistDiary();
+    let photoDropped = false;
+    if(r === 'fail' && rec.photoData){
+      rec.photoData = '';
+      r = persistDiary();
+      if(r !== 'fail') photoDropped = true;
+    }
     if(r === 'fail'){
       diaryDB.pop();
       showBanner('warn', '⚠️ 기기 저장 공간이 부족해 저장하지 못했어요. 다시 시도해 주세요.');
@@ -561,7 +630,9 @@ const DATA = {"key": "peopleone_adult_diary_v1", "modeShort": {"learn": "에세�
     if(btn) btn.classList.add('saved');
     if(ic) ic.textContent = '✓';
     if(lb) lb.textContent = '저장됨!';
-    showBanner('ok', '✨ 저장 완료! 기록장에 차곡차곡 쌓였어요 (총 ' + diaryDB.length + '편)');
+    if(photoDropped) showBanner('warn', '✨ 글은 저장했어요 (총 ' + diaryDB.length + '편). 다만 기기 저장 공간이 부족해 사진은 함께 담지 못했어요.');
+    else showBanner('ok', '✨ 저장 완료! 기록장에 차곡차곡 쌓였어요 (총 ' + diaryDB.length + '편)');
+    zipStatus = null;
     renderDiary(); renderOffer();
     if(saveBtnTimer) clearTimeout(saveBtnTimer);
     saveBtnTimer = setTimeout(resetSaveBtn, 2800);
@@ -584,7 +655,8 @@ const DATA = {"key": "peopleone_adult_diary_v1", "modeShort": {"learn": "에세�
         '<p class="dcmeta">' + esc(it.kind) + ' · ' + esc(it.modeLabel) + ' · ' + esc(it.actLabel) + (it.progress ? ' · ' + esc(it.progress) + ' 답함' : '') +
           (it.bookTitle ? '<br>내 책 제목: 『' + esc(it.bookTitle) + '』' : '') + '</p>' +
         '<p class="dctext">' + esc(it.text) + '</p>' +
-        '<div class="dcfoot"><span class="dcphoto">' + (it.photo ? '📷 사진 1장 첨부(미리보기)' : '') + '</span>' +
+        (it.photoData ? '<img class="dcthumb" src="' + it.photoData + '" alt="' + (i + 1) + '편에 붙인 사진">' : '') +
+        '<div class="dcfoot"><span class="dcphoto">' + (it.photo ? (it.photoData ? '📷 사진 1장 · 파일에 함께 담겨요' : '📷 사진 1장 첨부(미리보기)') : '') + '</span>' +
           '<button class="ddel" type="button" data-act="del" data-id="' + esc(it.id) + '" aria-label="' + (i + 1) + '편 기록 삭제">🗑 삭제</button></div>' +
       '</li>'
     ).join('');
@@ -598,7 +670,12 @@ const DATA = {"key": "peopleone_adult_diary_v1", "modeShort": {"learn": "에세�
       (diaryUndo ? '<div class="dtoast" role="status"><span>🗑 기록을 지웠어요.</span><button type="button" data-act="undo">되돌리기</button></div>' : '') +
       (total ? '<ol class="dlist">' + cards + '</ol>' :
         '<div class="dempty"><div class="de" aria-hidden="true">📖</div><p>아직 쌓인 기록이 없어요.<br>위 <b>💾 오늘 기록 저장하기</b>를 누르면<br>오늘 남긴 생각이 첫 번째 기록이 된답니다.</p></div>') +
-      '<p class="dnote">🔒 기록은 이 기기 안에만 자동 저장되며 어디에도 전송되지 않아요. 사진도 전송되지 않아요.</p>'
+      '<div class="zipbox">' +
+        '<button type="button" class="zipbtn" id="zipBtn" data-act="zip"><span aria-hidden="true">📦</span><span id="zipBtnLb">책 제작용 파일 1개로 저장 (ZIP)</span></button>' +
+        '<p class="zipnote">내 폰에 저장된 글·날짜·사진을 파일 1개로 묶어요. 완성된 파일 하나만 <b>070-8064-2844</b> 또는 담당자에게 보내면 끝이에요.</p>' +
+        (zipStatus ? '<p class="zipst' + (zipStatus.kind ? ' ' + zipStatus.kind : '') + '" id="zipStatus" role="status" aria-live="polite">' + esc(zipStatus.msg) + '</p>' : '<p class="zipst" id="zipStatus" role="status" aria-live="polite" hidden></p>') +
+      '</div>' +
+      '<p class="dnote">🔒 기록과 사진은 이 기기 안에만 자동 저장되며, 📦 버튼으로 직접 내보내기 전에는 어디에도 전송되지 않아요.</p>'
     );
   }
   function renderDiary(){
@@ -613,6 +690,7 @@ const DATA = {"key": "peopleone_adult_diary_v1", "modeShort": {"learn": "에세�
     diaryUndo = { rec: removed, idx: idx };
     if(undoTimer) clearTimeout(undoTimer);
     undoTimer = setTimeout(() => { diaryUndo = null; undoTimer = null; renderDiary(); }, 9000);
+    zipStatus = null;
     renderDiary(); renderOffer();
   }
   function onUndo(){
@@ -621,6 +699,7 @@ const DATA = {"key": "peopleone_adult_diary_v1", "modeShort": {"learn": "에세�
     if(undoTimer){ clearTimeout(undoTimer); undoTimer = null; }
     diaryDB.splice(Math.min(u.idx, diaryDB.length), 0, u.rec);
     persistDiary();
+    zipStatus = null;
     renderDiary(); renderOffer();
   }
 
@@ -708,6 +787,291 @@ const DATA = {"key": "peopleone_adult_diary_v1", "modeShort": {"learn": "에세�
     } catch(e){ return false; }
   }
 
+  /* ---------- ZIP bundle export (offline · STORE · zero dependency) ---------- */
+  const CRC_TABLE = (function(){
+    const t = new Uint32Array(256);
+    for(let n = 0; n < 256; n++){
+      let c = n;
+      for(let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  }());
+  function crc32(u8){
+    let c = 0xFFFFFFFF;
+    for(let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function toUtf8(str){ return new TextEncoder().encode(String(str)); }
+  function b64ToBytes(b64){
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for(let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function dataUrlParts(dataUrl){
+    const m = /^data:([a-z0-9.+-]+\/[a-z0-9.+-]+)?;base64,([\s\S]*)$/i.exec(String(dataUrl || ''));
+    if(!m) return null;
+    try { return { mime: String(m[1] || 'image/jpeg').toLowerCase(), bytes: b64ToBytes(m[2].replace(/\s+/g, '')) }; } catch(err){ return null; }
+  }
+  function dosDateTime(d){
+    const y = Math.max(1980, d.getFullYear());
+    return {
+      time: ((d.getHours() & 31) << 11) | ((d.getMinutes() & 63) << 5) | ((Math.floor(d.getSeconds() / 2)) & 31),
+      date: (((y - 1980) & 127) << 9) | (((d.getMonth() + 1) & 15) << 5) | (d.getDate() & 31)
+    };
+  }
+  function buildZipBytes(entries){
+    const dt = dosDateTime(new Date());
+    const chunks = [], central = [];
+    let offset = 0;
+    for(let i = 0; i < entries.length; i++){
+      const nameBytes = toUtf8(entries[i].name);
+      const data = entries[i].bytes || new Uint8Array(0);
+      const crc = crc32(data);
+      const lh = new Uint8Array(30 + nameBytes.length);
+      const lv = new DataView(lh.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint16(10, dt.time, true);
+      lv.setUint16(12, dt.date, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, data.length, true);
+      lv.setUint32(22, data.length, true);
+      lv.setUint16(26, nameBytes.length, true);
+      lv.setUint16(28, 0, true);
+      lh.set(nameBytes, 30);
+      chunks.push(lh, data);
+      const ch = new Uint8Array(46 + nameBytes.length);
+      const cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, dt.time, true);
+      cv.setUint16(14, dt.date, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, data.length, true);
+      cv.setUint32(24, data.length, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      ch.set(nameBytes, 46);
+      central.push(ch);
+      offset += lh.length + data.length;
+    }
+    let cdSize = 0;
+    for(let i = 0; i < central.length; i++) cdSize += central[i].length;
+    const eocd = new Uint8Array(22);
+    const ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, central.length, true);
+    ev.setUint16(10, central.length, true);
+    ev.setUint32(12, cdSize, true);
+    ev.setUint32(16, offset, true);
+    const out = new Uint8Array(offset + cdSize + 22);
+    let p = 0;
+    for(let i = 0; i < chunks.length; i++){ out.set(chunks[i], p); p += chunks[i].length; }
+    for(let i = 0; i < central.length; i++){ out.set(central[i], p); p += central[i].length; }
+    out.set(eocd, p);
+    return out;
+  }
+  function pad2n(n){ return (n < 10 ? '0' : '') + n; }
+  function todayCompact(){ const d = new Date(); return '' + d.getFullYear() + pad2n(d.getMonth() + 1) + pad2n(d.getDate()); }
+  function dateCompact(at){
+    const m = /^(\d{4})-?(\d{2})-?(\d{2})/.exec(String(at || ''));
+    return m ? (m[1] + m[2] + m[3]) : todayCompact();
+  }
+  function safeFilePiece(s){
+    const t = String(s || '').replace(/[\\/:*?"<>|#%&{}$!'@+`=\r\n\t]+/g, ' ').replace(/\s+/g, '_').replace(/^[._]+|[._]+$/g, '').slice(0, 24);
+    return t || '기록';
+  }
+  function extFromMime(mime){
+    if(/png/.test(mime)) return 'png';
+    if(/webp/.test(mime)) return 'webp';
+    if(/gif/.test(mime)) return 'gif';
+    if(/bmp/.test(mime)) return 'bmp';
+    return 'jpg';
+  }
+  function diaryByDate(){
+    return diaryDB.map(function(it, i){ return { it: it, i: i }; })
+      .sort(function(a, b){ const x = String(a.it.at || ''), y = String(b.it.at || ''); return x < y ? -1 : (x > y ? 1 : a.i - b.i); })
+      .map(function(x){ return x.it; });
+  }
+  function buildSummaryTxt(list, photoPath){
+    const lines = [];
+    const pCount = Object.keys(photoPath).length;
+    const books = [];
+    list.forEach(function(it){ if(it.bookTitle && books.indexOf(it.bookTitle) < 0) books.push(it.bookTitle); });
+    lines.push('피플원 북클래스 · ' + LEVEL + ' 독서 성장일기 원고 요약');
+    lines.push('내보낸 날: ' + stampNow());
+    lines.push('기록: 총 ' + list.length + '편 · 사진 ' + pCount + '장');
+    if(books.length) lines.push('내 책 제목: ' + books.map(function(b){ return '『' + b + '』'; }).join(' · '));
+    lines.push('사진 폴더: photos/ (책 제작에 그대로 쓸 수 있는 원본 이미지)');
+    lines.push('');
+    list.forEach(function(it, idx){
+      const num = pad2n(idx + 1);
+      lines.push('============================================================');
+      lines.push('[' + num + '편] ' + (it.at || '날짜 없음'));
+      lines.push('작품: 《' + (it.workTitle || '제목 없음') + '》 (' + (it.kind || '') + ') · ' + (it.modeLabel || ''));
+      lines.push('활동: ' + (it.actLabel || '') + (it.progress ? ' · 진행 ' + it.progress + ' 답함' : ''));
+      if(it.bookTitle) lines.push('내 책 제목: 『' + it.bookTitle + '』');
+      lines.push('사진 파일: ' + (photoPath[it.id] ? photoPath[it.id] : (it.photo ? '없음 (사진 표시만 있고 이미지 데이터는 저장되지 않음)' : '없음')));
+      lines.push('------------------------------------------------------------');
+      lines.push(String(it.text || ''));
+      lines.push('');
+    });
+    lines.push('============================================================');
+    lines.push('완성된 파일 하나만 070-8064-2844 카톡·문자 또는 담당자에게 보내면 끝이에요.');
+    lines.push('');
+    return lines.join('\n');
+  }
+  function buildPreviewHtml(list, photoPath){
+    const C = ZIP_COLORS;
+    const photoCnt = Object.keys(photoPath).length;
+    const css = [
+      '*{box-sizing:border-box}',
+      'html{-webkit-text-size-adjust:100%}',
+      'body{margin:0;background:' + C.bg + ';color:' + C.ink + ';font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}',
+      '.wrap{max-width:760px;margin:0 auto;padding:26px 16px 44px}',
+      '.top{border-bottom:2px solid ' + C.accent + ';padding:0 0 14px;margin:0 0 20px}',
+      '.eyebrow{display:inline-block;margin:0 0 8px;font-size:12px;font-weight:800;color:' + C.accent + ';background:' + C.soft + ';border-radius:999px;padding:4px 12px}',
+      '.top h1{margin:0 0 6px;font-size:24px;letter-spacing:-.02em;line-height:1.35}',
+      '.top p{margin:0;font-size:13px;color:' + C.ink2 + '}',
+      '.entry{background:' + C.paper + ';border:1px solid ' + C.line + ';border-radius:16px;padding:18px 16px;margin:0 0 16px}',
+      '.etop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}',
+      '.num{font-size:12px;font-weight:800;color:' + C.accent + ';background:' + C.soft + ';border-radius:999px;padding:3px 10px;line-height:1.5}',
+      '.etop time{font-size:12px;font-weight:600;color:' + C.ink2 + '}',
+      '.entry h2{margin:0 0 4px;font-size:19px;line-height:1.4;letter-spacing:-.01em}',
+      '.meta{margin:0 0 12px;font-size:12.5px;line-height:1.6;color:' + C.ink2 + '}',
+      'figure{margin:0 0 12px}',
+      'figure img{display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid ' + C.line + '}',
+      'figcaption{margin:6px 0 0;font-size:11.5px;color:' + C.ink2 + '}',
+      '.body{font-size:15.5px;line-height:1.9}',
+      '.end{margin:24px 0 0;padding:14px 0 0;border-top:1px dashed ' + C.line + ';font-size:12.5px;color:' + C.ink2 + ';text-align:center}',
+      '@media print{body{background:#fff}.entry{break-inside:avoid;page-break-inside:avoid}}'
+    ].join('\n');
+    const cards = list.map(function(it, idx){
+      const num = pad2n(idx + 1);
+      const p = photoPath[it.id] || '';
+      const bits = [it.kind, it.modeLabel, it.actLabel].filter(Boolean).map(esc);
+      let meta = bits.join(' · ');
+      if(it.progress) meta += (meta ? ' · ' : '') + esc(it.progress) + ' 답함';
+      if(it.bookTitle) meta += (meta ? ' · ' : '') + '내 책 제목 『' + esc(it.bookTitle) + '』';
+      return '<article class="entry">' +
+        '<div class="etop"><span class="num">' + num + '편</span><time>' + esc(it.at || '') + '</time></div>' +
+        '<h2>《' + esc(it.workTitle || '제목 없음') + '》</h2>' +
+        '<p class="meta">' + meta + '</p>' +
+        (it.photoData ? '<figure><img src="' + it.photoData + '" alt="' + num + '편에 붙인 사진"><figcaption>사진 파일: ' + esc(p || '') + '</figcaption></figure>' : '') +
+        '<div class="body">' + esc(it.text || '').replace(/\n/g, '<br>') + '</div>' +
+      '</article>';
+    }).join('\n');
+    return '<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+      '<title>피플원 북클래스 · ' + esc(LEVEL) + ' 독서 성장일기 원고 미리보기</title>\n' +
+      '<style>\n' + css + '\n</style>\n</head>\n<body>\n<div class="wrap">\n' +
+      '<header class="top">' +
+        '<p class="eyebrow">피플원 북클래스 · ' + esc(LEVEL) + ' 독서 성장일기</p>' +
+        '<h1>책 제작용 원고 미리보기</h1>' +
+        '<p>내보낸 날 ' + esc(stampNow()) + ' · 총 ' + list.length + '편 · 사진 ' + photoCnt + '장</p>' +
+      '</header>\n' + cards + '\n' +
+      '<footer class="end">이 파일은 책 제작용 원고 미리보기예요. 완성된 파일 하나만 070-8064-2844 또는 담당자에게 보내면 끝이에요.</footer>\n' +
+      '</div>\n</body>\n</html>\n';
+  }
+  function makeZipPackage(){
+    const list = diaryByDate();
+    const photoPath = {};
+    list.forEach(function(it, idx){
+      const media = it.photoData ? dataUrlParts(it.photoData) : null;
+      if(media && media.bytes.length){
+        photoPath[it.id] = 'photos/' + pad2n(idx + 1) + '_' + safeFilePiece(it.workTitle || '독서기록') + '_' + dateCompact(it.at) + '.' + extFromMime(media.mime);
+      }
+    });
+    const entries = [];
+    entries.push({ name: '00_원고_요약.txt', bytes: toUtf8(buildSummaryTxt(list, photoPath)) });
+    entries.push({ name: '01_원고_미리보기.html', bytes: toUtf8(buildPreviewHtml(list, photoPath)) });
+    let photoCount = 0;
+    list.forEach(function(it){
+      const path = photoPath[it.id];
+      if(!path) return;
+      const media = dataUrlParts(it.photoData);
+      if(media && media.bytes.length){ entries.push({ name: path, bytes: media.bytes }); photoCount++; }
+    });
+    return { bytes: buildZipBytes(entries), count: list.length, photos: photoCount };
+  }
+  function setZipStatus(kind, msg){
+    zipStatus = msg ? { kind: kind || '', msg: msg } : null;
+    const el = document.getElementById('zipStatus');
+    if(!el) return;
+    if(!zipStatus){ el.hidden = true; el.className = 'zipst'; el.textContent = ''; return; }
+    el.hidden = false;
+    el.className = 'zipst' + (zipStatus.kind ? ' ' + zipStatus.kind : '');
+    el.textContent = zipStatus.msg;
+  }
+  async function exportZip(){
+    if(zipBusy) return;
+    if(!diaryDB.length){
+      setZipStatus('warn', '먼저 오늘 기록을 1건 이상 저장해 주세요.');
+      return;
+    }
+    zipBusy = true;
+    const btn = document.getElementById('zipBtn'), lb = document.getElementById('zipBtnLb');
+    if(btn) btn.disabled = true;
+    if(lb) lb.textContent = '파일로 묶는 중…';
+    setZipStatus('', '📦 글·날짜·사진을 파일 하나로 묶고 있어요…');
+    await new Promise(function(r){ setTimeout(r, 30); });
+    const zipName = '피플원_독서성장일기_' + LEVEL + '_' + todayCompact() + '.zip';
+    let pkg = null;
+    try { pkg = makeZipPackage(); } catch(err){ pkg = null; }
+    if(!pkg || !pkg.bytes || !pkg.bytes.length){
+      setZipStatus('warn', '파일을 묶는 중 문제가 생겼어요. 잠시 뒤 다시 한 번 눌러 주세요.');
+      if(btn) btn.disabled = false;
+      if(lb) lb.textContent = '책 제작용 파일 1개로 저장 (ZIP)';
+      zipBusy = false;
+      return;
+    }
+    const blob = new Blob([pkg.bytes], { type: 'application/zip' });
+    let file = null;
+    try { if(typeof File === 'function') file = new File([blob], zipName, { type: 'application/zip' }); } catch(err){ file = null; }
+    let handled = false;
+    if(file && navigator.share && navigator.canShare){
+      let can = false;
+      try { can = navigator.canShare({ files: [file] }); } catch(err){ can = false; }
+      if(can){
+        try {
+          await navigator.share({ files: [file], title: zipName, text: '피플원 북클래스 책 제작용 독서 성장일기 원고 파일이에요.' });
+          setZipStatus('ok', '✓ 공유 창을 열었어요. 카카오톡·메일을 골라 070-8064-2844 또는 담당자에게 보내 주세요.');
+          handled = true;
+        } catch(err){
+          if(err && err.name === 'AbortError'){
+            setZipStatus('', '공유를 취소했어요. 다시 누르면 파일로 내려받을 수도 있어요.');
+            handled = true;
+          }
+        }
+      }
+    }
+    if(!handled){
+      try {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = zipName; a.rel = 'noopener';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function(){ try { a.remove(); } catch(err){} try { URL.revokeObjectURL(url); } catch(err){} }, 4000);
+        setZipStatus('ok', '✓ ' + zipName + ' 파일을 만들었어요 (기록 ' + pkg.count + '편 · 사진 ' + pkg.photos + '장). 내려받은 파일을 070-8064-2844 또는 담당자에게 보내 주세요.');
+      } catch(err){
+        setZipStatus('warn', '파일 저장을 시작하지 못했어요. 다시 한 번 눌러 주세요.');
+      }
+    }
+    if(btn) btn.disabled = false;
+    if(lb) lb.textContent = '책 제작용 파일 1개로 저장 (ZIP)';
+    zipBusy = false;
+  }
+
   /* ---------- work area ---------- */
   function renderWorkArea(){
     renderRead(); renderQuiz(); renderAct();
@@ -729,6 +1093,7 @@ const DATA = {"key": "peopleone_adult_diary_v1", "modeShort": {"learn": "에세�
     else if(act === 'undo') onUndo();
     else if(act === 'prod') selectProd(t.getAttribute('data-value'));
     else if(act === 'copy') copySummary();
+    else if(act === 'zip') exportZip();
     else if(act === 'toAct'){ const el = document.getElementById('actCard'); if(el) el.scrollIntoView({ behavior:'smooth', block:'start' }); }
   });
   document.addEventListener('input', function(e){
