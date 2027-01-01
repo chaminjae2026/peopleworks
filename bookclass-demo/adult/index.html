@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#48664F">
+<meta name="color-scheme" content="light">
+<meta name="description" content="피플원 북클래스 샘플 · 국어 실력? 북클래스로 탑클래스 되세요.">
+<title>피플원 북클래스 · 일반 마음 독서 샘플</title>
+<style>
+:root{
+  --bg:#F0E6D6; --paper:#FBF6EC; --card:#FFFDF8; --ink:#33271C; --ink2:#685747; --ink3:#9A8775;
+  --line:#E8DAC3; --line-soft:#F1E6D3; --seg:#EFE5D2; --sticky:rgba(251,246,236,.95);
+  --accent:#6C8A70; --accent-deep:#48664F; --accent-soft:#E8F0E5;
+  --gold:#C98F55; --gold-soft:#F8EBD8; --gold-ink:#6B4A1E; --seal:#48664F;
+  --kind2-bg:#F8E1D8; --kind2:#A8523B;
+  --heart:#D0705C; --heart-deep:#AC4E3A; --heart-soft:#FAE7E1;
+  --ok-bg:#E7F2EA; --warn:#7A5510; --warn-bg:#FBF1DC; --bad:#A34444; --bad-bg:#FBEDED;
+  --radius:18px; --shadow:0 8px 24px rgba(90,70,40,.08);
+  --f-title:'Hahmlet','Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo','Noto Sans CJK KR',serif;
+  --f-body:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif;
+  --f-serif:'Hahmlet','Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo','Noto Sans CJK KR',serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;padding:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.68;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+button,input,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.app{max-width:720px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--paper);position:relative}
+
+/* top */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 8px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.seal{flex:none;width:38px;height:38px;border-radius:11px;border:1.5px solid var(--gold);background:var(--seal);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--f-serif);font-weight:700;font-size:20px;line-height:1;box-shadow:inset 0 0 0 2px rgba(201,162,75,.16),0 3px 8px rgba(18,50,75,.18)}
+.bt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.bt b{font-size:16px;letter-spacing:-.02em;white-space:nowrap;font-family:var(--f-body)}
+.bt small{font-size:10px;letter-spacing:.11em;color:var(--ink3);font-weight:700}
+.tel{flex:none;font-size:12.5px;font-weight:700;color:var(--accent-deep);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 11px;letter-spacing:.01em;white-space:nowrap}
+
+/* hero */
+.hero{padding:10px 20px 20px}
+.hero .eyebrow{display:inline-block;margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.01em;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:5px 12px}
+.hero h1{margin:0 0 8px;font-family:var(--f-title);font-size:27px;line-height:1.34;letter-spacing:-.02em;color:var(--ink);font-weight:700}
+.hero .slogan{margin:0 0 10px;font-size:14.5px;font-weight:800;color:var(--accent-deep)}
+.hero .lead{margin:0;font-size:14.5px;line-height:1.72;color:var(--ink2)}
+.stepper{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.stepper span{font-size:12px;font-weight:600;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 10px;line-height:1.25}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:30;background:var(--sticky);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:7px}
+.tabrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--seg);border-radius:15px;padding:4px}
+.tab{min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--ink2);font-size:14px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 8px;line-height:1.25;transition:background .15s,color .15s,box-shadow .15s}
+.tab span{font-size:11px;font-weight:600;opacity:.82}
+.tab[aria-selected="true"]{background:var(--card);color:var(--accent-deep);box-shadow:0 1px 4px rgba(18,50,75,.14),inset 0 0 0 1px var(--line)}
+.tab.mode{flex-direction:row;gap:6px;font-size:14px}
+.tab[aria-selected="true"].heart{color:var(--heart-deep)}
+.tab:active{transform:scale(.985)}
+
+/* main + cards */
+main{display:flex;flex-direction:column;gap:14px;padding:14px 14px 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;box-shadow:var(--shadow)}
+
+/* reading card */
+.workhead{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.kindrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kind{font-size:11.5px;font-weight:800;letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:var(--accent-deep);color:#fff;line-height:1.3}
+.kind.creative{background:var(--kind2-bg);color:var(--kind2)}
+.meta{font-size:12px;color:var(--ink3);font-weight:600}
+.worktitle{margin:0;font-family:var(--f-title);font-size:25px;line-height:1.32;letter-spacing:-.02em;font-weight:700}
+.workintro{margin:0;font-size:15px;color:var(--ink2);line-height:1.7}
+.blocklabel{margin:6px 0 8px;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--accent-deep)}
+.quote{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px}
+.quote .qtext{margin:0 0 12px;font-family:var(--f-serif);font-size:15.5px;line-height:1.92;color:var(--ink)}
+.quote .qtext:last-child{margin-bottom:0}
+.quote.story .qtext{font-family:var(--f-body);font-size:15px;line-height:1.85;color:var(--ink)}
+.stanza{display:flex;gap:10px;padding:6px 0}
+.stanza + .stanza{border-top:1px dashed var(--line)}
+.stanno{flex:none;width:62px;font-size:11px;font-weight:700;color:var(--ink3);padding-top:5px;line-height:1.4}
+.stanza .slines{font-family:var(--f-serif);font-size:15.5px;line-height:1.9;margin:0;flex:1;min-width:0}
+.stanza.varia{background:var(--gold-soft);border-radius:11px;padding:9px 10px;margin:4px 0;border-top:0 !important}
+.stanza.varia + .stanza{border-top:0}
+.stanza.varia .stanno{color:var(--gold-ink);padding-top:5px}
+.stanza.varia .slines{font-weight:700}
+.srcnote{margin:9px 2px 0;font-size:11.5px;color:var(--ink3);line-height:1.62}
+.sect{margin-top:18px}
+.sect h3{margin:0 0 8px;font-size:15.5px;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;font-weight:800}
+.sumlist{margin:0;padding:0;list-style:none;counter-reset:s}
+.sumlist li{position:relative;padding:0 0 0 26px;margin:0 0 8px;font-size:14.5px;line-height:1.68;color:var(--ink2)}
+.sumlist li:last-child{margin-bottom:0}
+.sumlist li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;width:19px;height:19px;border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+.ptlist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.ptlist li{background:var(--paper);border-radius:12px;padding:10px 12px}
+.ptlist b{display:block;font-size:14px;color:var(--accent-deep);margin-bottom:2px;line-height:1.5}
+.ptlist span{font-size:13.8px;color:var(--ink2);line-height:1.66}
+.vocab{margin:0}
+.vocab div{display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
+.vocab div:first-child{border-top:0;padding-top:2px}
+.vocab dt{flex:none;width:110px;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.55}
+.vocab dd{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.6;min-width:0;flex:1}
+
+/* quiz */
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.cardhead h2{margin:0;font-size:17.5px;letter-spacing:-.01em;font-family:var(--f-title);font-weight:700}
+.pill{flex:none;font-size:12px;font-weight:800;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:5px 11px;line-height:1.4}
+.quizlead{margin:2px 0 12px;font-size:13px;color:var(--ink3);line-height:1.6}
+.qblock{padding:14px 0;border-top:1px dashed var(--line)}
+.qblock:first-of-type{border-top:0;padding-top:8px}
+.qtitle{margin:0 0 10px;font-size:15px;font-weight:700;line-height:1.55;display:flex;gap:8px;align-items:flex-start}
+.qnum{flex:none;background:var(--accent-deep);color:#fff;font-size:11.5px;font-weight:800;border-radius:8px;padding:2px 7px;margin-top:3px;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;min-height:46px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:14.5px;line-height:1.52;color:var(--ink);transition:background .12s,border-color .12s}
+.opt .onum{flex:none;font-weight:700;color:var(--ink3)}
+.opt:active{background:var(--paper)}
+.opt.correct{border-color:#3E9A6C;background:var(--ok-bg);color:#164E33;font-weight:700}
+.opt.correct .onum{color:#2E7D57}
+.opt.wrong{border-color:#DE9C9C;background:var(--bad-bg);color:#7C3030;animation:shake .28s}
+.opt.picked{border-color:var(--accent);background:var(--accent-soft);font-weight:700;color:var(--accent-deep)}
+.opt[disabled]{cursor:default}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.fb{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.62}
+.fb b{font-weight:800}
+.fb.ok{background:var(--ok-bg);color:#1B5A3B}
+.fb.try{background:var(--warn-bg);color:var(--warn)}
+.fb.soft{background:var(--accent-soft);color:var(--accent-deep)}
+.donebar{margin-top:14px;background:var(--gold-soft);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:9px}
+.donebar p{margin:0;font-size:14px;font-weight:700;color:var(--gold-ink);line-height:1.55}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;border-radius:14px;border:0;font-size:15.5px;font-weight:800;letter-spacing:-.01em;padding:10px 14px;text-decoration:none;transition:transform .1s,background .15s}
+.btn:active{transform:scale(.985)}
+.btn.small{min-height:44px;font-size:14px;background:var(--accent-deep);color:#fff}
+#app[data-mode="heart"] .qnum{background:var(--heart-deep)}
+#app[data-mode="heart"] .pill{background:var(--heart-soft);color:var(--heart-deep)}
+#app[data-mode="heart"] .opt.picked{border-color:var(--heart);background:var(--heart-soft);color:var(--heart-deep)}
+#app[data-mode="heart"] .fb.soft{background:var(--heart-soft);color:var(--heart-deep)}
+
+/* activity */
+#actCard{scroll-margin-top:146px}
+.actcard h2{margin:0 0 6px;font-size:18px;font-family:var(--f-title);letter-spacing:-.01em;font-weight:700}
+.actprompt{margin:0 0 12px;font-size:14.5px;line-height:1.7;color:var(--ink2)}
+.ta{width:100%;min-height:140px;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;font-size:15px;line-height:1.72;background:var(--card);resize:vertical;outline:none;display:block}
+.ta:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.cntrow{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;color:var(--ink3)}
+.hintrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hintchip{border:1.5px dashed var(--line);background:var(--paper);color:var(--ink2);font-size:13px;font-weight:600;border-radius:12px;padding:8px 11px;min-height:44px;text-align:left;line-height:1.45}
+.hintchip:active{background:var(--accent-soft)}
+.fieldlabel{display:block;margin:15px 0 6px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.fieldlabel i{font-style:normal;font-weight:600;color:var(--ink3)}
+.inp{width:100%;height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 13px;font-size:15px;background:var(--card);outline:none}
+.inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.photobox{margin-top:15px;background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:12px}
+.srfile{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.photobtn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:700;color:var(--ink2);cursor:pointer;text-align:center}
+.photobtn:active{background:var(--accent-soft)}
+.photoprev{display:flex;align-items:center;gap:10px;margin-top:10px}
+.photoprev img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex:none}
+.photoprev .pname{flex:1;min-width:0;font-size:12.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdel{flex:none;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:700;color:var(--bad);padding:6px 12px}
+.photonote{margin:8px 0 0;font-size:11.5px;color:var(--ink3);line-height:1.55}
+#saveToday{margin-top:16px;min-height:56px;background:linear-gradient(135deg,var(--accent) 0%,var(--accent-deep) 100%);color:#fff;font-size:16.5px;border-radius:16px;box-shadow:0 6px 16px rgba(18,50,75,.22)}
+#saveToday.saved{background:#2E7D57;box-shadow:0 6px 16px rgba(46,125,87,.25)}
+.banner{margin-top:10px;padding:11px 13px;border-radius:12px;font-size:13.5px;font-weight:700;line-height:1.55}
+.banner.ok{background:var(--ok-bg);color:#1B5A3B}
+.banner.warn{background:var(--warn-bg);color:var(--warn)}
+
+/* diary */
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.dhead h2{margin:0;font-size:17.5px;font-family:var(--f-title);letter-spacing:-.01em;font-weight:700}
+.dsortbtn{flex:none;min-height:44px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink2);font-size:12.5px;font-weight:700}
+.dsortbtn:active{background:var(--accent-soft)}
+.goal{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+.goaltext{margin:0 0 8px;font-size:13.5px;color:var(--ink2);font-weight:600;line-height:1.55}
+.goaltext b{color:var(--accent-deep);font-size:14.5px}
+.gbar{height:10px;border-radius:999px;background:var(--seg);overflow:hidden}
+.gbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .35s ease}
+.goal.full .gbar i{background:linear-gradient(90deg,var(--gold),var(--accent))}
+.dtoast{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;background:var(--ink);color:#fff;border-radius:12px;padding:8px 10px 8px 13px;font-size:13px;line-height:1.5}
+.dtoast button{flex:none;min-height:40px;border-radius:10px;border:0;background:var(--gold);color:#2B2008;font-weight:800;font-size:13px;padding:6px 13px}
+.dlist{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.dcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+.dctop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.dnum{font-size:11.5px;font-weight:800;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:3px 9px;line-height:1.5}
+.dctop time{font-size:11.5px;color:var(--ink3);font-weight:600}
+.dcbook{margin:2px 0 2px;font-size:15.5px;font-family:var(--f-title);letter-spacing:-.01em;line-height:1.42;font-weight:700}
+.dcmeta{margin:0 0 6px;font-size:12px;color:var(--ink3);line-height:1.55}
+.dctext{margin:0;font-size:14px;color:var(--ink2);line-height:1.68;white-space:pre-wrap}
+.dcfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+.dcphoto{font-size:11.5px;color:var(--ink3);line-height:1.5}
+.ddel{flex:none;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:700;color:var(--bad);padding:8px 14px}
+.dempty{text-align:center;padding:22px 12px;background:var(--paper);border:1px dashed var(--line);border-radius:14px;margin-top:12px}
+.dempty .de{font-size:26px;line-height:1.2}
+.dempty p{margin:6px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.7}
+.dnote{margin:11px 0 0;font-size:11.5px;color:var(--ink3);line-height:1.6}
+
+/* offer */
+.offerhead .eyebrow{display:inline-block;margin:0 0 8px;font-size:12px;font-weight:800;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:5px 12px}
+.offerhead h2{margin:0 0 4px;font-size:20px;font-family:var(--f-title);letter-spacing:-.01em;font-weight:700}
+.prodname{margin:0 0 6px;font-size:16px;font-weight:800;color:var(--accent-deep);line-height:1.45}
+.offerlead{margin:0;font-size:14px;color:var(--ink2);line-height:1.7}
+.chips{display:flex;flex-direction:column;gap:7px;margin:14px 0 0}
+.chip{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;text-align:left;border:1.5px solid var(--line);border-radius:13px;background:var(--card);padding:10px 12px;font-size:14px;font-weight:600;color:var(--ink);line-height:1.45}
+.chip .radio{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--ink3);position:relative;background:var(--card)}
+.chip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-deep);font-weight:800}
+.chip.on .radio{border-color:var(--accent)}
+.chip.on .radio::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--accent)}
+.sumcard{margin:14px 0 0;background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:12px 13px}
+.sumcard dl{margin:0}
+.sumrow{display:flex;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}
+.sumrow:first-child{border-top:0;padding-top:2px}
+.sumrow dt{flex:none;width:72px;font-size:12px;font-weight:700;color:var(--ink3);line-height:1.6;padding-top:1px}
+.sumrow dd{margin:0;font-size:13.5px;color:var(--ink);line-height:1.6;font-weight:600;min-width:0;flex:1}
+.offerbtns{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.btn.copy{background:var(--card);border:1.5px solid var(--accent);color:var(--accent-deep);min-height:52px}
+.btn.sms{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-deep) 100%);color:#fff;min-height:52px;box-shadow:0 6px 16px rgba(18,50,75,.2)}
+.copyst{margin:9px 0 0;font-size:12.5px;font-weight:700;line-height:1.55}
+.copyst.ok{color:var(--ok)}
+.copyst.no{color:var(--warn)}
+.offernote{margin:12px 0 0;font-size:11.5px;color:var(--ink3);line-height:1.65}
+
+/* footer */
+.foot{padding:20px 18px calc(26px + env(safe-area-inset-bottom));text-align:center;color:var(--ink3);font-size:12px;line-height:1.85}
+.foot b{display:block;color:var(--ink2);font-size:12.5px}
+.foot .fslogan{color:var(--accent-deep);font-weight:700}
+
+@media (min-width:600px){
+  .hero{padding:16px 26px 22px}
+  .hero h1{font-size:32px}
+  main{padding:18px 20px 4px}
+  .card{padding:22px 22px}
+  .tabs{padding:12px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+}
+</style>
+<style>
+.pw-back{display:flex;justify-content:flex-start;padding:8px 16px 0;background:transparent}
+.pw-back a{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#ddd5c2);background:var(--card,#fffdf9);color:var(--ink2,#414c6b);font-size:12px;font-weight:700;line-height:1.3;text-decoration:none;letter-spacing:-.01em}
+.pw-back a:active{opacity:.72}
+</style>
+</head>
+<body>
+<nav class="pw-back" aria-label="체험 신청으로 돌아가기"><a href="../../bookclass-trial/">&larr; 체험 신청으로 돌아가기</a></nav>
+
+<div class="app" id="app" data-work="classic" data-mode="learn">
+  <header class="topbar">
+    <div class="brand">
+      <span class="seal" aria-hidden="true">書</span>
+      <span class="bt"><b>피플원 북클래스</b><small>PEOPLEONE BOOKCLASS</small></span>
+    </div>
+    <span class="tel" aria-label="문의 전화 070-8064-2844">070-8064-2844</span>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">일반 · 마음 독서 샘플</p>
+    <h1>오늘의 마음을<br>한 권에 담습니다.</h1>
+    <p class="slogan">“국어 실력? 북클래스로 탑클래스 되세요.”</p>
+    <p class="lead">고전 《운수 좋은 날》과 창작 에세이 《비 오는 저녁, 빈 의자 하나》를 읽으며 지금의 내 마음을 문장으로 남겨요. 쌓인 기록은 나만의 기념 에세이집, 또는 북클럽 합본 문집이 됩니다.</p>
+    <div class="stepper" aria-hidden="true"><span>① 읽기</span><span>② 확인 질문</span><span>③ 오늘 쓰기</span><span>④ 한 권으로</span></div>
+  </section>
+
+  <nav class="tabs" aria-label="작품과 활동 선택">
+    <div class="tabrow" role="tablist" aria-label="갈래 선택">
+      <button class="tab" type="button" role="tab" data-axis="work" data-value="classic" aria-selected="true"><b>고전</b><span>운수 좋은 날</span></button>
+      <button class="tab" type="button" role="tab" data-axis="work" data-value="creative" aria-selected="false"><b>창작</b><span>비 오는 저녁, 빈 의자 하나</span></button>
+    </div>
+    <div class="tabrow" role="tablist" aria-label="활동 선택">
+      <button class="tab mode" type="button" role="tab" data-axis="mode" data-value="learn" aria-selected="true"><span aria-hidden="true">✍️</span> 에세이·기록</button>
+      <button class="tab mode heart" type="button" role="tab" data-axis="mode" data-value="heart" aria-selected="false"><span aria-hidden="true">💛</span> 마음 읽기</button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <article class="card readcard" id="readCard" aria-label="읽기 카드"></article>
+    <section class="card quizcard" id="quizCard" aria-label="확인 질문"></section>
+    <section class="card actcard" id="actCard" aria-label="오늘의 기록"></section>
+    <section class="card diary" id="diarySection" aria-label="나의 자동 독서 기록장"></section>
+    <section class="card offer" id="bookOffer" aria-label="책 한 권으로 남기기"></section>
+  </main>
+
+  <footer class="foot">
+    <b>피플원 북클래스 (PeopleOne BookClass) · 070-8064-2844</b>
+    <span class="fslogan">국어 실력? 북클래스로 탑클래스 되세요.</span><br>
+    일반 마음 독서 샘플 · 인터넷 없이 열려요 · 기록과 사진은 이 기기 밖으로 나가지 않아요.
+  </footer>
+</div>
+
+<script>
+const DATA = {"key": "peopleone_adult_diary_v1", "modeShort": {"learn": "에세이·기록", "heart": "마음 읽기"}, "bookTitle": "나만의 기념 에세이집 · 북클럽 합본 문집", "offerLead": "쌓인 기록과 마음을 모아 한 사람의 기념 에세이집으로, 또는 북클럽·소모임의 합본 문집으로 만들어 드립니다.", "titlePh": "예: 비 오는 날의 기록", "prodTypes": [{"id": "solo", "label": "개인 단독 (성장일기·포트폴리오)"}, {"id": "together", "label": "여러 명 합본 (가족·친구·소모임)"}, {"id": "group", "label": "학원·학교·기관 단체 문집"}], "works": {"classic": {"kind": "고전", "title": "운수 좋은 날", "meta": "현진건 · 1924 · 단편소설 · 읽는 시간 약 6분", "intro": "비 오는 날, 인력거꾼 김 첨지의 ‘운수 좋은 날’에 벌어진 일.", "learn": {"intro": "비 오는 날, 인력거꾼 김 첨지의 ‘운수 좋은 날’에 벌어진 일.", "passageLabel": "짧은 참고 원문 · 저작권 만료", "passages": [{"text": "새침하게 흐린 품이 눈이 올 듯하더니 눈은 아니 오고 얼다가 만 비가 추적추적 내리었다. 이날이야말로 동소문 안에서 인력거꾼 노릇을 하는 김 첨지에게는 오래간만에도 닥친 운수 좋은 날이었다."}, {"text": "「설렁탕을 사다 놓았는데 왜 먹지를 못하니, 왜 먹지를 못하니…… 괴상하게도 오늘은! 운수가 좋더니만……」"}], "sourceNote": "현진건, 《운수 좋은 날》(1924) — 도입부와 결말의 짧은 인용. 저작권이 만료된 작품입니다.", "summaryTitle": "한눈에 정리", "summary": ["비 오는 날, 인력거꾼 김 첨지는 오랜만에 손님이 이어져 돈을 번다. 어린 손님에게 받은 일 원 오십 전 한 장으로 그날의 형편이 풀린다.", "몸져누운 아내는 그날 아침 ‘오늘은 나가지 말아요’ 하고 붙잡았지만, 그는 ‘설마 오늘 내로 어떠랴’ 싶어 무뚝뚝하게 뿌리치고 나온다.", "번 돈으로 술을 마시고 설렁탕을 사 들고 집에 돌아온 그는, 이미 숨이 멎은 아내와 굶주린 아이를 만난다. ‘운수 좋은 날’은 가장 비극적인 날이 된다."], "points": [{"t": "반어적 제목", "d": "‘운수 좋은 날’이라는 제목이 실제로 벌어진 일과 정반대여서, 읽는 사람의 마음을 더 아프게 해요."}, {"t": "아내의 마지막 부탁", "d": "‘오늘은 나가지 말아요. … 내가 이렇게 아픈데.’ 이 말은 뒤에 김 첨지의 귀에 계속 울려, 후회의 무게를 만들어요."}, {"t": "김 첨지의 말과 속마음", "d": "무뚝뚝하게 화를 내지만, 아내에게 설렁탕을 사 주고 싶어 하는 마음은 숨어 있어요. 말과 마음의 간격이 이 인물을 따뜻하면서 안타깝게 만듭니다."}, {"t": "서술자의 시선", "d": "‘만일 김 첨지가 주기를 띠지 않았던들…’처럼 서술자가 사건을 앞서 짐작하게 하며 긴장과 슬픔을 쌓아 올려요."}], "vocab": [{"w": "인력거", "m": "사람이 끄는 두 바퀴 수레. 김 첨지의 생업이자 이 작품의 중심 소재예요."}, {"w": "첨지", "m": "예전에 말을 모는 하인을 이르던 말. ‘김 첨지’는 이름이 아니라 그를 부르던 별명이에요."}, {"w": "운수", "m": "타고난 복이나 그날의 운. 제목 ‘운수 좋은 날’에 반어가 담겨 있어요."}, {"w": "반어", "m": "겉으로 한 말과 속뜻이 반대인 표현."}, {"w": "허장성세(虛張聲勢)", "m": "속이 비어 있는데 겉으로만 크게 떠벌리는 것. 아내의 죽음을 모른 척 큰소리를 치는 김 첨지의 모습이에요."}, {"w": "설렁탕", "m": "소 머리와 뼈를 오래 끓인 국물에 밥을 말아 먹는 음식. 가난한 이에게는 큰 소원이었어요."}], "quiz": [{"q": "이 작품의 제목 ‘운수 좋은 날’에 담긴 의미로 가장 알맞은 것은?", "opts": ["돈을 벌어 ‘운수 좋다’고 말하지만, 실제로는 가장 비극적인 날이 된다는 반어적 의미", "정말로 행운이 계속 이어져 인생이 바뀌는 날이라는 뜻", "날씨가 맑아져 기분이 좋아진 날이라는 뜻", "인력거꾼들의 축제일이라는 뜻"], "a": 0, "why": "제목은 김 첨지의 기쁨을 따라가지만, 독자는 그 기쁨이 끝나는 곳에서 아내의 죽음을 봅니다. 제목과 내용이 정반대를 가리키는 반어예요.", "tip": "결말에서 김 첨지가 마지막으로 한 말을 떠올려 보세요."}, {"q": "김 첨지가 아내의 부탁을 뿌리치고 인력거를 끌고 나간 까닭을 가장 잘 설명한 것은?", "opts": ["오래간만에 찾아온 벌이의 기회를 놓치고 싶지 않았고, 병든 가족을 먹여 살려야 했기 때문", "아내가 무서워서 피하고 싶었기 때문", "친구 치삼과 약속이 있었기 때문", "아내의 병이 이미 나았다고 믿었기 때문"], "a": 0, "why": "그는 가난 때문에 조급해져 있었어요. ‘설마 오늘 내로 어떠랴’ 하는 마음과 먹여 살려야 한다는 부담이 함께 있었습니다. 그 마음을 이해할수록 결말이 더 슬퍼집니다.", "tip": "‘설마 오늘 내로 어떠랴 싶었다’는 대목을 찾아보세요."}, {"q": "결말의 「설렁탕을 사다 놓았는데 왜 먹지를 못하니……」에 담긴 김 첨지의 마음으로 가장 알맞은 것은?", "opts": ["뒤늦은 후회와 말로 다 하지 못한 슬픔", "아내에 대한 원망과 분노", "앞날을 기대하는 희망", "돈을 잃은 것에 대한 억울함"], "a": 0, "why": "그는 아내가 먹고 싶어 했던 설렁탕을 처음으로 사 왔지만, 이제는 먹을 수 없습니다. 늦어 버린 마음이 그대로 문장이 된 결말이에요.", "tip": "아내가 사흘 전부터 무엇을 먹고 싶어 했는지 떠올려 보세요."}], "act": {"label": "감상 에세이 쓰기", "prompt": "김 첨지에게 ‘오늘은 나가지 말아요’ 하고 말했던 아내의 마음은 어땠을까요? 또는 그날의 김 첨지에게 지금의 내가 해 주고 싶은 말을 5~8문장의 짧은 에세이로 적어 보세요.", "ph": "예: 아내는 그날 아침, 남편이 나가면 오늘은 다시 못 볼지도 모른다고 느꼈을 것이다. …", "hints": ["아내는 그날 아침, 남편이 나가면 오늘은 다시 못 볼지도 모른다고 느꼈을 것이다.", "가난은 사람의 말을 거칠게 만든다.", "김 첨지에게는 그 설렁탕 한 그릇이 미안함이었다."]}}, "heart": {"intro": "가난과 급함이 사람의 말을 어떻게 바꾸는지, 그 안에 숨은 마음을 조용히 들여다봐요.", "passageLabel": "마음에 닿는 문장", "passages": [{"text": "「오늘은 나가지 말아요. 제발 덕분에 집에 붙어 있어요. 내가 이렇게 아픈데……」"}], "sourceNote": "현진건, 《운수 좋은 날》 — 아픈 아내가 남편을 붙잡으며 한 말", "summaryTitle": "마음으로 한눈에", "summary": ["김 첨지의 무뚝뚝한 말 속에도 아내를 위한 마음이 있었어요. 다만 가난과 급함이 그 말을 거칠게 만들었습니다.", "‘나가지 말아요’는 붙잡는 말이면서, 곁에 있어 달라는 가장 다정한 부탁이었습니다.", "늦은 후회는 누구에게나 있습니다. 그 마음을 오늘 곁의 사람에게 돌려놓을 수 있다면 좋겠습니다."], "points": [{"t": "사랑이 서툰 사람들", "d": "설렁탕을 사 주고 싶어 하는 마음은 숨어 있는데, 나오는 말은 화부터입니다. 그 간격이 이 인물을 안타깝게 합니다."}, {"t": "‘나가지 말아요’의 무게", "d": "그 한마디는 오늘 문을 나서는 사람에게는 가장 무거운 부탁이었을지도 모릅니다."}], "questions": [{"q": "이 이야기에서 가장 마음이 아픈 대목은 어디인가요?", "opts": ["아내가 ‘오늘은 나가지 말아요’ 하고 붙잡는 대목", "김 첨지가 술집에서 돈을 자랑하며 웃는 대목", "집에 돌아와 식은 아내를 발견하는 대목"], "resp": ["그 한마디가 마음에 남았군요. 부탁을 들어주는 일이 때로는 가장 큰 사랑이라는 걸 알게 됩니다.", "그 웃음이 뒤에 올 슬픔을 모르는 사람의 웃음이라 더 아프지요.", "늦은 후회는 누구에게나 있습니다. 그 마음을 오늘 곁의 사람에게 돌려놓아 보세요."]}, {"q": "내게 ‘오늘은 나가지 말아요’라고 말해 주는 사람이 떠오르나요? 그 사람의 마지막 부탁은 무엇이었나요?", "opts": ["가족이 ‘오늘은 집에 있어’라고 말한 적이 있어요", "친구가 ‘같이 있어 주면 안 돼?’라고 한 적이 있어요", "떠올리는 사람이 아직 없어요"], "resp": ["그 부탁을 기억해 둔다는 것만으로도 그 사람은 소중합니다. 오늘 안부 하나 보내 보세요.", "‘같이 있어 줘’는 듣기 쉽지만 마음이 담긴 말이지요. 다음에는 조금 더 오래 곁에 있어 주세요.", "괜찮아요. 앞으로 그런 말을 건네는 사람이 생기면, 그때는 들어줄 수 있으면 좋겠습니다."]}, {"q": "오늘 내가 소중한 사람에게 건넬 수 있는 한마디는 무엇인가요?", "opts": ["‘오늘은 어땠어?’ 하고 물어보기", "‘같이 밥 먹자’ 하고 먹을 것을 나누기", "‘고마워’ 하고 고맙다고 말하기"], "resp": ["물어보는 것만으로도 상대는 오늘을 나누게 됩니다.", "밥 한 끼 나누는 일은 가장 오래 남는 위로예요.", "‘고마워’는 짧아도 가장 늦게까지 남는 말이지요. 오늘 꼭 건네 보세요."]}], "act": {"label": "마음에 남은 한 문장 쓰기", "prompt": "《운수 좋은 날》을 읽고 내 마음에 남은 한 문장, 또는 김 첨지와 아내에게 해 주고 싶은 한마디를 적어 보세요.", "ph": "예: 나는 김 첨지에게 ‘그날, 조금만 머리 숙여 들어 줬다면’이라고 말해 주고 싶다.", "hints": ["김 첨지에게: 그날, 조금만 머리 숙여 들어 줬다면.", "아내에게: 나가지 말라는 말이 붙잡는 말인 줄 그때는 몰랐다.", "오늘은 곁에 있는 사람에게 ‘같이 밥 먹자’ 하고 말해 봐야겠다."]}}}, "creative": {"kind": "창작", "title": "비 오는 저녁, 빈 의자 하나", "meta": "자체 창작 에세이 · 피플원 집필 · 읽는 시간 약 4분", "intro": "비 오는 저녁 작은 카페, 아무도 앉지 않는 의자 하나에 담긴 이야기.", "learn": {"intro": "비 오는 저녁 작은 카페, 아무도 앉지 않는 의자 하나에 담긴 이야기.", "story": true, "passageLabel": "작품 전문 · 창작 에세이", "passages": [{"text": "비가 오는 저녁에는 집에 일찍 들어가야 할 것 같은 마음이 든다. 그런데 그날은 이상하게 발길이 동네 작은 카페 앞에서 멈추었다. 창이 큰 카페였다. 창가 자리 네 개 중 하나가 비어 있었다."}, {"text": "나는 그 빈 의자를 오래 보았다. 등받이가 낮은, 낡은 가죽 의자였다. 카페 주인이 말했다. “그 자리는 손님들이 잘 앉지 않아요.” “왜요?” “글쎄요, 창에 기대 앉기가 애매해서 그런가 봐요.” 주인은 웃으며 말했지만, 나는 그 의자가 누군가를 기다리고 있는 것처럼 느껴졌다. 그래서 그날은 일부러 다른 자리에 앉았다."}, {"text": "빗소리에 젖은 우산 자국이 하나둘 들어왔다. 손님들이 들고 왔다가 나갔고, 나는 책을 펴 놓고도 같은 쪽을 넘기지 못했다. 그때 묵직한 문소리와 함께 안경을 쓴 노신사가 들어왔다. 그는 잠시 카페 안을 둘러보더니, 그 빈 의자 앞에서 딱 멈추었다."}, {"text": "“여기 앉아도 될까요.”"}, {"text": "내게 묻는 줄 알았는데, 그는 주인에게 묻고 있었다. 주인이 밝게 웃으며 “그럼요” 하고 손짓했다. 노신사는 의자에 앉아 무릎 위에 손을 얹고 한참 창밖을 바라보았다. 누군가를 기다리는 사람처럼 보였다."}, {"text": "그러다 그는 내 쪽을 돌아보며 머쓱하게 웃었다. “여기, 우리 아내가 늘 앉던 자리예요. 작년 겨울에 아내가 세상을 떠났어요. 그 뒤로는 이 의자에 앉기가 무서워서 올 때마다 그냥 한 번 보고 지나쳤지요. 오늘은 비가 와서 혼자 젖어 있기라도 할까 봐, 처음으로 앉아 본 겁니다.”"}, {"text": "나는 그 순간 그 빈 의자가 조금 다르게 보였다. 비어 있는 줄로만 알았던 의자 위에, 내가 모르는 기다림이 앉아 있었다. 떠나간 사람의 자리, 다시 만나자고 미뤄 둔 약속의 자리."}, {"text": "노신사는 나갈 때 의자를 한 번 토닥였다. “아내가 앉던 자리인데, 남한테 비워 두면 안 되겠지요.” 나는 그 말이 참 마음에 들었다."}, {"text": "빈 의자는 비어 있는 것이 아니라, 누군가를 기다리는 마음이 앉는 자리였다. 그날 나는 내 삶의 빈 의자 하나를 떠올렸다. 오래 미뤄 둔 전화 한 통, 만나자고 해 놓고 잊어버린 약속 하나. 그리고 오늘, 그 의자에 가서 앉아 보기로 했다."}], "sourceNote": "창작 에세이 《비 오는 저녁, 빈 의자 하나》 — 피플원 북클래스 자체 집필. 등장인물과 장소는 모두 가상입니다.", "summaryTitle": "한눈에 정리", "summary": ["비 오는 저녁, ‘나’는 동네 작은 카페의 창가에 있는 낡은 빈 의자를 눈여겨본다. 주인은 ‘손님들이 잘 앉지 않는 자리’라고 말한다.", "안경 쓴 노신사가 들어와 그 의자에 앉고, ‘나’에게 세상을 떠난 아내가 늘 앉던 자리라고 털어놓는다.", "노신사가 의자를 토닥이며 떠난 뒤, ‘나’는 빈 의자가 ‘기다리는 마음이 앉는 자리’임을 깨닫고 오래 미뤄 둔 약속을 떠올린다."], "points": [{"t": "사물에 깃든 이야기", "d": "‘빈 의자’라는 사소한 사물 하나에 한 사람의 사랑과 기다림을 담아냈어요."}, {"t": "대화의 힘", "d": "노신사의 짧은 말이 이야기의 방향을 바꾸고, 독자도 ‘나’와 함께 깨닫게 돼요."}, {"t": "보여 주기", "d": "‘의자를 한 번 토닥였다’는 행동 하나로 노신사의 마음을 다 보여 줍니다. 설명 대신 행동을 택한 표현이에요."}, {"t": "잔잔한 깨달음", "d": "거창한 반전 없이, 일상의 장면에서 삶의 태도를 돌아보게 하는 에세이의 특징이에요."}], "vocab": [{"w": "에세이", "m": "체험에서 우러난 생각과 느낌을 자유로운 형식으로 쓴 글."}, {"w": "여운", "m": "글이 끝난 뒤에도 마음에 남아 도는 느낌."}, {"w": "묘사", "m": "보고, 듣고, 느낀 것을 구체적으로 드러내는 표현."}, {"w": "대화", "m": "인물들의 말을 직접 인용해 장면을 생생하게 만드는 방법."}, {"w": "상징", "m": "사물에 다른 뜻을 담아 나타내는 것. 여기서는 ‘빈 의자’가 기다림을 상징해요."}], "quiz": [{"q": "이 에세이에서 ‘빈 의자’의 의미가 바뀌어 가는 과정으로 가장 알맞은 것은?", "opts": ["아무도 앉지 않는 이상한 자리 → 누군가의 기다림이 담긴 자리 → 내가 가서 앉아 볼 자리", "카페에서 가장 좋은 자리 → 아무 의미 없는 자리 → 버려진 자리", "오래된 가구 → 새 의자 → 팔려 나간 의자", "손님이 기다리는 자리 → 주인이 앉는 자리 → 없어진 자리"], "a": 0, "why": "처음에 ‘나’에게 빈 의자는 주인이 말한 ‘앉기 애매한 자리’였어요. 노신사의 이야기를 듣고 기다림이 담긴 자리로 바뀌며, 마지막에는 내가 가서 앉아 볼 자리가 됩니다.", "tip": "첫 대화와 노신사의 이야기, 마지막 문단을 차례로 견주어 보세요."}, {"q": "노신사가 ‘오늘은 비가 와서 혼자 젖어 있기라도 할까 봐’ 그 의자에 앉았다고 한 말에 담긴 마음으로 가장 적절한 것은?", "opts": ["아내가 앉던 자리를 빗물에 젖지 않게 지켜 주고 싶은 마음", "새 의자를 사기 위해 크기를 재려는 마음", "카페 주인에게 불만을 말하려는 마음", "다른 손님이 앉지 못하게 막으려는 마음"], "a": 0, "why": "노신사는 그동안 그 의자를 ‘보고 지나치기만’ 했어요. 빗물에 혼자 젖지 않게 지켜 주고 싶다는 말은, 떠난 아내를 향한 오래된 그리움이 사소한 핑계로 드러난 것입니다.", "tip": "노신사가 그 자리에 앉기를 ‘무서워했다’는 말과 함께 생각해 보세요."}, {"q": "이 글에서 ‘나’가 마지막에 ‘빈 의자’를 떠올린 대상으로 알맞은 것은?", "opts": ["오래 미뤄 둔 전화 한 통, 잊어버린 약속 하나", "카페에서 팔고 있는 새 의자", "내가 일부러 피해 다녔던 창가 자리", "노신사가 앉았던 그 의자의 값"], "a": 0, "why": "마지막 문단에서 ‘나’는 노신사의 빈 의자를 자기 삶의 빈 의자로 옮겨 옵니다. 오래 미뤄 둔 전화, 잊어버린 약속 — 그것들이 내 삶의 빈 의자들이었지요.", "tip": "마지막 두 문장을 다시 읽어 보세요."}], "act": {"label": "감상 에세이 쓰기", "prompt": "내 곁에 ‘비어 있는 자리’ 하나를 떠올려 보세요. 떠나간 사람의 자리, 오래 미뤄 둔 취미, 아직 만나지 못한 사람의 자리…… 그 자리에 대한 생각과 느낌을 5~8문장의 에세이로 적어 보세요.", "ph": "예: 우리 집 거실 창가에는 늘 비워 둔 의자가 하나 있다. 어머니가 즐겨 앉던 그 자리는…", "hints": ["우리 집 창가에는 늘 비워 둔 의자가 하나 있다.", "그 자리는 아무도 앉지 않지만 아무도 치우지 않는다.", "오늘은 그 자리에 가서 한참 앉아 볼 생각이다."]}}, "heart": {"intro": "누군가의 빈자리와, 오늘 내가 앉아 볼 수 있는 자리에 대한 조용한 이야기.", "passageLabel": "마음에 닿는 문장", "passages": [{"text": "빈 의자는 비어 있는 것이 아니라, 누군가를 기다리는 마음이 앉는 자리였다."}, {"text": "그 뒤로는 이 의자에 앉기가 무서워서 올 때마다 그냥 한 번 보고 지나쳤지요."}], "sourceNote": "창작 에세이 《비 오는 저녁, 빈 의자 하나》 중", "summaryTitle": "마음으로 한눈에", "summary": ["사람이 떠난 자리는 사라지지 않습니다. 그 자리에 남은 사람의 마음이 의자를 따뜻하게 합니다.", "미뤄 둔 말 한마디, 미뤄 둔 약속 하나가 누군가의 빈자리를 채웁니다.", "오늘, 내 삶의 빈 의자 하나에 가서 앉아 보는 것만으로도 충분합니다."], "points": [{"t": "빈자리는 그리움의 자리", "d": "비어 보이는 자리일수록 누군가의 마음이 오래 머문 자리입니다."}, {"t": "오늘 앉아 보기", "d": "미뤄 둔 전화 한 통, 한 번쯤 앉아 보려던 자리. 작은 결심이 빈자리를 채웁니다."}], "questions": [{"q": "내 삶에서 아직 비워 둔 자리 하나가 있다면, 어떤 자리인가요?", "opts": ["떠나간 사람의 자리", "오래 미뤄 둔 나만의 시간", "아직 만나지 못한 사람의 자리"], "resp": ["그 자리를 비워 두고 있다는 것만으로도 그분과의 시간이 이어지고 있어요.", "나를 위한 시간의 자리도 누군가를 기다리는 자리처럼 마음이 앉기를 기다립니다.", "아직 오지 않은 사람을 위한 자리라니 참 따뜻한 구석이 있네요."]}, {"q": "요즘 나는 어떤 ‘빈 의자’를 보고 지나치고 있나요?", "opts": ["오래 연락하지 못한 사람", "해 보고 싶었지만 미뤄 둔 일", "아무도 앉지 않는 우리 집의 한 자리"], "resp": ["안부를 묻는 데에 늦은 때는 없다고 해요. 오늘 짧은 문자 한 통이면 됩니다.", "미뤄 둔 일은 나를 기다리고 있어요. 오늘 10분만 시작해 볼까요?", "그 자리에 오늘 한 번 앉아 보세요. 그리고 그곳에서 하고 싶은 일을 적어 보세요."]}, {"q": "이번 주에 빈 의자 하나에 내 마음을 내려놓는다면, 무엇을 놓아 두고 싶나요?", "opts": ["누군가에게 하지 못한 미안함", "오랫동안 붙잡고 있던 걱정", "나를 향한 서운한 마음"], "resp": ["미안함은 말로 전하지 않아도 그 자리에 내려놓는 것만으로 조금 가벼워집니다.", "걱정을 잠시 내려놓으면 그 자리에 다른 것이 앉을 수 있어요.", "나에게 서운했던 마음도 그 자리에 앉혀 주세요. 오늘만큼은 나를 편들어 줍시다."]}], "act": {"label": "마음에 남은 한 문장 쓰기", "prompt": "이 에세이를 읽고 마음에 남은 한 문장, 또는 내 삶의 빈 의자 하나에 대해 편지처럼 짧게 적어 보세요.", "ph": "예: 나는 우리 집 창가의 빈 의자에게 ‘오늘은 기다리지 말고 나 좀 앉아도 돼’라고 말해 주고 싶다.", "hints": ["빈 의자는 비어 있는 것이 아니라, 기다리는 마음이 앉는 자리였다.", "오래 미뤄 둔 전화 한 통을 오늘 걸어 보려 한다.", "나의 빈 의자에게 오늘은 나 좀 앉아도 된다고 말해 주고 싶다."]}}}}};
+</script>
+<script>
+(function(){
+  'use strict';
+  const D = DATA;
+  const KEY = D.key;
+  const GOAL = 6;
+  const CIRC = ['①','②','③','④','⑤','⑥'];
+  const app = document.getElementById('app');
+
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function stampNow(){
+    const d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  /* ---------- state ---------- */
+  let state = { work: 'classic', mode: 'learn' };
+  let diarySort = 'asc';
+  let diaryUndo = null;
+  let undoTimer = null;
+  let quizState = {};
+  let drafts = {};
+  let lastSaved = {};
+  let saveBtnTimer = null;
+  let prodType = D.prodTypes[0].id;
+
+  function curKey(){ return state.work + ':' + state.mode; }
+  function getDraft(){ const k = curKey(); if(!drafts[k]) drafts[k] = { text:'', title:'', photo:null }; return drafts[k]; }
+  function getQState(){ const k = curKey(); if(!quizState[k]) quizState[k] = { ans:{}, wrong:{}, wrongPick:{} }; return quizState[k]; }
+  function curWork(){ return D.works[state.work]; }
+  function curData(){ return curWork()[state.mode]; }
+
+  /* ---------- diary storage ---------- */
+  function cleanRec(it){
+    if(!it || typeof it !== 'object') return null;
+    if(!it.id || !it.text) return null;
+    return {
+      id: String(it.id), at: String(it.at || ''), workKey: String(it.workKey || ''),
+      workTitle: String(it.workTitle || ''), kind: String(it.kind || ''),
+      mode: String(it.mode || 'learn'), modeLabel: String(it.modeLabel || ''),
+      actLabel: String(it.actLabel || ''), text: String(it.text || ''),
+      bookTitle: String(it.bookTitle || ''), photo: !!it.photo,
+      photoName: String(it.photoName || ''), progress: String(it.progress || '')
+    };
+  }
+  function loadDiary(){
+    try {
+      const raw = localStorage.getItem(KEY);
+      if(!raw) return [];
+      const data = JSON.parse(raw);
+      const arr = Array.isArray(data) ? data : ((data && Array.isArray(data.items)) ? data.items : []);
+      return arr.map(cleanRec).filter(Boolean);
+    } catch(e){ return []; }
+  }
+  let diaryDB = loadDiary();
+  function persistDiary(){
+    const pack = () => JSON.stringify({ v:1, savedAt: stampNow(), items: diaryDB });
+    try { localStorage.setItem(KEY, pack()); return 'ok'; } catch(e){}
+    return 'fail';
+  }
+
+  /* ---------- tabs ---------- */
+  function setAxis(axis, val){
+    if(axis === 'work' && state.work !== val){ state.work = val; }
+    else if(axis === 'mode' && state.mode !== val){ state.mode = val; }
+    else return;
+    app.setAttribute('data-work', state.work);
+    app.setAttribute('data-mode', state.mode);
+    document.querySelectorAll('[data-axis]').forEach(b => {
+      const on = b.getAttribute('data-axis') === axis && b.getAttribute('data-value') === val;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    renderWorkArea();
+  }
+
+  /* ---------- reading card ---------- */
+  function passageHtml(p){
+    if(p.lines){
+      return '<div class="stanza' + (p.varia ? ' varia' : '') + '"><span class="stanno">' + esc(p.tag || '') + '</span><p class="slines">' + p.lines.map(esc).join('<br>') + '</p></div>';
+    }
+    return '<p class="qtext">' + esc(p.text) + '</p>';
+  }
+  function renderRead(){
+    const w = curWork(), d = curData();
+    const isPoem = d.passages.some(p => p.lines);
+    const isStory = !!d.story;
+    document.getElementById('readCard').innerHTML =
+      '<div class="workhead">' +
+        '<div class="kindrow"><span class="kind' + (state.work === 'creative' ? ' creative' : '') + '">' + esc(w.kind) + '</span><span class="meta">' + esc(w.meta) + '</span></div>' +
+        '<h1 class="worktitle" id="workTitle">' + esc(w.title) + '</h1>' +
+        '<p class="workintro">' + esc(d.intro || w.intro) + '</p>' +
+      '</div>' +
+      '<p class="blocklabel">' + esc(d.passageLabel) + '</p>' +
+      '<div class="quote' + (isPoem ? ' poem' : '') + (isStory ? ' story' : '') + '">' + d.passages.map(passageHtml).join('') + '</div>' +
+      '<p class="srcnote">' + esc(d.sourceNote) + '</p>' +
+      '<div class="sect"><h3>🔎 ' + esc(d.summaryTitle || '한눈에 정리') + '</h3><ol class="sumlist">' + d.summary.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol></div>' +
+      '<div class="sect"><h3>' + (state.mode === 'learn' ? '📌 핵심 포인트' : '💛 마음 포인트') + '</h3><ul class="ptlist">' + d.points.map(p => '<li><b>' + esc(p.t) + '</b><span>' + esc(p.d) + '</span></li>').join('') + '</ul></div>' +
+      (d.vocab ? '<div class="sect"><h3>🔤 핵심 어휘</h3><dl class="vocab">' + d.vocab.map(v => '<div><dt>' + esc(v.w) + '</dt><dd>' + esc(v.m) + '</dd></div>').join('') + '</dl></div>' : '');
+  }
+
+  /* ---------- quiz ---------- */
+  function renderQuiz(){
+    const w = curWork(), M = state.mode, d = curData(), st = getQState();
+    const qs = M === 'learn' ? d.quiz : d.questions;
+    const total = qs.length;
+    const done = qs.filter((_, i) => st.ans[i]).length;
+    const head = M === 'learn' ? '✅ 확인 퀴즈 3문항' : '💛 마음 선택 질문 3가지';
+    const lead = M === 'learn'
+      ? '지문을 다시 찾아보며 골라 보세요. 틀려도 괜찮아요. 다시 고를 수 있어요.'
+      : '정답은 없어요. 지금 내 마음에 가장 가까운 것을 골라 보세요.';
+    const blocks = qs.map((q, i) => {
+      const a = st.ans[i];
+      const opts = q.opts.map((o, j) => {
+        let cls = 'opt', dis = '';
+        if(M === 'learn'){
+          if(a && a.correct){ if(j === q.a) cls += ' correct'; dis = ' disabled'; }
+          else if(!a && st.wrongPick[i] === j){ cls += ' wrong'; }
+        } else {
+          if(a && a.chosen === j) cls += ' picked';
+        }
+        return '<button type="button" class="' + cls + '" data-act="opt" data-q="' + i + '" data-opt="' + j + '"' + dis + '><span class="onum" aria-hidden="true">' + CIRC[j] + '</span><span>' + esc(o) + '</span></button>';
+      }).join('');
+      let fb = '';
+      if(a){
+        if(M === 'learn'){ fb = '<div class="fb ok" role="status"><b>정답이에요! ✓</b> ' + esc(q.why) + '</div>'; }
+        else { fb = '<div class="fb soft" role="status">' + esc(q.resp[a.chosen]) + '</div>'; }
+      } else if(M === 'learn' && st.wrong[i]){
+        fb = '<div class="fb try" role="status">아쉬워요. 다시 생각해 볼까요?' + ((st.wrong[i] >= 2 && q.tip) ? ' <b>힌트:</b> ' + esc(q.tip) : '') + '</div>';
+      }
+      return '<div class="qblock" data-q="' + i + '"><p class="qtitle"><span class="qnum">Q' + (i + 1) + '</span><span>' + esc(q.q) + '</span></p><div class="opts">' + opts + '</div>' + fb + '</div>';
+    }).join('');
+    const all = done === total;
+    const donebar = all
+      ? '<div class="donebar" role="status"><p>' + (M === 'learn' ? '🎉 3문항 모두 통과했어요! 이제 오늘의 생각을 글로 남겨 볼까요?' : '🫶 세 가지 질문에 모두 답했어요. 이제 마음에 남은 문장을 적어 볼까요?') + '</p><button type="button" class="btn small" data-act="toAct">✍️ ' + esc(d.act.label) + ' 쓰러 가기 ↓</button></div>'
+      : '';
+    document.getElementById('quizCard').innerHTML =
+      '<div class="cardhead"><h2>' + head + '</h2><span class="pill" id="quizProg">' + done + ' / ' + total + '</span></div>' +
+      '<p class="quizlead">' + lead + '</p>' + blocks + donebar;
+  }
+  function onOpt(btn){
+    const qi = +btn.getAttribute('data-q'), oi = +btn.getAttribute('data-opt');
+    const w = curWork(), M = state.mode, d = curData(), st = getQState();
+    const qs = M === 'learn' ? d.quiz : d.questions;
+    const q = qs[qi];
+    if(!q) return;
+    if(M === 'learn'){
+      if(st.ans[qi] && st.ans[qi].correct) return;
+      if(oi === q.a){ st.ans[qi] = { chosen: oi, correct: true }; delete st.wrongPick[qi]; }
+      else { st.wrong[qi] = (st.wrong[qi] || 0) + 1; st.wrongPick[qi] = oi; }
+    } else {
+      st.ans[qi] = { chosen: oi };
+    }
+    renderQuiz();
+    const prog = document.getElementById('quizProg');
+    if(prog){ prog.textContent = qs.filter((_, i) => st.ans[i]).length + ' / ' + qs.length; }
+  }
+
+  /* ---------- activity ---------- */
+  function photoSlotHtml(dr){
+    if(!dr.photo) return '';
+    return '<div class="photoprev"><img src="' + dr.photo.url + '" alt="고른 사진 미리보기"><span class="pname">' + esc(dr.photo.name) + '</span><button type="button" class="pdel" data-act="photoDel">빼기</button></div>';
+  }
+  function updateCount(){
+    const ta = document.getElementById('actText'), cnt = document.getElementById('cnt');
+    if(ta && cnt) cnt.textContent = (ta.value || '').length + ' / 1000자';
+  }
+  function showBanner(kind, text){
+    const el = document.getElementById('saveBanner');
+    if(!el) return;
+    el.className = 'banner ' + kind;
+    el.textContent = text;
+    el.hidden = false;
+  }
+  function hideBanner(){ const el = document.getElementById('saveBanner'); if(el) el.hidden = true; }
+  function resetSaveBtn(){
+    if(saveBtnTimer){ clearTimeout(saveBtnTimer); saveBtnTimer = null; }
+    const b = document.getElementById('saveToday'), ic = document.getElementById('saveBtnIc'), lb = document.getElementById('saveBtnLb');
+    if(b){ b.classList.remove('saved'); }
+    if(ic) ic.textContent = '💾';
+    if(lb) lb.textContent = '오늘 기록 저장하기';
+  }
+  function softResetSave(){
+    delete lastSaved[curKey()];
+    resetSaveBtn();
+  }
+  function renderAct(){
+    const w = curWork(), d = curData(), dr = getDraft();
+    document.getElementById('actCard').innerHTML =
+      '<h2>✍️ ' + esc(d.act.label) + '</h2>' +
+      '<p class="actprompt">' + esc(d.act.prompt) + '</p>' +
+      '<textarea id="actText" class="ta" rows="6" maxlength="1000" placeholder="' + esc(d.act.ph) + '" aria-label="' + esc(d.act.label) + '">' + esc(dr.text) + '</textarea>' +
+      '<div class="cntrow"><span>예시 문장을 눌러 더해 보세요</span><span id="cnt">' + (dr.text || '').length + ' / 1000자</span></div>' +
+      '<div class="hintrow">' + d.act.hints.map(h => '<button type="button" class="hintchip" data-act="hint" data-hint="' + esc(h) + '">＋ ' + esc(h) + '</button>').join('') + '</div>' +
+      '<label class="fieldlabel" for="actTitle">책 제목 <i>(선택)</i></label>' +
+      '<input id="actTitle" class="inp" type="text" maxlength="30" placeholder="' + esc(D.titlePh) + '" value="' + esc(dr.title) + '">' +
+      '<div class="photobox">' +
+        '<input type="file" id="photoInput" class="srfile" accept="image/*" aria-label="사진 파일 선택">' +
+        '<label for="photoInput" class="photobtn">🖼 사진 한 장 붙이기 (선택)</label>' +
+        '<div id="photoSlot">' + photoSlotHtml(dr) + '</div>' +
+        '<p class="photonote">사진은 이 기기에서 미리 보기만 하고 어디에도 전송하지 않아요. 기록장에는 ‘사진 1장 첨부’ 표시만 남아요.</p>' +
+      '</div>' +
+      '<button type="button" class="btn primary" id="saveToday" data-act="save"><span id="saveBtnIc" aria-hidden="true">💾</span><span id="saveBtnLb">오늘 기록 저장하기</span></button>' +
+      '<div class="banner" id="saveBanner" role="status" aria-live="polite" hidden></div>';
+  }
+  function onHint(h){
+    const d = getDraft(), ta = document.getElementById('actText');
+    const cur = (d.text || '').replace(/\s+$/, '');
+    d.text = cur ? (cur + '\n' + h) : h;
+    if(ta){ ta.value = d.text; }
+    updateCount(); hideBanner(); softResetSave();
+  }
+  function onPhotoChange(e){
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+    if(!/^image\//.test(f.type || '')){ showBanner('warn', '사진 파일(이미지)만 붙일 수 있어요.'); e.target.value = ''; return; }
+    const d = getDraft();
+    if(d.photo && d.photo.url){ try{ URL.revokeObjectURL(d.photo.url); }catch(err){} }
+    d.photo = { url: URL.createObjectURL(f), name: f.name || '사진' };
+    const slot = document.getElementById('photoSlot');
+    if(slot) slot.innerHTML = photoSlotHtml(d);
+    e.target.value = '';
+    hideBanner(); softResetSave();
+  }
+  function onPhotoDel(){
+    const d = getDraft();
+    if(d.photo && d.photo.url){ try{ URL.revokeObjectURL(d.photo.url); }catch(err){} }
+    d.photo = null;
+    const slot = document.getElementById('photoSlot');
+    if(slot) slot.innerHTML = '';
+    softResetSave();
+  }
+  function saveToday(){
+    const d = getDraft(), w = curWork(), M = state.mode, dat = curData();
+    const text = (d.text || '').replace(/\r\n/g, '\n').trim();
+    if(text.length < 10){
+      showBanner('warn', '✏️ 생각을 10자 이상 적어 주세요. 한두 문장이면 충분해요.');
+      const ta = document.getElementById('actText'); if(ta) ta.focus();
+      return;
+    }
+    const sig = curKey() + '|' + text + '|' + (d.title || '').trim() + '|' + (d.photo ? '1' : '0');
+    if(lastSaved[curKey()] === sig){
+      showBanner('ok', '✓ 방금 저장한 기록이에요. 아래 기록장에서 확인해 보세요.');
+      return;
+    }
+    const st = getQState();
+    const qsLen = M === 'learn' ? dat.quiz.length : dat.questions.length;
+    const doneCnt = Object.keys(st.ans).filter(k => M === 'heart' ? true : (st.ans[k] && st.ans[k].correct)).length;
+    const rec = {
+      id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      at: stampNow(), workKey: state.work, workTitle: w.title, kind: w.kind,
+      mode: M, modeLabel: D.modeShort[M], actLabel: dat.act.label,
+      text: text, bookTitle: (d.title || '').trim(),
+      photo: !!(d.photo && d.photo.url), photoName: d.photo ? d.photo.name : '',
+      progress: doneCnt + '/' + qsLen
+    };
+    diaryDB.push(rec);
+    const r = persistDiary();
+    if(r === 'fail'){
+      diaryDB.pop();
+      showBanner('warn', '⚠️ 기기 저장 공간이 부족해 저장하지 못했어요. 다시 시도해 주세요.');
+      return;
+    }
+    lastSaved[curKey()] = sig;
+    const btn = document.getElementById('saveToday'), ic = document.getElementById('saveBtnIc'), lb = document.getElementById('saveBtnLb');
+    if(btn) btn.classList.add('saved');
+    if(ic) ic.textContent = '✓';
+    if(lb) lb.textContent = '저장됨!';
+    showBanner('ok', '✨ 저장 완료! 기록장에 차곡차곡 쌓였어요 (총 ' + diaryDB.length + '편)');
+    renderDiary(); renderOffer();
+    if(saveBtnTimer) clearTimeout(saveBtnTimer);
+    saveBtnTimer = setTimeout(resetSaveBtn, 2800);
+  }
+
+  /* ---------- diary ---------- */
+  function diaryInner(){
+    const total = diaryDB.length;
+    const asc = diarySort !== 'desc';
+    const full = total >= GOAL;
+    const pct = Math.min(100, Math.round(total / GOAL * 100));
+    const left = GOAL - total;
+    const goalMsg = total === 0 ? '첫 기록을 저장하면 한 권의 책이 시작돼요!'
+      : (full ? '🎉 책 한 권 분량이 모였어요! 이제 한 권으로 묶어 볼까요?' : left + '편 더 모으면 한 권의 책이 완성돼요!');
+    const order = diaryDB.map((it, i) => ({ it, i })).sort((a, b) => asc ? a.i - b.i : b.i - a.i);
+    const cards = order.map(({ it, i }) =>
+      '<li class="dcard" data-id="' + esc(it.id) + '">' +
+        '<div class="dctop"><span class="dnum">' + (i + 1) + '편</span><time datetime="' + esc(String(it.at).replace(' ', 'T')) + '">' + esc(it.at) + '</time></div>' +
+        '<h4 class="dcbook">《' + esc(it.workTitle) + '》</h4>' +
+        '<p class="dcmeta">' + esc(it.kind) + ' · ' + esc(it.modeLabel) + ' · ' + esc(it.actLabel) + (it.progress ? ' · ' + esc(it.progress) + ' 답함' : '') +
+          (it.bookTitle ? '<br>내 책 제목: 『' + esc(it.bookTitle) + '』' : '') + '</p>' +
+        '<p class="dctext">' + esc(it.text) + '</p>' +
+        '<div class="dcfoot"><span class="dcphoto">' + (it.photo ? '📷 사진 1장 첨부(미리보기)' : '') + '</span>' +
+          '<button class="ddel" type="button" data-act="del" data-id="' + esc(it.id) + '" aria-label="' + (i + 1) + '편 기록 삭제">🗑 삭제</button></div>' +
+      '</li>'
+    ).join('');
+    return (
+      '<div class="dhead"><h2 id="diaryHead">📚 나의 자동 독서 기록장</h2>' +
+        '<button class="dsortbtn" type="button" data-act="sort" aria-label="정렬 바꾸기: 지금은 ' + (asc ? '날짜순(오래된 순)' : '최신순') + '">' + (asc ? '날짜순 ↑' : '최신순 ↓') + '</button></div>' +
+      '<div class="goal' + (full ? ' full' : '') + '">' +
+        '<p class="goaltext" id="diaryGoal">현재 <b>' + total + ' / ' + GOAL + '편</b> · ' + goalMsg + '</p>' +
+        '<div class="gbar" role="progressbar" aria-label="6편 목표 진행 막대" aria-valuemin="0" aria-valuemax="' + GOAL + '" aria-valuenow="' + total + '" aria-valuetext="' + total + ' / ' + GOAL + '편"><i style="width:' + pct + '%"></i></div>' +
+      '</div>' +
+      (diaryUndo ? '<div class="dtoast" role="status"><span>🗑 기록을 지웠어요.</span><button type="button" data-act="undo">되돌리기</button></div>' : '') +
+      (total ? '<ol class="dlist">' + cards + '</ol>' :
+        '<div class="dempty"><div class="de" aria-hidden="true">📖</div><p>아직 쌓인 기록이 없어요.<br>위 <b>💾 오늘 기록 저장하기</b>를 누르면<br>오늘 남긴 생각이 첫 번째 기록이 된답니다.</p></div>') +
+      '<p class="dnote">🔒 기록은 이 기기 안에만 자동 저장되며 어디에도 전송되지 않아요. 사진도 전송되지 않아요.</p>'
+    );
+  }
+  function renderDiary(){
+    const sec = document.getElementById('diarySection');
+    if(sec) sec.innerHTML = diaryInner();
+  }
+  function onDelete(id){
+    const idx = diaryDB.findIndex(it => it.id === id);
+    if(idx < 0) return;
+    const removed = diaryDB.splice(idx, 1)[0];
+    persistDiary();
+    diaryUndo = { rec: removed, idx: idx };
+    if(undoTimer) clearTimeout(undoTimer);
+    undoTimer = setTimeout(() => { diaryUndo = null; undoTimer = null; renderDiary(); }, 9000);
+    renderDiary(); renderOffer();
+  }
+  function onUndo(){
+    if(!diaryUndo) return;
+    const u = diaryUndo; diaryUndo = null;
+    if(undoTimer){ clearTimeout(undoTimer); undoTimer = null; }
+    diaryDB.splice(Math.min(u.idx, diaryDB.length), 0, u.rec);
+    persistDiary();
+    renderDiary(); renderOffer();
+  }
+
+  /* ---------- offer ---------- */
+  function offerInfo(){
+    const works = [], books = [];
+    diaryDB.forEach(r => {
+      if(r.workTitle && works.indexOf(r.workTitle) < 0) works.push(r.workTitle);
+      if(r.bookTitle && books.indexOf(r.bookTitle) < 0) books.push(r.bookTitle);
+    });
+    const t = D.prodTypes.find(p => p.id === prodType) || D.prodTypes[0];
+    return { n: diaryDB.length, works, books, type: t };
+  }
+  function summaryText(){
+    const o = offerInfo();
+    const lines = [
+      '[피플원 북클래스] 책 한 권으로 남기기 신청',
+      '· 상품: ' + D.bookTitle,
+      '· 제작 유형: ' + o.type.label,
+      '· 누적 기록: ' + (o.n ? '총 ' + o.n + '편 (' + o.works.map(w => '《' + w + '》').join(', ') + ')' : '아직 없음'),
+      (o.books.length ? '· 내 책 제목: ' + o.books.map(b => '『' + b + '』').join(', ') : null),
+      '· 값: 견적·제작 문의',
+      '· 문의: 070-8064-2844'
+    ].filter(Boolean);
+    return lines.join('\n');
+  }
+  function renderOffer(){
+    const o = offerInfo();
+    const chips = D.prodTypes.map(p =>
+      '<button type="button" class="chip' + (p.id === prodType ? ' on' : '') + '" role="radio" aria-checked="' + (p.id === prodType ? 'true' : 'false') + '" data-act="prod" data-value="' + esc(p.id) + '"><span class="radio" aria-hidden="true"></span><span>' + esc(p.label) + '</span></button>'
+    ).join('');
+    const listWorks = o.n ? '총 ' + o.n + '편 — ' + o.works.map(w => '《' + w + '》').join(' · ') : '아직 없음 (기록을 저장하면 자동으로 담겨요)';
+    const listBooks = o.books.length ? o.books.map(b => '『' + b + '』').join(' · ') : '아직 없음 (기록할 때 선택 입력)';
+    document.getElementById('bookOffer').innerHTML =
+      '<div class="offerhead"><p class="eyebrow">피플원 선택 활동</p><h2>📚 책 한 권으로 남기기</h2>' +
+        '<p class="prodname">' + esc(D.bookTitle) + '</p>' +
+        '<p class="offerlead">' + esc(D.offerLead) + '</p></div>' +
+      '<div class="chips" role="radiogroup" aria-label="제작 유형 선택">' + chips + '</div>' +
+      '<div class="sumcard" id="bookSummary" aria-live="polite"><dl>' +
+        '<div class="sumrow"><dt>상품</dt><dd>피플원 북클래스 · ' + esc(D.bookTitle) + '</dd></div>' +
+        '<div class="sumrow"><dt>제작 유형</dt><dd id="sumType">' + esc(o.type.label) + '</dd></div>' +
+        '<div class="sumrow"><dt>누적 기록</dt><dd id="sumDiary">' + esc(listWorks) + '</dd></div>' +
+        '<div class="sumrow"><dt>내 책 제목</dt><dd id="sumBooks">' + esc(listBooks) + '</dd></div>' +
+        '<div class="sumrow"><dt>값 안내</dt><dd id="sumAsk">견적·제작 문의 (상담 후 안내)</dd></div>' +
+      '</dl></div>' +
+      '<div class="offerbtns">' +
+        '<button type="button" class="btn copy" id="copyBook" data-act="copy"><span aria-hidden="true">📋</span> 신청 내용 복사</button>' +
+        '<a class="btn sms" id="smsBook" href="sms:07080642844"><span aria-hidden="true">💬</span> 070-8064-2844 문자 신청</a>' +
+      '</div>' +
+      '<p class="copyst" id="copyStatus" role="status" hidden></p>' +
+      '<p class="offernote">문자 앱이 열리지 않으면 070-8064-2844로 위 신청 내용을 복사해 보내 주세요. 값은 견적·제작 문의로 안내해 드립니다.</p>';
+    const sms = document.getElementById('smsBook');
+    if(sms) sms.setAttribute('href', 'sms:07080642844?body=' + encodeURIComponent(summaryText()));
+  }
+  function selectProd(id){
+    prodType = id;
+    renderOffer();
+  }
+  function copySummary(){
+    const txt = summaryText();
+    const done = (ok) => {
+      const el = document.getElementById('copyStatus');
+      if(!el) return;
+      el.hidden = false;
+      el.className = 'copyst ' + (ok ? 'ok' : 'no');
+      el.textContent = ok ? '✓ 신청 내용을 복사했어요. 문자나 카톡에 붙여 넣어 보내 주세요.' : '복사가 잘 안 되면 아래 💬 070-8064-2844 문자 신청 버튼을 눌러 주세요.';
+    };
+    try {
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(() => done(true)).catch(() => done(fallbackCopy(txt)));
+        return;
+      }
+    } catch(e){}
+    done(fallbackCopy(txt));
+  }
+  function fallbackCopy(txt){
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return !!ok;
+    } catch(e){ return false; }
+  }
+
+  /* ---------- work area ---------- */
+  function renderWorkArea(){
+    renderRead(); renderQuiz(); renderAct();
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function(e){
+    const ax = e.target.closest('[data-axis]');
+    if(ax){ setAxis(ax.getAttribute('data-axis'), ax.getAttribute('data-value')); return; }
+    const t = e.target.closest('[data-act]');
+    if(!t) return;
+    const act = t.getAttribute('data-act');
+    if(act === 'opt') onOpt(t);
+    else if(act === 'hint') onHint(t.getAttribute('data-hint'));
+    else if(act === 'photoDel') onPhotoDel();
+    else if(act === 'save') saveToday();
+    else if(act === 'sort'){ diarySort = (diarySort === 'asc') ? 'desc' : 'asc'; renderDiary(); }
+    else if(act === 'del') onDelete(t.getAttribute('data-id'));
+    else if(act === 'undo') onUndo();
+    else if(act === 'prod') selectProd(t.getAttribute('data-value'));
+    else if(act === 'copy') copySummary();
+    else if(act === 'toAct'){ const el = document.getElementById('actCard'); if(el) el.scrollIntoView({ behavior:'smooth', block:'start' }); }
+  });
+  document.addEventListener('input', function(e){
+    const d = getDraft();
+    if(e.target.id === 'actText'){ d.text = e.target.value; updateCount(); hideBanner(); softResetSave(); }
+    else if(e.target.id === 'actTitle'){ d.title = e.target.value; hideBanner(); softResetSave(); }
+  });
+  document.addEventListener('change', function(e){
+    if(e.target.id === 'photoInput') onPhotoChange(e);
+  });
+
+  /* ---------- boot ---------- */
+  renderWorkArea(); renderDiary(); renderOffer();
+}());
+</script>
+</body>
+</html>

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131F47">
+<meta name="color-scheme" content="light">
+<meta name="description" content="피플원 북클래스 샘플 · 국어 실력? 북클래스로 탑클래스 되세요.">
+<title>피플원 북클래스 · 고등 독서 성장 샘플</title>
+<style>
+:root{
+  --bg:#E8E4D8; --paper:#F6F3EC; --card:#FFFDF9; --ink:#141C34; --ink2:#414C6B; --ink3:#7C849C;
+  --line:#DDD5C2; --line-soft:#EBE4D4; --seg:#E6E0D1; --sticky:rgba(246,243,236,.95);
+  --accent:#1F2F63; --accent-deep:#131F47; --accent-soft:#E5E9F4;
+  --gold:#B48A33; --gold-soft:#F3E8C8; --gold-ink:#5C440D; --seal:#131F47;
+  --kind2-bg:#F3E8C8; --kind2:#6B4F12;
+  --heart:#B85A6C; --heart-deep:#94404F; --heart-soft:#F8E8EB;
+  --ok-bg:#E7F4EC; --warn:#7A5510; --warn-bg:#FBF1DC; --bad:#A34444; --bad-bg:#FBEDED;
+  --radius:16px; --shadow:0 10px 26px rgba(19,31,71,.08);
+  --f-title:'Hahmlet','Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo','Noto Sans CJK KR',serif;
+  --f-body:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif;
+  --f-serif:'Hahmlet','Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo','Noto Sans CJK KR',serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;padding:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.68;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+button,input,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.app{max-width:720px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--paper);position:relative}
+
+/* top */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 8px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.seal{flex:none;width:38px;height:38px;border-radius:11px;border:1.5px solid var(--gold);background:var(--seal);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--f-serif);font-weight:700;font-size:20px;line-height:1;box-shadow:inset 0 0 0 2px rgba(201,162,75,.16),0 3px 8px rgba(18,50,75,.18)}
+.bt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.bt b{font-size:16px;letter-spacing:-.02em;white-space:nowrap;font-family:var(--f-body)}
+.bt small{font-size:10px;letter-spacing:.11em;color:var(--ink3);font-weight:700}
+.tel{flex:none;font-size:12.5px;font-weight:700;color:var(--accent-deep);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 11px;letter-spacing:.01em;white-space:nowrap}
+
+/* hero */
+.hero{padding:10px 20px 20px}
+.hero .eyebrow{display:inline-block;margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.01em;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:5px 12px}
+.hero h1{margin:0 0 8px;font-family:var(--f-title);font-size:27px;line-height:1.34;letter-spacing:-.02em;color:var(--ink);font-weight:700}
+.hero .slogan{margin:0 0 10px;font-size:14.5px;font-weight:800;color:var(--accent-deep)}
+.hero .lead{margin:0;font-size:14.5px;line-height:1.72;color:var(--ink2)}
+.stepper{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.stepper span{font-size:12px;font-weight:600;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 10px;line-height:1.25}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:30;background:var(--sticky);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:7px}
+.tabrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--seg);border-radius:15px;padding:4px}
+.tab{min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--ink2);font-size:14px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 8px;line-height:1.25;transition:background .15s,color .15s,box-shadow .15s}
+.tab span{font-size:11px;font-weight:600;opacity:.82}
+.tab[aria-selected="true"]{background:var(--card);color:var(--accent-deep);box-shadow:0 1px 4px rgba(18,50,75,.14),inset 0 0 0 1px var(--line)}
+.tab.mode{flex-direction:row;gap:6px;font-size:14px}
+.tab[aria-selected="true"].heart{color:var(--heart-deep)}
+.tab:active{transform:scale(.985)}
+
+/* main + cards */
+main{display:flex;flex-direction:column;gap:14px;padding:14px 14px 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;box-shadow:var(--shadow)}
+
+/* reading card */
+.workhead{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.kindrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kind{font-size:11.5px;font-weight:800;letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:var(--accent-deep);color:#fff;line-height:1.3}
+.kind.creative{background:var(--kind2-bg);color:var(--kind2)}
+.meta{font-size:12px;color:var(--ink3);font-weight:600}
+.worktitle{margin:0;font-family:var(--f-title);font-size:25px;line-height:1.32;letter-spacing:-.02em;font-weight:700}
+.workintro{margin:0;font-size:15px;color:var(--ink2);line-height:1.7}
+.blocklabel{margin:6px 0 8px;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--accent-deep)}
+.quote{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px}
+.quote .qtext{margin:0 0 12px;font-family:var(--f-serif);font-size:15.5px;line-height:1.92;color:var(--ink)}
+.quote .qtext:last-child{margin-bottom:0}
+.quote.story .qtext{font-family:var(--f-body);font-size:15px;line-height:1.85;color:var(--ink)}
+.stanza{display:flex;gap:10px;padding:6px 0}
+.stanza + .stanza{border-top:1px dashed var(--line)}
+.stanno{flex:none;width:62px;font-size:11px;font-weight:700;color:var(--ink3);padding-top:5px;line-height:1.4}
+.stanza .slines{font-family:var(--f-serif);font-size:15.5px;line-height:1.9;margin:0;flex:1;min-width:0}
+.stanza.varia{background:var(--gold-soft);border-radius:11px;padding:9px 10px;margin:4px 0;border-top:0 !important}
+.stanza.varia + .stanza{border-top:0}
+.stanza.varia .stanno{color:var(--gold-ink);padding-top:5px}
+.stanza.varia .slines{font-weight:700}
+.srcnote{margin:9px 2px 0;font-size:11.5px;color:var(--ink3);line-height:1.62}
+.sect{margin-top:18px}
+.sect h3{margin:0 0 8px;font-size:15.5px;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;font-weight:800}
+.sumlist{margin:0;padding:0;list-style:none;counter-reset:s}
+.sumlist li{position:relative;padding:0 0 0 26px;margin:0 0 8px;font-size:14.5px;line-height:1.68;color:var(--ink2)}
+.sumlist li:last-child{margin-bottom:0}
+.sumlist li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;width:19px;height:19px;border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+.ptlist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.ptlist li{background:var(--paper);border-radius:12px;padding:10px 12px}
+.ptlist b{display:block;font-size:14px;color:var(--accent-deep);margin-bottom:2px;line-height:1.5}
+.ptlist span{font-size:13.8px;color:var(--ink2);line-height:1.66}
+.vocab{margin:0}
+.vocab div{display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
+.vocab div:first-child{border-top:0;padding-top:2px}
+.vocab dt{flex:none;width:110px;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.55}
+.vocab dd{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.6;min-width:0;flex:1}
+
+/* quiz */
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.cardhead h2{margin:0;font-size:17.5px;letter-spacing:-.01em;font-family:var(--f-title);font-weight:700}
+.pill{flex:none;font-size:12px;font-weight:800;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:5px 11px;line-height:1.4}
+.quizlead{margin:2px 0 12px;font-size:13px;color:var(--ink3);line-height:1.6}
+.qblock{padding:14px 0;border-top:1px dashed var(--line)}
+.qblock:first-of-type{border-top:0;padding-top:8px}
+.qtitle{margin:0 0 10px;font-size:15px;font-weight:700;line-height:1.55;display:flex;gap:8px;align-items:flex-start}
+.qnum{flex:none;background:var(--accent-deep);color:#fff;font-size:11.5px;font-weight:800;border-radius:8px;padding:2px 7px;margin-top:3px;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;min-height:46px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:14.5px;line-height:1.52;color:var(--ink);transition:background .12s,border-color .12s}
+.opt .onum{flex:none;font-weight:700;color:var(--ink3)}
+.opt:active{background:var(--paper)}
+.opt.correct{border-color:#3E9A6C;background:var(--ok-bg);color:#164E33;font-weight:700}
+.opt.correct .onum{color:#2E7D57}
+.opt.wrong{border-color:#DE9C9C;background:var(--bad-bg);color:#7C3030;animation:shake .28s}
+.opt.picked{border-color:var(--accent);background:var(--accent-soft);font-weight:700;color:var(--accent-deep)}
+.opt[disabled]{cursor:default}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.fb{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.62}
+.fb b{font-weight:800}
+.fb.ok{background:var(--ok-bg);color:#1B5A3B}
+.fb.try{background:var(--warn-bg);color:var(--warn)}
+.fb.soft{background:var(--accent-soft);color:var(--accent-deep)}
+.donebar{margin-top:14px;background:var(--gold-soft);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:9px}
+.donebar p{margin:0;font-size:14px;font-weight:700;color:var(--gold-ink);line-height:1.55}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;border-radius:14px;border:0;font-size:15.5px;font-weight:800;letter-spacing:-.01em;padding:10px 14px;text-decoration:none;transition:transform .1s,background .15s}
+.btn:active{transform:scale(.985)}
+.btn.small{min-height:44px;font-size:14px;background:var(--accent-deep);color:#fff}
+#app[data-mode="heart"] .qnum{background:var(--heart-deep)}
+#app[data-mode="heart"] .pill{background:var(--heart-soft);color:var(--heart-deep)}
+#app[data-mode="heart"] .opt.picked{border-color:var(--heart);background:var(--heart-soft);color:var(--heart-deep)}
+#app[data-mode="heart"] .fb.soft{background:var(--heart-soft);color:var(--heart-deep)}
+
+/* activity */
+#actCard{scroll-margin-top:146px}
+.actcard h2{margin:0 0 6px;font-size:18px;font-family:var(--f-title);letter-spacing:-.01em;font-weight:700}
+.actprompt{margin:0 0 12px;font-size:14.5px;line-height:1.7;color:var(--ink2)}
+.ta{width:100%;min-height:140px;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;font-size:15px;line-height:1.72;background:var(--card);resize:vertical;outline:none;display:block}
+.ta:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.cntrow{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;color:var(--ink3)}
+.hintrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hintchip{border:1.5px dashed var(--line);background:var(--paper);color:var(--ink2);font-size:13px;font-weight:600;border-radius:12px;padding:8px 11px;min-height:44px;text-align:left;line-height:1.45}
+.hintchip:active{background:var(--accent-soft)}
+.fieldlabel{display:block;margin:15px 0 6px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.fieldlabel i{font-style:normal;font-weight:600;color:var(--ink3)}
+.inp{width:100%;height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 13px;font-size:15px;background:var(--card);outline:none}
+.inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.photobox{margin-top:15px;background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:12px}
+.srfile{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.photobtn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:700;color:var(--ink2);cursor:pointer;text-align:center}
+.photobtn:active{background:var(--accent-soft)}
+.photoprev{display:flex;align-items:center;gap:10px;margin-top:10px}
+.photoprev img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex:none}
+.photoprev .pname{flex:1;min-width:0;font-size:12.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdel{flex:none;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:700;color:var(--bad);padding:6px 12px}
+.photonote{margin:8px 0 0;font-size:11.5px;color:var(--ink3);line-height:1.55}
+#saveToday{margin-top:16px;min-height:56px;background:linear-gradient(135deg,var(--accent) 0%,var(--accent-deep) 100%);color:#fff;font-size:16.5px;border-radius:16px;box-shadow:0 6px 16px rgba(18,50,75,.22)}
+#saveToday.saved{background:#2E7D57;box-shadow:0 6px 16px rgba(46,125,87,.25)}
+.banner{margin-top:10px;padding:11px 13px;border-radius:12px;font-size:13.5px;font-weight:700;line-height:1.55}
+.banner.ok{background:var(--ok-bg);color:#1B5A3B}
+.banner.warn{background:var(--warn-bg);color:var(--warn)}
+
+/* diary */
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.dhead h2{margin:0;font-size:17.5px;font-family:var(--f-title);letter-spacing:-.01em;font-weight:700}
+.dsortbtn{flex:none;min-height:44px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink2);font-size:12.5px;font-weight:700}
+.dsortbtn:active{background:var(--accent-soft)}
+.goal{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+.goaltext{margin:0 0 8px;font-size:13.5px;color:var(--ink2);font-weight:600;line-height:1.55}
+.goaltext b{color:var(--accent-deep);font-size:14.5px}
+.gbar{height:10px;border-radius:999px;background:var(--seg);overflow:hidden}
+.gbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .35s ease}
+.goal.full .gbar i{background:linear-gradient(90deg,var(--gold),var(--accent))}
+.dtoast{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;background:var(--ink);color:#fff;border-radius:12px;padding:8px 10px 8px 13px;font-size:13px;line-height:1.5}
+.dtoast button{flex:none;min-height:40px;border-radius:10px;border:0;background:var(--gold);color:#2B2008;font-weight:800;font-size:13px;padding:6px 13px}
+.dlist{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.dcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+.dctop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.dnum{font-size:11.5px;font-weight:800;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:3px 9px;line-height:1.5}
+.dctop time{font-size:11.5px;color:var(--ink3);font-weight:600}
+.dcbook{margin:2px 0 2px;font-size:15.5px;font-family:var(--f-title);letter-spacing:-.01em;line-height:1.42;font-weight:700}
+.dcmeta{margin:0 0 6px;font-size:12px;color:var(--ink3);line-height:1.55}
+.dctext{margin:0;font-size:14px;color:var(--ink2);line-height:1.68;white-space:pre-wrap}
+.dcfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+.dcphoto{font-size:11.5px;color:var(--ink3);line-height:1.5}
+.ddel{flex:none;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:700;color:var(--bad);padding:8px 14px}
+.dempty{text-align:center;padding:22px 12px;background:var(--paper);border:1px dashed var(--line);border-radius:14px;margin-top:12px}
+.dempty .de{font-size:26px;line-height:1.2}
+.dempty p{margin:6px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.7}
+.dnote{margin:11px 0 0;font-size:11.5px;color:var(--ink3);line-height:1.6}
+
+/* offer */
+.offerhead .eyebrow{display:inline-block;margin:0 0 8px;font-size:12px;font-weight:800;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:5px 12px}
+.offerhead h2{margin:0 0 4px;font-size:20px;font-family:var(--f-title);letter-spacing:-.01em;font-weight:700}
+.prodname{margin:0 0 6px;font-size:16px;font-weight:800;color:var(--accent-deep);line-height:1.45}
+.offerlead{margin:0;font-size:14px;color:var(--ink2);line-height:1.7}
+.chips{display:flex;flex-direction:column;gap:7px;margin:14px 0 0}
+.chip{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;text-align:left;border:1.5px solid var(--line);border-radius:13px;background:var(--card);padding:10px 12px;font-size:14px;font-weight:600;color:var(--ink);line-height:1.45}
+.chip .radio{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--ink3);position:relative;background:var(--card)}
+.chip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-deep);font-weight:800}
+.chip.on .radio{border-color:var(--accent)}
+.chip.on .radio::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--accent)}
+.sumcard{margin:14px 0 0;background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:12px 13px}
+.sumcard dl{margin:0}
+.sumrow{display:flex;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}
+.sumrow:first-child{border-top:0;padding-top:2px}
+.sumrow dt{flex:none;width:72px;font-size:12px;font-weight:700;color:var(--ink3);line-height:1.6;padding-top:1px}
+.sumrow dd{margin:0;font-size:13.5px;color:var(--ink);line-height:1.6;font-weight:600;min-width:0;flex:1}
+.offerbtns{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.btn.copy{background:var(--card);border:1.5px solid var(--accent);color:var(--accent-deep);min-height:52px}
+.btn.sms{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-deep) 100%);color:#fff;min-height:52px;box-shadow:0 6px 16px rgba(18,50,75,.2)}
+.copyst{margin:9px 0 0;font-size:12.5px;font-weight:700;line-height:1.55}
+.copyst.ok{color:var(--ok)}
+.copyst.no{color:var(--warn)}
+.offernote{margin:12px 0 0;font-size:11.5px;color:var(--ink3);line-height:1.65}
+
+/* footer */
+.foot{padding:20px 18px calc(26px + env(safe-area-inset-bottom));text-align:center;color:var(--ink3);font-size:12px;line-height:1.85}
+.foot b{display:block;color:var(--ink2);font-size:12.5px}
+.foot .fslogan{color:var(--accent-deep);font-weight:700}
+
+@media (min-width:600px){
+  .hero{padding:16px 26px 22px}
+  .hero h1{font-size:32px}
+  main{padding:18px 20px 4px}
+  .card{padding:22px 22px}
+  .tabs{padding:12px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+}
+</style>
+<style>
+.pw-back{display:flex;justify-content:flex-start;padding:8px 16px 0;background:transparent}
+.pw-back a{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#ddd5c2);background:var(--card,#fffdf9);color:var(--ink2,#414c6b);font-size:12px;font-weight:700;line-height:1.3;text-decoration:none;letter-spacing:-.01em}
+.pw-back a:active{opacity:.72}
+</style>
+</head>
+<body>
+<nav class="pw-back" aria-label="체험 신청으로 돌아가기"><a href="../../bookclass-trial/">&larr; 체험 신청으로 돌아가기</a></nav>
+
+<div class="app" id="app" data-work="classic" data-mode="learn">
+  <header class="topbar">
+    <div class="brand">
+      <span class="seal" aria-hidden="true">書</span>
+      <span class="bt"><b>피플원 북클래스</b><small>PEOPLEONE BOOKCLASS</small></span>
+    </div>
+    <span class="tel" aria-label="문의 전화 070-8064-2844">070-8064-2844</span>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">고등 · 독서 성장 샘플</p>
+    <h1>한 줄의 시에서<br>나를 다시 읽다.</h1>
+    <p class="slogan">“국어 실력? 북클래스로 탑클래스 되세요.”</p>
+    <p class="lead">고전 〈쉽게 씌어진 시〉와 창작 비평 에세이 《기억과 기록 사이》를 정밀하게 읽고, 비평하는 문장으로 남겨요. 쌓인 기록은 고교 독서 포트폴리오와 우리 반 문집이 됩니다.</p>
+    <div class="stepper" aria-hidden="true"><span>① 읽기</span><span>② 확인 질문</span><span>③ 오늘 쓰기</span><span>④ 한 권으로</span></div>
+  </section>
+
+  <nav class="tabs" aria-label="작품과 활동 선택">
+    <div class="tabrow" role="tablist" aria-label="갈래 선택">
+      <button class="tab" type="button" role="tab" data-axis="work" data-value="classic" aria-selected="true"><b>고전</b><span>쉽게 씌어진 시</span></button>
+      <button class="tab" type="button" role="tab" data-axis="work" data-value="creative" aria-selected="false"><b>창작</b><span>기억과 기록 사이</span></button>
+    </div>
+    <div class="tabrow" role="tablist" aria-label="활동 선택">
+      <button class="tab mode" type="button" role="tab" data-axis="mode" data-value="learn" aria-selected="true"><span aria-hidden="true">📘</span> 학습·감상</button>
+      <button class="tab mode heart" type="button" role="tab" data-axis="mode" data-value="heart" aria-selected="false"><span aria-hidden="true">💛</span> 마음 읽기</button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <article class="card readcard" id="readCard" aria-label="읽기 카드"></article>
+    <section class="card quizcard" id="quizCard" aria-label="확인 질문"></section>
+    <section class="card actcard" id="actCard" aria-label="오늘의 기록"></section>
+    <section class="card diary" id="diarySection" aria-label="나의 자동 독서 기록장"></section>
+    <section class="card offer" id="bookOffer" aria-label="책 한 권으로 남기기"></section>
+  </main>
+
+  <footer class="foot">
+    <b>피플원 북클래스 (PeopleOne BookClass) · 070-8064-2844</b>
+    <span class="fslogan">국어 실력? 북클래스로 탑클래스 되세요.</span><br>
+    고등 독서 성장 샘플 · 인터넷 없이 열려요 · 기록과 사진은 이 기기 밖으로 나가지 않아요.
+  </footer>
+</div>
+
+<script>
+const DATA = {"key": "peopleone_high_diary_v1", "modeShort": {"learn": "학습·감상", "heart": "마음 읽기"}, "bookTitle": "고교 독서 포트폴리오 · 우리 반 문집", "offerLead": "쌓인 감상과 비평을 모아 고교 독서 포트폴리오, 또는 우리 반·동아리 문집으로 만들어 드립니다.", "titlePh": "예: 열여덟의 독서 노트", "prodTypes": [{"id": "solo", "label": "개인 단독 (성장일기·포트폴리오)"}, {"id": "together", "label": "여러 명 합본 (가족·친구·소모임)"}, {"id": "group", "label": "학원·학교·기관 단체 문집"}], "works": {"classic": {"kind": "고전", "title": "쉽게 씌어진 시", "meta": "윤동주 · 1942년 6월 3일 · 자유시·서정시 · 10연 · 읽는 시간 약 5분", "intro": "남의 나라 다다미 여섯 장 방에서, 시인은 자기 안의 ‘나’에게 처음 손을 내밀었다.", "learn": {"intro": "남의 나라 다다미 여섯 장 방에서, 시인은 자기 안의 ‘나’에게 처음 손을 내밀었다.", "passageLabel": "작품 원문 · 저작권 만료 (10연)", "passages": [{"tag": "1연", "lines": ["창밖에 밤비가 속살거려", "육첩방(六疊房)은 남의 나라,"], "varia": true}, {"tag": "2연", "lines": ["시인이란 슬픈 천명(天命)인 줄 알면서도", "한 줄 시를 적어 볼까."]}, {"tag": "3연", "lines": ["땀내와 사랑내 포근히 품긴", "보내 주신 학비 봉투를 받아"]}, {"tag": "4연", "lines": ["대학 노트를 끼고", "늙은 교수의 강의 들으러 간다."]}, {"tag": "5연", "lines": ["생각해 보면 어린 때 동무를", "하나, 둘, 죄다 잃어버리고"]}, {"tag": "6연", "lines": ["나는 무얼 바라", "나는 다만, 홀로 침전(沈澱)하는 것일까?"]}, {"tag": "7연", "lines": ["인생은 살기 어렵다는데", "시가 이렇게 쉽게 씌어지는 것은", "부끄러운 일이다."]}, {"tag": "8연 (변주)", "lines": ["육첩방(六疊房)은 남의 나라", "창밖에 밤비가 속살거리는데,"], "varia": true}, {"tag": "9연", "lines": ["등불을 밝혀 어둠을 조금 내몰고,", "시대처럼 올 아침을 기다리는 최후의 나,"]}, {"tag": "10연", "lines": ["나는 나에게 작은 손을 내밀어", "눈물과 위안으로 잡는 최초의 악수."]}], "sourceNote": "윤동주, 〈쉽게 씌어진 시〉(1942. 6. 3. 도쿄에서 씀 · 유고 시집 《하늘과 바람과 별과 시》) — 저작권이 만료되어 자유롭게 읽을 수 있는 원문을 교과서에 널리 쓰이는 10연 배열로 실었습니다. 노란 줄의 1연과 8연은 ‘밤비’와 ‘육첩방’의 순서를 바꾸어 반복·변주합니다.", "summaryTitle": "한눈에 정리", "summary": ["1~2연 — 밤비가 속삭이는 육첩방에서 ‘남의 나라’라는 현실을 확인하고, 시인이라는 슬픈 천명을 자각한다.", "3~6연 — 학비 봉투를 받아 강의를 듣는 일상, 어린 때 동무를 모두 잃고 홀로 ‘침전’하는 무기력한 자신을 돌아본다.", "7연 — 삶은 어렵다는데 시가 이렇게 쉽게 씌어지는 것을 부끄러워하며, 자기 성찰이 정점에 이른다.", "8~10연 — 1연을 반복·변주한 8연을 기점으로 시상이 전환되어, 등불을 밝히고 아침을 기다리며 ‘나’와 ‘나’가 악수한다."], "points": [{"t": "1연 ↔ 8연 (반복·변주)", "d": "1연은 ‘밤비 → 육첩방’, 8연은 ‘육첩방 → 밤비’ 순서. 같은 현실을 다시 바라보며 시상이 전환되는 계기예요. 맨 끝 연이 1연을 되풀이하는 ‘수미상관’과는 달라요."}, {"t": "침전(沈澱) ↔ 등불", "d": "가라앉는 현실적 자아와 어둠을 조금 내미는 성찰적 자아의 대비. ‘침전’은 하강, ‘등불·아침’은 상승의 이미지예요."}, {"t": "‘조금’, ‘작은 손’", "d": "어둠을 다 몰아낼 수 없다는 것을 알면서도 ‘조금’ 내밀고, 큰 손이 아닌 ‘작은 손’을 내밉니다. 거창하지 않지만 멈추지 않는 의지의 표현이에요."}, {"t": "최초의 악수", "d": "분열된 두 자아(현실적 자아와 성찰적 자아)가 처음으로 화해하는 장면이자, 시 전체의 결말이에요."}], "vocab": [{"w": "육첩방(六疊房)", "m": "다다미 여섯 장 넓이의 일본식 방. 화자를 구속하는 낯선 공간이에요."}, {"w": "천명(天命)", "m": "하늘이 내린 운명. ‘시인이란 슬픈 천명’은 시 쓸 수밖에 없는 자신의 처지예요."}, {"w": "침전(沈澱)", "m": "가라앉음. 무기력하게 내려앉는 현실적 자아의 모습이에요."}, {"w": "시상 전환", "m": "시의 생각과 정서가 다른 방향으로 바뀌는 것. 이 시에서는 8연을 기점으로 일어나요."}, {"w": "반복·변주", "m": "같은 시구를 되풀이하면서 순서나 표현을 바꾸어 의미를 새롭게 하는 방식."}, {"w": "자아 분열", "m": "한 사람 안에 서로 다른 ‘나’가 맞서는 것. 이 시는 10연에서 그 둘이 악수로 화해해요."}], "quiz": [{"q": "1연과 8연의 관계에 대한 설명으로 가장 적절한 것은?", "opts": ["같은 시구의 순서를 바꾸어 반복·변주하며, 현실에 대한 재인식과 시상 전환을 드러낸다.", "처음과 끝을 같은 구절로 묶는 수미상관으로, 시 전체의 분위기를 고정한다.", "완전히 다른 공간으로의 이동을 보여 주며, 화자가 고향으로 돌아왔음을 알린다.", "과거 회상을 끝내고 이야기를 시작하는 서사의 도입부이다."], "a": 0, "why": "1연은 ‘밤비 → 육첩방’, 8연은 ‘육첩방 → 밤비’로 어순이 바뀌어 반복됩니다. 같은 현실을 다시 바라보는 재인식의 지점이며, 이 시의 반복은 맨 끝 연이 아니라 8연에서 일어나므로 수미상관이라고 설명하면 틀립니다.", "tip": "두 연에서 ‘밤비’와 ‘육첩방’이 나오는 순서를 비교해 보세요."}, {"q": "‘등불을 밝혀 어둠을 조금 내몰고’의 의미로 가장 적절한 것은?", "opts": ["현실을 다 바꿀 수 없음을 알면서도, 할 수 있는 만큼의 의지를 드러낸다.", "어둠을 완전히 몰아낼 자신이 있다는 확신을 보여 준다.", "어두운 현실과 타협해 편안히 지내겠다는 마음이다.", "학업에만 전념하겠다는 결심을 나타낸다."], "a": 0, "why": "‘조금’과 10연의 ‘작은 손’은 같은 태도예요. 거대한 어둠 앞에서 힘이 작다는 것을 알면서도 등불을 밝히는 일을 멈추지 않는 것 — 그 절제된 의지가 이 시의 힘입니다.", "tip": "‘조금’이라는 부사와 10연의 ‘작은 손’을 함께 떠올려 보세요."}, {"q": "윤동주, 〈쉽게 씌어진 시〉의 주제로 가장 적절한 것은?", "opts": ["어두운 시대에 무기력한 자신을 성찰하고, 내면의 화해를 통해 현실을 극복하려는 의지", "유학 생활의 즐거움과 자유로움에 대한 예찬", "고향에 대한 그리움만을 담은 전원적 정서", "시를 쉽게 쓰는 솜씨를 자랑하는 마음"], "a": 0, "why": "제목의 ‘부끄러움’은 자기 고백이고, 마지막의 ‘악수’는 그 고백을 지나 현실로 나아가려는 의지예요. 7연의 성찰과 9~10연의 전환이 한 흐름을 이룹니다.", "tip": "7연의 ‘부끄러움’과 10연의 ‘악수’가 어떤 관계인지 생각해 보세요."}], "act": {"label": "내 생각 쓰기", "prompt": "이 시에서 ‘나’는 ‘나’에게 손을 내밀었습니다. 지금의 나는 어제의 나에게 어떤 말을 건넬 수 있을까요? 또는 이 시의 한 연을 골라, 그 장면을 오늘의 언어로 다시 써 보세요. (감상 에세이 5~8문장)", "ph": "예: 나는 어제의 나에게 ‘오늘은 잘 견뎠다’고 말해 주겠다. …", "hints": ["어제의 나에게: 오늘은 잘 견뎠다고 말해 주고 싶다.", "‘조금’ 내미는 손이 내가 할 수 있는 가장 큰 일이다.", "1연과 8연 사이에서 나는 조금 다른 사람이 되었다."]}}, "heart": {"intro": "교과서의 해설을 잠시 내려놓고, 밤비 소리가 들리는 방 안에 앉아 있는 한 사람의 마음으로 이 시를 다시 읽어 봐요.", "passageLabel": "마음에 닿는 문장", "passages": [{"text": "나는 나에게 작은 손을 내밀어\n눈물과 위안으로 잡는 최초의 악수."}], "sourceNote": "윤동주, 〈쉽게 씌어진 시〉 10연", "summaryTitle": "마음으로 한눈에", "summary": ["시인은 자신을 미워하지 않았어요. 더 나은 사람이 되고 싶은 마음이 너무 커서 부끄러웠던 것입니다.", "남의 손을 잡는 것보다 내 안의 어제와 손을 잡는 일이 더 어려울 때가 있습니다. 그 손이 ‘작은’ 손이라는 점이 위로가 됩니다.", "잘하고 싶은 마음이 클수록 부끄러움도 커집니다. 그 부끄러움은 성실함의 다른 이름입니다."], "points": [{"t": "부끄러움은 미움이 아니다", "d": "시인은 무기력한 자신을 꾸짖으면서도 시를 놓지 않았어요. 부끄러움은 더 나아지고 싶다는 마음의 뒤쪽 얼굴입니다."}, {"t": "가장 어려운 악수", "d": "‘나는 나에게’ 손을 내민다는 것은 어제의 나를 탓하지 않고 곁에 두는 일이에요. 그것이 현실로 나아가는 첫걸음이었습니다."}], "questions": [{"q": "이 시를 읽으며 가장 마음이 머문 순간은 어디인가요?", "opts": ["밤비 소리 아래 혼자 있는 순간 (1연)", "‘시가 이렇게 쉽게 씌어지는 것은 부끄러운 일이다’ (7연)", "‘나는 나에게 작은 손을 내밀어’ (10연)"], "resp": ["빗소리만 남은 방의 고요함이 마음에 닿았군요. 그 고요함이 자기 목소리를 듣게 해 줍니다.", "잘하고 싶은 마음이 클수록 부끄러움도 커지지요. 그 부끄러움은 성실함의 다른 이름입니다.", "그 장면을 오래 기억해 두세요. 오늘 내가 나에게 건넬 수 있는 손이 바로 거기 있습니다."]}, {"q": "요즘 나의 ‘침전’은 어디쯤에서 일어나고 있나요?", "opts": ["해야 할 일이 보이는데 몸이 움직이지 않아요", "멀어진 친구나 식은 마음 때문에 가라앉아 있어요", "괜찮은 척하며 지내느라 피곤해요"], "resp": ["가라앉음만으로도 필요한 시간이 있어요. 다만 오늘 ‘등불을 조금’ 밝혀 본다면 제일 작은 것부터 어떨까요.", "멀어진 인연은 조용히 남아 있기도 합니다. 그 자리를 미워하지 말아 주세요.", "괜찮은 척도 힘든 일이에요. 오늘만큼은 누군가에게 괜찮지 않다고 말해도 괜찮습니다."]}, {"q": "이번 주, ‘나에게 작은 손을 내밀어’ 준다면 무엇을 해 주고 싶나요?", "opts": ["열두 시 전에 잠들기", "좋아하는 노래를 듣고 아무에게도 말하지 않는 시간 갖기", "밀린 숙제 하나를 끝내고 스스로에게 수고했다고 해 주기"], "resp": ["잠은 가장 다정한 위로예요. 오늘 밤 그 작은 손이 나를 붙잡아 줄 것입니다.", "아무도 모르는 시간 하나쯤 나의 것이어야 합니다. 그 시간이 오늘의 나를 살려 줄 거예요.", "끝낸 뒤의 한 마디, ‘수고했어’를 꼭 해 주세요. 그게 최초의 악수입니다."]}], "act": {"label": "뒷이야기·감상 에세이 쓰기", "prompt": "‘어제의 나’에게 보내는 짧은 편지처럼 감상 에세이를 써 보세요. 이 시를 읽고 내 안에서 달라진 것은 무엇인지, 오늘부터 해 볼 수 있는 ‘작은 일’은 무엇인지 적어 보세요.", "ph": "예: 어제의 나에게. 너는 어제도 괜찮은 척했지만 괜찮지 않았을 거야. …", "hints": ["어제의 나에게. 너는 괜찮은 척했지만 괜찮지 않았을 거야.", "오늘부터는 열두 시 전에 잤으면 좋겠어.", "내가 나에게 손을 내밀어 본다."]}}}, "creative": {"kind": "창작", "title": "기억과 기록 사이", "meta": "자체 창작 비평 에세이 · 피플원 집필 · 읽는 시간 약 5분", "intro": "기억을 봉인하는 것이 아니라 다시 만지게 하는 문장에 대하여.", "learn": {"intro": "기억을 봉인하는 것이 아니라 다시 만지게 하는 문장에 대하여.", "story": true, "passageLabel": "작품 전문 · 창작 비평 에세이", "passages": [{"text": "기억은 그대로 남지 않는다. 어제 일어난 일도 오늘 떠올리면 조금씩 색이 바뀌고, 모서리가 닳는다. 그래서 우리는 사진을 찍고, 일기를 쓰고, 가끔은 시를 남긴다."}, {"text": "기록은 기억을 꼭꼭 봉인해 두는 일이 아닐까 생각하기 쉽다. 그러나 오래된 일기를 펼치면 그 반대라는 것을 알게 된다. 종이 위의 문장은 그때의 나를 그대로 돌려주지 않는다. 대신 지금의 나에게 그때 어떤 말을 걸었는지 다시 묻는다. 기록은 기억을 붙잡아 두는 것이 아니라, 다시 만지게 하는 쪽에 가깝다."}, {"text": "윤동주의 〈쉽게 씌어진 시〉에서 시인은 “시가 이렇게 쉽게 씌어지는 것은 부끄러운 일이다”라고 고백한다. 기록이 쉬울수록 삶은 어렵다는 자각이다. 여기서 중요한 것은 부끄러움의 방향이다. 그는 시를 쓰는 일을 그만두지 않았고, 대신 자신의 문장을 의심했다. 기록은 자기 삶 앞에서 겸손해지는 일이었다."}, {"text": "우리는 흔히 기록을 ‘잘 쓰는 기술’로만 배운다. 하지만 이 시가 보여 주는 것은 정반대의 태도다. 삶은 어려운데 문장이 빠르게 나올 때, 잠시 멈추어 그 문장이 정말 내 것인지 물어야 한다는 것. 기록의 값은 얼마나 멋있게 썼는지가 아니라, 얼마나 정직하게 돌아보았는지에 있다."}, {"text": "오늘의 나는 무슨 일이든 휴대폰 메모에 남긴다. 길게 쓰지 않는다. 한 줄이면 충분하다. 그 한 줄들이 쌓여 어느 날 나를 설명해 줄지도 모른다. 그러나 더 중요한 것은 그 한 줄을 쓰기 전, 잠깐의 망설임이다. 망설이는 시간에 기억과 기록 사이의 빈 공간이 생기고, 그 빈 공간에서 우리는 조금 다른 사람이 된다."}, {"text": "그래서 기록은 거창한 문학만을 뜻하지 않는다. 하루에 한 문장, 오늘 나를 움직인 작은 일 하나를 적는 것으로 충분하다. 그 문장은 지금의 나를 정리해 주지 않는다. 대신 내일의 나에게 내밀어 줄 작은 손이 되어 준다."}], "sourceNote": "창작 비평 에세이 《기억과 기록 사이》 — 피플원 북클래스 자체 집필. 인용한 시는 저작권이 만료된 윤동주의 〈쉽게 씌어진 시〉입니다.", "summaryTitle": "한눈에 정리", "summary": ["기억은 변하지만, 기록은 그 기억을 다시 만지게 하는 매개라고 보는 관점을 제시한다.", "〈쉽게 씌어진 시〉의 ‘부끄러움’을 기록이 삶 앞에서 겸손해지는 태도로 해석하고, 기록의 값을 문장의 솜씨가 아니라 정직함에서 찾는다.", "휴대폰 메모의 한 줄처럼 작은 기록도 망설임을 거쳐 내일의 나에게 ‘작은 손’이 될 수 있다고 주장한다."], "points": [{"t": "논점", "d": "기록은 기억을 그대로 보존하는 것이 아니라, 지금의 나와 기억이 다시 맺는 관계라는 관점."}, {"t": "근거의 쓰임", "d": "〈쉽게 씌어진 시〉의 ‘부끄러움’을 문학 텍스트의 근거로 끌어와 ‘겸손으로서의 기록’이라는 논지를 뒷받침해요."}, {"t": "대조", "d": "‘기억을 봉인하는 기록’과 ‘다시 만지게 하는 기록’을 대조해 글의 관점을 또렷하게 세웁니다."}, {"t": "마무리의 전환", "d": "거창한 문학에서 한 줄 메모로 대상을 넓혀, 독자 스스로 기록을 시작할 여지를 남겨요."}], "vocab": [{"w": "비평 에세이", "m": "한 작품이나 생각에 관점을 세우고 근거를 들어 풀어 가는 글."}, {"w": "논점", "m": "글에서 주장하거나 따져 보는 중심 생각."}, {"w": "겸손", "m": "자신을 낮추어 살피는 태도. 글에서는 삶 앞에서 기록이 가져야 할 태도로 쓰였어요."}, {"w": "대조", "m": "서로 다른 둘을 맞세워 차이를 드러내는 방법."}, {"w": "은유", "m": "어떤 대상을 다른 대상에 빗대어 표현하는 방법. 글에서는 기록을 ‘작은 손’에 빗댔어요."}], "quiz": [{"q": "이 글에서 필자가 ‘기록’의 역할이라고 보는 것으로 가장 적절한 것은?", "opts": ["기억을 그대로 보존해 그때의 나를 돌려주는 것", "기억을 다시 만지게 하며, 지금의 나에게 그때를 묻게 하는 것", "기억을 지우고 새롭게 시작하게 하는 것", "문장 솜씨를 자랑의 수단으로 삼는 것"], "a": 1, "why": "둘째 문단에서 ‘기록은 기억을 붙잡아 두는 것이 아니라, 다시 만지게 하는 쪽에 가깝다’고 분명하게 말합니다. 다시 만지게 한다는 것은 지금의 나와 기억 사이에 대화가 생긴다는 뜻이에요.", "tip": "두 번째 문단의 마지막 문장을 찾아보세요."}, {"q": "〈쉽게 씌어진 시〉의 ‘부끄러움’을 이 글에서 어떻게 해석하고 있는가?", "opts": ["시를 못 쓸까 봐 두려워하는 마음", "기록이 쉬울수록 삶은 어렵다는 자각과, 삶 앞에서 겸손해지는 태도", "시를 그만두고 싶은 마음", "시를 쉽게 쓰는 솜씨에 대한 우쭐함"], "a": 1, "why": "필자는 ‘부끄러움의 방향’에 주목해요. 그가 시를 그만두지 않고 자신의 문장을 의심했다는 점에서, 부끄러움을 겸손의 태도로 읽습니다.", "tip": "셋째 문단에서 ‘그는 시를 쓰는 일을 그만두지 않았고’ 다음을 보세요."}, {"q": "이 글의 둘째 문단과 다섯째 문단이 함께 드러내는 필자의 태도로 가장 적절한 것은?", "opts": ["기록은 거창할 필요 없이 정직한 한 줄이면 충분하다고 본다.", "기록은 많이 쓸수록 좋다고 본다.", "기록은 남에게 보여 주기 위한 것이라고 본다.", "기억은 시간이 지나면 사라지므로 의미가 없다고 본다."], "a": 0, "why": "글의 시작은 시 한 편에 대한 해석이지만, 끝은 휴대폰 메모의 ‘한 줄’로 대상을 넓혀요. 필자는 정직한 한 줄이 내일의 나에게 ‘작은 손’이 된다고 봅니다.", "tip": "마지막 두 문장을 다시 읽어 보세요."}], "act": {"label": "내 생각 쓰기", "prompt": "이 에세이의 관점(‘기록은 기억을 다시 만지게 하는 일’)에 동의하나요, 반대하나요? 그 이유와 내 기록 습관을 함께 5~8문장으로 적어 보세요.", "ph": "예: 나는 기록이 기억을 그대로 남긴다고 생각해 왔다. 그러나 이 글을 읽고…", "hints": ["나도 ‘기록은 기억을 다시 만지게 하는 일’이라는 말에 동의한다.", "내 사진첩의 오래된 사진을 보면 그날의 나와 지금의 나가 다르다.", "오늘부터 하루 한 줄을 남겨 봐야겠다."]}}, "heart": {"intro": "기록을 잘 쓰는 기술이 아니라, 오래된 기억을 다시 만지는 마음에 대하여.", "passageLabel": "마음에 닿는 문장", "passages": [{"text": "기록은 기억을 붙잡아 두는 것이 아니라, 다시 만지게 하는 쪽에 가깝다."}, {"text": "그 한 줄을 쓰기 전, 잠깐의 망설임이다. 망설이는 시간에 기억과 기록 사이의 빈 공간이 생기고, 그 빈 공간에서 우리는 조금 다른 사람이 된다."}], "sourceNote": "창작 비평 에세이 《기억과 기록 사이》 중", "summaryTitle": "마음으로 한눈에", "summary": ["오래된 일기는 그때의 나를 그대로 돌려주지 않아도 괜찮습니다. 지금의 나에게 어떤 말을 걸어 오는지가 더 귀합니다.", "바로 쓰지 않고 한 번 멈추는 사이라고 나와 기억 사이가 생깁니다. 그 망설임이 나를 조금 다른 사람으로 만듭니다."], "points": [{"t": "오래된 일기 한 권", "d": "그때의 나와 지금의 나 사이의 거리를 확인하는 것만으로도 기록은 제 몫을 합니다."}, {"t": "망설임의 값", "d": "빠르게 쓰는 것보다 한 번 멈추어 보는 것이 기록을 오래 지키게 합니다."}], "questions": [{"q": "나에게 ‘기억을 다시 만지게 하는 물건’ 하나가 있다면 무엇인가요?", "opts": ["오래된 사진이나 편지", "그때 자주 듣던 노래", "아무 의미 없어 보이는 작은 물건(티켓·영수증·볼펜)"], "resp": ["사진이나 편지는 그날의 공기까지 데려오지요. 그 물건을 오늘 한 번 꺼내 보세요.", "노래는 기억의 지문 같은 것이지요. 그 노래를 다시 들어도 괜찮은 날이 올 거예요.", "작은 물건일수록 그날의 기분을 더 정확히 기억합니다. 버리지 마세요."]}, {"q": "요즘 내가 가장 ‘기록하고 싶은 순간’은 어떤 순간인가요?", "opts": ["웃다가 배가 아팠던 사소한 순간", "혼자 조용히 무언가를 깨달은 순간", "누군가에게 고맙다고 말하지 못한 순간"], "resp": ["그런 순간이야말로 오래 남아요. 한 줄로 적어 두면 내일의 웃음이 됩니다.", "깨달음은 금방 흐려지지요. 오늘 한 문장으로 붙잡아 두세요.", "못 한 말은 기록으로라도 남겨 보세요. 다음에 만났을 때의 용기가 됩니다."]}, {"q": "이번 주, 나는 어떤 기록을 남겨 보고 싶나요?", "opts": ["하루에 한 줄, 짧은 메모", "한 주를 돌아보는 세 줄 일기", "누군가에게 보내는 짧은 편지"], "resp": ["한 줄이면 충분해요. 지치지 않는 기록이 오래갑니다.", "세 줄이면 한 주의 온도가 보여요. 일요일 저녁 5분이면 됩니다.", "편지도 기록이에요. 받는 사람보다 쓰는 나를 먼저 정리해 줍니다."]}], "act": {"label": "감상 에세이 쓰기", "prompt": "최근에 나를 움직인 작은 일 하나를 떠올려, 그 순간을 한 문장으로 먼저 적고 이어서 3~5문장의 짧은 에세이로 풀어 보세요.", "ph": "한 문장 — 예: 비 오는 날 버스 정류장에서 모르는 분이 우산을 내밀어 주셨다. 그다음에 그때의 공기와 소리를 이어서 적어 보세요.", "hints": ["비 오는 날 버스 정류장에서 모르는 분이 우산을 내밀어 주셨다.", "그 순간 나는 한참을 그 우산 아래 서 있었다.", "한 줄로 적어 두니 그날의 온도가 다시 느껴진다."]}}}}};
+</script>
+<script>
+(function(){
+  'use strict';
+  const D = DATA;
+  const KEY = D.key;
+  const GOAL = 6;
+  const CIRC = ['①','②','③','④','⑤','⑥'];
+  const app = document.getElementById('app');
+
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function stampNow(){
+    const d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  /* ---------- state ---------- */
+  let state = { work: 'classic', mode: 'learn' };
+  let diarySort = 'asc';
+  let diaryUndo = null;
+  let undoTimer = null;
+  let quizState = {};
+  let drafts = {};
+  let lastSaved = {};
+  let saveBtnTimer = null;
+  let prodType = D.prodTypes[0].id;
+
+  function curKey(){ return state.work + ':' + state.mode; }
+  function getDraft(){ const k = curKey(); if(!drafts[k]) drafts[k] = { text:'', title:'', photo:null }; return drafts[k]; }
+  function getQState(){ const k = curKey(); if(!quizState[k]) quizState[k] = { ans:{}, wrong:{}, wrongPick:{} }; return quizState[k]; }
+  function curWork(){ return D.works[state.work]; }
+  function curData(){ return curWork()[state.mode]; }
+
+  /* ---------- diary storage ---------- */
+  function cleanRec(it){
+    if(!it || typeof it !== 'object') return null;
+    if(!it.id || !it.text) return null;
+    return {
+      id: String(it.id), at: String(it.at || ''), workKey: String(it.workKey || ''),
+      workTitle: String(it.workTitle || ''), kind: String(it.kind || ''),
+      mode: String(it.mode || 'learn'), modeLabel: String(it.modeLabel || ''),
+      actLabel: String(it.actLabel || ''), text: String(it.text || ''),
+      bookTitle: String(it.bookTitle || ''), photo: !!it.photo,
+      photoName: String(it.photoName || ''), progress: String(it.progress || '')
+    };
+  }
+  function loadDiary(){
+    try {
+      const raw = localStorage.getItem(KEY);
+      if(!raw) return [];
+      const data = JSON.parse(raw);
+      const arr = Array.isArray(data) ? data : ((data && Array.isArray(data.items)) ? data.items : []);
+      return arr.map(cleanRec).filter(Boolean);
+    } catch(e){ return []; }
+  }
+  let diaryDB = loadDiary();
+  function persistDiary(){
+    const pack = () => JSON.stringify({ v:1, savedAt: stampNow(), items: diaryDB });
+    try { localStorage.setItem(KEY, pack()); return 'ok'; } catch(e){}
+    return 'fail';
+  }
+
+  /* ---------- tabs ---------- */
+  function setAxis(axis, val){
+    if(axis === 'work' && state.work !== val){ state.work = val; }
+    else if(axis === 'mode' && state.mode !== val){ state.mode = val; }
+    else return;
+    app.setAttribute('data-work', state.work);
+    app.setAttribute('data-mode', state.mode);
+    document.querySelectorAll('[data-axis]').forEach(b => {
+      const on = b.getAttribute('data-axis') === axis && b.getAttribute('data-value') === val;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    renderWorkArea();
+  }
+
+  /* ---------- reading card ---------- */
+  function passageHtml(p){
+    if(p.lines){
+      return '<div class="stanza' + (p.varia ? ' varia' : '') + '"><span class="stanno">' + esc(p.tag || '') + '</span><p class="slines">' + p.lines.map(esc).join('<br>') + '</p></div>';
+    }
+    return '<p class="qtext">' + esc(p.text) + '</p>';
+  }
+  function renderRead(){
+    const w = curWork(), d = curData();
+    const isPoem = d.passages.some(p => p.lines);
+    const isStory = !!d.story;
+    document.getElementById('readCard').innerHTML =
+      '<div class="workhead">' +
+        '<div class="kindrow"><span class="kind' + (state.work === 'creative' ? ' creative' : '') + '">' + esc(w.kind) + '</span><span class="meta">' + esc(w.meta) + '</span></div>' +
+        '<h1 class="worktitle" id="workTitle">' + esc(w.title) + '</h1>' +
+        '<p class="workintro">' + esc(d.intro || w.intro) + '</p>' +
+      '</div>' +
+      '<p class="blocklabel">' + esc(d.passageLabel) + '</p>' +
+      '<div class="quote' + (isPoem ? ' poem' : '') + (isStory ? ' story' : '') + '">' + d.passages.map(passageHtml).join('') + '</div>' +
+      '<p class="srcnote">' + esc(d.sourceNote) + '</p>' +
+      '<div class="sect"><h3>🔎 ' + esc(d.summaryTitle || '한눈에 정리') + '</h3><ol class="sumlist">' + d.summary.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol></div>' +
+      '<div class="sect"><h3>' + (state.mode === 'learn' ? '📌 핵심 포인트' : '💛 마음 포인트') + '</h3><ul class="ptlist">' + d.points.map(p => '<li><b>' + esc(p.t) + '</b><span>' + esc(p.d) + '</span></li>').join('') + '</ul></div>' +
+      (d.vocab ? '<div class="sect"><h3>🔤 핵심 어휘</h3><dl class="vocab">' + d.vocab.map(v => '<div><dt>' + esc(v.w) + '</dt><dd>' + esc(v.m) + '</dd></div>').join('') + '</dl></div>' : '');
+  }
+
+  /* ---------- quiz ---------- */
+  function renderQuiz(){
+    const w = curWork(), M = state.mode, d = curData(), st = getQState();
+    const qs = M === 'learn' ? d.quiz : d.questions;
+    const total = qs.length;
+    const done = qs.filter((_, i) => st.ans[i]).length;
+    const head = M === 'learn' ? '✅ 확인 퀴즈 3문항' : '💛 마음 선택 질문 3가지';
+    const lead = M === 'learn'
+      ? '지문을 다시 찾아보며 골라 보세요. 틀려도 괜찮아요. 다시 고를 수 있어요.'
+      : '정답은 없어요. 지금 내 마음에 가장 가까운 것을 골라 보세요.';
+    const blocks = qs.map((q, i) => {
+      const a = st.ans[i];
+      const opts = q.opts.map((o, j) => {
+        let cls = 'opt', dis = '';
+        if(M === 'learn'){
+          if(a && a.correct){ if(j === q.a) cls += ' correct'; dis = ' disabled'; }
+          else if(!a && st.wrongPick[i] === j){ cls += ' wrong'; }
+        } else {
+          if(a && a.chosen === j) cls += ' picked';
+        }
+        return '<button type="button" class="' + cls + '" data-act="opt" data-q="' + i + '" data-opt="' + j + '"' + dis + '><span class="onum" aria-hidden="true">' + CIRC[j] + '</span><span>' + esc(o) + '</span></button>';
+      }).join('');
+      let fb = '';
+      if(a){
+        if(M === 'learn'){ fb = '<div class="fb ok" role="status"><b>정답이에요! ✓</b> ' + esc(q.why) + '</div>'; }
+        else { fb = '<div class="fb soft" role="status">' + esc(q.resp[a.chosen]) + '</div>'; }
+      } else if(M === 'learn' && st.wrong[i]){
+        fb = '<div class="fb try" role="status">아쉬워요. 다시 생각해 볼까요?' + ((st.wrong[i] >= 2 && q.tip) ? ' <b>힌트:</b> ' + esc(q.tip) : '') + '</div>';
+      }
+      return '<div class="qblock" data-q="' + i + '"><p class="qtitle"><span class="qnum">Q' + (i + 1) + '</span><span>' + esc(q.q) + '</span></p><div class="opts">' + opts + '</div>' + fb + '</div>';
+    }).join('');
+    const all = done === total;
+    const donebar = all
+      ? '<div class="donebar" role="status"><p>' + (M === 'learn' ? '🎉 3문항 모두 통과했어요! 이제 오늘의 생각을 글로 남겨 볼까요?' : '🫶 세 가지 질문에 모두 답했어요. 이제 마음에 남은 문장을 적어 볼까요?') + '</p><button type="button" class="btn small" data-act="toAct">✍️ ' + esc(d.act.label) + ' 쓰러 가기 ↓</button></div>'
+      : '';
+    document.getElementById('quizCard').innerHTML =
+      '<div class="cardhead"><h2>' + head + '</h2><span class="pill" id="quizProg">' + done + ' / ' + total + '</span></div>' +
+      '<p class="quizlead">' + lead + '</p>' + blocks + donebar;
+  }
+  function onOpt(btn){
+    const qi = +btn.getAttribute('data-q'), oi = +btn.getAttribute('data-opt');
+    const w = curWork(), M = state.mode, d = curData(), st = getQState();
+    const qs = M === 'learn' ? d.quiz : d.questions;
+    const q = qs[qi];
+    if(!q) return;
+    if(M === 'learn'){
+      if(st.ans[qi] && st.ans[qi].correct) return;
+      if(oi === q.a){ st.ans[qi] = { chosen: oi, correct: true }; delete st.wrongPick[qi]; }
+      else { st.wrong[qi] = (st.wrong[qi] || 0) + 1; st.wrongPick[qi] = oi; }
+    } else {
+      st.ans[qi] = { chosen: oi };
+    }
+    renderQuiz();
+    const prog = document.getElementById('quizProg');
+    if(prog){ prog.textContent = qs.filter((_, i) => st.ans[i]).length + ' / ' + qs.length; }
+  }
+
+  /* ---------- activity ---------- */
+  function photoSlotHtml(dr){
+    if(!dr.photo) return '';
+    return '<div class="photoprev"><img src="' + dr.photo.url + '" alt="고른 사진 미리보기"><span class="pname">' + esc(dr.photo.name) + '</span><button type="button" class="pdel" data-act="photoDel">빼기</button></div>';
+  }
+  function updateCount(){
+    const ta = document.getElementById('actText'), cnt = document.getElementById('cnt');
+    if(ta && cnt) cnt.textContent = (ta.value || '').length + ' / 1000자';
+  }
+  function showBanner(kind, text){
+    const el = document.getElementById('saveBanner');
+    if(!el) return;
+    el.className = 'banner ' + kind;
+    el.textContent = text;
+    el.hidden = false;
+  }
+  function hideBanner(){ const el = document.getElementById('saveBanner'); if(el) el.hidden = true; }
+  function resetSaveBtn(){
+    if(saveBtnTimer){ clearTimeout(saveBtnTimer); saveBtnTimer = null; }
+    const b = document.getElementById('saveToday'), ic = document.getElementById('saveBtnIc'), lb = document.getElementById('saveBtnLb');
+    if(b){ b.classList.remove('saved'); }
+    if(ic) ic.textContent = '💾';
+    if(lb) lb.textContent = '오늘 기록 저장하기';
+  }
+  function softResetSave(){
+    delete lastSaved[curKey()];
+    resetSaveBtn();
+  }
+  function renderAct(){
+    const w = curWork(), d = curData(), dr = getDraft();
+    document.getElementById('actCard').innerHTML =
+      '<h2>✍️ ' + esc(d.act.label) + '</h2>' +
+      '<p class="actprompt">' + esc(d.act.prompt) + '</p>' +
+      '<textarea id="actText" class="ta" rows="6" maxlength="1000" placeholder="' + esc(d.act.ph) + '" aria-label="' + esc(d.act.label) + '">' + esc(dr.text) + '</textarea>' +
+      '<div class="cntrow"><span>예시 문장을 눌러 더해 보세요</span><span id="cnt">' + (dr.text || '').length + ' / 1000자</span></div>' +
+      '<div class="hintrow">' + d.act.hints.map(h => '<button type="button" class="hintchip" data-act="hint" data-hint="' + esc(h) + '">＋ ' + esc(h) + '</button>').join('') + '</div>' +
+      '<label class="fieldlabel" for="actTitle">책 제목 <i>(선택)</i></label>' +
+      '<input id="actTitle" class="inp" type="text" maxlength="30" placeholder="' + esc(D.titlePh) + '" value="' + esc(dr.title) + '">' +
+      '<div class="photobox">' +
+        '<input type="file" id="photoInput" class="srfile" accept="image/*" aria-label="사진 파일 선택">' +
+        '<label for="photoInput" class="photobtn">🖼 사진 한 장 붙이기 (선택)</label>' +
+        '<div id="photoSlot">' + photoSlotHtml(dr) + '</div>' +
+        '<p class="photonote">사진은 이 기기에서 미리 보기만 하고 어디에도 전송하지 않아요. 기록장에는 ‘사진 1장 첨부’ 표시만 남아요.</p>' +
+      '</div>' +
+      '<button type="button" class="btn primary" id="saveToday" data-act="save"><span id="saveBtnIc" aria-hidden="true">💾</span><span id="saveBtnLb">오늘 기록 저장하기</span></button>' +
+      '<div class="banner" id="saveBanner" role="status" aria-live="polite" hidden></div>';
+  }
+  function onHint(h){
+    const d = getDraft(), ta = document.getElementById('actText');
+    const cur = (d.text || '').replace(/\s+$/, '');
+    d.text = cur ? (cur + '\n' + h) : h;
+    if(ta){ ta.value = d.text; }
+    updateCount(); hideBanner(); softResetSave();
+  }
+  function onPhotoChange(e){
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+    if(!/^image\//.test(f.type || '')){ showBanner('warn', '사진 파일(이미지)만 붙일 수 있어요.'); e.target.value = ''; return; }
+    const d = getDraft();
+    if(d.photo && d.photo.url){ try{ URL.revokeObjectURL(d.photo.url); }catch(err){} }
+    d.photo = { url: URL.createObjectURL(f), name: f.name || '사진' };
+    const slot = document.getElementById('photoSlot');
+    if(slot) slot.innerHTML = photoSlotHtml(d);
+    e.target.value = '';
+    hideBanner(); softResetSave();
+  }
+  function onPhotoDel(){
+    const d = getDraft();
+    if(d.photo && d.photo.url){ try{ URL.revokeObjectURL(d.photo.url); }catch(err){} }
+    d.photo = null;
+    const slot = document.getElementById('photoSlot');
+    if(slot) slot.innerHTML = '';
+    softResetSave();
+  }
+  function saveToday(){
+    const d = getDraft(), w = curWork(), M = state.mode, dat = curData();
+    const text = (d.text || '').replace(/\r\n/g, '\n').trim();
+    if(text.length < 10){
+      showBanner('warn', '✏️ 생각을 10자 이상 적어 주세요. 한두 문장이면 충분해요.');
+      const ta = document.getElementById('actText'); if(ta) ta.focus();
+      return;
+    }
+    const sig = curKey() + '|' + text + '|' + (d.title || '').trim() + '|' + (d.photo ? '1' : '0');
+    if(lastSaved[curKey()] === sig){
+      showBanner('ok', '✓ 방금 저장한 기록이에요. 아래 기록장에서 확인해 보세요.');
+      return;
+    }
+    const st = getQState();
+    const qsLen = M === 'learn' ? dat.quiz.length : dat.questions.length;
+    const doneCnt = Object.keys(st.ans).filter(k => M === 'heart' ? true : (st.ans[k] && st.ans[k].correct)).length;
+    const rec = {
+      id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      at: stampNow(), workKey: state.work, workTitle: w.title, kind: w.kind,
+      mode: M, modeLabel: D.modeShort[M], actLabel: dat.act.label,
+      text: text, bookTitle: (d.title || '').trim(),
+      photo: !!(d.photo && d.photo.url), photoName: d.photo ? d.photo.name : '',
+      progress: doneCnt + '/' + qsLen
+    };
+    diaryDB.push(rec);
+    const r = persistDiary();
+    if(r === 'fail'){
+      diaryDB.pop();
+      showBanner('warn', '⚠️ 기기 저장 공간이 부족해 저장하지 못했어요. 다시 시도해 주세요.');
+      return;
+    }
+    lastSaved[curKey()] = sig;
+    const btn = document.getElementById('saveToday'), ic = document.getElementById('saveBtnIc'), lb = document.getElementById('saveBtnLb');
+    if(btn) btn.classList.add('saved');
+    if(ic) ic.textContent = '✓';
+    if(lb) lb.textContent = '저장됨!';
+    showBanner('ok', '✨ 저장 완료! 기록장에 차곡차곡 쌓였어요 (총 ' + diaryDB.length + '편)');
+    renderDiary(); renderOffer();
+    if(saveBtnTimer) clearTimeout(saveBtnTimer);
+    saveBtnTimer = setTimeout(resetSaveBtn, 2800);
+  }
+
+  /* ---------- diary ---------- */
+  function diaryInner(){
+    const total = diaryDB.length;
+    const asc = diarySort !== 'desc';
+    const full = total >= GOAL;
+    const pct = Math.min(100, Math.round(total / GOAL * 100));
+    const left = GOAL - total;
+    const goalMsg = total === 0 ? '첫 기록을 저장하면 한 권의 책이 시작돼요!'
+      : (full ? '🎉 책 한 권 분량이 모였어요! 이제 한 권으로 묶어 볼까요?' : left + '편 더 모으면 한 권의 책이 완성돼요!');
+    const order = diaryDB.map((it, i) => ({ it, i })).sort((a, b) => asc ? a.i - b.i : b.i - a.i);
+    const cards = order.map(({ it, i }) =>
+      '<li class="dcard" data-id="' + esc(it.id) + '">' +
+        '<div class="dctop"><span class="dnum">' + (i + 1) + '편</span><time datetime="' + esc(String(it.at).replace(' ', 'T')) + '">' + esc(it.at) + '</time></div>' +
+        '<h4 class="dcbook">《' + esc(it.workTitle) + '》</h4>' +
+        '<p class="dcmeta">' + esc(it.kind) + ' · ' + esc(it.modeLabel) + ' · ' + esc(it.actLabel) + (it.progress ? ' · ' + esc(it.progress) + ' 답함' : '') +
+          (it.bookTitle ? '<br>내 책 제목: 『' + esc(it.bookTitle) + '』' : '') + '</p>' +
+        '<p class="dctext">' + esc(it.text) + '</p>' +
+        '<div class="dcfoot"><span class="dcphoto">' + (it.photo ? '📷 사진 1장 첨부(미리보기)' : '') + '</span>' +
+          '<button class="ddel" type="button" data-act="del" data-id="' + esc(it.id) + '" aria-label="' + (i + 1) + '편 기록 삭제">🗑 삭제</button></div>' +
+      '</li>'
+    ).join('');
+    return (
+      '<div class="dhead"><h2 id="diaryHead">📚 나의 자동 독서 기록장</h2>' +
+        '<button class="dsortbtn" type="button" data-act="sort" aria-label="정렬 바꾸기: 지금은 ' + (asc ? '날짜순(오래된 순)' : '최신순') + '">' + (asc ? '날짜순 ↑' : '최신순 ↓') + '</button></div>' +
+      '<div class="goal' + (full ? ' full' : '') + '">' +
+        '<p class="goaltext" id="diaryGoal">현재 <b>' + total + ' / ' + GOAL + '편</b> · ' + goalMsg + '</p>' +
+        '<div class="gbar" role="progressbar" aria-label="6편 목표 진행 막대" aria-valuemin="0" aria-valuemax="' + GOAL + '" aria-valuenow="' + total + '" aria-valuetext="' + total + ' / ' + GOAL + '편"><i style="width:' + pct + '%"></i></div>' +
+      '</div>' +
+      (diaryUndo ? '<div class="dtoast" role="status"><span>🗑 기록을 지웠어요.</span><button type="button" data-act="undo">되돌리기</button></div>' : '') +
+      (total ? '<ol class="dlist">' + cards + '</ol>' :
+        '<div class="dempty"><div class="de" aria-hidden="true">📖</div><p>아직 쌓인 기록이 없어요.<br>위 <b>💾 오늘 기록 저장하기</b>를 누르면<br>오늘 남긴 생각이 첫 번째 기록이 된답니다.</p></div>') +
+      '<p class="dnote">🔒 기록은 이 기기 안에만 자동 저장되며 어디에도 전송되지 않아요. 사진도 전송되지 않아요.</p>'
+    );
+  }
+  function renderDiary(){
+    const sec = document.getElementById('diarySection');
+    if(sec) sec.innerHTML = diaryInner();
+  }
+  function onDelete(id){
+    const idx = diaryDB.findIndex(it => it.id === id);
+    if(idx < 0) return;
+    const removed = diaryDB.splice(idx, 1)[0];
+    persistDiary();
+    diaryUndo = { rec: removed, idx: idx };
+    if(undoTimer) clearTimeout(undoTimer);
+    undoTimer = setTimeout(() => { diaryUndo = null; undoTimer = null; renderDiary(); }, 9000);
+    renderDiary(); renderOffer();
+  }
+  function onUndo(){
+    if(!diaryUndo) return;
+    const u = diaryUndo; diaryUndo = null;
+    if(undoTimer){ clearTimeout(undoTimer); undoTimer = null; }
+    diaryDB.splice(Math.min(u.idx, diaryDB.length), 0, u.rec);
+    persistDiary();
+    renderDiary(); renderOffer();
+  }
+
+  /* ---------- offer ---------- */
+  function offerInfo(){
+    const works = [], books = [];
+    diaryDB.forEach(r => {
+      if(r.workTitle && works.indexOf(r.workTitle) < 0) works.push(r.workTitle);
+      if(r.bookTitle && books.indexOf(r.bookTitle) < 0) books.push(r.bookTitle);
+    });
+    const t = D.prodTypes.find(p => p.id === prodType) || D.prodTypes[0];
+    return { n: diaryDB.length, works, books, type: t };
+  }
+  function summaryText(){
+    const o = offerInfo();
+    const lines = [
+      '[피플원 북클래스] 책 한 권으로 남기기 신청',
+      '· 상품: ' + D.bookTitle,
+      '· 제작 유형: ' + o.type.label,
+      '· 누적 기록: ' + (o.n ? '총 ' + o.n + '편 (' + o.works.map(w => '《' + w + '》').join(', ') + ')' : '아직 없음'),
+      (o.books.length ? '· 내 책 제목: ' + o.books.map(b => '『' + b + '』').join(', ') : null),
+      '· 값: 견적·제작 문의',
+      '· 문의: 070-8064-2844'
+    ].filter(Boolean);
+    return lines.join('\n');
+  }
+  function renderOffer(){
+    const o = offerInfo();
+    const chips = D.prodTypes.map(p =>
+      '<button type="button" class="chip' + (p.id === prodType ? ' on' : '') + '" role="radio" aria-checked="' + (p.id === prodType ? 'true' : 'false') + '" data-act="prod" data-value="' + esc(p.id) + '"><span class="radio" aria-hidden="true"></span><span>' + esc(p.label) + '</span></button>'
+    ).join('');
+    const listWorks = o.n ? '총 ' + o.n + '편 — ' + o.works.map(w => '《' + w + '》').join(' · ') : '아직 없음 (기록을 저장하면 자동으로 담겨요)';
+    const listBooks = o.books.length ? o.books.map(b => '『' + b + '』').join(' · ') : '아직 없음 (기록할 때 선택 입력)';
+    document.getElementById('bookOffer').innerHTML =
+      '<div class="offerhead"><p class="eyebrow">피플원 선택 활동</p><h2>📚 책 한 권으로 남기기</h2>' +
+        '<p class="prodname">' + esc(D.bookTitle) + '</p>' +
+        '<p class="offerlead">' + esc(D.offerLead) + '</p></div>' +
+      '<div class="chips" role="radiogroup" aria-label="제작 유형 선택">' + chips + '</div>' +
+      '<div class="sumcard" id="bookSummary" aria-live="polite"><dl>' +
+        '<div class="sumrow"><dt>상품</dt><dd>피플원 북클래스 · ' + esc(D.bookTitle) + '</dd></div>' +
+        '<div class="sumrow"><dt>제작 유형</dt><dd id="sumType">' + esc(o.type.label) + '</dd></div>' +
+        '<div class="sumrow"><dt>누적 기록</dt><dd id="sumDiary">' + esc(listWorks) + '</dd></div>' +
+        '<div class="sumrow"><dt>내 책 제목</dt><dd id="sumBooks">' + esc(listBooks) + '</dd></div>' +
+        '<div class="sumrow"><dt>값 안내</dt><dd id="sumAsk">견적·제작 문의 (상담 후 안내)</dd></div>' +
+      '</dl></div>' +
+      '<div class="offerbtns">' +
+        '<button type="button" class="btn copy" id="copyBook" data-act="copy"><span aria-hidden="true">📋</span> 신청 내용 복사</button>' +
+        '<a class="btn sms" id="smsBook" href="sms:07080642844"><span aria-hidden="true">💬</span> 070-8064-2844 문자 신청</a>' +
+      '</div>' +
+      '<p class="copyst" id="copyStatus" role="status" hidden></p>' +
+      '<p class="offernote">문자 앱이 열리지 않으면 070-8064-2844로 위 신청 내용을 복사해 보내 주세요. 값은 견적·제작 문의로 안내해 드립니다.</p>';
+    const sms = document.getElementById('smsBook');
+    if(sms) sms.setAttribute('href', 'sms:07080642844?body=' + encodeURIComponent(summaryText()));
+  }
+  function selectProd(id){
+    prodType = id;
+    renderOffer();
+  }
+  function copySummary(){
+    const txt = summaryText();
+    const done = (ok) => {
+      const el = document.getElementById('copyStatus');
+      if(!el) return;
+      el.hidden = false;
+      el.className = 'copyst ' + (ok ? 'ok' : 'no');
+      el.textContent = ok ? '✓ 신청 내용을 복사했어요. 문자나 카톡에 붙여 넣어 보내 주세요.' : '복사가 잘 안 되면 아래 💬 070-8064-2844 문자 신청 버튼을 눌러 주세요.';
+    };
+    try {
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(() => done(true)).catch(() => done(fallbackCopy(txt)));
+        return;
+      }
+    } catch(e){}
+    done(fallbackCopy(txt));
+  }
+  function fallbackCopy(txt){
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return !!ok;
+    } catch(e){ return false; }
+  }
+
+  /* ---------- work area ---------- */
+  function renderWorkArea(){
+    renderRead(); renderQuiz(); renderAct();
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function(e){
+    const ax = e.target.closest('[data-axis]');
+    if(ax){ setAxis(ax.getAttribute('data-axis'), ax.getAttribute('data-value')); return; }
+    const t = e.target.closest('[data-act]');
+    if(!t) return;
+    const act = t.getAttribute('data-act');
+    if(act === 'opt') onOpt(t);
+    else if(act === 'hint') onHint(t.getAttribute('data-hint'));
+    else if(act === 'photoDel') onPhotoDel();
+    else if(act === 'save') saveToday();
+    else if(act === 'sort'){ diarySort = (diarySort === 'asc') ? 'desc' : 'asc'; renderDiary(); }
+    else if(act === 'del') onDelete(t.getAttribute('data-id'));
+    else if(act === 'undo') onUndo();
+    else if(act === 'prod') selectProd(t.getAttribute('data-value'));
+    else if(act === 'copy') copySummary();
+    else if(act === 'toAct'){ const el = document.getElementById('actCard'); if(el) el.scrollIntoView({ behavior:'smooth', block:'start' }); }
+  });
+  document.addEventListener('input', function(e){
+    const d = getDraft();
+    if(e.target.id === 'actText'){ d.text = e.target.value; updateCount(); hideBanner(); softResetSave(); }
+    else if(e.target.id === 'actTitle'){ d.title = e.target.value; hideBanner(); softResetSave(); }
+  });
+  document.addEventListener('change', function(e){
+    if(e.target.id === 'photoInput') onPhotoChange(e);
+  });
+
+  /* ---------- boot ---------- */
+  renderWorkArea(); renderDiary(); renderOffer();
+}());
+</script>
+</body>
+</html>
