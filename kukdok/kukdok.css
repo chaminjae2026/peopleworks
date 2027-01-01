@@ -722,3 +722,15 @@
   .kp-table td small { font-size: 8.5px; }
   .kp-table td.is-hl { font-size: 11px; }
 }
+
+
+/* ===== 피플원 북클래스 슬로건 (2027-01-01) ===== */
+.kd-slogan {
+  margin-top: 12px;
+  font-size: clamp(18px, 2vw, 25px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.4;
+  color: #FFFFFF;
+}
+.kd-slogan b { color: var(--gold-2); font-weight: 800; }
