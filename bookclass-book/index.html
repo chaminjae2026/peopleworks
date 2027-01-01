@@ -176,6 +176,23 @@ button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-co
 .edit-link{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:8px;padding:0;border:none;background:transparent;
   color:#8b8170;font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:.01em;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(124,114,98,.4)}
 
+/* ── 접수 후 보조 버튼(문자·복사) · 전송 실패 상태 ── */
+.done-secondary{margin-top:18px;padding-top:15px;border-top:1px dashed #e4dac4}
+.sec-title{margin-bottom:9px;text-align:center;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.sec-row{display:flex;gap:8px}
+.sec-btn{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:0 6px;border-radius:12px;border:1.5px solid rgba(16,26,47,.14);background:#fff;color:var(--ink-2);
+  font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:-.01em;line-height:1.3;text-align:center}
+.sec-btn:active{background:#fffaf0}
+.sec-btn .em{flex:none;font-weight:400;line-height:1}
+.done-card.is-fail .done-secondary{margin-top:16px;padding-top:0;border-top:0}
+.done-card.is-fail .sec-title{display:none}
+.done-card.is-fail .sec-row{flex-direction:column;gap:8px}
+.done-card.is-fail .sec-btn{min-height:52px;padding:0 14px;border-radius:14px;font-size:14.5px}
+.done-card.is-fail .sec-btn.is-copy{border:none;background:linear-gradient(180deg,#f0d9a4 0%,#c8a45c 100%);color:#241a06;box-shadow:0 14px 26px -14px rgba(200,164,92,.65)}
+.done-card.is-fail .sec-btn.is-sms{border:1px solid rgba(201,164,92,.55);background:#142341;color:var(--gold-2);box-shadow:0 14px 26px -16px rgba(0,0,0,.6)}
+.done-card.is-fail .done-check{background:linear-gradient(180deg,#f3d3c2,#d98f74);color:#5a2314;box-shadow:0 12px 24px -10px rgba(180,100,70,.5)}
+.btn-submit[disabled]{opacity:.75;cursor:default;pointer-events:none}
+
 /* ── 하단 안내 ──────────────────────────────── */
 .foot{margin-top:24px;text-align:center}
 .foot-slogan{margin-bottom:7px;font-family:var(--serif);font-weight:700;font-size:13.5px;letter-spacing:-.005em;color:#fbf7ee;line-height:1.5}
@@ -236,6 +253,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-co
       <!-- ── 제작 신청 입력 카드 ─────────────────────────────── -->
       <section class="card form-card" id="formCard" aria-labelledby="formTitle">
         <form id="bookForm" novalidate autocomplete="on">
+          <input type="hidden" id="honey" name="_honey" value="" autocomplete="off" />
           <div class="card-head">
             <h1 id="formTitle" tabindex="-1">독서 성장일기·문집 제작 신청</h1>
             <p class="card-sub">읽고 남긴 기록이 <b>한 권의 책</b>이 됩니다. 아래만 골라 적으면 <b>30초</b>면 끝나요.</p>
@@ -313,39 +331,44 @@ button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-co
           </div>
 
           <button type="submit" class="btn-submit" id="submitBtn">
-            <span>제작 신청 내용 만들기</span>
+            <span>제작 신청서 보내기</span>
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
 
-          <p class="privacy"><span class="lk" aria-hidden="true">🔒</span><span>입력하신 내용은 <b>어디에도 자동 저장되지 않으며</b>, 복사·문자 발송으로만 전달됩니다.</span></p>
+          <p class="privacy"><span class="lk" aria-hidden="true">🔒</span><span>입력하신 내용은 <b>담당자 메일로 바로 접수되며</b>, 제작 상담 안내 외 용도로 쓰지 않습니다.</span></p>
         </form>
       </section>
 
-      <!-- ── 완료 안내 카드 ─────────────────────────────────── -->
+      <!-- ── 접수 완료 안내 카드 ─────────────────────────────── -->
       <section class="card done-card" id="doneCard" hidden aria-labelledby="doneTitle">
         <div class="done-head">
-          <span class="done-check" aria-hidden="true">✓</span>
-          <h2 id="doneTitle" tabindex="-1">제작 신청 내용이 준비됐어요!</h2>
-          <p class="done-sub">아래 요약을 <b>복사</b>하거나 <b>문자</b>로 보내 주시면<br />담당자가 확인해 안내드려요.</p>
+          <span class="done-check" id="doneIcon" aria-hidden="true">✓</span>
+          <h2 id="doneTitle" tabindex="-1">제작 신청이 접수됐어요!</h2>
+          <p class="done-sub" id="doneSub">담당자에게 메일로 바로 전달되었습니다.<br />확인 후 입력하신 연락처로 안내드릴게요.</p>
         </div>
 
-        <div class="summary" aria-label="신청 요약">
-          <p class="sum-label">신청 요약</p>
+        <div id="infoBox">
+          <p class="info-note"><span class="em" aria-hidden="true">📎</span><span>원고·사진 파일(성장일기 ZIP 등) 전달 방법은 <b>확인 후 070-8064-2844</b>로 안내드립니다.</span></p>
+          <div class="done-actions">
+            <a class="btn btn-browse" href="../bookclass-demo/"><span class="em" aria-hidden="true">🎁</span><span>5레벨 샘플 체험관 먼저 보기 →</span></a>
+          </div>
+        </div>
+
+        <div class="done-secondary" id="doneSecondary">
+          <p class="sec-title">혹시 바로 문자로도 남기고 싶다면</p>
+          <div class="sec-row">
+            <button type="button" class="sec-btn is-copy" id="btnCopy"><span class="em" aria-hidden="true">📋</span><span>신청 내용 복사</span></button>
+            <a class="sec-btn is-sms" id="btnSms" href="sms:07080642844"><span class="em" aria-hidden="true">💬</span><span>070-8064-2844로 문자 보내기</span></a>
+          </div>
+        </div>
+
+        <div class="summary" id="summaryBox" aria-label="신청 요약">
+          <p class="sum-label" id="sumLabel">보낸 신청 내용</p>
           <p class="sum-text" id="summaryText"></p>
         </div>
 
-        <div class="done-actions">
-          <button type="button" class="btn btn-copy" id="btnCopy"><span class="em" aria-hidden="true">📋</span><span>신청 내용 복사하기</span></button>
-          <a class="btn btn-sms" id="btnSms" href="sms:07080642844"><span class="em" aria-hidden="true">💬</span><span>070-8064-2844로 문자 보내기</span></a>
-        </div>
-
-        <p class="info-note"><span class="em" aria-hidden="true">📎</span><span>원고·사진 전달 방법은 <b>접수 확인 후 070-8064-2844</b>로 안내드립니다.</span></p>
-
-        <div class="done-actions">
-          <a class="btn btn-browse" href="../bookclass-demo/"><span class="em" aria-hidden="true">🎁</span><span>5레벨 샘플 체험관 먼저 보기 →</span></a>
-        </div>
-
-        <p class="privacy"><span class="lk" aria-hidden="true">🔒</span><span>입력하신 내용은 <b>어디에도 자동 저장되지 않으며</b>, 복사·문자 발송으로만 전달됩니다.</span></p>
+        <p class="privacy"><span class="lk" aria-hidden="true">🔒</span><span id="donePrivacy">입력하신 내용은 <b>담당자 메일로 바로 접수되며</b>, 제작 상담 안내 외 용도로 쓰지 않습니다.</span></p>
+        <button type="button" class="edit-link" id="btnRetry" hidden>↻ 메일 다시 보내기</button>
         <button type="button" class="edit-link" id="btnEdit">← 다시 입력하기</button>
       </section>
     </main>
@@ -474,9 +497,120 @@ button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-co
   countEl.addEventListener('input', function () { if (countEl.value.trim()) { clearErr(countEl, countErr); } });
   whenEl.addEventListener('input', function () { if (whenEl.value.trim()) { clearErr(whenEl, whenErr); } });
 
-  /* ── 제출 → 완료 카드 ── */
+  /* ── 접수 메일 (FormSubmit AJAX) ─────────────────────────
+     참인재미래교육협회 회원 신청서(deploy-site/assets/member-join.js)와 같은 방식입니다.
+     지금은 peoplebooks.office@gmail.com으로 받고, 나중에 피플원 전용 메일
+     (peopleone.office@gmail.com)이 열리면 이 주소 한 줄만 바꾸면
+     이 페이지와 7일 무료 체험 신청(/bookclass-trial/) 두 곳에 함께 적용됩니다. */
+  var MAIL_ENDPOINT = 'https://formsubmit.co/ajax/peoplebooks.office@gmail.com';
+
+  var submitBtn = document.getElementById('submitBtn');
+  var submitLabel = submitBtn ? submitBtn.querySelector('span') : null;
+  var submitLabelText = submitLabel ? submitLabel.textContent : '';
+  var doneIcon = document.getElementById('doneIcon');
+  var doneSub = document.getElementById('doneSub');
+  var donePrivacy = document.getElementById('donePrivacy');
+  var infoBox = document.getElementById('infoBox');
+  var doneSecondary = document.getElementById('doneSecondary');
+  var summaryBox = document.getElementById('summaryBox');
+  var sumLabel = document.getElementById('sumLabel');
+  var btnRetry = document.getElementById('btnRetry');
+  var honeyEl = document.getElementById('honey');
+
+  var sending = false;
+  var lastPayload = null;
+
+  function nowStamp() {
+    var d = new Date();
+    try {
+      return d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    } catch (err) { return d.toLocaleString('ko-KR'); }
+  }
+
+  function setSending(on) {
+    sending = on;
+    if (submitBtn) {
+      submitBtn.disabled = on;
+      if (submitLabel) { submitLabel.textContent = on ? '신청서를 보내고 있어요...' : submitLabelText; }
+    }
+    if (btnRetry && !btnRetry.hidden) {
+      btnRetry.disabled = on;
+      btnRetry.textContent = on ? '↻ 보내는 중...' : '↻ 메일 다시 보내기';
+    }
+  }
+
+  function buildPayload(d) {
+    var data = new FormData();
+    data.set('_subject', '[피플원 북클래스 책 만들기 신청] ' + d.type + ' · ' + d.org);
+    data.set('_template', 'table');
+    data.set('_captcha', 'false');
+    data.set('_honey', honeyEl ? honeyEl.value : '');
+    data.set('제작 유형', d.type);
+    data.set('대상 레벨', d.levels.length ? d.levels.join(', ') : '상담 시 선택');
+    data.set('신청자·기관명', d.org);
+    data.set('연락처', d.phone);
+    data.set('예상 인원·권수', d.count);
+    data.set('희망 완성 시기', d.when);
+    data.set('출간 방식', d.pub);
+    data.set('메모', d.memo || '-');
+    data.set('신청 시각', nowStamp());
+    data.set('페이지', location.href);
+    return data;
+  }
+
+  function send(payload) {
+    if (sending) { return; }
+    lastPayload = payload;
+    setSending(true);
+    fetch(MAIL_ENDPOINT, { method: 'POST', body: payload, headers: { Accept: 'application/json' } })
+      .then(function (res) {
+        if (!res.ok) { throw new Error('http-' + res.status); }
+        return res.json().catch(function () { return { success: true }; });
+      })
+      .then(function (json) {
+        /* 실제 응답이 성공일 때만 접수 완료를 보여 줍니다 (미활성·오류는 실패 카드로) */
+        if (json && (json.success === false || json.success === 'false')) {
+          throw new Error(json.message || 'send-failed');
+        }
+        setSending(false);
+        showDone(true);
+      })
+      .catch(function () {
+        setSending(false);
+        showDone(false);
+      });
+  }
+
+  function showDone(ok) {
+    doneCard.classList.toggle('is-success', ok);
+    doneCard.classList.toggle('is-fail', !ok);
+    doneIcon.textContent = ok ? '✓' : '!';
+    doneTitle.textContent = ok ? '제작 신청이 접수됐어요!' : '메일 전송이 잠시 지연됐어요';
+    doneSub.innerHTML = ok
+      ? '담당자에게 메일로 바로 전달되었습니다.<br />확인 후 입력하신 연락처로 안내드릴게요.'
+      : '아래 버튼으로 복사하거나 <b>070-8064-2844</b> 문자로 보내 주시면 바로 도와드릴게요.';
+    donePrivacy.innerHTML = ok
+      ? '입력하신 내용은 <b>담당자 메일로 바로 접수되며</b>, 제작 상담 안내 외 용도로 쓰지 않습니다.'
+      : '입력하신 내용은 어디에도 저장되지 않으며, 아래 <b>복사·문자</b>로만 전달됩니다.';
+    sumLabel.textContent = ok ? '보낸 신청 내용' : '신청 내용';
+    btnRetry.hidden = ok;
+    /* 성공: 샘플 체험관 버튼 아래에 보조 버튼 / 실패: 보조 버튼을 큰 기본 버튼으로 맨 위에 */
+    if (ok) { doneCard.insertBefore(doneSecondary, summaryBox); }
+    else if (infoBox) { doneCard.insertBefore(doneSecondary, infoBox); }
+
+    formCard.hidden = true;
+    doneCard.hidden = false;
+
+    scrollToEl(doneCard);
+    window.setTimeout(function () {
+      try { doneTitle.focus({ preventScroll: true }); } catch (err) { doneTitle.focus(); }
+    }, 80);
+  }
+
+  /* ── 제출 → 메일 접수 → 완료 카드 ── */
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (sending) { return; }
 
     var type = (typeCards().filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0] || null);
     var pub = (pubChips().filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0] || null);
@@ -532,16 +666,19 @@ button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-co
     var levels = levelChips()
       .filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })
       .map(function (b) { return b.getAttribute('data-value'); });
+    var phone = phoneEl.value.trim();
+    var typeValue = type.getAttribute('data-value');
+    var pubValue = pub.getAttribute('data-value');
 
     var lines = [
       '[피플원 북클래스 독서 성장일기·문집 제작 신청]',
-      '· 제작 유형: ' + type.getAttribute('data-value'),
+      '· 제작 유형: ' + typeValue,
       '· 대상 레벨: ' + (levels.length ? levels.join(', ') : '상담 시 선택'),
       '· 신청자·기관명: ' + org,
-      '· 연락처: ' + phoneEl.value.trim(),
+      '· 연락처: ' + phone,
       '· 예상 인원·권수: ' + count,
       '· 희망 완성 시기: ' + when,
-      '· 출간 방식: ' + pub.getAttribute('data-value')
+      '· 출간 방식: ' + pubValue
     ];
     if (memo) { lines.push('· 메모: ' + memo); }
     currentSummary = lines.join('\n');
@@ -549,13 +686,16 @@ button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-co
     summaryText.textContent = currentSummary;
     btnSms.setAttribute('href', 'sms:' + SMS_NUMBER + '?body=' + encodeURIComponent(currentSummary));
 
-    formCard.hidden = true;
-    doneCard.hidden = false;
+    send(buildPayload({
+      type: typeValue, levels: levels, org: org, phone: phone,
+      count: count, when: when, pub: pubValue, memo: memo
+    }));
+  });
 
-    scrollToEl(doneCard);
-    window.setTimeout(function () {
-      try { doneTitle.focus({ preventScroll: true }); } catch (err) { doneTitle.focus(); }
-    }, 80);
+  /* ── 전송 실패 뒤 다시 보내기 ── */
+  btnRetry.addEventListener('click', function () {
+    if (!lastPayload || sending) { return; }
+    send(lastPayload);
   });
 
   function scrollToEl(el) {
