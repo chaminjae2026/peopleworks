@@ -402,6 +402,9 @@ body.admin-open{overflow:hidden}
 .ex-trap .ex-trap-text{font-size:12.5px;font-weight:700;line-height:1.5}
 .rule-formula.long{font-size:clamp(17px,4.9vw,23px);line-height:1.42;text-wrap:balance}
 .rf-item{display:inline-block;white-space:nowrap}
+/* 상대 높임 예 ‘하ᅌᅵ다’의 옛이응(ᅌᅵ) 조판용 — 해당 자모만 담은 작은 글꼴 */
+@font-face{font-family:'OldJamo';src:url(data:font/woff2;base64,d09GMgABAAAAAAWcABAAAAAAC3wAAAU/AAIAxQAAAAAAAAAAAAAAAAAAAAAAAAAAGYFeG3AcglIGYD9TVEFUMgA8CodghggBNgIkAx4LEgAEIAWEEgcgFyQYEht1CQiOwradc8JIwgiaB0/x8P0a+3PfLqrJo08Xk+QSGapFYqJVmI43vvjwePp/bnILp3IGdx2cTu4AtR6c90HTrx9r9e+8O1yiSSmaLqZ/e7qIeFONYiHijSETiqiHZKEyhESIBZ2lCjmc026EyKZzfB5V30mAYlFLKNlEa9cQfEd7NpKoPdsIJVB7Pr8SgY8qpq7U/LWv57dWUEsKSCiPVJnOaKHsfmock8NA/t+IZG0g/49AWdCLxfCCnbz1twnLt7G6vLLn1HOVzV2O3O8VPIk7NdJSIiqRHy4tRvXeIUCAAAEChCwhsZEBmFmNnUxU8TH7xT82+IZ2w5CSRRG9HJQP6jNmTtQa0QFgjxaX13BIMr68CvF2mb3f8UCECBH7QIQYKKIakAaeAJI9FRtPMg4EzqGZfQBLkswktLbpDTrX0MMjudneLhikoQSIJIqN1jBirGQPZdIURWaO1qReK1GYNPgRQm66WmZv60UMuWo9iMlkqIVYYrJoeGT2LjkBEkhPzBhg3g+MXRRHKZC2DDBR7RHTy71tqK/p0m+za/8fAfkd8QACRtObj20jRRByBNQjoCmwexbdIgrgOB4PKSg5AYhdIL5BAhmoxyJISGWDwgqC2XfT//8jfd9u/e5YEFu8V/thn14H0QfEIwByRBMMyd4VVK2222xOjtNRTq2jdtx579MuszhPN196q/lU2JqUpGX4gFeUR71GDnxddfSrfQe+FoW9ggNeXeP1zbPOu4iwp92VOar+dNXRt3IHE88ccMEFtr1Pu6iDrYLL1MhZBvRdPu28iw4kkkR61A98btaKmQNeOQhW1rxXh5SVlXXp6xOnXbZehWtIOTIcGWo/9BGHTRo6CG63zWd55RXbwtPkStdIB9fHptDUK+EZ5rjTHzlZlZ9Slrd96nk1oa7BQeus8RRcK/iNr7GoorypyOeTvPKK6FvjD4YrYAz73vfk6SJplBq+eOvVm3WGYffEifMoblfojEaDeO/u4dtmJXf7Wbc8ovEP2jsPH3jLxhmMRv/RZWU76QrdaPsll2gzNO7g1gI+TXi95mLuzufeOiOSexf5W5/ezKUfaynrOGT4cxqoml4qq68PlQnTgYCVUKRj3bZWu+DPam7MyMtpzvDiR7zm9Jy8xvS3ujYYvZ/dJo0Sbbr0opNVKZgaJqEGOX44uLy0b8IfEKb8JX3l5bbDlE8ITPiwVnNZTbBJqOpqqqmWvCoB//Ml+bvXszukQaJNk558sTIV7SMYGFXg44TOay7U3/X+U5fvUqXhj7c+uYVLO95Ng8qOJC5IaF0GP/fEc0cctiNR6l+/69aHPd7zXbRN0brXu41aF+fTBa8ZHg1lKHSXx265ROPIcNAWRXMcwB0Ckke37+n+b7aq+lc5y34B8Pr4WY0AL3suPOAf5+/nqnWZHlCIAQTkd/99BJQ993L7OzgDiK2BRdkXWMoeI7lwZy5QOe6I/JlJ+Pfgf9MIKM6dCAOCHFdqPyySKwAbEMUQqYZiGFo7Maweh8RQxV6KkRgLGi3li6liggyW5PQyCqjjCFwJXrFCRSrkl/sWK8VrsGTVghBetqgtW9YICgx2a/3m+2rIImS5j+RE1CNb9mN5g0I2xITxmnQK4gUNGBASsS1p3oZifoUKlQho06tXm0Cao9gKl+ny5bcGNGjWq1HLUUzHM3Okv2xy5aoV/HFlRlMzF3vIDlWRzQ4PWDYvIdRTwr5aFErJLE8atzOR0VBi5Cv+oyzA/1sV2+oa1SA//9TPZvj/Df9GpwMlpBk6OI08zAwnAAA=) format('woff2');font-display:swap;unicode-range:U+114C,U+1175;}
+span.oh{font-family:'OldJamo','YoonSerif','Hahmlet','Nanum Myeongjo','Noto Serif KR',Georgia,serif;}
 </style>
 </head>
 <body>
@@ -537,7 +540,7 @@ body.admin-open{overflow:hidden}
         <div class="rule-rows">
           <div class="rule-row"><span class="rk">주격 (자음 뒤)</span><span class="rv">이 · 사·람이</span></div>
           <div class="rule-row"><span class="rk">주격 (모음 뒤)</span><span class="rv">ㅣ</span></div>
-          <div class="rule-row"><span class="rk">주격 (아래아 뒤)</span><span class="rv">Ø · 쓰지 않음</span></div>
+          <div class="rule-row"><span class="rk">주격 (‘ㅣ’·반모음 ‘ㅣ’로 끝나는 말 뒤)</span><span class="rv">Ø · 쓰지 않음 · 불휘</span></div>
           <div class="rule-row"><span class="rk">관형격 (유정물)</span><span class="rv">의 · 사람의</span></div>
           <div class="rule-row"><span class="rk">관형격 (무정물)</span><span class="rv">ㅅ · 나랏 (나라 + ㅅ)</span></div>
           <div class="rule-row"><span class="rk">모음 조화</span><span class="rv">양성 ㆍ·ㅏ·ㅗ → 아/오 · 음성 ㅡ·ㅓ·ㅜ → 어/우</span></div>
@@ -550,7 +553,7 @@ body.admin-open{overflow:hidden}
         <div class="ex-row ex-stack"><span class="ex-w">앉 + 아</span><span class="ex-a">안자 — 양성 모음에는 ‘아’</span></div>
         <div class="ex-row ex-stack"><span class="ex-w">먹 + 어</span><span class="ex-a">머거 — 음성 모음에는 ‘어’</span></div>
       </div>
-      <div class="ex-trap"><span class="trap-tag">함정</span><span class="ex-w">아래아 뒤</span><span class="ex-p">Ø</span><span class="ex-trap-text">주격 조사를 쓰지 않음</span></div>
+      <div class="ex-trap"><span class="trap-tag">함정</span><span class="ex-w">‘ㅣ’·반모음 ‘ㅣ’ 뒤</span><span class="ex-p">Ø</span><span class="ex-trap-text">주격 조사를 쓰지 않음 · 불휘</span></div>
 
       <div class="voice-row">
         <span class="voice-label">읽어주기</span>
@@ -573,7 +576,7 @@ body.admin-open{overflow:hidden}
 
       <div class="quiz" id="quiz-1" data-qi="1">
         <p class="q-head">실전 퀴즈</p>
-        <p class="q-text">중세 국어에서 아래아(ㆍ) 뒤에 오는 주격 조사는?</p>
+        <p class="q-text">중세 국어에서 ‘ㅣ’나 반모음 ‘ㅣ’로 끝나는 말 뒤(예: 불휘)에 오는 주격 조사는?</p>
         <div class="opts">
           <button type="button" class="opt" data-opt="0"><span class="num">1</span><span>이</span></button>
           <button type="button" class="opt" data-opt="1"><span class="num">2</span><span>ㅣ</span></button>
@@ -624,7 +627,7 @@ body.admin-open{overflow:hidden}
         <div class="rule-rows">
           <div class="rule-row"><span class="rk">주체 높임</span><span class="rv">-시- · 부텨 오시니</span></div>
           <div class="rule-row"><span class="rk">객체 높임</span><span class="rv">-삽- · 뵈삽고</span></div>
-          <div class="rule-row"><span class="rk">상대 높임</span><span class="rv">-이- · 하이이다</span></div>
+          <div class="rule-row"><span class="rk">상대 높임</span><span class="rv">-이- · 하<span class="oh">ᅌᅵ</span>다</span></div>
           <div class="rule-row"><span class="rk">특수 어휘</span><span class="rv">계시다 · 드리다 · 뵙다</span></div>
         </div>
       </div>
@@ -632,7 +635,7 @@ body.admin-open{overflow:hidden}
       <div class="ex-card">
         <div class="ex-row ex-stack"><span class="ex-w">부텨 오시니</span><span class="ex-a">주체 높임 ‘-시-’ — 부처를 높임</span></div>
         <div class="ex-row ex-stack"><span class="ex-w">뵈삽고</span><span class="ex-a">객체 높임 ‘-삽-’ — 뵙는 대상을 높임</span></div>
-        <div class="ex-row ex-stack"><span class="ex-w">하이이다</span><span class="ex-a">상대 높임 ‘-이-’ — 듣는 사람을 높임</span></div>
+        <div class="ex-row ex-stack"><span class="ex-w">하<span class="oh">ᅌᅵ</span>다</span><span class="ex-a">상대 높임 ‘-이-’ — 듣는 사람을 높임 (하-+-이-+-다 꼴)</span></div>
       </div>
       <div class="ex-trap"><span class="trap-tag">함정</span><span class="ex-w">-삽-</span><span class="ex-p">객체</span><span class="ex-trap-text">듣는 사람이 아니라 객체를 높인다</span></div>
 
@@ -799,7 +802,7 @@ body.admin-open{overflow:hidden}
         </div>
         <div class="quiz" id="squiz-1" data-qi="1">
           <p class="q-head">Q2 · 조사·모음 조화</p>
-          <p class="q-text">중세 국어에서 아래아(ㆍ) 뒤에 오는 주격 조사는?</p>
+          <p class="q-text">중세 국어에서 ‘ㅣ’나 반모음 ‘ㅣ’로 끝나는 말 뒤(예: 불휘)에 오는 주격 조사는?</p>
           <div class="opts">
           <button type="button" class="opt" data-opt="0"><span class="num">1</span><span>이</span></button>
           <button type="button" class="opt" data-opt="1"><span class="num">2</span><span>ㅣ</span></button>
@@ -851,8 +854,8 @@ body.admin-open{overflow:hidden}
         <div class="sec-head"><h2>핵심 정리</h2></div>
         <div class="sum-stack">
           <article class="sum-card"><span class="sum-tag">훈민정음 · 표기법</span><p class="sum-rule">초성 17자 · 중성 11자 · 종성 8자</p><p class="sum-ex">사·라미(이어적기) · 팔종성법 · 방점</p></article>
-          <article class="sum-card"><span class="sum-tag">조사와 모음 조화</span><p class="sum-rule">주격 이·ㅣ·Ø / 관형격 ㅅ·의</p><p class="sum-ex">사·람이 · 나랏 · 안자 / 머거</p></article>
-          <article class="sum-card"><span class="sum-tag">중세 높임법</span><p class="sum-rule">주체 -시- · 객체 -삽- · 상대 -이-</p><p class="sum-ex">부텨 오시니 · 뵈삽고 · 하이이다</p></article>
+          <article class="sum-card"><span class="sum-tag">조사와 모음 조화</span><p class="sum-rule">주격 이·ㅣ·Ø / 관형격 ㅅ·의</p><p class="sum-ex">사·람이 · 나랏 · 불휘 · 안자 / 머거</p></article>
+          <article class="sum-card"><span class="sum-tag">중세 높임법</span><p class="sum-rule">주체 -시- · 객체 -삽- · 상대 -이-</p><p class="sum-ex">부텨 오시니 · 뵈삽고 · 하<span class="oh">ᅌᅵ</span>다</p></article>
           <article class="sum-card"><span class="sum-tag">어휘 의미 변화</span><p class="sum-rule">시대에 따라 뜻이 달라짐</p><p class="sum-ex">어리다(어리석다) · 어엿브다(불쌍하다) · 사랑하다(생각하다)</p></article>
         </div>
       </div>
@@ -1227,8 +1230,8 @@ body.admin-open{overflow:hidden}
   /* ---------- 퀴즈 (4문항) ---------- */
   var QUIZ_CORRECT = [0, 2, 2, 0];
   var QUIZ_TAGS = ["훈민정음", "조사·모음 조화", "중세 높임법", "어휘 의미"];
-  var QUIZ_OK = ["정답! 종성은 8자, 초성은 17자, 중성은 11자예요.", "정답! 아래아 뒤에서는 주격 조사를 쓰지 않았어요.", "정답! 주체는 ‘-시-’, 객체는 ‘-삽-’, 상대는 ‘-이-’예요.", "정답! 중세의 ‘사랑하다’는 ‘생각하다’였어요. ‘아끼고 좋아하다’는 현대의 뜻이에요."];
-  var QUIZ_NO = ["아쉬워요. 정답은 1번 — 초성 17자, 중성 11자, 종성 8자예요.", "아쉬워요. 정답은 3번 — 아래아 뒤에는 주격 조사를 생략했어요. 자음 뒤는 ‘이’, ‘ㅣ’를 뺀 모음 뒤는 ‘ㅣ’예요.", "아쉬워요. 정답은 3번 — ‘-시-’는 주체, ‘-삽-’은 객체, ‘-이-’는 상대를 높여요.", "아쉬워요. 정답은 1번 — 중세의 ‘사랑하다’는 ‘생각하다’였어요."];
+  var QUIZ_OK = ["정답! 종성은 8자, 초성은 17자, 중성은 11자예요.", "정답! ‘ㅣ’·반모음 ‘ㅣ’로 끝나는 말 뒤(불휘)에는 주격 조사를 쓰지 않았어요.", "정답! 주체는 ‘-시-’, 객체는 ‘-삽-’, 상대는 ‘-이-’예요.", "정답! 중세의 ‘사랑하다’는 ‘생각하다’였어요. ‘아끼고 좋아하다’는 현대의 뜻이에요."];
+  var QUIZ_NO = ["아쉬워요. 정답은 1번 — 초성 17자, 중성 11자, 종성 8자예요.", "아쉬워요. 정답은 3번 — ‘ㅣ’·반모음 ‘ㅣ’로 끝나는 말 뒤에는 주격 조사를 생략했어요(불휘). 자음 뒤는 ‘이’, 그 밖의 모음 뒤는 ‘ㅣ’예요.", "아쉬워요. 정답은 3번 — ‘-시-’는 주체, ‘-삽-’은 객체, ‘-이-’는 상대를 높여요.", "아쉬워요. 정답은 1번 — 중세의 ‘사랑하다’는 ‘생각하다’였어요."];
   function paintQuiz(i, choice){
     var correct = QUIZ_CORRECT[i];
     $all('.quiz[data-qi="' + i + '"]').forEach(function(q){
