@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "expiresAt": "2027-01-15T23:59:59+09:00",
+  "title": "북클래스 체험 기간이 종료되었습니다",
+  "message": "많은 관심 감사합니다. 체험 연장이나 정식 도입 문의는 아래로 연락해 주세요.",
+  "phone": "070-8064-2844",
+  "ctaLabel": "정식 도입 · 체험 연장 문의하기",
+  "ctaUrl": "https://chaminjae.or.kr/peopleworks/bookclass-trial/"
+}
